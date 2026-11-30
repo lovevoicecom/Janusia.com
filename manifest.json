@@ -1,0 +1,25 @@
+{
+  "name": "Janusia — 3D AI Voice Studio",
+  "short_name": "Janusia",
+  "description": "Generate realistic human-like AI voices in Hindi, Hinglish, English and more for YouTube, reels and content creation.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f0f10",
+  "theme_color": "#090410",
+  "icons": [
+    {
+      "src": "https://janusia.in/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://janusia.in/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
