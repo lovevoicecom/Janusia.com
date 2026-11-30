@@ -22,7 +22,7 @@
 <meta property="og:description" content="Generate realistic human-like AI voices in Hindi, Hinglish, English and more for YouTube, reels and content creation.">
 <meta property="og:url" content="https://janusia.in/"><meta property="og:image" content="https://janusia.in/logo.png">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Janusia — 3D AI Voice Studio"><meta name="twitter:image" content="https://janusia.in/logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Janusia","url":"https://janusia.in/","inLanguage":["hi","en"]},{"@type":"Organization","name":"Janusia","url":"https://janusia.in/","logo":"https://janusia.in/logo.png"},{"@type":"WebApplication","name":"Janusia — 3D AI Voice Studio","url":"https://janusia.in/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Janusia is an advanced 3D AI Voice Studio for generating realistic human-like AI voices for YouTube, reels, and content creation.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://janusia.in/#website","name":"Janusia","alternateName":["Janusia 3D AI Voice Studio","Janusia.in"],"url":"https://janusia.in/","inLanguage":["hi","en","hi-Latn"]},{"@type":"Organization","@id":"https://janusia.in/#org","name":"Janusia","url":"https://janusia.in/","logo":"https://janusia.in/logo.png","email":"ashishkr88as@gmail.com","sameAs":["https://t.me/Janusia10","https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL","https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg=="]},{"@type":"WebApplication","name":"Janusia — 3D AI Voice Studio","url":"https://janusia.in/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":["hi","en"],"keywords":"Hindi text to speech, Hinglish AI voice, English AI voice, AI voice generator, voice cloning, YouTube voiceover","description":"Janusia is an AI voice studio: realistic Hindi, Hinglish and English text to speech, voice library, audio merge and studio effects for YouTube, reels and content creators.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"SoftwareApplication","name":"Janusia","operatingSystem":"ANDROID","applicationCategory":"MultimediaApplication","downloadUrl":"https://github.com/lovevoicecom/Janusia.com/releases/latest/download/Janusia.apk","url":"https://janusia.in/","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}]}</script>
 <title>Janusia — 3D AI Voice Studio | Realistic AI Voice Generator</title>
 <meta name="description" content="Janusia is an advanced 3D AI Voice Studio for generating realistic human-like AI voices for YouTube, reels, and content creation." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -927,6 +927,22 @@ section[role=tabpanel]:not([hidden]){animation:none}
 #legalPop ul{padding-left:20px;margin:6px 0}
 #legalPop .ltabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
 </style>
+<style id="jn-app">
+/* mobile / APK: native-app jaisa bottom nav */
+@media(max-width:900px),(display-mode:standalone){
+  .side{padding:4px 6px;border-radius:16px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .nav{gap:2px}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 10px;min-width:64px;border-radius:12px;transition:background .18s,color .18s,transform .18s}
+  .tab::before{font-size:19px;line-height:1.1}
+  .tab:active{transform:scale(.94)}
+  .tab[data-tab=studio]::before{content:"🎙️"}.tab[data-tab=voices]::before{content:"🎭"}.tab[data-tab=vids]::before{content:"🆔"}.tab[data-tab=history]::before{content:"🕘"}.tab[data-tab=clone]::before{content:"🧬"}.tab[data-tab=stt]::before{content:"📝"}.tab[data-tab=mixer]::before{content:"🎚️"}.tab[data-tab=eleven]::before{content:"🤖"}.tab[data-tab=connect]::before{content:"🔑"}.tab[data-tab=plans]::before{content:"💎"}.tab[data-tab=contact]::before{content:"💬"}.tab[data-tab=owner]::before{content:"👑"}
+  section[role=tabpanel]:not([hidden]){animation:jnIn .22s ease}
+  .lvfoot{padding-bottom:96px}
+}
+@keyframes jnIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cloneLocked label.btn,.cloneLocked .btn{pointer-events:none;opacity:.55}
+.vid .btn[disabled]{opacity:.5}
+</style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1131,7 +1147,8 @@ section[role=tabpanel]:not([hidden]){animation:none}
         <div><h2 style="margin:0">🆔 Voice ID Vault</h2><p class="small muted" style="margin:4px 0 0">Janusia ki khaas awaazon ke naam aur ID. Copy karke Clone / Studio mein use karo.</p></div>
         <span class="chip" id="vidState">🔒 Locked</span>
       </div>
-      <div class="vlock" id="vidLock"><span style="font-size:26px">🔑</span><span class="small" style="flex:1;min-width:200px">Ye section tab khulta hai jab aap <b>Connect &amp; Key</b> tab mein apni <b>key file upload</b> karte ho. Tab tak ID dhundhli (locked) dikhengi.</span><button class="btn sm primary" id="vidGo" type="button">🔑 Key Upload Karo</button></div>
+      <div class="vlock" id="vidTime" role="status" style="padding:12px 14px"></div>
+      <div class="vlock" id="vidLock" hidden><span style="font-size:26px">🔑</span><span class="small" style="flex:1;min-width:200px">Ye section tab khulta hai jab aap <b>Connect &amp; Key</b> tab mein apni <b>key file upload</b> karte ho. Tab tak ID dhundhli (locked) dikhengi.</span><button class="btn sm primary" id="vidGo" type="button">🔑 Key Upload Karo</button></div>
       <input id="vidSearch" type="text" placeholder="🔎 Voice ka naam dhundho…" aria-label="Voice search">
       <div class="vidgrid" id="vidGrid"></div>
     </div>
@@ -1175,7 +1192,8 @@ section[role=tabpanel]:not([hidden]){animation:none}
   <!-- ================= INSTANT VOICE CLONE ================= -->
   <section id="p-clone" role="tabpanel" hidden>
     <div class="cols">
-      <div class="glass grid">
+      <div class="glass grid" id="cloneCard">
+        <div class="vlock" id="cloneLock" role="status" style="padding:12px 14px" hidden></div>
         <div class="row sb">
           <h2 style="margin:0">🧬 Instant Voice Clone</h2>
           <span class="chip ok">Real-Time Neural Clone</span>
@@ -1601,6 +1619,13 @@ section[role=tabpanel]:not([hidden]){animation:none}
 
   <!-- ================= CONTACT ================= -->
   <section id="p-contact" role="tabpanel" hidden>
+    <div class="glass grid" id="apkCard" style="max-width:720px;margin:0 auto 14px">
+      <div class="row sb"><div><h2 style="margin:0">📱 Janusia Android App</h2><p class="small muted" style="margin:4px 0 0">Janusia ko app ki tarah chalao — tez, full-screen aur home screen par icon ke saath.</p></div><span class="chip ok">Android</span></div>
+      <div class="row">
+        <button class="btn primary" id="apkBtn" type="button" style="min-height:48px">⬇️ Download for Android (APK)</button>
+        <span class="small muted" id="apkNote">Ek account se APK sirf ek baar download hoti hai.</span>
+      </div>
+    </div>
     <div class="glass grid" style="max-width:720px;margin:0 auto">
       <div class="row sb"><h2 style="margin:0">Contact &amp; Plan Support</h2><span class="chip ok">24/7 Support</span></div>
       <label class="f"><b>Problem ya Plan Increase Request likho</b><textarea id="cMsgIn" maxlength="1500" style="min-height:140px" placeholder="Apna message ya plan upgrade request yahan likhein..."></textarea></label>
@@ -1633,6 +1658,10 @@ section[role=tabpanel]:not([hidden]){animation:none}
     </div>
 
     <div id="ownBody" class="grid" hidden>
+      <div class="glass grid" id="utrOwner">
+        <div class="row sb"><div><h3 style="margin:0">🧾 UTR / Payment Requests</h3><p class="small muted" style="margin:4px 0 0">User ki payment UTR yahan aati hai. Bank/UPI app mein check karke ek click mein confirm karo.</p></div><button class="btn sm" id="utrRef" type="button">🔄 Refresh</button></div>
+        <div class="grid" id="utrList" style="gap:10px"><span class="small muted">Load ho raha hai…</span></div>
+      </div>
       <!-- Row 1: API Usage Meter & Scheduled API Lock Timer -->
       <div class="cols">
         <div class="glass grid">
@@ -1885,7 +1914,7 @@ section[role=tabpanel]:not([hidden]){animation:none}
   </section>
 
   <footer class="lvfoot">
-    <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a></span>
+    <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
     <span class="lvver">⚡ v6.8 · Updated 26 Nov 2026</span>
     <span class="lvby">Crafted by <b class="nm">J Ashish Gupta</b></span>
@@ -1900,7 +1929,7 @@ section[role=tabpanel]:not([hidden]){animation:none}
 <div id="legalPop" role="dialog" aria-modal="true" aria-label="Policies" hidden>
   <div class="lbox">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:13px;color:var(--muted)">Janusia · janusia.in</b><button class="btn sm" type="button" id="legalX">Band karo</button></div>
-    <div class="ltabs"><button class="btn sm" type="button" data-lg="terms">Terms of Service</button><button class="btn sm" type="button" data-lg="privacy">Privacy Policy</button><button class="btn sm" type="button" data-lg="refund">Refund &amp; Cancellation</button></div>
+    <div class="ltabs"><button class="btn sm" type="button" data-lg="terms">Terms of Service</button><button class="btn sm" type="button" data-lg="privacy">Privacy Policy</button><button class="btn sm" type="button" data-lg="refund">Refund &amp; Cancellation</button><button class="btn sm" type="button" data-lg="ai">Voice Cloning &amp; AI Policy</button><button class="btn sm" type="button" data-lg="apk">APK &amp; Security Policy</button></div>
     <div id="lg-terms">
       <h2>Terms of Service</h2><p>Last updated: 26 Nov 2026</p>
       <h4>1. Service</h4><p>Janusia (janusia.in) ek online AI voice studio hai: text-to-speech, voice library, audio tools aur custom voice orders. Website use karke aap in terms ko maante hain.</p>
@@ -1920,6 +1949,24 @@ section[role=tabpanel]:not([hidden]){animation:none}
       <h4>Aapki API key</h4><p>Agar aap apni key connect karte hain to wo aapke browser mein encrypted hokar rehti hai aur seedhe provider ko jati hai.</p>
       <h4>Cookies / storage</h4><p>Hum login, theme aur history ke liye browser storage use karte hain. Browser data clear karne par ye hat jata hai.</p>
       <h4>Aapke adhikar</h4><p>Account ya data hatwane ke liye ashishkr88as@gmail.com par mail karein; hum jaldi se jaldi karenge.</p>
+    </div>
+    <div id="lg-ai" hidden>
+      <h2>Voice Cloning &amp; AI Usage Policy</h2><p>Last updated: 30 Nov 2026</p>
+      <h4>1. Sirf apni ya anumati wali awaaz</h4><p>Instant Clone mein sirf wahi awaaz upload karein jo aapki apni ho, ya jiski aapke paas likhit/saaf anumati ho. Kisi doosre insaan, celebrity ya neta ki awaaz bina anumati clone karna mana hai.</p>
+      <h4>2. Mana hai (Prohibited)</h4><ul><li>Dhokhadhadi, impersonation, fake call/voice-note ya scam ke liye awaaz banana.</li><li>Deepfake jo kisi ko badnaam kare, dara-dhamka de ya jhooti khabar phailaye.</li><li>Nafrat, hinsa, bachchon se juda galat content, ya kisi bhi gair-kanooni kaam ke liye use.</li><li>Chunav ya raajnitik logon ke naam par bhramak (misleading) audio.</li></ul>
+      <h4>3. AI-generated disclosure</h4><p>Janusia se bani awaaz AI-generated hai. Jahan kanoon ya platform (YouTube, Instagram) ki shart ho, wahan &quot;AI voice&quot; ka label lagana aapki zimmedari hai.</p>
+      <h4>4. Aapki zimmedari</h4><p>Jo text aap dalte hain aur jo audio aap banate/publish karte hain, uski poori zimmedari aapki hai. Galat use par account band ya block kiya ja sakta hai aur credits wapas nahi honge.</p>
+      <h4>5. Shikayat</h4><p>Agar kisi ne aapki awaaz bina ijazat clone ki hai to ashishkr88as@gmail.com ya t.me/Janusia10 par batayein; hum jaanch karke content/account hata sakte hain.</p>
+      <h4>6. Instant Clone availability</h4><p>Instant Clone aur Voice ID Vault kuch tarikhon tak locked ho sakte hain; unlock ki tarikh us section mein dikhai jaati hai.</p>
+    </div>
+    <div id="lg-apk" hidden>
+      <h2>APK &amp; Security Policy</h2><p>Last updated: 30 Nov 2026</p>
+      <h4>1. Official download</h4><p>Janusia Android app sirf janusia.in ya official GitHub release (github.com/lovevoicecom/Janusia.com) se download karein. Kisi aur site, Telegram group ya WhatsApp se mili APK par bharosa na karein.</p>
+      <h4>2. Ek account, ek download</h4><p>Har account (User ID) ke liye APK ka download ek hi baar enabled hota hai. Login ke bina download nahi hota. Dobara zaroorat ho to ashishkr88as@gmail.com par likhein.</p>
+      <h4>3. Install</h4><p>Android par &quot;Unknown sources&quot; allow karna pad sakta hai. Install se pehle yeh check karein ki file ka naam Janusia.apk hai aur source official hai.</p>
+      <h4>4. Anti-tamper &amp; anti-leak</h4><ul><li>APK ko modify, repack, reverse-engineer karke dobara baantna ya bechna mana hai.</li><li>Website/app ka code, UI ya API ko copy karke clone-site banana mana hai.</li><li>API keys aur secrets server-side (Cloudflare Worker) mein rakhe jaate hain; app mein koi user ki secret key store nahi hoti.</li></ul>
+      <h4>5. Security reporting</h4><p>Koi vulnerability mile to public mat karein; ashishkr88as@gmail.com par bhejein. Hum jaldi theek karenge.</p>
+      <h4>6. Data</h4><p>App wahi data use karta hai jo website karti hai; details Privacy Policy mein hain.</p>
     </div>
     <div id="lg-refund" hidden>
       <h2>Refund &amp; Cancellation</h2><p>Last updated: 26 Nov 2026</p>
@@ -1947,6 +1994,7 @@ section[role=tabpanel]:not([hidden]){animation:none}
     </div>
   </div>
   <p id="surB" class="small muted" style="text-align:left"></p>
+  <div class="row" style="flex-wrap:nowrap;gap:8px;margin:8px 0 0"><input id="promoIn" type="text" placeholder="Promo code (agar hai)" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" style="flex:1" aria-label="Promo code"><button class="btn sm" id="promoBtn" type="button">Apply</button></div><div class="small" id="promoMsg" style="min-height:18px;margin-bottom:6px"></div>
   <div class="sumbox" id="sumBox"></div>
   <div class="ordiv">UPI QR se pay karo</div>
 
@@ -2594,7 +2642,7 @@ const JanusiaShield = (() => {
       await Promise.allSettled(BES.filter(u => u !== BE).map(u => call(path, { ...(body || {}), ids: data.ids || [] }, true, u)));
       return data;
     }
-    const { status, data } = await call(path, body || {}, true, /\/api\/(admin\/(accounts|grant|refund|unblock-24h|engine|el)|credit|key-balance)/.test(path) ? BES[0] : undefined);
+    const { status, data } = await call(path, body || {}, true, /\/api\/(admin\/(accounts|grant|refund|unblock-24h|engine|el|utr)|credit|key-balance)/.test(path) ? BES[0] : undefined);
     if (status >= 400 || data.ok === false) throw Object.assign(new Error(data.error || ("HTTP " + status)), { status, code: data.code });
     return data;
   }
@@ -3751,6 +3799,7 @@ el("cFile").addEventListener("change", e => {
 makeRecorder(el("cRec"), el("cRecState"), (blob, name) => { S.cloneBlob = blob; S.cloneName = name; el("cRecState").textContent = "Record hua: " + fmtB(blob.size); showClip(el("cPrev"), blob); }, 60);
 
 el("cGo").addEventListener("click", async () => {
+  if (!JTime.cloneOpen()) { toast("🔒 Instant Clone 15 March 2027 ko unlock hoga"); return; }
   const msg = el("cMsg");
   if (!keyOk()) { msg.textContent = "Pehle Connect tab mein key lagao."; return; }
   if (!S.cloneBlob) { msg.textContent = "Pehle audio clip chuno ya record karo."; return; }
@@ -3885,22 +3934,47 @@ const Fx = (() => {
   return { celebrate, confetti };
 })();
 
+/* ---- JTime: server-based IST time (device clock badalne se unlock/offer nahi khulte) ---- */
+const JTime = (() => {
+  const T_VIDS = Date.parse("2027-01-10T00:00:00+05:30"), T_CLONE = Date.parse("2027-03-15T00:00:00+05:30"), T_PROMO = Date.parse("2026-12-07T00:00:00+05:30");
+  const KM = "jn_tmax"; let off = 0, synced = false;
+  const stored = () => { try { return +localStorage.getItem(KM) || 0; } catch (_) { return 0; } };
+  function now() {
+    const t = Date.now() + off;
+    if (synced) { try { localStorage.setItem(KM, String(t)); } catch (_) {} return t; }
+    const m = Math.max(t, stored()); try { localStorage.setItem(KM, String(m)); } catch (_) {} return m;
+  }
+  async function fromWorker() { try { const { data } = await JanusiaShield.acall("/api/time", {}); const n = data && +data.now; return n > 1.7e12 ? n : 0; } catch (_) { return 0; } }
+  async function fromOrigin() {
+    if (!/^https?:$/.test(location.protocol)) return 0;
+    const c = new AbortController(), tm = setTimeout(() => c.abort(), 6000);
+    try { const r = await fetch(location.href.split("#")[0], { method: "HEAD", cache: "no-store", signal: c.signal }); const d = Date.parse(r.headers.get("date") || ""); return d > 1.7e12 ? d : 0; } catch (_) { return 0; } finally { clearTimeout(tm); }
+  }
+  async function sync() { const t = (await fromWorker()) || (await fromOrigin()); if (t) { off = t - Date.now(); synced = true; } return synced; }
+  const left = t => { let ms = Math.max(0, t - now()); const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4); return d + " din " + h + " ghante " + m + " min"; };
+  return { now, sync, left, T_VIDS, T_CLONE, T_PROMO, vidsOpen: () => now() >= T_VIDS, cloneOpen: () => now() >= T_CLONE, promoOpen: () => now() < T_PROMO };
+})();
+JTime.sync(); setInterval(() => JTime.sync(), 600000);
+
 const Vids = (() => {
   const RAW = [["Hank", "Zjg3Y2M4OGMtOTA3YS00MjMwLWE4ZmEtYmYxMTIwNTc5MzE3"], ["Hank Janusia", "ZWQ1OTI4MmEtMTY5Yi00ZDgwLTg4ZGEtYmQ1ZWNhNGIwOTFl"], ["Antoni", "NmZkNmUxYTgtMDYyMy00YTE1LWFlN2EtYmNhMDE5MWQ2ZDZm"], ["Rudra", "OWI4M2UyZjgtMjRlMS00MGQyLWExZmMtYWYyM2ZjODM2N2Vh"], ["Rudra 1018", "NmQ5N2Y0YWMtNWM2Ny00MTQ1LWJlN2ItMGY5NGFjNzA1ZmY5"], ["Adam", "NTk4N2E0MGMtYjQ0OS00NWViLTk5OGYtNDA5YWQwMGE5Y2Qw"], ["Adam frim", "ODkwYjkyZDgtNTQzNC00OTE3LWJkYWUtYTliYzY2OTVlOWEw"], ["Jess", "MzIyZmQ3ZDEtNDM3Yy00MmFmLTk2N2EtMzU2ZWIzZGE5MmY3"], ["Viraj", "OTU5ZWFiMzMtNTE3Yi00M2IxLTlhOWUtYWU3YzQyZWQwY2Q2"], ["Osho", "ZDA0MjFlMTMtY2UzZC00MWY2LWE3N2ItNjIwNmMxOGNhM2Vk"], ["Osho hd", "MThmYjAzYjQtZTZhZC00NGQxLTkxODktZWI4NzMyYjgyMjU1"]];
   const list = RAW.map(([n, b]) => ({ name: n, id: atob(b) }));
-  const unlocked = () => true;   // Voice IDs hamesha unlocked
+  const unlocked = () => JTime.vidsOpen();   // 10 January 2027 (IST) tak locked
   function paint() {
     const g = el("vidGrid"); if (!g) return;
     const u = unlocked(), q = (el("vidSearch").value || "").trim().toLowerCase();
     el("vidState").className = u ? "chip ok" : "chip warn"; el("vidState").textContent = u ? "🔓 Unlocked" : "🔒 Locked";
-    el("vidLock").hidden = u;
+    el("vidLock").hidden = true; tick();
     g.innerHTML = list.filter(v => !q || v.name.toLowerCase().includes(q)).map((v, i) => `<div class="vid${u ? "" : " lk"}" style="--i:${i}">
       <div class="vid-n"><i>🎙️</i>${esc(v.name)}</div>
-      <code class="vid-id">${u ? esc(v.id) : esc(v.id.replace(/[0-9a-f]/g, "•"))}</code>
-      <div class="row"><button class="btn sm" type="button" data-vc="${esc(v.id)}" data-vn="${esc(v.name)}">📋 Copy ID</button><button class="btn sm primary" type="button" data-vu="${esc(v.id)}" data-vn="${esc(v.name)}">🎙️ Use karo</button></div>
+      <code class="vid-id">${u ? esc(v.id) : "••••••••-••••-••••-••••-••••••••••••"}</code>
+      <div class="row"><button class="btn sm" type="button" ${u ? "" : "disabled"} data-vc="${u ? esc(v.id) : ""}" data-vn="${esc(v.name)}">${u ? "📋 Copy ID" : "🔒 Locked"}</button><button class="btn sm primary" type="button" ${u ? "" : "disabled"} data-vu="${u ? esc(v.id) : ""}" data-vn="${esc(v.name)}">🎙️ Use karo</button></div>
     </div>`).join("") || '<p class="small muted">Koi voice nahi mili.</p>';
   }
-  function guard() { if (unlocked()) return true; toast("🔒 Pehle Connect & Key tab mein key file upload karo"); return false; }
+  let wasOpen = unlocked();
+  function tick() { const m = el("vidTime"); if (!m) return; const u = unlocked(); m.hidden = u; if (!u) m.innerHTML = "🔒 <b>Voice IDs 10 January 2027 ko unlock honge.</b> Abhi " + esc(JTime.left(JTime.T_VIDS)) + " baaki hain."; if (u !== wasOpen) { wasOpen = u; paint(); } }
+  setInterval(tick, 20000);
+  function guard() { if (unlocked()) return true; toast("🔒 Voice IDs 10 January 2027 ko unlock honge"); return false; }
   document.addEventListener("click", e => {
     const c = e.target.closest && e.target.closest("[data-vc]"), u = e.target.closest && e.target.closest("[data-vu]");
     if (c) { if (guard()) copy(c.dataset.vc, "✅ " + c.dataset.vn + " ki ID copy ho gayi"); }
@@ -4108,15 +4182,19 @@ const Plans = (() => {
     return { live: false, target: st(y + 1) };
   }
   const bf = () => bfState().live;
-  function quote(sel) {
+  const PROMOS = { "SkFOVVNJQTMw": { pct: 30, price: 1499 }, "SkFOVTQw": { pct: 40, price: 2999 } };   // code naam UI mein kahin nahi dikhte
+  let promoCode = "", promoPct = 0;
+  const promoKey = v => { try { return btoa(String(v || "").trim().toUpperCase()); } catch (_) { return ""; } };
+  function quote(sel, wp) {
     let price, credits, bonus = 0, fee = 0, name;
     if (sel.custom) { price = Math.floor(+sel.amount); if (!(price >= minNow() && price <= MAX)) return null; bonus = tierBonus(price); credits = baseC(price) + bonus; fee = price > FEEA ? FEE : 0; name = "Custom ₹" + price; }
     else if (sel.classic) {
       const c = CLASSIC.find(x => x.id === sel.classic); if (!c) return null; const b = BOOSTS[sel.boost || 0] || BOOSTS[0];
       price = c.price + b.add; sel = { ...sel, days: c.days + b.days }; bonus = b.perDay * sel.days; credits = c.credits + bonus; name = c.name + b.note;
     } else return null;
-    const off = bf() ? Math.round(price * .1) : 0;
-    return { name, days: sel.days, price, off, fee, payable: price - off + fee, credits, bonus, base: credits - bonus, sel };
+    let off = bf() ? Math.round(price * .1) : 0, promo = "", pct = 0;
+    if (wp && promoCode && sel.classic && JTime.promoOpen()) { const P = PROMOS[promoCode], c0 = CLASSIC.find(x => x.id === sel.classic); if (P && c0 && c0.price === P.price) { const po = Math.round(c0.price * P.pct / 100); if (po > off) { off = po; promo = promoCode; pct = P.pct; } } }
+    return { name, days: sel.days, price, off, promo, pct, fee, payable: price - off + fee, credits, bonus, base: credits - bonus, sel };
   }
 
   function paintAcct() {
@@ -4159,12 +4237,12 @@ const Plans = (() => {
 
   /* ---------- checkout ---------- */
   const payUri = q => { const a = PAY_ACCOUNTS[accIdx]; return "upi://pay?pa=" + encodeURIComponent(a.pa) + "&pn=" + encodeURIComponent(a.name) + "&am=" + q.payable + "&cu=INR&tn=" + encodeURIComponent("Janusia " + q.name); };
-  const enquiry = q => `Janusia Characters Order\n\nAccount: ${S.acct ? S.acct.email : "-"}\nPlan: ${q.name} · ${q.days} din\nCredits: ${num(q.credits)}\nTotal: ${inr(q.payable)}${q.off ? " (Black Friday 10% OFF)" : ""}\n\nPayment ke baad screenshot bhej raha hun.`;
+  const enquiry = q => `Janusia Characters Order\n\nAccount: ${S.acct ? S.acct.email : "-"}\nPlan: ${q.name} · ${q.days} din\nCredits: ${num(q.credits)}\nTotal: ${inr(q.payable)}${q.off ? (q.promo ? " (Promo " + q.pct + "% OFF)" : " (Black Friday 10% OFF)") : ""}\n\nPayment ke baad screenshot bhej raha hun.`;
   function renderCheckout() {
     const q = cur; el("surT").textContent = q.name + " · " + q.days + " din";
-    el("payTotal").textContent = inr(q.payable) + (cu === "USD" ? " (≈ " + money(q.payable) + ")" : ""); el("paySubTag").textContent = q.off ? "🖤 Black Friday 10% OFF" : "Total Payable";
+    el("payTotal").textContent = inr(q.payable) + (cu === "USD" ? " (≈ " + money(q.payable) + ")" : ""); el("paySubTag").textContent = q.off ? (q.promo ? "🎟️ Promo " + q.pct + "% OFF laga" : "🖤 Black Friday 10% OFF") : "Total Payable";
     el("surB").textContent = "";
-    el("sumBox").innerHTML = `<div><span>Account</span><b>${esc(S.acct.email)}</b></div><div><span>Base characters</span><b>${num(q.base)}</b></div>${q.bonus ? `<div><span>🎁 Bonus</span><b style="color:var(--ok)">+${num(q.bonus)}</b></div>` : ""}<div><span>Kul characters</span><b style="color:var(--gold)">${num(q.credits)}</b></div><div><span>Validity</span><b>${q.days} din</b></div><div><span>Plan price</span><b>${inr(q.price)}</b></div>${q.off ? `<div><span>Black Friday</span><b style="color:var(--ok)">−${inr(q.off)}</b></div>` : ""}${q.fee ? `<div><span>Platform charge</span><b>+${inr(q.fee)}</b></div>` : ""}<div class="tot"><span>Total pay</span><b>${inr(q.payable)}</b></div>`;
+    el("sumBox").innerHTML = `<div><span>Account</span><b>${esc(S.acct.email)}</b></div><div><span>Base characters</span><b>${num(q.base)}</b></div>${q.bonus ? `<div><span>🎁 Bonus</span><b style="color:var(--ok)">+${num(q.bonus)}</b></div>` : ""}<div><span>Kul characters</span><b style="color:var(--gold)">${num(q.credits)}</b></div><div><span>Validity</span><b>${q.days} din</b></div><div><span>Plan price</span><b>${inr(q.price)}</b></div>${q.off ? `<div><span>${q.promo ? "Promo discount" : "Black Friday"}</span><b style="color:var(--ok)">−${inr(q.off)}</b></div>` : ""}${q.fee ? `<div><span>Platform charge</span><b>+${inr(q.fee)}</b></div>` : ""}<div class="tot"><span>Total pay</span><b>${inr(q.payable)}</b></div>`;
     el("accs").innerHTML = PAY_ACCOUNTS.map((a, k) => `<button class="chipbtn${k === accIdx ? " on" : ""}" data-acc="${k}" type="button"><b>${esc(a.name)}</b><span>${esc(a.tag)}</span></button>`).join("");
     el("qrAmt").textContent = q.name + " · " + inr(q.payable);
     const box = el("qrImg"); box.innerHTML = "";
@@ -4172,10 +4250,10 @@ const Plans = (() => {
   }
   function openCheckout(sel) {
     if (!S.acct) { toast("🔐 Pehle login / signup karo — characters aapke account mein jodte hain"); Auth.open("signup"); return; }
-    cur = quote({ ...sel, days: sel.classic ? 0 : days }); if (!cur) { toast("Amount sahi nahi hai"); return; }
+    cur = quote({ ...sel, days: sel.classic ? 0 : days }, true); if (!cur) { toast("Amount sahi nahi hai"); return; }
     renderCheckout(); el("surpop").classList.add("show");
   }
-  const closeCheckout = () => { el("surpop").classList.remove("show"); cur = null; };
+  const closeCheckout = () => { el("surpop").classList.remove("show"); cur = null; promoCode = ""; promoPct = 0; try { el("promoIn").value = ""; el("promoMsg").textContent = ""; } catch (_) {} };
 
   /* ---------- Black Friday ---------- */
   let lastLive = bf();
@@ -4186,7 +4264,7 @@ const Plans = (() => {
     box.classList.toggle("live", st.live);
     el("bfTag").textContent = st.live ? "🔥 LIVE NOW — AAJ HI" : "🏷️ SIRF 27 NOVEMBER";
     el("bfNote").textContent = st.live ? "Aaj sabhi packs par 10% OFF lag gaya hai. Offer khatam hone mein:" : "Sirf 27 November ko sabhi packs par 10% discount. Offer shuru hone mein:";
-    if (st.live !== lastLive) { lastLive = st.live; refresh(); if (cur) { cur = quote(cur.sel); renderCheckout(); } }
+    if (st.live !== lastLive) { lastLive = st.live; refresh(); if (cur) { cur = quote(cur.sel, true); renderCheckout(); } }
   }
   bfTick(); setInterval(bfTick, 1000);
 
@@ -4223,13 +4301,24 @@ const Plans = (() => {
     if (!S.acct) { toast("Pehle login karo"); closeCheckout(); Auth.open("login"); return; }
     const q = cur, a = PAY_ACCOUNTS[accIdx], t0 = b.textContent; b.disabled = true; b.textContent = "⏳ Bhej rahe hain…";
     try {
-      const s = cur.sel, { data } = await JanusiaShield.acall("/api/pay/claim-utr", { utr, amount: q.payable, plan: q.name, days: q.days, credits: q.credits, custom: !!s.custom, pack: s.classic || "", account: a.name, tag: a.tag });
+      const s = cur.sel, { data } = await JanusiaShield.acall("/api/pay/claim-utr", { utr, amount: q.payable, listPrice: q.price, discount: q.off, promo: q.promo ? "applied" : "", plan: q.name, days: q.days, credits: q.credits, custom: !!s.custom, pack: s.classic || "", account: a.name, tag: a.tag });
       if (data && data.ok) { inp.value = ""; closeCheckout(); Fx.celebrate("UTR mil gaya! ✅", "Owner verify karke characters jod dega"); toast("✅ Aapki payment request bhej di gayi"); }
       else toast("❌ " + ((data && (data.message || data.error)) || "UTR submit nahi hua. Dobara try karo ya Telegram par contact karo."));
     } catch (_) { toast("Network dikkat — dobara try karo ya Telegram par screenshot bhejo"); }
     finally { b.disabled = false; b.textContent = t0; }
   }
   el("planPaidBtn").addEventListener("click", claimUtr);
+  function applyPromo() {
+    const v = el("promoIn").value.trim(), msg = el("promoMsg"); if (!cur) return;
+    if (!v) { promoCode = ""; msg.textContent = ""; cur = quote(cur.sel, true); renderCheckout(); return; }
+    const k = promoKey(v), P = PROMOS[k];
+    if (!P) { msg.style.color = "var(--bad)"; msg.textContent = "❌ Ye code sahi nahi hai"; return; }
+    if (!JTime.promoOpen()) { msg.style.color = "var(--bad)"; msg.textContent = "⌛ Ye offer khatam ho chuka hai"; return; }
+    if (!(cur.sel.classic && (CLASSIC.find(x => x.id === cur.sel.classic) || {}).price === P.price)) { msg.style.color = "var(--bad)"; msg.textContent = "❌ Ye code is plan par lagu nahi hota"; return; }
+    promoCode = k; cur = quote(cur.sel, true); renderCheckout(); msg.style.color = "var(--ok)"; msg.textContent = "✅ Promo lag gaya — aapne " + inr(cur.off) + " bachaye";
+  }
+  el("promoBtn").addEventListener("click", applyPromo);
+  el("promoIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applyPromo(); } });
   el("surX").addEventListener("click", closeCheckout);
   el("surpop").addEventListener("click", e => { if (e.target === el("surpop")) closeCheckout(); });
   const APP_PKG = { navi: "com.naviapp", bhim: "in.org.npci.upiapp", phonepe: "com.phonepe.app", paytm: "net.one97.paytm", gpay: "com.google.android.apps.nbu.paisa.user" };
@@ -5563,7 +5652,7 @@ const Merge = (() => {
 
 (function () {   // Terms / Privacy / Refund pages
   const pop = document.getElementById("legalPop"); if (!pop) return;
-  const secs = ["terms", "privacy", "refund"];
+  const secs = ["terms", "privacy", "refund", "ai", "apk"];
   function show(k) {
     if (secs.indexOf(k) < 0) k = "terms";
     secs.forEach(x => { const n = document.getElementById("lg-" + x); if (n) n.hidden = x !== k; });
@@ -5581,6 +5670,86 @@ const Merge = (() => {
   window.JanusiaLegal = { show, hide };
 })();
 
+(function () {   // Instant Clone time-lock — 15 March 2027 (IST)
+  function paint() {
+    const open = JTime.cloneOpen(), box = el("cloneLock"), card = el("cloneCard"); if (!box || !card) return;
+    box.hidden = open; card.classList.toggle("cloneLocked", !open);
+    if (!open) box.innerHTML = "🔒 <b>Instant Clone 15 March 2027 ko unlock hoga.</b> Abhi " + esc(JTime.left(JTime.T_CLONE)) + " baaki hain.";
+    ["cFile", "cRec", "cGo"].forEach(id => { const n = el(id); if (n) n.disabled = !open; });
+  }
+  paint(); setInterval(paint, 20000); document.addEventListener("click", e => { if (e.target.closest && e.target.closest('[data-tab="clone"]')) paint(); });
+})();
+(function () {   // Owner: UTR requests — Confirm & Credits Bhejo / Reject
+  const box = el("utrList"), ob = el("ownBody"); if (!box || !ob) return;
+  const fdt = t => { try { return new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (_) { return ""; } };
+  const rs = n => "₹" + Math.round(+n || 0).toLocaleString("en-IN");
+  function render(items) {
+    if (!items.length) { box.innerHTML = '<span class="small muted">Abhi koi UTR request nahi hai.</span>'; return; }
+    box.innerHTML = items.map(r => `<div class="glass" style="padding:12px;display:grid;gap:6px" data-uid="${esc(r.id)}">
+      <div class="row sb"><b>${esc(r.email)}</b><span class="chip ${r.status === "pending" ? "warn" : r.status === "confirmed" ? "ok" : "bad"}">${r.status === "pending" ? "⏳ Pending" : r.status === "confirmed" ? "✅ Confirmed" : "❌ Rejected"}</span></div>
+      <div class="small">${esc(r.plan)} · ${esc(String(r.days))} din · <b>${rs(r.amount)}</b>${r.promo ? ' · <span class="chip gold">Promo</span>' : ""}${r.discount ? " (−" + rs(r.discount) + ")" : ""}</div>
+      <div class="small">🧾 UTR: <b style="user-select:all">${esc(r.utr)}</b> · ${esc(r.account || "")} · ${esc(fdt(r.t))}</div>
+      <div class="small muted">Credits: ${(+r.credits || 0).toLocaleString("en-IN")}</div>
+      ${r.status === "pending" ? '<div class="row"><button class="btn primary sm" data-uc="1" type="button">✅ Confirm &amp; Credits Bhejo</button><button class="btn danger sm" data-ur="1" type="button">❌ Reject</button></div>' : ""}
+    </div>`).join("");
+  }
+  async function load() {
+    try { const d = await JanusiaShield.adminFetch("/api/admin/utr-list", {}); render(d.items || []); }
+    catch (e) { box.innerHTML = '<span class="small muted">UTR list nahi mili (' + esc(e.message || "error") + "). Naya worker.js deploy karna hoga.</span>"; }
+  }
+  box.addEventListener("click", async e => {
+    const c = e.target.closest("[data-uc]"), r = e.target.closest("[data-ur]"); if (!c && !r) return;
+    const card = e.target.closest("[data-uid]"), id = card && card.dataset.uid; if (!id) return;
+    if (c && !confirm("Payment check kar li? Confirm karne par user ko credits mil jayenge.")) return;
+    (c || r).disabled = true;
+    try { const d = await JanusiaShield.adminFetch("/api/admin/utr-decide", { id, action: c ? "confirm" : "reject" }); toast(c ? "✅ Credits bhej diye: " + ((d && d.added) || 0).toLocaleString("en-IN") : "❌ Reject kar diya"); }
+    catch (er) { toast("❌ " + (er.message || "Nahi hua")); }
+    load();
+  });
+  el("utrRef").addEventListener("click", load);
+  new MutationObserver(() => { if (!ob.hidden) load(); }).observe(ob, { attributes: true, attributeFilter: ["hidden"] });
+})();
+(function () {   // Android APK — har account (User ID) ke liye sirf EK baar
+  const URL_APK = "https://github.com/lovevoicecom/Janusia.com/releases/latest/download/Janusia.apk";
+  const btn = el("apkBtn"), note = el("apkNote"); if (!btn) return;
+  const fk = () => S.acct ? "jn_apk_" + String(S.acct.email || S.acct.key || "").toLowerCase() : "";
+  const done = () => { const k = fk(); try { return !!(k && localStorage.getItem(k)); } catch (_) { return false; } };
+  function lock(msg) { btn.disabled = true; btn.textContent = "✅ Already downloaded once for this account"; note.textContent = msg || "Is account se APK pehle hi download ho chuki hai."; }
+  function paint() {
+    if (!S.acct) { btn.disabled = false; btn.textContent = "⬇️ Download for Android (APK)"; note.textContent = "Download ke liye pehle login / signup karo — ek account se APK sirf ek baar milti hai."; return; }
+    if (done()) lock(); else { btn.disabled = false; btn.textContent = "⬇️ Download APK (sirf 1 baar)"; note.textContent = "Dhyan rakho: ek account se APK sirf ek baar download hoti hai."; }
+  }
+  function go() { const a = document.createElement("a"); a.href = URL_APK; a.rel = "noopener"; a.download = "Janusia.apk"; document.body.appendChild(a); a.click(); a.remove(); }
+  btn.addEventListener("click", async () => {
+    if (!S.acct) { toast("🔐 APK download ke liye pehle login / signup karo"); Auth.open("signup"); return; }
+    if (done()) { lock(); return; }
+    btn.disabled = true; const t0 = btn.textContent; btn.textContent = "⏳ Check ho raha hai…";
+    let ok = true;
+    try { const { status, data } = await JanusiaShield.acall("/api/apk/claim", {}); if (data && data.ok === false && data.used) ok = false; else if (status === 401 || (data && data.code === "LOGIN")) { toast("Dobara login karo"); btn.disabled = false; btn.textContent = t0; return; } } catch (_) { /* server route na ho to is device par rok lagate hain */ }
+    const k = fk();
+    if (!ok) { try { localStorage.setItem(k, "1"); } catch (_) {} lock(); toast("Is account se APK pehle hi download ho chuki hai"); return; }
+    try { localStorage.setItem(k, String(Date.now())); } catch (_) {}
+    go(); lock("Download shuru ho gaya. Install ke liye 'Unknown sources' allow karna pad sakta hai."); toast("⬇️ APK download shuru");
+  });
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest('[data-tab="contact"],.acctBtn')) setTimeout(paint, 60); });
+  setInterval(paint, 2500); paint();
+})();
+(function () {   // anti-copy deterrence + unofficial-copy notice (security asli backend/worker par hai, ye sirf rok-tok hai)
+  const okField = t => t && t.closest && t.closest("input,textarea,select,audio,[contenteditable]");
+  document.addEventListener("contextmenu", e => { if (!okField(e.target)) e.preventDefault(); });
+  document.addEventListener("keydown", e => {
+    const k = (e.key || "").toLowerCase();
+    if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(k)) || (e.ctrlKey && ["u", "s"].includes(k) && !okField(e.target))) e.preventDefault();
+  });
+  document.addEventListener("dragstart", e => { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
+  const H = location.hostname, official = /^(www\.)?janusia\.in$/.test(H) || /^(localhost|127\.0\.0\.1)$/.test(H) || location.protocol === "file:";
+  if (!official || window.top !== window.self) {
+    const b = document.createElement("div"); b.setAttribute("role", "alert");
+    b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;background:#b91c1c;color:#fff;padding:10px 14px;font:600 14px system-ui;text-align:center";
+    b.innerHTML = 'Ye Janusia ki official site nahi hai. Asli site: <a href="https://janusia.in" style="color:#fff;text-decoration:underline">https://janusia.in</a>';
+    document.body.appendChild(b);
+  }
+})();
 /* ============================ INITIALIZE ON LOAD ============================ */
 fillSelects();
 renderVsum();
