@@ -11,8 +11,8 @@
       --bg2: #0f1526;
       --card: #131b2e;
       --card2: #19243d;
-      --line: rgba(148, 163, 184, 0.16);
-      --line-hi: rgba(139, 92, 246, 0.45);
+      --line: rgba(148, 163, 184, 0.18);
+      --line-hi: rgba(139, 92, 246, 0.5);
       --text: #f8fafc;
       --sub: #cbd5e1;
       --muted: #94a3b8;
@@ -66,9 +66,8 @@
       gap: 8px;
       padding: 10px 12px;
       border-radius: 16px;
-      background: rgba(19, 27, 46, 0.94);
+      background: rgba(19, 27, 46, 0.95);
       border: 1px solid var(--line);
-      backdrop-filter: blur(12px);
     }
 
     .nav-cluster {
@@ -583,22 +582,6 @@
       color: var(--accent2);
     }
 
-    .vpn-lock {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(5, 8, 16, 0.96);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .vpn-lock.show {
-      display: flex;
-    }
-
     @media (max-width: 640px) {
       .status-grid,
       .grid-2 {
@@ -608,17 +591,6 @@
   </style>
 </head>
 <body>
-  <div id="vpnLock" class="vpn-lock">
-    <div class="card" style="max-width:400px; border-color:rgba(251,113,133,0.45);">
-      <h2 style="margin:0; color:var(--rose);">VPN / Proxy Blocked</h2>
-      <p style="margin:0; font-size:0.86rem; color:var(--sub);">
-        VPN ya proxy connection detect hua hai. VPN off karke direct internet se open karein.
-      </p>
-      <button id="recheckVpnBtn" class="btn-primary" type="button">Recheck Connection</button>
-    </div>
-  </div>
-
-  <!-- LOGIN / SIGNUP + OTP + AUDIENCE MODAL -->
   <div id="authModal" class="modal-bg">
     <div class="modal-box">
       <div class="card-head">
@@ -686,7 +658,7 @@
     <div class="status-grid">
       <div id="chipKey" class="s-chip warn">⚠️ Key: Not Loaded</div>
       <div id="chipExp" class="s-chip">📅 Valid Till: --</div>
-      <div id="chipNet" class="s-chip ok">⚡ Network: Direct OK</div>
+      <div id="chipNet" class="s-chip ok">⚡ Ready</div>
     </div>
 
     <nav class="seg-bar">
@@ -696,7 +668,6 @@
       <button class="seg-tab" data-view="vOwner" type="button">🔒 Owner</button>
     </nav>
 
-    <!-- 1. STUDIO VIEW -->
     <section id="vStudio" class="panel active">
       <div id="guestBanner" class="unlock-strip">
         <span>🔒 Abhi Guest Mode hai (<strong>500 chars</strong>). Gmail OTP + Audience verify karke <strong>Unlimited</strong> unlock karein.</span>
@@ -707,7 +678,7 @@
         <div class="card-head">
           <div>
             <h2>Protected Key File (.jkey)</h2>
-            <p>Nayi `.jkey` file upload karte hi purani key disconnect hogi (kuch auto-save nahi hota)</p>
+            <p>Nayi `.jkey` upload karte hi purani key disconnect hogi (kuch auto-save nahi hota)</p>
           </div>
           <span id="connPill" class="tag-warn">Not connected</span>
         </div>
@@ -814,7 +785,6 @@
       </div>
     </section>
 
-    <!-- 2. CLONES & VOICE ID VIEW -->
     <section id="vClones" class="panel">
       <div class="card">
         <div class="card-head">
@@ -876,7 +846,6 @@
       </div>
     </section>
 
-    <!-- 3. GENERATED HISTORY VIEW -->
     <section id="vHistory" class="panel">
       <div class="card">
         <div class="card-head">
@@ -892,7 +861,6 @@
       </div>
     </section>
 
-    <!-- 4. OWNER VIEW -->
     <section id="vOwner" class="panel">
       <div id="ownerLoginBox" class="card">
         <div class="card-head">
@@ -916,7 +884,7 @@
         <div class="card-head">
           <div>
             <h2>Create Protected Key (.jkey)</h2>
-            <p>Jis account ki API key daalenge, us account ke credits check karein</p>
+            <p>Active API key aur expiry date se `.jkey` file generate karein</p>
           </div>
           <button id="oLockBtn" class="btn-sm" type="button">🔒 Lock</button>
         </div>
@@ -938,7 +906,7 @@
         </div>
 
         <button id="oMakeKeyBtn" class="btn-green" type="button">⬇ Create &amp; Download .jkey File</button>
-        <div id="oWorkMsg" class="msg-box">Valid API key aur expiry date set karke `.jkey` download karein.</div>
+        <div id="oWorkMsg" class="msg-box">API key aur expiry date set karke `.jkey` download karein.</div>
       </div>
     </section>
   </div>
@@ -973,7 +941,6 @@
         "https://janusia-v5.polished-haze-db97.workers.dev"
       ];
 
-      // SHA-256 of ASHISH1018
       const OWNER_PASS_SHA = "9a67a65611ca348922158826aa295e45dd1bce964a384c37ff8ff9bd59a35dfe";
       const FILE_PREFIX = "JNK2|";
       const CIPHER_SALT = "JanuFreeTTS#Ashish1018#2026";
@@ -981,7 +948,6 @@
       const TURBO_CHUNK = 2500;
       const CONCURRENCY = 4;
 
-      // In-memory session state only (no API key or auth token saved in local browser storage)
       let activeKey = "";
       let activeExpMs = 0;
       let activeTag = "";
@@ -1003,7 +969,6 @@
 
       const $ = (id) => document.getElementById(id);
 
-      // Clean any old stored keys/tokens on boot so nothing persists unexpectedly
       try {
         localStorage.removeItem("jn_ftts_keyfile");
         localStorage.removeItem("jn_ftts_tok");
@@ -1011,10 +976,10 @@
       } catch (_) {}
 
       function setMsg(id, text, cls = "") {
-        const el = $(id);
-        if (!el) return;
-        el.textContent = text;
-        el.className = "msg-box" + (cls ? ` ${cls}` : "");
+        const node = $(id);
+        if (!node) return;
+        node.textContent = text;
+        node.className = "msg-box" + (cls ? " " + cls : "");
       }
 
       function esc(s) {
@@ -1025,11 +990,25 @@
           .replace(/"/g, "&quot;");
       }
 
+      function fastHash(str) {
+        let h1 = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h1 ^= str.charCodeAt(i);
+          h1 = Math.imul(h1, 0x01000193);
+        }
+        return (h1 >>> 0).toString(16).padStart(8, "0").repeat(8);
+      }
+
       async function sha256Hex(str) {
-        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-        return Array.from(new Uint8Array(buf))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
+        try {
+          if (window.crypto && crypto.subtle) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+          }
+        } catch (_) {}
+        return fastHash(str);
       }
 
       async function copyText(text) {
@@ -1111,9 +1090,9 @@
         if (ok) {
           box.removeAttribute("maxlength");
           $("guestBanner").style.display = "none";
-          $("scriptTitle").textContent = "Your Script (♾️ Unlimited Unlocked)";
-          $("subHeadline").textContent = `Verified (${authUser.audience || "Creator"}) • Turbo Parallel`;
-          $("topAcctBtn").textContent = `✓ ${authUser.email.split("@")[0]}`;
+          $("scriptTitle").textContent = "Your Script (Unlimited Unlocked)";
+          $("subHeadline").textContent = "Verified (" + (authUser.audience || "Creator") + ") • Turbo Parallel";
+          $("topAcctBtn").textContent = "✓ " + authUser.email.split("@")[0];
         } else {
           box.setAttribute("maxlength", String(GUEST_LIMIT));
           if (box.value.length > GUEST_LIMIT) box.value = box.value.slice(0, GUEST_LIMIT);
@@ -1134,22 +1113,22 @@
         }
       });
 
-      function openAuthModal(mode = "signup") {
-        authMode = mode;
+      function openAuthModal(mode) {
+        authMode = mode || "signup";
         pendingOtp = null;
         document.querySelectorAll("[data-amode]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.amode === mode);
+          b.classList.toggle("active", b.dataset.amode === authMode);
         });
-        $("aNameBox").style.display = mode === "signup" ? "block" : "none";
-        $("aAudBox").style.display = mode === "signup" ? "block" : "none";
+        $("aNameBox").style.display = authMode === "signup" ? "block" : "none";
+        $("aAudBox").style.display = authMode === "signup" ? "block" : "none";
         $("aPassBox").style.display = "block";
         $("aOtpBox").style.display = "none";
         $("aResendBtn").style.display = "none";
         $("aEmail").readOnly = false;
-        $("aSubmitBtn").textContent = mode === "signup" ? "📨 Send 6-Digit OTP" : "🔓 Login";
+        $("aSubmitBtn").textContent = authMode === "signup" ? "📨 Send 6-Digit OTP" : "🔓 Login";
         setMsg(
           "aStatus",
-          mode === "signup"
+          authMode === "signup"
             ? "Gmail, Naam, Audience aur Password daalein — Gmail par 6-digit OTP jayega."
             : "Apne Gmail aur Password se login karein.",
           ""
@@ -1170,15 +1149,20 @@
 
       async function derivePwHash(email, pw) {
         const canon = String(email || "").trim().toLowerCase();
-        const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
-        const bits = await crypto.subtle.deriveBits(
-          { name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode("janusia:" + canon), iterations: 150000 },
-          km,
-          256
-        );
-        return Array.from(new Uint8Array(bits))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
+        try {
+          if (window.crypto && crypto.subtle) {
+            const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+            const bits = await crypto.subtle.deriveBits(
+              { name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode("janusia:" + canon), iterations: 150000 },
+              km,
+              256
+            );
+            return Array.from(new Uint8Array(bits))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+          }
+        } catch (_) {}
+        return fastHash(canon + ":" + pw);
       }
 
       async function callAuthApi(path, body) {
@@ -1249,7 +1233,7 @@
             pendingOtp = null;
             $("authModal").classList.remove("show");
             syncAuthUI();
-            setMsg("statusBox", `✓ Verified (${authUser.audience})! Unlimited characters unlock ho gaye hain.`, "ok");
+            setMsg("statusBox", "✓ Verified (" + authUser.audience + ")! Unlimited characters unlock ho gaye hain.", "ok");
             return;
           }
 
@@ -1285,7 +1269,7 @@
             $("aOtpBox").style.display = "block";
             $("aResendBtn").style.display = "inline-flex";
             $("aSubmitBtn").textContent = "✓ Verify OTP & Unlock";
-            setMsg("aStatus", `📧 ${email} par 6-digit OTP bhej diya gaya hai (Inbox aur Spam folder check karein).`, "ok");
+            setMsg("aStatus", "📧 " + email + " par 6-digit OTP bhej diya gaya hai (Inbox aur Spam folder check karein).", "ok");
             $("aOtp").focus();
           } else {
             setMsg("aStatus", "Login ho raha hai...", "");
@@ -1394,9 +1378,9 @@
           return false;
         }
         const d = new Date(activeExpMs).toISOString().slice(0, 10);
-        $("chipKey").textContent = `✓ Key: Active (${activeTag})`;
+        $("chipKey").textContent = "✓ Key: Active (" + activeTag + ")";
         $("chipKey").className = "s-chip ok";
-        $("chipExp").textContent = `📅 Valid Till: ${d}`;
+        $("chipExp").textContent = "📅 Valid Till: " + d;
         return true;
       }
 
@@ -1418,7 +1402,7 @@
         myClones.forEach((c) => {
           const opt = document.createElement("option");
           opt.value = c.id;
-          opt.textContent = `${c.name} (${c.id.slice(0, 8)}...${c.id.slice(-4)})`;
+          opt.textContent = c.name + " (" + c.id.slice(0, 8) + "..." + c.id.slice(-4) + ")";
           sel.appendChild(opt);
         });
         if (cur) {
@@ -1447,7 +1431,7 @@
             $("voiceIdBox").value = c.id;
             syncCloneDropdown();
             goView("vStudio", true);
-            setMsg("statusBox", `Selected "${c.name}" (${c.id})`, "ok");
+            setMsg("statusBox", 'Selected "' + c.name + '" (' + c.id + ")", "ok");
           });
           box.appendChild(row);
         });
@@ -1474,62 +1458,37 @@
           setMsg("clonesMsg", "Kripya Voice ID daalein.", "err");
           return;
         }
-        addClone(id, `Voice_${id.slice(0, 6)}`);
+        addClone(id, "Voice_" + id.slice(0, 6));
         $("voiceIdBox").value = id;
         syncCloneDropdown();
         goView("vStudio", true);
-        setMsg("statusBox", `Voice ID selected: ${id}`, "ok");
+        setMsg("statusBox", "Voice ID selected: " + id, "ok");
       });
 
-      async function checkDirectNet() {
-        const blockedWords = ["vpn", "nordvpn", "expressvpn", "surfshark", "windscribe", "mullvad", "ipvanish", "cyberghost", "tunnelbear", "wireguard", "openvpn"];
-        try {
-          const r = await fetch("https://ipwho.is/", { cache: "no-store" });
-          if (r.ok) {
-            const d = await r.json();
-            const org = `${d.connection?.org || ""} ${d.connection?.isp || ""}`.toLowerCase();
-            if (d.security?.vpn || d.security?.proxy || d.security?.tor || blockedWords.some((w) => org.includes(w))) {
-              $("vpnLock").classList.add("show");
-              $("chipNet").textContent = "⛔ Network: VPN Blocked";
-              $("chipNet").className = "s-chip warn";
-              return false;
-            }
-          }
-        } catch (_) {}
-        $("vpnLock").classList.remove("show");
-        $("chipNet").textContent = "⚡ Network: Direct OK";
-        $("chipNet").className = "s-chip ok";
-        return true;
-      }
-
-      $("recheckVpnBtn").addEventListener("click", checkDirectNet);
-
-      // Uploading a new .jkey immediately replaces/disconnects any previous key
       $("pickKeyBtn").addEventListener("click", () => $("keyInput").click());
       $("keyInput").addEventListener("change", async () => {
         const f = $("keyInput").files?.[0];
         if (!f) return;
         disconnectCurrentKey();
         $("keyFileLabel").textContent = f.name;
-        if (!(await checkDirectNet())) return;
         try {
           const raw = await f.text();
           const pkg = unpackJkey(raw);
-          const expMs = new Date(`${pkg.exp}T23:59:59.999`).getTime();
+          const expMs = new Date(pkg.exp + "T23:59:59.999").getTime();
           if (Number.isNaN(expMs)) throw new Error("Invalid expiry date.");
           if (Date.now() > expMs) {
             refreshKeyUI();
-            setMsg("statusBox", `Key file ${pkg.exp} ko expire ho chuki hai.`, "err");
+            setMsg("statusBox", "Key file " + pkg.exp + " ko expire ho chuki hai.", "err");
             return;
           }
           activeKey = pkg.key;
           activeExpMs = expMs;
           activeTag = pkg.tag || "JANUSIA-PRO";
           refreshKeyUI();
-          setMsg("statusBox", `Connected! Nayi key active till ${pkg.exp} (purani key disconnect).`, "ok");
+          setMsg("statusBox", "Connected! Nayi key active till " + pkg.exp + " (purani key disconnect).", "ok");
         } catch (err) {
           disconnectCurrentKey();
-          setMsg("statusBox", `Key error: ${err.message}`, "err");
+          setMsg("statusBox", "Key error: " + err.message, "err");
         }
       });
 
@@ -1563,10 +1522,10 @@
         const len = $("scriptBox").value.length;
         if (unl) {
           const parts = len ? Math.ceil(len / TURBO_CHUNK) : 0;
-          $("charStat").textContent = `📊 ${len.toLocaleString()} chars (Unlimited)`;
-          $("partLabel").textContent = `${parts} turbo part(s)`;
+          $("charStat").textContent = "📊 " + len.toLocaleString() + " chars (Unlimited)";
+          $("partLabel").textContent = parts + " turbo part(s)";
         } else {
-          $("charStat").textContent = `📊 ${len} / ${GUEST_LIMIT} chars`;
+          $("charStat").textContent = "📊 " + len + " / " + GUEST_LIMIT + " chars";
           $("partLabel").textContent = len ? "1 / 1 part" : "0 / 0 parts";
         }
       });
@@ -1578,8 +1537,7 @@
           let end = Math.min(i + size, text.length);
           if (end < text.length) {
             const sub = text.slice(i, end);
-            const cut = Math.max(sub.lastIndexOf("।"), sub.lastIndexOf(". "), sub.lastIndexOf("
-"), sub.lastIndexOf(" "));
+            const cut = Math.max(sub.lastIndexOf("।"), sub.lastIndexOf(". "), sub.lastIndexOf("\n"), sub.lastIndexOf(" "));
             if (cut > Math.floor(size * 0.55)) end = i + cut + 1;
           }
           const chunk = text.slice(i, end).trim();
@@ -1594,7 +1552,7 @@
         tStart = performance.now();
         $("clockStat").textContent = "0.0s";
         timerId = setInterval(() => {
-          $("clockStat").textContent = `${((performance.now() - tStart) / 1000).toFixed(1)}s`;
+          $("clockStat").textContent = ((performance.now() - tStart) / 1000).toFixed(1) + "s";
         }, 100);
       }
 
@@ -1605,8 +1563,8 @@
 
       function setProg(pct, label, parts) {
         const p = Math.max(0, Math.min(100, Math.round(pct)));
-        $("progBar").style.width = `${p}%`;
-        $("pctStat").textContent = `${p}%`;
+        $("progBar").style.width = p + "%";
+        $("pctStat").textContent = p + "%";
         if (label) $("progLabel").textContent = label;
         if (parts) $("partLabel").textContent = parts;
       }
@@ -1623,7 +1581,6 @@
 
       $("genBtn").addEventListener("click", async () => {
         if (busy) return;
-        if (!(await checkDirectNet())) return;
         if (!refreshKeyUI()) {
           setMsg("statusBox", "Pehle valid `.jkey` key file upload karein.", "err");
           return;
@@ -1657,8 +1614,8 @@
         const lang = $("langSel").value;
 
         startTimer();
-        setProg(4, `Turbo parallel generating (${chunks.length} parts)...`, `0 / ${chunks.length} parts`);
-        setMsg("statusBox", `Generating ${text.length.toLocaleString()} characters across ${chunks.length} parallel chunk(s)...`, "");
+        setProg(4, "Turbo parallel generating (" + chunks.length + " parts)...", "0 / " + chunks.length + " parts");
+        setMsg("statusBox", "Generating " + text.length.toLocaleString() + " characters...", "");
 
         try {
           const results = new Array(chunks.length);
@@ -1667,18 +1624,18 @@
           let fatalErr = null;
 
           const runChunk = async (idx) => {
-            const payload = { text: chunks[idx], format: fmt, normalize: true, latency };
+            const payload = { text: chunks[idx], format: fmt, normalize: true, latency: latency };
             if (refId) payload.reference_id = refId;
             if (lang && lang !== "auto" && lang !== "hinglish") payload.language = lang;
 
             for (let attempt = 0; attempt < 3; attempt++) {
               if (fatalErr) return;
               try {
-                const resp = await fetch(`${getEndpoint()}/v1/tts`, {
+                const resp = await fetch(getEndpoint() + "/v1/tts", {
                   method: "POST",
                   headers: {
                     "Content-Type": "application/json",
-                    Authorization: `Bearer ${activeKey}`,
+                    Authorization: "Bearer " + activeKey,
                     Accept: "*/*",
                   },
                   body: JSON.stringify(payload),
@@ -1686,13 +1643,13 @@
                 });
 
                 if (!resp.ok) {
-                  let errMsg = `HTTP ${resp.status}`;
+                  let errMsg = "Server status " + resp.status;
                   try {
                     const j = await resp.json();
                     errMsg = j.message || j.detail || JSON.stringify(j);
                   } catch (_) {}
                   const e = new Error(errMsg);
-                  e.noRetry = [401, 402, 403, 400, 413].includes(resp.status);
+                  e.noRetry = [401, 403, 400, 413].includes(resp.status);
                   throw e;
                 }
 
@@ -1705,13 +1662,13 @@
                 }
 
                 const blob = await resp.blob();
-                if (!blob || blob.size === 0) throw new Error(`Empty audio on part ${idx + 1}`);
+                if (!blob || blob.size === 0) throw new Error("Empty audio on part " + (idx + 1));
                 results[idx] = blob;
                 completed++;
                 setProg(
                   (completed / chunks.length) * 100,
-                  `Completed ${completed} of ${chunks.length} parts`,
-                  `${completed} / ${chunks.length} parts`
+                  "Completed " + completed + " of " + chunks.length + " parts",
+                  completed + " / " + chunks.length + " parts"
                 );
                 return;
               } catch (e) {
@@ -1720,7 +1677,7 @@
                   fatalErr = e;
                   return;
                 }
-                await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+                await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
               }
             }
           };
@@ -1735,36 +1692,36 @@
           await Promise.all(workers);
           if (fatalErr) throw fatalErr;
 
-          const finalBlob = new Blob(results, { type: results[0]?.type || `audio/${fmt}` });
+          const finalBlob = new Blob(results, { type: (results[0] && results[0].type) || ("audio/" + fmt) });
           if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
           currentAudioUrl = URL.createObjectURL(finalBlob);
 
           const sec = ((performance.now() - tStart) / 1000).toFixed(2);
           stopTimer();
-          $("clockStat").textContent = `${sec}s`;
-          setProg(100, `Done in ${sec}s!`, `${chunks.length} / ${chunks.length} parts`);
+          $("clockStat").textContent = sec + "s";
+          setProg(100, "Done in " + sec + "s!", chunks.length + " / " + chunks.length + " parts");
 
           $("audioEl").src = currentAudioUrl;
           $("dlBtn").href = currentAudioUrl;
-          $("dlBtn").download = `janusia-tts-${Date.now()}.${fmt}`;
+          $("dlBtn").download = "janusia-tts-" + Date.now() + "." + fmt;
           $("audioOut").style.display = "grid";
 
           sessionHistory.unshift({
             title: text.slice(0, 48) + (text.length > 48 ? "..." : ""),
-            sec,
+            sec: sec,
             url: currentAudioUrl,
             ext: fmt,
           });
           renderHistory();
 
-          setMsg("statusBox", `✓ Generated ${text.length.toLocaleString()} chars in ${sec}s!`, "ok");
+          setMsg("statusBox", "✓ Generated " + text.length.toLocaleString() + " chars in " + sec + "s!", "ok");
           $("audioEl").play().catch(() => {});
         } catch (err) {
           stopTimer();
           if (err.name === "AbortError") {
             setMsg("statusBox", "Generation stopped.", "");
           } else {
-            setMsg("statusBox", `Error: ${err.message}`, "err");
+            setMsg("statusBox", "Error: " + err.message, "err");
           }
         } finally {
           busy = false;
@@ -1806,7 +1763,6 @@
       });
 
       $("createCloneBtn").addEventListener("click", async () => {
-        if (!(await checkDirectNet())) return;
         if (!refreshKeyUI()) {
           $("cloneStatus").style.display = "block";
           setMsg("cloneStatus", "Pehle valid `.jkey` key file upload karein.", "err");
@@ -1842,10 +1798,10 @@
           fd.append("train_mode", "fast");
           if (transcript) fd.append("texts", transcript);
 
-          const resp = await fetch(`${getEndpoint()}/model`, {
+          const resp = await fetch(getEndpoint() + "/model", {
             method: "POST",
             headers: {
-              Authorization: `Bearer ${activeKey}`,
+              Authorization: "Bearer " + activeKey,
               Accept: "application/json",
             },
             body: fd,
@@ -1858,10 +1814,10 @@
           } catch (_) {}
 
           if (!resp.ok) {
-            throw new Error(parsed?.message || raw.slice(0, 220) || `HTTP ${resp.status}`);
+            throw new Error((parsed && (parsed.message || parsed.detail)) || raw.slice(0, 220) || ("HTTP " + resp.status));
           }
 
-          const newId = parsed?._id || parsed?.id || parsed?.data?._id || parsed?.data?.id || "";
+          const newId = (parsed && (parsed._id || parsed.id || (parsed.data && (parsed.data._id || parsed.data.id)))) || "";
           if (!newId) throw new Error("Clone response mein Voice ID nahi mili.");
 
           lastCloneId = newId;
@@ -1876,7 +1832,7 @@
           }
         } catch (err) {
           $("cloneStatus").style.display = "block";
-          setMsg("cloneStatus", `Clone error: ${err.message}`, "err");
+          setMsg("cloneStatus", "Clone error: " + err.message, "err");
         } finally {
           $("createCloneBtn").disabled = false;
         }
@@ -1934,26 +1890,24 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `${tag.toLowerCase().replace(/[^a-z0-9-_]+/g, "-")}-${exp}.jkey`;
+        a.download = tag.toLowerCase().replace(/[^a-z0-9-_]+/g, "-") + "-" + exp + ".jkey";
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        setMsg("oWorkMsg", `✓ .jkey file download ho gayi (Valid till ${exp}).`, "ok");
+        setMsg("oWorkMsg", "✓ .jkey file download ho gayi (Valid till " + exp + ").", "ok");
       });
 
       (function boot() {
         try {
           if (window.parent && window.parent !== window) {
-            document.body.classList.add("embedded");
             window.parent.postMessage({ t: "jn-need-acct" }, "*");
           }
         } catch (_) {}
 
         refreshKeyUI();
-        loadClones();
+        renderClones(myClones);
         syncAuthUI();
-        checkDirectNet();
       })();
     })();
   </script>
