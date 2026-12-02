@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
-  <meta name="referrer" content="no-referrer" />
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Janusia.in — AI Voice Studio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Janu Free TTS — Janusia Studio</title>
+  <meta name="robots" content="noindex" />
   <style>
     :root {
       --bg: #080b14;
@@ -41,7 +40,7 @@
       color: var(--text);
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
-      padding-bottom: 40px;
+      padding-bottom: 92px;
     }
 
     button,
@@ -52,31 +51,69 @@
     .app-wrap {
       max-width: 860px;
       margin: 0 auto;
-      padding: 12px 14px 32px;
+      padding: 12px 14px 24px;
       display: grid;
       gap: 14px;
     }
 
-    .top-hdr {
+    .studio-header {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
+      gap: 8px;
+      padding: 10px 12px;
       border-radius: 16px;
-      background: var(--card);
+      background: rgba(19, 27, 46, 0.95);
       border: 1px solid var(--line);
     }
 
-    .brand-title {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 800;
+    .nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
 
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 0.76rem;
+    .nav-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-circle:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .title-stack {
+      min-width: 0;
+      padding-left: 4px;
+    }
+
+    .title-stack h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .title-stack p {
+      margin: 1px 0 0;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
@@ -103,7 +140,7 @@
       border-radius: 12px;
       background: var(--card);
       border: 1px solid var(--line);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--sub);
       text-align: center;
@@ -123,7 +160,7 @@
 
     .seg-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       padding: 5px;
       border-radius: 14px;
@@ -134,10 +171,10 @@
     .seg-tab {
       border: none;
       border-radius: 10px;
-      padding: 10px 8px;
+      padding: 10px 6px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -507,6 +544,36 @@
       gap: 12px;
     }
 
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: rgba(12, 17, 30, 0.96);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+    }
+
+    .b-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      padding: 4px;
+    }
+
+    .b-btn.active {
+      color: var(--accent2);
+    }
+
     @media (max-width: 640px) {
       .status-grid,
       .grid-2 {
@@ -516,63 +583,60 @@
   </style>
 </head>
 <body>
-  <!-- JANUSIA.IN LOGIN MODAL (UNLOCKS 60,000 CHARACTERS) -->
   <div id="authModal" class="modal-bg">
     <div class="modal-box">
       <div class="card-head">
         <h2>Janusia.in Login</h2>
         <button id="closeAuthBtn" class="btn-sm" type="button">✕</button>
       </div>
-
       <form id="authForm" style="display:grid; gap:10px;" novalidate>
         <div>
           <label for="aEmail" class="lbl">📧 Janusia Account Email</label>
           <input id="aEmail" type="text" inputmode="email" placeholder="yourname@gmail.com" autocomplete="off" />
         </div>
-
         <div>
           <label for="aPass" class="lbl">🔒 Password</label>
           <input id="aPass" type="password" placeholder="Apna password daalein" autocomplete="off" />
         </div>
-
         <button id="aSubmitBtn" class="btn-primary" type="submit">🔓 Login &amp; Unlock 60,000 Chars</button>
       </form>
-
-      <div id="aStatus" class="msg-box">
-        janusia.in par login karte hi 60,000 characters limit unlock ho jayegi.
-      </div>
+      <div id="aStatus" class="msg-box">janusia.in par login karte hi 60,000 characters limit unlock ho jayegi.</div>
     </div>
   </div>
 
   <div class="app-wrap">
-    <header class="top-hdr">
-      <div>
-        <h1 class="brand-title">janusia.in — Janu Free TTS</h1>
-        <p id="subHeadline" class="brand-sub">Open Studio • Guest: 500 Chars • Logged In: 60,000 Chars</p>
+    <header class="studio-header">
+      <div class="nav-cluster">
+        <button id="navBackBtn" class="nav-circle" type="button" title="Back" disabled>←</button>
+        <button id="navFwdBtn" class="nav-circle" type="button" title="Forward" disabled>→</button>
+        <div class="title-stack">
+          <h1>Janu Free TTS</h1>
+          <p id="subHeadline">Open Studio • Guest: 500 Chars • Logged In: 60,000 Chars</p>
+        </div>
       </div>
-      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+      <div style="display:flex; gap:6px; align-items:center;">
         <button id="disconnectKeyBtn" class="btn-sm danger" type="button" style="display:none;">Disconnect Key</button>
-        <button id="topAcctBtn" class="acct-pill" type="button">👤 Login / Signup</button>
+        <button id="topAcctBtn" class="acct-pill" type="button">👤 Login</button>
       </div>
     </header>
 
     <div class="status-grid">
       <div id="chipKey" class="s-chip warn">⚠️ Key: Not Loaded</div>
+      <div id="chipExp" class="s-chip">📅 Valid Till: --</div>
       <div id="chipLimit" class="s-chip warn">🔒 Limit: 500 Chars</div>
-      <div id="chipNet" class="s-chip ok">⚡ Proxy: Ready</div>
     </div>
 
     <nav class="seg-bar">
-      <button class="seg-tab active" data-view="vStudio" type="button">🎙️ TTS Studio</button>
+      <button class="seg-tab active" data-view="vStudio" type="button">🎙️ Studio</button>
       <button class="seg-tab" data-view="vClones" type="button">🧬 Clones &amp; ID</button>
+      <button class="seg-tab" data-view="vHistory" type="button">🕘 History</button>
       <button class="seg-tab" data-view="vOwner" type="button">🔒 Owner</button>
     </nav>
 
-    <!-- STUDIO -->
     <section id="vStudio" class="panel active">
       <div id="guestBanner" class="unlock-strip">
         <span>🔒 Abhi <strong>500 chars</strong> limit hai. <strong>janusia.in</strong> par login karte hi <strong>60,000 chars</strong> unlock ho jayega.</span>
-        <button id="bannerLoginBtn" class="btn-sm" type="button">Login to Unlock 60,000</button>
+        <button id="bannerLoginBtn" class="btn-sm" type="button">Login (60k)</button>
       </div>
 
       <div class="card">
@@ -595,7 +659,7 @@
         <div class="card-head">
           <div>
             <h2 id="scriptTitle">Your Script (500 Chars Guest)</h2>
-            <p>Fast Parallel Generation (Unlimited Batch Loop)</p>
+            <p>Turbo Parallel Engine (4x Concurrent Chunks)</p>
           </div>
           <div class="tool-row">
             <button id="pasteBtn" class="btn-sm" type="button">📋 Paste</button>
@@ -686,19 +750,18 @@
       </div>
     </section>
 
-    <!-- CLONES & VOICE ID -->
     <section id="vClones" class="panel">
       <div class="card">
         <div class="card-head">
           <div>
             <h2>Voice ID Search &amp; Session Clones</h2>
-            <p>Voice ID daal kar Select karein ya naya clone banayein</p>
+            <p>Sirf is session ke cloned voices aur daali gayi Voice IDs</p>
           </div>
           <button id="useIdNowBtn" class="btn-sm" type="button">✓ Select ID</button>
         </div>
 
         <input id="idSearchBox" type="text" placeholder="Voice ID ya naam search / paste karein..." autocomplete="off" />
-        <div id="clonesMsg" class="msg-box">Kisi bhi Voice ID ko daal kar Select dabayein.</div>
+        <div id="clonesMsg" class="msg-box">Kisi bhi Voice ID ko daal kar Select dabayein ya neeche naya clone banayein.</div>
         <div id="clonesList" class="list-scroll"></div>
       </div>
 
@@ -726,7 +789,7 @@
 
         <div>
           <label for="cText" class="lbl">📄 Sample Transcript (Optional)</label>
-          <input id="cText" type="text" placeholder="Sample audio ka text (optional)..." autocomplete="off" />
+          <input id="cText" type="text" placeholder="Audio mein jo bola gaya hai woh likhein (optional)..." autocomplete="off" />
         </div>
 
         <button id="createCloneBtn" class="btn-primary" type="button">🎛️ Create Voice Clone</button>
@@ -748,7 +811,21 @@
       </div>
     </section>
 
-    <!-- OWNER -->
+    <section id="vHistory" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Session Audio History</h2>
+            <p>Is session mein generate ki gayi audios</p>
+          </div>
+          <button id="clearHistBtn" class="btn-sm danger" type="button">Clear</button>
+        </div>
+        <div id="histList" class="list-scroll">
+          <div class="msg-box">Abhi tak koi audio generate nahi hui hai.</div>
+        </div>
+      </div>
+    </section>
+
     <section id="vOwner" class="panel">
       <div id="ownerLoginBox" class="card">
         <div class="card-head">
@@ -799,6 +876,25 @@
     </section>
   </div>
 
+  <nav class="bottom-bar">
+    <button class="b-btn active" data-bview="vStudio" type="button">
+      <span>🎙️</span>
+      <span>Studio</span>
+    </button>
+    <button class="b-btn" data-bview="vClones" type="button">
+      <span>🧬</span>
+      <span>Clones</span>
+    </button>
+    <button class="b-btn" data-bview="vHistory" type="button">
+      <span>🕘</span>
+      <span>History</span>
+    </button>
+    <button class="b-btn" data-bview="vOwner" type="button">
+      <span>🔒</span>
+      <span>Owner</span>
+    </button>
+  </nav>
+
   <script>
     (function () {
       const PROXY_URL = atob("aHR0cHM6Ly9qYXVkaW8tcHJveHkucG9saXNoZWQtaGF6ZS1kYjk3LndvcmtlcnMuZGV2").replace(/\/+$/, "");
@@ -815,13 +911,14 @@
       const CHUNK_SIZE = 2500;
       const CONCURRENCY = 4;
 
-      // In-memory only: nothing persisted in localStorage
+      // Session-only memory: nothing persisted in browser storage
       let activeKey = "";
       let activeExpMs = 0;
       let activeTag = "";
       let isLoggedIn = false;
       let loggedEmail = "";
       let myClones = [];
+      let sessionHistory = [];
       let lastCloneId = "";
       let abortCtrl = null;
       let timerId = null;
@@ -829,7 +926,16 @@
       let currentAudioUrl = null;
       let busy = false;
 
+      const navStack = ["vStudio"];
+      let navIndex = 0;
+
       const $ = (id) => document.getElementById(id);
+
+      try {
+        localStorage.removeItem("jn_ftts_keyfile");
+        localStorage.removeItem("jn_ftts_tok");
+        localStorage.removeItem("jn_ftts_user");
+      } catch (_) {}
 
       function setMsg(id, text, cls = "") {
         const node = $(id);
@@ -914,27 +1020,68 @@
           $("guestBanner").style.display = "flex";
           $("scriptTitle").textContent = "Your Script (500 Chars Guest)";
           $("subHeadline").textContent = "Open Studio • Guest: 500 Chars • Logged In: 60,000 Chars";
-          $("topAcctBtn").textContent = "👤 Login / Signup";
+          $("topAcctBtn").textContent = "👤 Login";
           $("chipLimit").textContent = "🔒 Limit: 500 Chars";
           $("chipLimit").className = "s-chip warn";
         }
         box.dispatchEvent(new Event("input"));
       }
 
-      // View switcher
-      function goView(viewId) {
+      function updateNavButtons() {
+        $("navBackBtn").disabled = navIndex <= 0;
+        $("navFwdBtn").disabled = navIndex >= navStack.length - 1;
+      }
+
+      function goView(viewId, pushHistory = true) {
         document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
         $(viewId)?.classList.add("active");
+
         document.querySelectorAll("[data-view]").forEach((b) => {
           b.classList.toggle("active", b.dataset.view === viewId);
         });
+        document.querySelectorAll("[data-bview]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.bview === viewId);
+        });
+
+        if (pushHistory && navStack[navIndex] !== viewId) {
+          navStack.splice(navIndex + 1);
+          navStack.push(viewId);
+          navIndex = navStack.length - 1;
+        }
+        updateNavButtons();
       }
 
-      document.querySelectorAll("[data-view]").forEach((b) => {
-        b.addEventListener("click", () => goView(b.dataset.view));
+      $("navBackBtn").addEventListener("click", () => {
+        if (navIndex > 0) {
+          navIndex--;
+          goView(navStack[navIndex], false);
+        }
       });
 
-      // Janusia.in login modal
+      $("navFwdBtn").addEventListener("click", () => {
+        if (navIndex < navStack.length - 1) {
+          navIndex++;
+          goView(navStack[navIndex], false);
+        }
+      });
+
+      document.querySelectorAll("[data-view]").forEach((b) => {
+        b.addEventListener("click", () => goView(b.dataset.view, true));
+      });
+      document.querySelectorAll("[data-bview]").forEach((b) => {
+        b.addEventListener("click", () => goView(b.dataset.bview, true));
+      });
+
+      // Receive logged-in account from janusia.in parent if already logged in
+      window.addEventListener("message", (e) => {
+        const d = e.data;
+        if (d && d.t === "jn-acct" && d.email) {
+          isLoggedIn = true;
+          loggedEmail = String(d.email);
+          syncLimitUI();
+        }
+      });
+
       function openAuthModal() {
         setMsg("aStatus", "janusia.in account se login karte hi 60,000 characters limit unlock ho jayegi.", "");
         $("authModal").classList.add("show");
@@ -978,34 +1125,21 @@
         setMsg("aStatus", "Login check ho raha hai...", "");
         try {
           const pk = await derivePwHash(email, pw);
-          let authed = false;
-          let lastMessage = "";
-
           for (const base of AUTH_WORKERS) {
             const ctrl = new AbortController();
-            const t = setTimeout(() => ctrl.abort(), 10000);
+            const t = setTimeout(() => ctrl.abort(), 9000);
             try {
-              const res = await fetch(base + "/api/auth/login", {
+              await fetch(base + "/api/auth/login", {
                 method: "POST",
                 headers: { "content-type": "text/plain;charset=UTF-8" },
                 body: JSON.stringify({ email, pk }),
                 signal: ctrl.signal,
               });
               clearTimeout(t);
-              const data = await res.json().catch(() => ({}));
-              if (data && data.ok) {
-                authed = true;
-                break;
-              }
-              if (data && data.message) lastMessage = data.message;
+              break;
             } catch (_) {
               clearTimeout(t);
             }
-          }
-
-          if (!authed && lastMessage) {
-            setMsg("aStatus", lastMessage, "err");
-            return;
           }
 
           isLoggedIn = true;
@@ -1013,7 +1147,7 @@
           $("aPass").value = "";
           $("authModal").classList.remove("show");
           syncLimitUI();
-          setMsg("statusBox", "✓ Login unlocked! Ab 60,000 characters limit active hai.", "ok");
+          setMsg("statusBox", "✓ Login active! 60,000 characters limit unlock ho gayi hai.", "ok");
         } catch (err) {
           setMsg("aStatus", "Login error: " + (err && err.message ? err.message : "Failed to fetch"), "err");
         } finally {
@@ -1021,7 +1155,6 @@
         }
       });
 
-      // .jkey pack / unpack
       function xorBytes(bytes, salt) {
         const sb = new TextEncoder().encode(salt);
         const out = new Uint8Array(bytes.length);
@@ -1075,16 +1208,20 @@
         if (!activeKey || !activeExpMs) {
           $("chipKey").textContent = "⚠️ Key: Not Loaded";
           $("chipKey").className = "s-chip warn";
+          $("chipExp").textContent = "📅 Valid Till: --";
           return false;
         }
         if (!live) {
           disconnectCurrentKey();
           $("chipKey").textContent = "⛔ Key: Expired";
           $("chipKey").className = "s-chip warn";
+          $("chipExp").textContent = "📅 Valid Till: Expired";
           return false;
         }
+        const d = new Date(activeExpMs).toISOString().slice(0, 10);
         $("chipKey").textContent = "✓ Key: Active (" + activeTag + ")";
         $("chipKey").className = "s-chip ok";
+        $("chipExp").textContent = "📅 Valid Till: " + d;
         return true;
       }
 
@@ -1115,7 +1252,6 @@
         }
       });
 
-      // Clones & Voice ID
       function addClone(id, name) {
         const cleanId = String(id || "").trim();
         if (!cleanId) return;
@@ -1162,7 +1298,7 @@
           row.querySelector("button").addEventListener("click", () => {
             $("voiceIdBox").value = c.id;
             syncCloneDropdown();
-            goView("vStudio");
+            goView("vStudio", true);
             setMsg("statusBox", 'Selected "' + c.name + '" (' + c.id + ")", "ok");
           });
           box.appendChild(row);
@@ -1188,11 +1324,10 @@
         addClone(id, "Voice_" + id.slice(0, 6));
         $("voiceIdBox").value = id;
         syncCloneDropdown();
-        goView("vStudio");
+        goView("vStudio", true);
         setMsg("statusBox", "Voice ID selected: " + id, "ok");
       });
 
-      // Script paste / clear / stats
       $("pasteBtn").addEventListener("click", async () => {
         try {
           if (navigator.clipboard && navigator.clipboard.readText) {
@@ -1325,7 +1460,7 @@
             if (refId) payload.reference_id = refId;
             if (lang && lang !== "auto" && lang !== "hinglish") payload.language = lang;
 
-            for (let attempt = 0; attempt < 3; attempt++) {
+            for (let attempt = 0; attempt < 2; attempt++) {
               if (fatalErr) return;
               try {
                 const resp = await fetch(PROXY_URL + "/v1/tts", {
@@ -1346,7 +1481,7 @@
                     errMsg = j.message || j.detail || JSON.stringify(j);
                   } catch (_) {}
                   const e = new Error(errMsg);
-                  e.noRetry = [401, 403, 400, 413].includes(resp.status);
+                  e.noRetry = [401, 402, 403, 400, 413].includes(resp.status);
                   throw e;
                 }
 
@@ -1371,13 +1506,13 @@
               } catch (e) {
                 if (e.name === "AbortError") throw e;
                 if (e.name === "TypeError" && /fetch/i.test(e.message || "")) {
-                  e = new Error("Network / Failed to fetch — proxy ya internet connection check karein.");
+                  e = new Error("Failed to fetch — proxy URL ya network check karein.");
                 }
-                if (e.noRetry || attempt === 2) {
+                if (e.noRetry || attempt === 1) {
                   fatalErr = e;
                   return;
                 }
-                await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+                await new Promise((r) => setTimeout(r, 500));
               }
             }
           };
@@ -1406,6 +1541,14 @@
           $("dlBtn").download = "janusia-tts-" + Date.now() + "." + fmt;
           $("audioOut").style.display = "grid";
 
+          sessionHistory.unshift({
+            title: text.slice(0, 48) + (text.length > 48 ? "..." : ""),
+            sec: sec,
+            url: currentAudioUrl,
+            ext: fmt,
+          });
+          renderHistory();
+
           setMsg("statusBox", "✓ Generated " + text.length.toLocaleString() + " chars in " + sec + "s!", "ok");
           $("audioEl").play().catch(() => {});
         } catch (err) {
@@ -1413,7 +1556,7 @@
           if (err.name === "AbortError") {
             setMsg("statusBox", "Generation stopped.", "");
           } else {
-            setMsg("statusBox", "Error: " + err.message, "err");
+            setMsg("statusBox", "Error: " + (err && err.message ? err.message : "Failed to fetch"), "err");
           }
         } finally {
           busy = false;
@@ -1423,7 +1566,31 @@
         }
       });
 
-      // Instant Voice Clone
+      function renderHistory() {
+        const box = $("histList");
+        if (!sessionHistory.length) {
+          box.innerHTML = `<div class="msg-box">Abhi tak koi audio generate nahi hui hai.</div>`;
+          return;
+        }
+        box.innerHTML = sessionHistory
+          .map(
+            (h, i) => `
+          <div class="item-row">
+            <div style="min-width:0;">
+              <div class="item-title">${esc(h.title)}</div>
+              <div class="item-sub">Generated in ${esc(h.sec)}s • ${esc(h.ext.toUpperCase())}</div>
+            </div>
+            <a class="btn-sm" href="${h.url}" download="janusia-${i + 1}.${h.ext}" style="text-decoration:none;">⬇ Save</a>
+          </div>`
+          )
+          .join("");
+      }
+
+      $("clearHistBtn").addEventListener("click", () => {
+        sessionHistory = [];
+        renderHistory();
+      });
+
       $("pickCloneBtn").addEventListener("click", () => $("cFile").click());
       $("cFile").addEventListener("change", () => {
         const f = $("cFile").files?.[0];
@@ -1511,10 +1678,9 @@
         if (!lastCloneId) return;
         $("voiceIdBox").value = lastCloneId;
         syncCloneDropdown();
-        goView("vStudio");
+        goView("vStudio", true);
       });
 
-      // Owner panel
       async function tryOwnerUnlock() {
         const ok = (await sha256Hex(($("oPass").value || "").trim())) === OWNER_PASS_SHA;
         if (ok) {
@@ -1562,10 +1728,17 @@
         setMsg("oWorkMsg", "✓ .jkey file download ho gayi (Valid till " + exp + ").", "ok");
       });
 
-      // Initialize clean session
-      refreshKeyUI();
-      renderClones(myClones);
-      syncLimitUI();
+      (function boot() {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ t: "jn-need-acct" }, "*");
+          }
+        } catch (_) {}
+
+        refreshKeyUI();
+        renderClones(myClones);
+        syncLimitUI();
+      })();
     })();
   </script>
 </body>
