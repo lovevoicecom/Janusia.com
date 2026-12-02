@@ -659,7 +659,7 @@
         <div class="card-head">
           <div>
             <h2 id="scriptTitle">Your Script (500 Chars Guest)</h2>
-            <p>Turbo Parallel Engine (4x Concurrent Chunks)</p>
+            <p>Turbo Parallel Engine (4x Concurrent Chunks • Model: s2.1-pro-free)</p>
           </div>
           <div class="tool-row">
             <button id="pasteBtn" class="btn-sm" type="button">📋 Paste</button>
@@ -732,7 +732,7 @@
           </div>
         </div>
 
-        <button id="genBtn" class="btn-primary" type="button">⚡ Generate Speech</button>
+        <button id="genBtn" class="btn-primary" type="button">⚡ Generate Speech (Turbo Parallel)</button>
 
         <div style="display:flex; gap:8px;">
           <button id="stopBtn" class="btn-sm" type="button" style="flex:1;" disabled>⏹ Stop</button>
@@ -911,7 +911,6 @@
       const CHUNK_SIZE = 2500;
       const CONCURRENCY = 4;
 
-      // Session-only memory: nothing persisted in browser storage
       let activeKey = "";
       let activeExpMs = 0;
       let activeTag = "";
@@ -1072,7 +1071,6 @@
         b.addEventListener("click", () => goView(b.dataset.bview, true));
       });
 
-      // Receive logged-in account from janusia.in parent if already logged in
       window.addEventListener("message", (e) => {
         const d = e.data;
         if (d && d.t === "jn-acct" && d.email) {
@@ -1468,6 +1466,7 @@
                   headers: {
                     "Content-Type": "application/json",
                     Authorization: "Bearer " + activeKey,
+                    model: "s2.1-pro-free",
                     Accept: "*/*",
                   },
                   body: JSON.stringify(payload),
@@ -1481,7 +1480,7 @@
                     errMsg = j.message || j.detail || JSON.stringify(j);
                   } catch (_) {}
                   const e = new Error(errMsg);
-                  e.noRetry = [401, 402, 403, 400, 413].includes(resp.status);
+                  e.noRetry = [401, 403, 400, 413].includes(resp.status);
                   throw e;
                 }
 
