@@ -935,11 +935,16 @@ section[role=tabpanel]:not([hidden]){animation:none}
   .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 10px;min-width:64px;border-radius:12px;transition:background .18s,color .18s,transform .18s}
   .tab::before{font-size:19px;line-height:1.1}
   .tab:active{transform:scale(.94)}
-  .tab[data-tab=studio]::before{content:"🎙️"}.tab[data-tab=voices]::before{content:"🎭"}.tab[data-tab=vids]::before{content:"🆔"}.tab[data-tab=history]::before{content:"🕘"}.tab[data-tab=clone]::before{content:"🧬"}.tab[data-tab=stt]::before{content:"📝"}.tab[data-tab=mixer]::before{content:"🎚️"}.tab[data-tab=eleven]::before{content:"🤖"}.tab[data-tab=connect]::before{content:"🔑"}.tab[data-tab=plans]::before{content:"💎"}.tab[data-tab=contact]::before{content:"💬"}.tab[data-tab=owner]::before{content:"👑"}
+  .tab[data-tab=studio]::before{content:"🎙️"}.tab[data-tab=voices]::before{content:"🎭"}.tab[data-tab=vids]::before{content:"🆔"}.tab[data-tab=history]::before{content:"🕘"}.tab[data-tab=clone]::before{content:"🧬"}.tab[data-tab=stt]::before{content:"📝"}.tab[data-tab=mixer]::before{content:"🎚️"}.tab[data-tab=eleven]::before{content:"🤖"}.tab[data-tab=tool]::before{content:"🧰"}.tab[data-tab=connect]::before{content:"🔑"}.tab[data-tab=plans]::before{content:"💎"}.tab[data-tab=contact]::before{content:"💬"}.tab[data-tab=owner]::before{content:"👑"}
   section[role=tabpanel]:not([hidden]){animation:jnIn .22s ease}
   .lvfoot{padding-bottom:96px}
 }
 @keyframes jnIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toolGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.toolCard{display:grid;gap:10px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--glass2);cursor:default;transition:border-color .18s,transform .18s}
+#toolTtsCard{cursor:pointer}.toolCard:hover{border-color:var(--line2)}.toolCard:active{transform:scale(.99)}
+.toolIc{width:44px;height:44px;border-radius:12px;background:var(--glass3);display:grid;place-items:center;font-size:22px}
+.toolBody{display:grid;gap:2px}.toolBody b{font-size:16px}
 .cloneLocked label.btn,.cloneLocked .btn{pointer-events:none;opacity:.55}
 .vid .btn[disabled]{opacity:.5}
 </style>
@@ -968,6 +973,7 @@ section[role=tabpanel]:not([hidden]){animation:none}
       <button class="tab" role="tab" data-tab="stt" aria-selected="false">Awaaz se Text</button>
       <button class="tab" role="tab" data-tab="mixer" aria-selected="false">Mixer &amp; Effects</button>
       <button class="tab" role="tab" data-tab="eleven" aria-selected="false">ElevenLabs</button>
+      <button class="tab" role="tab" data-tab="tool" aria-selected="false">Janusia Tool</button>
       <button class="tab" role="tab" data-tab="connect" aria-selected="false">Connect &amp; Key</button>
       <button class="tab" role="tab" data-tab="plans" aria-selected="false">Plans &amp; Upgrade</button>
       <button class="tab" role="tab" data-tab="contact" aria-selected="false">Contact</button>
@@ -1618,6 +1624,39 @@ section[role=tabpanel]:not([hidden]){animation:none}
   </section>
 
   <!-- ================= CONTACT ================= -->
+  <section id="p-tool" role="tabpanel" hidden>
+    <div class="glass grid" id="toolHome">
+      <div><h2 style="margin:0">🧰 Janusia Tool</h2><p class="small muted" style="margin:4px 0 0">Janusia ke extra tools — ek hi jagah. Card par click karke kholo.</p></div>
+      <div class="toolGrid">
+        <div class="toolCard" id="toolTtsCard" role="button" tabindex="0" aria-label="Janu Free TTS kholo">
+          <div class="toolIc">🎙️</div>
+          <div class="toolBody"><b>Janu Free TTS</b><span class="small muted">Voice generate + instant voice clone — bahut tez</span></div>
+          <div class="row" style="gap:6px"><span class="chip warn" id="toolKeyChip">🔌 Connect nahi hai</span><span class="chip" id="toolAccChip">Guest · 500 chars</span></div>
+          <div class="row" style="gap:8px">
+            <button class="btn primary" id="toolOpenTts" type="button">▶ Open</button>
+            <button class="btn" id="toolConnectBtn" type="button">🔑 Connect (.jkey)</button>
+            <input type="file" id="toolKeyFile" accept=".jkey,.bin,.dat,.txt" hidden>
+          </div>
+          <div class="small" id="toolMsg" style="min-height:18px"></div>
+        </div>
+        <div class="toolCard">
+          <div class="toolIc">🔳</div>
+          <div class="toolBody"><b>Janusia QR Code</b><span class="small muted">QR code banao — naye page mein khulta hai</span></div>
+          <div class="row"><a class="btn primary" id="toolQrBtn" href="https://lovevoicecom.github.io/Test/" target="_blank" rel="noopener noreferrer">🔳 Open QR Code ↗</a></div>
+        </div>
+        <div class="toolCard">
+          <div class="toolIc">✈️</div>
+          <div class="toolBody"><b>Janusia Free TTS — Telegram Group</b><span class="small muted">Free TTS ke updates, key aur madad ke liye group join karo</span></div>
+          <div class="row"><a class="btn primary" id="toolTgBtn" href="https://t.me/+m0nDeu9i80piZjZl" target="_blank" rel="noopener noreferrer">✈️ Join Group ↗</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass" id="toolFrameWrap" hidden style="padding:10px">
+      <div class="row sb" style="margin-bottom:8px"><button class="btn sm" id="toolBack" type="button">← Back</button><b>🎙️ Janu Free TTS</b><a class="btn sm" id="toolNewTab" href="tool-tts.html" target="_blank" rel="noopener">↗ Alag tab</a></div>
+      <iframe id="toolFrame" title="Janu Free TTS" allow="clipboard-read; clipboard-write; autoplay" style="width:100%;height:calc(100vh - 150px);min-height:560px;border:0;border-radius:12px;background:#0f0f10"></iframe>
+    </div>
+  </section>
+
   <section id="p-contact" role="tabpanel" hidden>
     <div class="glass grid" id="apkCard" style="max-width:720px;margin:0 auto 14px">
       <div class="row sb"><div><h2 style="margin:0">📱 Janusia Android App</h2><p class="small muted" style="margin:4px 0 0">Janusia ko app ki tarah chalao — tez, full-screen aur home screen par icon ke saath.</p></div><span class="chip ok">Android</span></div>
@@ -4855,7 +4894,7 @@ const ElevenUI = (() => {
 })();
 
 /* ============================ TABS & THEME ============================ */
-const TABS = ["studio", "voices", "vids", "history", "clone", "stt", "mixer", "eleven", "connect", "plans", "contact", "owner"];
+const TABS = ["studio", "voices", "vids", "history", "clone", "stt", "mixer", "eleven", "tool", "connect", "plans", "contact", "owner"];
 function showTab(n) {
   TABS.forEach(t => { el("p-" + t).hidden = t !== n; });
   $$(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === n));
@@ -4864,6 +4903,7 @@ function showTab(n) {
   if (n === "vids") Vids.paint();
   if (n === "plans") Plans.refresh();
   if (n === "eleven") ElevenUI.open();
+  if (n === "tool") JTool.show();
   if (n === "mixer") { Mixer.refresh(); Mixer.warm(); }
   if (n === "owner" && S.owner) { JanusiaShield.renderAdminPanel(); JanusiaShield.loadAdmin(); ElevenUI.ownerLoad(true); }
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5749,6 +5789,54 @@ const Merge = (() => {
     b.innerHTML = 'Ye Janusia ki official site nahi hai. Asli site: <a href="https://janusia.in" style="color:#fff;text-decoration:underline">https://janusia.in</a>';
     document.body.appendChild(b);
   }
+})();
+const JTool = (() => {   // Janusia Tool tab: Free TTS (iframe) + QR + Telegram
+  const KF = "jn_ftts_keyfile", PFX = "JNK2|", SALT = "JanuFreeTTS#Ashish1018#2026";
+  let loaded = false;
+  function readKey(txt) {
+    const t = String(txt || "").trim(); if (!t.startsWith(PFX)) throw new Error("Ye sahi .jkey file nahi hai.");
+    const bin = atob(t.slice(PFX.length).trim()), sb = new TextEncoder().encode(SALT), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ sb[i % sb.length] ^ ((i * 17 + 7) & 0xff);
+    const o = JSON.parse(new TextDecoder().decode(out)); if (!o.key || !o.exp) throw new Error("Key file kharab hai.");
+    const end = new Date(o.exp + "T23:59:59.999").getTime(); if (!isFinite(end)) throw new Error("Expiry date galat hai.");
+    return { exp: o.exp, end, tag: o.tag || "JANUSIA-PASS" };
+  }
+  function paint() {
+    const chip = el("toolKeyChip"), acc = el("toolAccChip"); if (!chip) return;
+    let ok = false, txt = "🔌 Connect nahi hai";
+    try { const raw = localStorage.getItem(KF); if (raw) { const k = readKey(raw); if (Date.now() <= k.end) { ok = true; txt = "✅ Connected · " + k.exp + " tak"; } else txt = "⛔ Key expire ho gayi"; } } catch (_) {}
+    chip.className = "chip " + (ok ? "ok" : "warn"); chip.textContent = txt;
+    acc.textContent = S.acct ? "♾️ Unlimited · " + String(S.acct.email || "").split("@")[0] : "Guest · 500 chars";
+  }
+  function sendAcct() { const f = el("toolFrame"); if (!f || !f.contentWindow) return; try { f.contentWindow.postMessage({ t: "jn-acct", email: S.acct ? S.acct.email : "", name: S.acct ? (S.acct.name || "") : "" }, "*"); } catch (_) {} }
+  function openTts() {
+    const f = el("toolFrame"); if (!loaded) { f.src = "tool-tts.html"; loaded = true; }
+    el("toolHome").hidden = true; el("toolFrameWrap").hidden = false; window.scrollTo({ top: 0 });
+  }
+  function back() { el("toolFrameWrap").hidden = true; el("toolHome").hidden = false; paint(); }
+  window.addEventListener("message", e => {
+    const f = el("toolFrame"); if (!f || e.source !== f.contentWindow || !e.data) return;
+    if (e.data.t === "jn-need-acct") sendAcct();
+    if (e.data.t === "jn-login") { try { Auth.open("login"); } catch (_) {} }
+  });
+  let lastE = null; setInterval(() => { const e = S.acct ? S.acct.email : ""; if (e !== lastE) { lastE = e; sendAcct(); paint(); } }, 1500);
+  function show() { paint(); }
+  el("toolOpenTts").addEventListener("click", e => { e.stopPropagation(); openTts(); });
+  el("toolTtsCard").addEventListener("click", e => { if (e.target.closest("button,input,a")) return; openTts(); });
+  el("toolTtsCard").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); openTts(); } });
+  el("toolBack").addEventListener("click", back);
+  el("toolConnectBtn").addEventListener("click", e => { e.stopPropagation(); el("toolKeyFile").click(); });
+  el("toolKeyFile").addEventListener("change", async () => {
+    const f = el("toolKeyFile").files && el("toolKeyFile").files[0], m = el("toolMsg"); if (!f) return;
+    try {
+      const txt = (await f.text()).trim(), k = readKey(txt);
+      if (Date.now() > k.end) { m.style.color = "var(--bad)"; m.textContent = "⛔ Ye key " + k.exp + " ko expire ho chuki hai."; return; }
+      localStorage.setItem(KF, txt); m.style.color = "var(--ok)"; m.textContent = "✅ Connected! Ab Open karke voice generate karo."; paint();
+      if (loaded) { try { el("toolFrame").contentWindow.location.reload(); } catch (_) {} }
+    } catch (er) { m.style.color = "var(--bad)"; m.textContent = "❌ " + (er.message || "Key connect nahi hui"); }
+    el("toolKeyFile").value = "";
+  });
+  return { show, paint, openTts };
 })();
 /* ============================ INITIALIZE ON LOAD ============================ */
 fillSelects();
