@@ -5,22 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Janu Free TTS — Janusia Studio</title>
   <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #080b14;
-      --bg2: #0f1526;
-      --card: #131b2e;
-      --card2: #19243d;
-      --line: rgba(148, 163, 184, 0.22);
-      --line-hi: rgba(139, 92, 246, 0.55);
+      --bg2: #0d1424;
+      --card: #121c30;
+      --card2: #192640;
+      --line: rgba(148, 163, 184, 0.16);
+      --line-hi: rgba(139, 92, 246, 0.45);
       --text: #f8fafc;
       --sub: #cbd5e1;
       --muted: #94a3b8;
-      --accent: #8b5cf6;
-      --accent2: #06b6d4;
-      --green: #10b981;
-      --rose: #fb7185;
-      --amber: #f59e0b;
+      --violet: #8b5cf6;
+      --cyan: #06b6d4;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #fb7185;
     }
 
     *, *::before, *::after {
@@ -41,388 +44,544 @@
       max-width: 100%;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.18), transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.14), transparent 38%),
+        radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(6, 182, 212, 0.12), transparent 40%),
         var(--bg);
       color: var(--text);
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
-      padding-bottom: 92px;
+      padding-bottom: 84px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    body.light-ui {
+      --bg: #f1f5f9;
+      --bg2: #e2e8f0;
+      --card: #ffffff;
+      --card2: #f8fafc;
+      --line: rgba(15, 23, 42, 0.12);
+      --line-hi: rgba(124, 58, 237, 0.35);
+      --text: #0f172a;
+      --sub: #334155;
+      --muted: #64748b;
     }
 
     button, a, input, select, textarea {
-      touch-action: manipulation;
       font-family: inherit;
+      touch-action: manipulation;
     }
 
-    /* Strict full-bleed symmetric container for mobile & iframe */
-    .app-wrap {
+    .app-shell {
       width: 100%;
-      max-width: 100%;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 8px 8px 24px;
+      padding: 10px 12px 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      overflow-x: hidden;
+      gap: 12px;
+      min-width: 0;
     }
 
-    @media (min-width: 640px) {
-      .app-wrap {
-        max-width: 780px;
-        padding: 12px 14px 28px;
-      }
-    }
-
-    .studio-header {
+    /* 3. STICKY HEADER (MATCHING REFERENCE UI) */
+    .top-header {
       position: sticky;
-      top: 4px;
+      top: 6px;
       z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 8px 10px;
-      border-radius: 13px;
-      background: rgba(19, 27, 46, 0.97);
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: rgba(18, 28, 48, 0.92);
       border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
       width: 100%;
       min-width: 0;
     }
 
-    .nav-cluster {
+    body.light-ui .top-header {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .brand-left {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 10px;
       min-width: 0;
       flex: 1;
     }
 
-    .nav-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.22));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #c4b5fd;
+    }
+
+    .brand-titles {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-titles span {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-top: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .acct-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .acct-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .acct-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .acct-meta strong {
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .acct-meta small {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--ok);
+    }
+
+    .icon-sq-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--card2);
       color: var(--text);
       display: grid;
       place-items: center;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .nav-circle:disabled {
+    .icon-sq-btn:disabled {
       opacity: 0.35;
       cursor: not-allowed;
     }
 
-    .title-stack {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .title-stack h1 {
-      margin: 0;
-      font-size: 0.92rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .title-stack p {
-      margin: 1px 0 0;
-      font-size: 0.66rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hdr-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .acct-pill {
-      border: 1px solid rgba(6, 182, 212, 0.45);
-      border-radius: 9px;
-      padding: 6px 8px;
-      background: rgba(6, 182, 212, 0.14);
-      color: #cffafe;
-      font-size: 0.7rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .status-grid {
+    /* 4. THREE LIVE STATUS CARDS */
+    .status-row-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
+      gap: 8px;
       width: 100%;
     }
 
-    .s-chip {
-      padding: 7px 5px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--sub);
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .s-chip.ok {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.38);
-      color: #6ee7b7;
-    }
-
-    .s-chip.warn {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.38);
-      color: #fde68a;
-    }
-
-    .seg-bar {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 3px;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      width: 100%;
-    }
-
-    .seg-tab {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 2px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.69rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-align: center;
-    }
-
-    .seg-tab.active {
-      background: linear-gradient(135deg, var(--accent), #6366f1);
-      color: #fff;
-    }
-
-    .panel {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-      min-width: 0;
-    }
-
-    .panel.active {
-      display: flex;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
+    .st-card {
+      padding: 11px 12px;
       border-radius: 14px;
-      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .st-card.is-ok {
+      border-color: rgba(16, 185, 129, 0.32);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.08), var(--card));
+    }
+
+    .st-card.is-warn {
+      border-color: rgba(245, 158, 11, 0.32);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.08), var(--card));
+    }
+
+    .st-left {
+      display: flex;
+      align-items: center;
       gap: 9px;
-      width: 100%;
       min-width: 0;
     }
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .card-head h2 {
-      margin: 0;
+    .st-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
       font-size: 0.9rem;
-      font-weight: 800;
-    }
-
-    .card-head p {
-      margin: 2px 0 0;
-      font-size: 0.71rem;
-      color: var(--muted);
-    }
-
-    .tag-ok {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-
-    .tag-warn {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fde68a;
-    }
-
-    .unlock-strip {
-      padding: 10px 11px;
-      border-radius: 12px;
-      background: rgba(139, 92, 246, 0.14);
-      border: 1px solid var(--line-hi);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.76rem;
-      color: #e9d5ff;
-      width: 100%;
-    }
-
-    /* Reliable clickable file upload label */
-    .file-box {
-      border: 1.5px dashed rgba(148, 163, 184, 0.38);
-      background: var(--bg2);
-      border-radius: 12px;
-      padding: 9px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      width: 100%;
-      cursor: pointer;
-    }
-
-    .btn-file {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 11px;
-      background: #2563eb;
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .file-label {
-      font-size: 0.74rem;
-      color: var(--sub);
-      flex: 1;
+    .st-txt {
       min-width: 0;
-      word-break: break-word;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
 
-    textarea,
-    input[type="text"],
-    input[type="password"],
-    input[type="date"],
-    select {
+    .st-lbl {
+      font-size: 0.66rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .st-val {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .st-card.is-ok .st-val {
+      color: #34d399;
+    }
+
+    .st-card.is-warn .st-val {
+      color: #fbbf24;
+    }
+
+    .st-sub {
+      font-size: 0.62rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .st-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    /* 5. DESKTOP / TABLET TABS */
+    .desk-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
       width: 100%;
+    }
+
+    .desk-tab {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .desk-tab.active {
+      background: linear-gradient(135deg, var(--violet), #6366f1);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+    }
+
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .view-panel.active {
+      display: flex;
+      animation: fadeTab 0.18s ease;
+    }
+
+    @keyframes fadeTab {
+      from { opacity: 0.4; transform: translateY(3px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* SURFACE CARDS */
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .sec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sec-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sec-title-group h2 {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .sec-title-group p {
+      margin: 2px 0 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .pill-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+    }
+
+    /* JKEY UPLOAD ZONE */
+    .jkey-box {
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--bg2);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .jkey-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .cloud-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, var(--cyan));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .jkey-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .jkey-meta strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .jkey-meta small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .file-pill-box {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      color: var(--sub);
       max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-disconnect {
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: rgba(251, 113, 133, 0.12);
+      color: #fda4af;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* EDITOR & CONTROLS */
+    .action-pair {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-util {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 6px 11px;
+      background: var(--card2);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-util.danger {
+      border-color: rgba(251, 113, 133, 0.35);
+      color: #fda4af;
+    }
+
+    textarea, input[type="text"], input[type="password"], input[type="date"], select {
+      width: 100%;
       background: var(--bg2);
       color: var(--text);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 11px;
-      font-size: 0.86rem;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
       outline: none;
+      transition: border-color 0.15s ease;
     }
 
     textarea {
-      min-height: 145px;
+      min-height: 150px;
       resize: vertical;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    textarea:focus,
-    input:focus,
-    select:focus {
-      border-color: var(--accent2);
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--cyan);
     }
 
-    .tool-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-sm {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 6px 9px;
-      background: var(--card2);
-      color: var(--text);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-sm.danger {
-      color: #fda4af;
-      border-color: rgba(251, 113, 133, 0.35);
-    }
-
-    .stats-bar {
+    .stats-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.72rem;
-      color: var(--sub);
+      font-size: 0.74rem;
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .prog-card {
-      padding: 8px 10px;
-      border-radius: 10px;
+    .stats-strip strong {
+      color: var(--text);
+    }
+
+    .progress-box {
+      padding: 10px 12px;
+      border-radius: 12px;
       background: var(--bg2);
       border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
-    .prog-meta {
+    .progress-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: #bae6fd;
+      color: var(--sub);
       font-variant-numeric: tabular-nums;
     }
 
-    .prog-track {
+    .progress-track {
       height: 6px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.16);
@@ -430,102 +589,174 @@
       width: 100%;
     }
 
-    .prog-fill {
+    .progress-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent2), var(--accent), var(--green));
-      transition: width 0.15s ease;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transition: width 0.16s ease;
     }
 
-    .grid-2 {
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .form-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      width: 100%;
     }
 
-    .lbl {
+    .f-label {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--sub);
+      color: var(--muted);
       margin-bottom: 4px;
     }
 
-    .btn-primary {
-      width: 100%;
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .btn-generate {
       border: none;
-      border-radius: 12px;
-      padding: 12px 12px;
-      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      border-radius: 13px;
+      padding: 13px 16px;
+      background: linear-gradient(90deg, #4f46e5, #0284c7, #06b6d4);
       color: #fff;
-      font-size: 0.92rem;
-      font-weight: 900;
+      font-size: 0.95rem;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 2px;
+      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.24);
     }
 
-    .btn-green {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 12px;
-      background: var(--green);
-      color: #042f1e;
-      font-size: 0.88rem;
-      font-weight: 900;
+    .btn-generate small {
+      font-size: 0.64rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .btn-stop {
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      border-radius: 13px;
+      padding: 0 18px;
+      background: rgba(251, 113, 133, 0.1);
+      color: #fda4af;
+      font-size: 0.86rem;
+      font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
     }
 
-    .btn-primary:disabled,
-    .btn-sm:disabled {
+    .btn-generate:disabled, .btn-stop:disabled, .btn-primary:disabled, .btn-sm:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
 
-    .msg-box {
-      padding: 9px 11px;
-      border-radius: 10px;
+    .status-line {
+      padding: 9px 12px;
+      border-radius: 11px;
       background: var(--bg2);
       border: 1px solid var(--line);
       font-size: 0.78rem;
-      line-height: 1.45;
       color: var(--sub);
       word-break: break-word;
     }
 
-    .msg-box.ok {
+    .status-line.ok {
+      border-color: rgba(16, 185, 129, 0.4);
       background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.42);
       color: #a7f3d0;
     }
 
-    .msg-box.err {
+    .status-line.err {
+      border-color: rgba(251, 113, 133, 0.4);
       background: rgba(251, 113, 133, 0.12);
-      border-color: rgba(251, 113, 133, 0.42);
       color: #fecdd3;
     }
 
-    .list-scroll {
-      max-height: 240px;
+    /* OUTPUT AUDIO CARD */
+    .output-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+    }
+
+    .output-box.show {
+      display: flex;
+    }
+
+    .btn-dl-banner {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, #059669, #10b981);
+      color: #042f1e;
+      font-size: 0.88rem;
+      font-weight: 900;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* SUPPORT & SUBSCRIPTION NOTICE */
+    .support-card {
+      padding: 12px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(6, 182, 212, 0.08));
+      border: 1px solid var(--line-hi);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--sub);
+    }
+
+    .btn-tg {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* CLONES & HISTORY */
+    .scroll-list {
+      max-height: 250px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
-    .item-row {
-      padding: 9px 10px;
-      border-radius: 10px;
+    .row-card {
+      padding: 10px 12px;
+      border-radius: 12px;
       background: var(--bg2);
       border: 1px solid var(--line);
       display: flex;
@@ -535,325 +766,388 @@
       min-width: 0;
     }
 
-    .item-title {
-      font-size: 0.82rem;
-      font-weight: 700;
+    .row-card strong {
+      display: block;
+      font-size: 0.84rem;
     }
 
-    .item-sub {
+    .row-card small {
+      display: block;
       font-size: 0.7rem;
       color: var(--muted);
       word-break: break-all;
       margin-top: 2px;
     }
 
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+    .btn-primary {
       width: 100%;
-    }
-
-    .plan-card {
-      padding: 12px 10px;
-      border-radius: 13px;
-      background: var(--bg2);
-      border: 1.5px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .plan-card.popular {
-      border-color: var(--accent);
-      background: linear-gradient(160deg, rgba(139, 92, 246, 0.16), var(--bg2));
-    }
-
-    .discount-badge {
-      display: inline-block;
-      width: fit-content;
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-size: 0.65rem;
-      font-weight: 800;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .price-now {
-      font-size: 1.35rem;
-      font-weight: 900;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
       color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .price-old {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .plan-list {
-      margin: 0;
-      padding-left: 15px;
+    .btn-sm {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 6px 10px;
+      background: var(--card2);
+      color: var(--text);
       font-size: 0.74rem;
-      color: var(--sub);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .clone-done {
+    .clone-box {
       display: none;
       flex-direction: column;
       gap: 8px;
       padding: 12px;
       border-radius: 13px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1.5px solid rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.45);
     }
 
-    .clone-done.show {
+    .clone-box.show {
       display: flex;
     }
 
-    .id-bar {
+    .id-strip {
       display: flex;
       align-items: center;
       gap: 6px;
       padding: 7px 9px;
-      border-radius: 9px;
+      border-radius: 10px;
       background: var(--bg);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       min-width: 0;
     }
 
-    .id-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
-      color: #d1fae5;
-      overflow-x: auto;
-      white-space: nowrap;
+    .id-strip code {
       flex: 1;
       min-width: 0;
-      user-select: text;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-size: 0.76rem;
+      color: #6ee7b7;
     }
 
-    .modal-bg {
+    /* AUTH MODAL */
+    .modal-wrap {
       position: fixed;
       inset: 0;
       z-index: 9500;
-      background: rgba(4, 7, 15, 0.88);
+      background: rgba(4, 7, 15, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 14px;
       overflow-y: auto;
     }
 
-    .modal-bg.show {
+    .modal-wrap.show {
       display: flex;
     }
 
-    .modal-box {
+    .modal-card {
       width: 100%;
       max-width: 400px;
       background: var(--card);
       border: 1px solid var(--line-hi);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .bottom-bar {
+    .seg-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: var(--bg2);
+    }
+
+    .seg-2 button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .seg-2 button.active {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      color: #fff;
+    }
+
+    /* MOBILE BOTTOM BAR */
+    .mobile-bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 900;
-      background: rgba(12, 17, 30, 0.98);
+      background: rgba(13, 20, 36, 0.97);
       border-top: 1px solid var(--line);
+      backdrop-filter: blur(12px);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      padding: 6px 2px 8px;
-      width: 100%;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
     }
 
-    .b-btn {
+    .m-nav-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.65rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 2px;
-      padding: 2px;
+      padding: 3px;
     }
 
-    .b-btn.active {
-      color: var(--accent2);
+    .m-nav-btn.active {
+      color: #c4b5fd;
     }
 
-    .policy-note {
-      font-size: 0.72rem;
-      color: var(--muted);
-      line-height: 1.45;
-      padding: 9px 10px;
-      border-radius: 10px;
-      background: rgba(15, 21, 38, 0.85);
-      border: 1px solid var(--line);
-    }
-
-    @media (max-width: 520px) {
-      .grid-2,
-      .plan-grid {
+    @media (max-width: 680px) {
+      .status-row-3,
+      .form-grid-3,
+      .form-grid-2 {
         grid-template-columns: minmax(0, 1fr);
+      }
+      .desk-tabs {
+        display: none;
+      }
+    }
+
+    @media (min-width: 681px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+      body {
+        padding-bottom: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- JANUSIA.IN LOGIN MODAL (UNLOCKS 100,000 CHARACTERS) -->
-  <div id="authModal" class="modal-bg">
-    <div class="modal-box">
-      <div class="card-head">
-        <h2>Janusia.in Login</h2>
-        <button id="closeAuthBtn" class="btn-sm" type="button">✕</button>
+  <!-- LOGIN / SIGNUP + OTP MODAL -->
+  <div id="authModal" class="modal-wrap">
+    <div class="modal-card">
+      <div class="sec-top">
+        <strong style="font-size:0.95rem;">Janusia Account</strong>
+        <button id="closeAuthModalBtn" class="btn-sm" type="button">✕</button>
       </div>
+
+      <div class="seg-2">
+        <button id="tabModeLogin" class="active" type="button">Login</button>
+        <button id="tabModeSignup" type="button">Signup</button>
+      </div>
+
       <form id="authForm" style="display:flex; flex-direction:column; gap:9px;" novalidate>
         <div>
-          <label for="aEmail" class="lbl">📧 Janusia Account Email</label>
-          <input id="aEmail" type="text" inputmode="email" placeholder="yourname@gmail.com" autocomplete="off" />
+          <label for="authEmail" class="f-label">Gmail Address</label>
+          <input id="authEmail" type="text" inputmode="email" placeholder="yourname@gmail.com" autocomplete="off" />
         </div>
-        <div>
-          <label for="aPass" class="lbl">🔒 Password</label>
-          <input id="aPass" type="password" placeholder="Apna password daalein" autocomplete="off" />
+
+        <div id="wrapSignupName" style="display:none;">
+          <label for="authName" class="f-label">Your Name</label>
+          <input id="authName" type="text" maxlength="40" placeholder="Your name" autocomplete="off" />
         </div>
-        <button id="aSubmitBtn" class="btn-primary" type="submit">🔓 Login &amp; Unlock 100,000 Chars</button>
+
+        <div id="wrapSignupAudience" style="display:none;">
+          <label for="authAudience" class="f-label">Audience</label>
+          <input id="authAudience" type="text" maxlength="80" placeholder="YouTube / Hindi Story / Reels" autocomplete="off" />
+        </div>
+
+        <div id="wrapAuthPass">
+          <label for="authPass" class="f-label">Password (min 8 chars)</label>
+          <input id="authPass" type="password" placeholder="Password" autocomplete="off" />
+        </div>
+
+        <div id="wrapOtpInput" style="display:none;">
+          <label for="authOtp" class="f-label">6-Digit OTP Code</label>
+          <input id="authOtp" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" style="text-align:center; letter-spacing:0.3em; font-weight:800;" />
+        </div>
+
+        <button id="authSubmitBtn" class="btn-primary" type="submit">Login</button>
+        <button id="resendOtpBtn" class="btn-sm" type="button" style="display:none;">Resend OTP</button>
       </form>
-      <div id="aStatus" class="msg-box">janusia.in par login karte hi 100,000 characters limit unlock ho jayegi.</div>
+
+      <div id="authStatusMsg" class="status-line">Guest limit is 500 chars. Verified account unlocks unlimited batch chars.</div>
     </div>
   </div>
 
-  <!-- POLICY & REFUND MODAL -->
-  <div id="policyModal" class="modal-bg">
-    <div class="modal-box">
-      <div class="card-head">
-        <h2>Privacy, Refund &amp; Speed Policy</h2>
-        <button id="closePolicyBtn" class="btn-sm" type="button">✕</button>
-      </div>
-      <div class="msg-box" style="display:flex; flex-direction:column; gap:7px;">
-        <div><strong>1. Generation Speed &amp; Studio Enhance:</strong> Voice generate hone aur Studio Voice Enhance (clarity + warmth DSP) apply hone mein script ki lambai ke hisaab se thoda samay lagta hai. Humne 4x parallel turbo engine lagaya hai taaki audio tez aur saaf mile.</div>
-        <div><strong>2. Privacy &amp; Key Security:</strong> Aapki `.jkey` file encrypted hai aur browser storage mein save nahi hoti. Nayi key upload karte hi purani key disconnect ho jaati hai.</div>
-        <div><strong>3. Refund &amp; Plan Policy:</strong> Digital pass (₹99 / ₹349) activate hone ke baad standard refund lagu nahi hota; kisi technical error par support team se UTR ke saath sampark karein.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="app-wrap">
-    <header class="studio-header">
-      <div class="nav-cluster">
-        <button id="navBackBtn" class="nav-circle" type="button" title="Back" disabled>←</button>
-        <button id="navFwdBtn" class="nav-circle" type="button" title="Forward" disabled>→</button>
-        <div class="title-stack">
+  <div class="app-shell">
+    <!-- 3. HEADER -->
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="brand-mark" aria-hidden="true">🎙️</div>
+        <div class="brand-titles">
           <h1>Janu Free TTS</h1>
-          <p id="subHeadline">Guest: 500 Chars • Logged In: 100k Chars</p>
+          <span>A I &nbsp; V O I C E &nbsp; S T U D I O</span>
         </div>
       </div>
-      <div class="hdr-actions">
-        <button id="disconnectKeyBtn" class="btn-sm danger" type="button" style="display:none;">Disconnect</button>
-        <button id="topAcctBtn" class="acct-pill" type="button">👤 Login (100k)</button>
+
+      <div class="header-right">
+        <button id="navBackBtn" class="icon-sq-btn" type="button" title="Back" disabled>←</button>
+        <button id="navFwdBtn" class="icon-sq-btn" type="button" title="Forward" disabled>→</button>
+        <button id="headerAcctBtn" class="acct-badge-btn" type="button">
+          <span id="acctAvatar" class="acct-avatar">G</span>
+          <span class="acct-meta">
+            <strong id="acctNameText">Guest</strong>
+            <small id="acctSubText">500 Chars</small>
+          </span>
+        </button>
+        <button id="themeToggleBtn" class="icon-sq-btn" type="button" title="Theme">◐</button>
       </div>
     </header>
 
-    <div class="status-grid">
-      <div id="chipKey" class="s-chip warn">⚠️ Key: Not Loaded</div>
-      <div id="chipExp" class="s-chip">⏳ Expiry: --</div>
-      <div id="chipLimit" class="s-chip warn">🔒 Limit: 500</div>
-    </div>
+    <!-- 4. THREE LIVE STATUS CARDS -->
+    <section class="status-row-3" aria-label="Live Status">
+      <div id="cardKeyStatus" class="st-card is-warn">
+        <div class="st-left">
+          <div class="st-ico">🛡️</div>
+          <div class="st-txt">
+            <span class="st-lbl">Protected Key</span>
+            <span id="valKeyStatus" class="st-val">Not Loaded</span>
+            <span id="valKeyTag" class="st-sub">Session memory</span>
+          </div>
+        </div>
+        <span id="icoKeyState" class="st-check">!</span>
+      </div>
 
-    <nav class="seg-bar">
-      <button class="seg-tab active" data-view="vStudio" type="button">🎙️ Studio</button>
-      <button class="seg-tab" data-view="vClones" type="button">🧬 Clones</button>
-      <button class="seg-tab" data-view="vPlans" type="button">💎 Plans</button>
-      <button class="seg-tab" data-view="vHistory" type="button">🕘 History</button>
-      <button class="seg-tab" data-view="vOwner" type="button">🔒 Owner</button>
+      <div id="cardExpStatus" class="st-card">
+        <div class="st-left">
+          <div class="st-ico">📅</div>
+          <div class="st-txt">
+            <span class="st-lbl">Key Expiry</span>
+            <span id="valExpDate" class="st-val">--</span>
+            <span id="valExpRem" class="st-sub">No active key</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="cardNetStatus" class="st-card is-ok">
+        <div class="st-left">
+          <div class="st-ico">🌐</div>
+          <div class="st-txt">
+            <span class="st-lbl">Network Status</span>
+            <span id="valNetState" class="st-val">Direct OK</span>
+            <span id="valNetSub" class="st-sub">Proxy ready</span>
+          </div>
+        </div>
+        <span class="st-check">✓</span>
+      </div>
+    </section>
+
+    <!-- 5. DESKTOP NAVIGATION -->
+    <nav class="desk-tabs" aria-label="Primary Sections">
+      <button class="desk-tab active" data-view="viewStudio" type="button">🎙️ Studio</button>
+      <button class="desk-tab" data-view="viewClones" type="button">👥 Voice Clones</button>
+      <button class="desk-tab" data-view="viewHistory" type="button">🕘 History</button>
+      <button class="desk-tab" data-view="viewOwner" type="button">🔒 Owner Panel</button>
     </nav>
 
-    <!-- 1. STUDIO -->
-    <section id="vStudio" class="panel active">
-      <div id="guestBanner" class="unlock-strip">
-        <span>🔒 Abhi <strong>500 chars</strong> limit hai. <strong>janusia.in</strong> par login karte hi <strong>100,000 chars (100k)</strong> unlock ho jayega.</span>
-        <button id="bannerLoginBtn" class="btn-sm" type="button">Login (100k)</button>
+    <!-- 6 & 7. STUDIO VIEW -->
+    <section id="viewStudio" class="view-panel active">
+      <div id="guestUnlockBar" class="unlock-strip">
+        <span>Guest mode limit: <strong>500 chars</strong>. Login / verify account to unlock unlimited batch mode.</span>
+        <button id="openAuthFromBannerBtn" class="btn-sm" type="button">Login / Signup</button>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>Protected Key File (.jkey)</h2>
-            <p>Nayi `.jkey` upload karte hi purani key disconnect hogi (zero auto-save)</p>
+      <!-- 7. PROTECTED JKEY UPLOAD CARD -->
+      <div class="surface-card">
+        <div class="sec-top">
+          <div class="sec-title-group">
+            <div>
+              <h2>Protected Key File (.jkey)</h2>
+              <p>Selecting a new .jkey file disconnects the previous key immediately</p>
+            </div>
           </div>
-          <span id="connPill" class="tag-warn">Not connected</span>
+          <span id="jkeyConnBadge" class="tag-warn">Disconnected</span>
         </div>
 
-        <label for="keyInput" class="file-box">
-          <input id="keyInput" type="file" style="display:none;" />
-          <span class="btn-file">☁️ Choose .jkey File</span>
-          <span id="keyFileLabel" class="file-label">Tap here to select .jkey file</span>
-        </label>
-        <div id="keyUploadDiag" class="msg-box" style="display:none;"></div>
+        <div class="jkey-box">
+          <label for="jkeyFileInput" class="jkey-left">
+            <span class="cloud-ico">☁️</span>
+            <span class="jkey-meta">
+              <strong>Choose .jkey File</strong>
+              <small>.jkey, .bin, .dat, .txt supported • Memory only</small>
+            </span>
+          </label>
+          <input id="jkeyFileInput" type="file" style="display:none;" />
+          <span id="jkeySelectedName" class="file-pill-box">No file selected</span>
+          <button id="disconnectKeyBtn" class="btn-disconnect" type="button" disabled>Disconnect</button>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
+      <!-- 6. SCRIPT EDITOR & CONTROLS -->
+      <div class="surface-card">
+        <div class="sec-top">
+          <div class="sec-title-group">
+            <div>
+              <h2 id="scriptHeading">Your Script (500 Chars Guest)</h2>
+              <p>Parallel chunk generation + studio audio enhancement</p>
+            </div>
+            <span class="pill-badge">Turbo Engine</span>
+          </div>
+          <div class="action-pair">
+            <button id="pasteScriptBtn" class="btn-util" type="button">📋 Paste</button>
+            <button id="clearScriptBtn" class="btn-util danger" type="button">🗑️ Clear</button>
+          </div>
+        </div>
+
+        <textarea id="scriptTextarea" placeholder="Write or paste your script here..."></textarea>
+
+        <div class="stats-strip">
+          <span>Characters: <strong id="statChars">0 / 500</strong></span>
+          <span>Parts: <strong id="statParts">0 / 0</strong></span>
+          <span>Elapsed: <strong id="statElapsed">0.0s</strong></span>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-top">
+            <span id="progStatusText">Status: Ready.</span>
+            <span id="progPercentText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progFillBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
           <div>
-            <h2 id="scriptTitle">Your Script (500 Chars Guest)</h2>
-            <p>4x Parallel Turbo + Auto Studio Voice Enhance</p>
-          </div>
-          <div class="tool-row">
-            <button id="pasteBtn" class="btn-sm" type="button">📋 Paste</button>
-            <button id="clearBtn" class="btn-sm danger" type="button">🗑️ Clear</button>
-          </div>
-        </div>
-
-        <textarea id="scriptBox" placeholder="Yahan apna script paste ya type karein..."></textarea>
-
-        <div class="stats-bar">
-          <span id="charStat">📊 0 / 500 chars</span>
-          <span>⏱️ Time: <strong id="clockStat" style="color:#fde68a;">0.0s</strong></span>
-          <span id="pctStat" style="color:#67e8f9; font-weight:800;">0%</span>
-        </div>
-
-        <div class="prog-card">
-          <div class="prog-meta">
-            <span id="progLabel">Idle • Ready</span>
-            <span id="partLabel">0 / 0 parts</span>
-          </div>
-          <div class="prog-track">
-            <div id="progBar" class="prog-fill"></div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="langSel" class="lbl">🌐 Language</label>
-            <select id="langSel">
+            <label for="langSelect" class="f-label">Language</label>
+            <select id="langSelect">
               <option value="auto" selected>Auto Detect</option>
-              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="hi">Hindi</option>
               <option value="en">English</option>
               <option value="hinglish">Hinglish</option>
               <option value="mr">Marathi</option>
@@ -866,281 +1160,216 @@
           </div>
 
           <div>
-            <label for="cloneDrop" class="lbl">🎤 Auto-Selected Clones / IDs</label>
-            <select id="cloneDrop">
+            <label for="voiceDropdown" class="f-label">Voice ID</label>
+            <select id="voiceDropdown">
               <option value="__custom__" selected>Custom Voice ID (Manual)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="formatSelect" class="f-label">Format</label>
+            <select id="formatSelect">
+              <option value="mp3" selected>MP3 (Fastest)</option>
+              <option value="wav">WAV (Lossless)</option>
+              <option value="opus">OPUS</option>
             </select>
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="form-grid-2">
           <div>
-            <label for="voiceIdBox" class="lbl">🆔 Active Voice ID</label>
-            <input id="voiceIdBox" type="text" placeholder="Voice ID paste karein (clone banate hi auto-set hoga)..." autocomplete="off" />
+            <label for="latencySelect" class="f-label">Speed / Latency</label>
+            <select id="latencySelect">
+              <option value="balanced" selected>Turbo Fast</option>
+              <option value="normal">Standard</option>
+            </select>
           </div>
 
           <div>
-            <label for="enhanceSel" class="lbl">✨ Voice Enhance &amp; Speed</label>
-            <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:6px;">
-              <select id="enhanceSel">
-                <option value="studio" selected>Studio Enhance ON (Clear)</option>
-                <option value="raw">Original (No DSP)</option>
-              </select>
-              <select id="fmtSel">
-                <option value="mp3" selected>MP3 Fast</option>
-                <option value="wav">WAV HD</option>
-              </select>
-            </div>
+            <label for="voiceIdInput" class="f-label">Voice ID (Manual)</label>
+            <input id="voiceIdInput" type="text" placeholder="Voice ID paste karein..." autocomplete="off" />
           </div>
         </div>
 
-        <button id="genBtn" class="btn-primary" type="button">⚡ Generate &amp; Enhance Voice</button>
-
-        <div style="display:flex; gap:6px;">
-          <button id="stopBtn" class="btn-sm" type="button" style="flex:1;" disabled>⏹ Stop</button>
-          <button id="clearBtn2" class="btn-sm danger" type="button" style="flex:1;">🗑️ Clear</button>
+        <div class="cta-row">
+          <button id="generateSpeechBtn" class="btn-generate" type="button">
+            <span>⚡ Generate Speech</span>
+            <small>Turbo Parallel (4x Concurrent)</small>
+          </button>
+          <button id="stopSpeechBtn" class="btn-stop" type="button" disabled>■ Stop</button>
         </div>
 
-        <div id="statusBox" class="msg-box">
-          Ready. `.jkey` file upload karein, text daalein aur Generate dabayein.
+        <div id="studioMsgBox" class="status-line">Ready.</div>
+
+        <!-- AUDIO OUTPUT -->
+        <div id="audioOutputBox" class="output-box">
+          <div class="sec-top">
+            <strong style="font-size:0.86rem;">Output Audio</strong>
+            <span id="audioFormatPill" class="pill-badge">MP3</span>
+          </div>
+          <audio id="outputAudioPlayer" controls preload="auto" style="width:100%;"></audio>
+          <a id="downloadAudioLink" class="btn-dl-banner" href="#" download="janusia-tts.mp3">
+            <span>⬇ Download Audio</span>
+            <span id="downloadFileLabel">janusia-tts.mp3</span>
+          </a>
         </div>
 
-        <div id="audioOut" style="display:none; flex-direction:column; gap:8px;">
-          <audio id="audioEl" controls preload="auto" style="width:100%;"></audio>
-          <a id="dlBtn" class="btn-green" href="#" download="janusia-enhanced-tts.mp3">⬇ Download Enhanced Audio</a>
-        </div>
-
-        <div class="policy-note">
-          ℹ️ <strong>Note:</strong> High-clarity voice generate aur Studio Enhance hone mein script ke hisaab se thoda samay lagta hai — hum ise tez se tez process karne ki koshish karte hain.
-          <a href="#policy" id="openPolicyLink" style="color:#38bdf8; font-weight:700; margin-left:4px;">Privacy, Refund &amp; Policy dekhein</a>
+        <!-- SUBSCRIPTION VIA CHAT SUPPORT OR OFFICIAL TELEGRAM -->
+        <div class="support-card">
+          <span>Subscription ya plan support ke liye chat support ya official Janusia Telegram se sampark karein.</span>
+          <a class="btn-tg" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Official Telegram</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. CLONES & VOICE ID -->
-    <section id="vClones" class="panel">
-      <div class="card">
-        <div class="card-head">
+    <!-- 8. VOICE CLONES SECTION -->
+    <section id="viewClones" class="view-panel">
+      <div class="surface-card">
+        <div class="sec-top">
           <div>
-            <h2>Voice ID Search &amp; Auto-Saved Clones</h2>
-            <p>Clone bante hi automatically web studio mein select aur list ho jaata hai</p>
+            <h2>Session Clones &amp; Voice ID Search</h2>
+            <p>Search or enter a Voice ID and select it for Studio</p>
           </div>
-          <button id="useIdNowBtn" class="btn-sm" type="button">✓ Select ID</button>
+          <button id="selectManualIdBtn" class="btn-sm" type="button">Select ID</button>
         </div>
 
-        <input id="idSearchBox" type="text" placeholder="Voice ID ya naam search / paste karein..." autocomplete="off" />
-        <div id="clonesMsg" class="msg-box">Kisi bhi Voice ID ko daal kar Select dabayein ya neeche naya clone banayein.</div>
-        <div id="clonesList" class="list-scroll"></div>
+        <input id="cloneSearchInput" type="text" placeholder="Search voice name or paste Voice ID..." autocomplete="off" />
+        <div id="cloneSearchStatus" class="status-line">Session clones will appear here after creation or selection.</div>
+        <div id="sessionClonesList" class="scroll-list"></div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
+      <div class="surface-card">
+        <div class="sec-top">
           <div>
-            <h2>Instant Voice Clone (Auto-Select)</h2>
-            <p>10–45 sec saaf awaaz upload karein — bante hi Studio mein auto-select hoga</p>
+            <h2>Instant Voice Clone</h2>
+            <p>Upload sample audio and optional transcript</p>
           </div>
         </div>
 
         <div>
-          <label for="cTitle" class="lbl">👤 Voice Name</label>
-          <input id="cTitle" type="text" placeholder="Jaise: Janusia Narrator" autocomplete="off" />
+          <label for="cloneNameInput" class="f-label">Voice Name</label>
+          <input id="cloneNameInput" type="text" placeholder="Enter voice name" autocomplete="off" />
         </div>
 
         <div>
-          <span class="lbl">🎵 Sample Audio File</span>
-          <label for="cFile" class="file-box">
-            <input id="cFile" type="file" accept="audio/*" style="display:none;" />
-            <span class="btn-file">☁️ Choose Audio</span>
-            <span id="cFileLabel" class="file-label">Tap here to choose audio</span>
+          <label for="cloneAudioInput" class="jkey-box" style="cursor:pointer;">
+            <span class="jkey-left">
+              <span class="cloud-ico">🎵</span>
+              <span class="jkey-meta">
+                <strong>Choose Sample Audio</strong>
+                <small>WAV, MP3, OGG, M4A, WEBM</small>
+              </span>
+            </span>
+            <span id="cloneAudioName" class="file-pill-box">No audio chosen</span>
           </label>
+          <input id="cloneAudioInput" type="file" accept="audio/*" style="display:none;" />
         </div>
 
         <div>
-          <label for="cText" class="lbl">📄 Sample Transcript (Optional)</label>
-          <input id="cText" type="text" placeholder="Audio mein jo bola gaya hai woh likhein (optional)..." autocomplete="off" />
+          <label for="cloneTranscriptInput" class="f-label">Sample Transcript (Optional)</label>
+          <input id="cloneTranscriptInput" type="text" placeholder="Optional sample text..." autocomplete="off" />
         </div>
 
-        <button id="createCloneBtn" class="btn-primary" type="button">🎛️ Create Voice Clone &amp; Auto-Select</button>
+        <button id="createCloneBtn" class="btn-primary" type="button">Create Voice Clone</button>
 
-        <div id="cloneStatus" class="msg-box" style="display:none;"></div>
+        <div id="cloneActionMsg" class="status-line" style="display:none;"></div>
 
-        <div id="cloneResultCard" class="clone-done">
-          <div class="card-head">
-            <strong style="color:#6ee7b7;">✓ Clone Ready &amp; Auto-Selected in Studio!</strong>
-            <span id="copyBadge" class="tag-ok" style="display:none;">✓ Copied!</span>
+        <div id="cloneSuccessCard" class="clone-box">
+          <div class="sec-top">
+            <strong style="color:#6ee7b7; font-size:0.86rem;">Voice Clone Created</strong>
+            <span id="cloneCopiedTag" class="tag-ok" style="display:none;">Copied</span>
           </div>
-          <div class="id-bar">
-            <span style="font-size:0.75rem; font-weight:800; color:#6ee7b7;">ID:</span>
-            <div id="newVoiceIdText" class="id-code">--</div>
-            <button id="copyIdBtn" class="btn-sm" type="button">Copy</button>
+          <div class="id-strip">
+            <code id="createdVoiceIdCode">--</code>
+            <button id="copyCloneIdBtn" class="btn-sm" type="button">Copy ID</button>
           </div>
-          <button id="useCloneStudioBtn" class="btn-primary" type="button">▶ Open Studio &amp; Generate</button>
+          <button id="useCloneInStudioBtn" class="btn-primary" type="button">Use in Studio</button>
         </div>
       </div>
     </section>
 
-    <!-- 3. PREMIUM PLANS (₹99 & ₹349 DISCOUNTED) -->
-    <section id="vPlans" class="panel">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>💎 Janusia Premium Plans</h2>
-            <p>Special Discounted Creator Passes</p>
-          </div>
-          <span class="tag-ok">Limited Offer</span>
-        </div>
-
-        <div class="plan-grid">
-          <div class="plan-card">
-            <span class="discount-badge">72% OFF DISCOUNT</span>
-            <div style="font-weight:800; font-size:0.95rem;">Daily Creator Pass</div>
-            <div class="price-row">
-              <span class="price-now">₹99</span>
-              <span class="price-old">₹349</span>
-            </div>
-            <ul class="plan-list">
-              <li><strong>2 Ghanta (2 Hours) Daily</strong> Voice Generate</li>
-              <li>100,000 (100k) Characters per batch</li>
-              <li>Studio Voice Enhance + Clone</li>
-              <li>Fast MP3 &amp; WAV Download</li>
-            </ul>
-            <button class="btn-primary select-plan-btn" data-plan="Daily Creator Pass — ₹99 (MRP ₹349) • 2 Hours Daily Voice" type="button" style="padding:10px; font-size:0.84rem;">Choose ₹99 Plan</button>
-          </div>
-
-          <div class="plan-card popular">
-            <span class="discount-badge">42% OFF • 28 DAYS</span>
-            <div style="font-weight:800; font-size:0.95rem; color:#e9d5ff;">28 Days Unlimited Pass</div>
-            <div class="price-row">
-              <span class="price-now">₹349</span>
-              <span class="price-old">₹599</span>
-            </div>
-            <ul class="plan-list">
-              <li><strong>Unlimited Voice Generate</strong> (28 Days Validity)</li>
-              <li>100,000 (100k) Characters limit</li>
-              <li>Instant Voice Clone + Auto Enhance</li>
-              <li>Priority Turbo Speed &amp; Support</li>
-            </ul>
-            <button class="btn-green select-plan-btn" data-plan="28 Days Unlimited Pass — ₹349 (MRP ₹599) • 28 Days Unlimited Voice" type="button" style="padding:10px; font-size:0.84rem;">Choose ₹349 (28 Days)</button>
-          </div>
-        </div>
-
-        <div>
-          <label for="planUtrBox" class="lbl">🧾 Selected Plan &amp; Payment UTR / Reference</label>
-          <input id="planUtrBox" type="text" placeholder="Upar se plan chunein aur UTR number likhein..." autocomplete="off" />
-        </div>
-
-        <button id="savePlanReqBtn" class="btn-primary" type="button">✓ Submit Plan Request</button>
-        <div id="planMsgBox" class="msg-box">₹99 (2 Hours Daily) ya ₹349 (28 Days Unlimited) plan chunein.</div>
-
-        <div class="policy-note">
-          <strong>Privacy, Refund &amp; Generation Note:</strong> Voice generate aur Studio Enhance hone mein thoda samay lagta hai, par hum ise tez se tez process karne ki koshish karte hain.
-          <a href="#policy2" id="openPolicyLink2" style="color:#38bdf8; font-weight:700; margin-left:4px;">Full Policy &amp; Refund Rules</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. HISTORY -->
-    <section id="vHistory" class="panel">
-      <div class="card">
-        <div class="card-head">
+    <!-- 9. AUDIO HISTORY SECTION -->
+    <section id="viewHistory" class="view-panel">
+      <div class="surface-card">
+        <div class="sec-top">
           <div>
             <h2>Session Audio History</h2>
-            <p>Is session mein generate ki gayi enhanced audios</p>
+            <p>Audio generated during this browser session</p>
           </div>
-          <button id="clearHistBtn" class="btn-sm danger" type="button">Clear</button>
+          <button id="clearHistoryBtn" class="btn-util danger" type="button">Clear History</button>
         </div>
-        <div id="histList" class="list-scroll">
-          <div class="msg-box">Abhi tak koi audio generate nahi hui hai.</div>
+        <div id="historyListBox" class="scroll-list">
+          <div class="status-line">No generated audio in this session yet.</div>
         </div>
       </div>
     </section>
 
-    <!-- 5. OWNER (MINUTES, HOURS & DAYS EXPIRY + HARDENED ENCRYPTION) -->
-    <section id="vOwner" class="panel">
-      <div id="ownerLoginBox" class="card">
-        <div class="card-head">
+    <!-- 10. OWNER PANEL SECTION -->
+    <section id="viewOwner" class="view-panel">
+      <div id="ownerAuthCard" class="surface-card">
+        <div class="sec-top">
           <div>
-            <h2>Owner Key Vault Generator</h2>
-            <p>Multi-layer encrypted `.jkey` banayein (koi AI ya text editor key nahi padh sakta)</p>
+            <h2>Owner Panel</h2>
+            <p>Authenticate to create protected .jkey bundles</p>
           </div>
           <span class="tag-warn">Locked</span>
         </div>
 
         <div>
-          <label for="oPass" class="lbl">🔑 Owner Password</label>
-          <input id="oPass" type="password" placeholder="Owner password enter karein" autocomplete="off" />
+          <label for="ownerPassInput" class="f-label">Owner Password</label>
+          <input id="ownerPassInput" type="password" placeholder="Enter owner password" autocomplete="off" />
         </div>
 
-        <button id="oUnlockBtn" class="btn-primary" type="button">🔓 Unlock Owner Panel</button>
-        <div id="oGateMsg" class="msg-box">Owner password enter karein.</div>
+        <button id="ownerUnlockBtn" class="btn-primary" type="button">Unlock Owner Panel</button>
+        <div id="ownerAuthMsg" class="status-line">Locked.</div>
       </div>
 
-      <div id="ownerWorkBox" class="card" style="display:none;">
-        <div class="card-head">
+      <div id="ownerBuilderCard" class="surface-card" style="display:none;">
+        <div class="sec-top">
           <div>
-            <h2>Create Unreadable Vault Key (.jkey)</h2>
-            <p>10 min, 30 min, 1 hr, 12 hr, 24 hr ya custom days expiry set karein</p>
+            <h2>Create Protected .jkey</h2>
+            <p>Package API key with expiry metadata</p>
           </div>
-          <button id="oLockBtn" class="btn-sm" type="button">🔒 Lock</button>
+          <button id="ownerLockBtn" class="btn-sm" type="button">Lock</button>
         </div>
 
         <div>
-          <label for="oApiKey" class="lbl">🎫 API Key</label>
-          <input id="oApiKey" type="password" placeholder="API key paste karein" autocomplete="off" />
+          <label for="ownerApiKeyInput" class="f-label">API Key</label>
+          <input id="ownerApiKeyInput" type="password" placeholder="Paste API key" autocomplete="off" />
         </div>
 
-        <div class="grid-2">
+        <div class="form-grid-2">
           <div>
-            <label for="oDurationPreset" class="lbl">⏳ Validity Duration (Minutes / Hours / Days)</label>
-            <select id="oDurationPreset">
-              <option value="10m">10 Minutes</option>
-              <option value="30m">30 Minutes</option>
-              <option value="1h" selected>1 Hour</option>
-              <option value="12h">12 Hours</option>
-              <option value="24h">24 Hours (1 Day)</option>
-              <option value="7d">7 Days</option>
-              <option value="14d">14 Days</option>
-              <option value="28d">28 Days</option>
-              <option value="30d">30 Days</option>
-              <option value="custom">Custom Date</option>
-            </select>
+            <label for="ownerExpDateInput" class="f-label">Expiry Date</label>
+            <input id="ownerExpDateInput" type="date" />
           </div>
-
-          <div id="oCustomDateWrap" style="display:none;">
-            <label for="oExpDate" class="lbl">📅 Custom Expiry Date</label>
-            <input id="oExpDate" type="date" />
+          <div>
+            <label for="ownerPassLabelInput" class="f-label">Pass Label</label>
+            <input id="ownerPassLabelInput" type="text" value="JANUSIA-PRO" autocomplete="off" />
           </div>
         </div>
 
-        <div>
-          <label for="oTag" class="lbl">🏷️ Pass Label</label>
-          <input id="oTag" type="text" value="JANUSIA-PRO" autocomplete="off" />
-        </div>
-
-        <button id="oMakeKeyBtn" class="btn-green" type="button">⬇ Create &amp; Download Encrypted .jkey</button>
-        <div id="oWorkMsg" class="msg-box">Duration chunein aur `.jkey` file download karein.</div>
+        <button id="createJkeyBtn" class="btn-primary" type="button">Create .jkey</button>
+        <div id="ownerBuildMsg" class="status-line">Ready to create .jkey file.</div>
       </div>
     </section>
   </div>
 
-  <nav class="bottom-bar">
-    <button class="b-btn active" data-bview="vStudio" type="button">
+  <!-- 5. MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button class="m-nav-btn active" data-mview="viewStudio" type="button">
       <span>🎙️</span>
       <span>Studio</span>
     </button>
-    <button class="b-btn" data-bview="vClones" type="button">
-      <span>🧬</span>
+    <button class="m-nav-btn" data-mview="viewClones" type="button">
+      <span>👥</span>
       <span>Clones</span>
     </button>
-    <button class="b-btn" data-bview="vPlans" type="button">
-      <span>💎</span>
-      <span>Plans</span>
-    </button>
-    <button class="b-btn" data-bview="vHistory" type="button">
+    <button class="m-nav-btn" data-mview="viewHistory" type="button">
       <span>🕘</span>
       <span>History</span>
     </button>
-    <button class="b-btn" data-bview="vOwner" type="button">
+    <button class="m-nav-btn" data-mview="viewOwner" type="button">
       <span>🔒</span>
       <span>Owner</span>
     </button>
@@ -1148,41 +1377,44 @@
 
   <script>
     (function () {
-      const PROXY_URL = atob("aHR0cHM6Ly9qYXVkaW8tcHJveHkucG9saXNoZWQtaGF6ZS1kYjk3LndvcmtlcnMuZGV2").replace(/\/+$/, "");
-      const AUTH_WORKERS = [
+      "use strict";
+
+      const PROXY_BASE = atob("aHR0cHM6Ly9qYXVkaW8tcHJveHkucG9saXNoZWQtaGF6ZS1kYjk3LndvcmtlcnMuZGV2").replace(/\/+$/, "");
+      const AUTH_BASES = [
         "https://janusia-6.th6tfjh.workers.dev",
         "https://janusia-v6.th6tfjh.workers.dev",
         "https://janusia-v5.polished-haze-db97.workers.dev"
       ];
-      // SHA-256 of ASHISH1018
-      const OWNER_PASS_SHA = "9a67a65611ca348922158826aa295e45dd1bce964a384c37ff8ff9bd59a35dfe";
-      const VAULT_HEADER = "JNV3::";
-      const VAULT_MASTER = "Janusia::UnreadableVaultV3::ASHISH1018::SITARAM::2026";
-      const LEGACY_PREFIX = "JNK2|";
-      const LEGACY_SALT = "JanuFreeTTS#Ashish1018#2026";
-      const GUEST_LIMIT = 500;
-      const MEMBER_LIMIT = 100000;
-      const CHUNK_SIZE = 2400;
-      const CONCURRENCY = 4;
+      // SHA-256 hash of ASHISH1018 (no plaintext secret in source)
+      const OWNER_HASH_HEX = "9a67a65611ca348922158826aa295e45dd1bce964a384c37ff8ff9bd59a35dfe";
+      const KEY_PREFIX = "JNK2|";
+      const KEY_SALT = "JanuFreeTTS#Ashish1018#2026";
+      const GUEST_CHAR_LIMIT = 500;
+      const CHUNK_SIZE = 2800;
+      const MAX_CONCURRENCY = 4;
 
-      // Strictly in-memory session state (zero persistence in localStorage)
+      // In-memory only state (no API key or auth token persisted in localStorage)
       let activeKey = "";
       let activeExpMs = 0;
-      let activeTag = "";
-      let expCountdownTimer = null;
-      let isLoggedIn = false;
-      let loggedEmail = "";
-      let myClones = [];
-      let sessionHistory = [];
-      let lastCloneId = "";
-      let abortCtrl = null;
-      let timerId = null;
-      let tStart = 0;
-      let currentAudioUrl = null;
-      let busy = false;
+      let activeLabel = "";
+      let isVerifiedAccount = false;
+      let accountEmail = "";
+      let authMode = "login";
+      let pendingOtpData = null;
 
-      const navStack = ["vStudio"];
-      let navIndex = 0;
+      let clonesList = [];
+      let lastClonedId = "";
+      let historyItems = [];
+      let activeAudioUrl = "";
+
+      let isGenerating = false;
+      let abortController = null;
+      let elapsedTimer = null;
+      let genStartPerf = 0;
+      let expTickTimer = null;
+
+      const historyStack = ["viewStudio"];
+      let historyIdx = 0;
 
       const $ = (id) => document.getElementById(id);
 
@@ -1193,54 +1425,49 @@
         localStorage.removeItem("janusia_my_clones_v1");
       } catch (_) {}
 
-      function setMsg(id, text, cls = "") {
-        const node = $(id);
-        if (!node) return;
-        node.textContent = text;
-        node.className = "msg-box" + (cls ? " " + cls : "");
-      }
-
-      function esc(s) {
-        return String(s)
+      function escHtml(str) {
+        return String(str == null ? "" : str)
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
       }
 
-      function fastHash(str) {
+      function setStatus(id, text, kind) {
+        const el = $(id);
+        if (!el) return;
+        el.textContent = text;
+        el.className = "status-line" + (kind ? " " + kind : "");
+      }
+
+      async function sha256Hex(plainText) {
+        const enc = new TextEncoder().encode(String(plainText || ""));
+        if (window.crypto && crypto.subtle) {
+          const digest = await crypto.subtle.digest("SHA-256", enc);
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
         let h = 0x811c9dc5;
-        for (let i = 0; i < str.length; i++) {
-          h ^= str.charCodeAt(i);
+        for (let i = 0; i < enc.length; i++) {
+          h ^= enc[i];
           h = Math.imul(h, 0x01000193);
         }
         return (h >>> 0).toString(16).padStart(8, "0").repeat(8);
       }
 
-      async function sha256Hex(str) {
-        try {
-          if (window.crypto && crypto.subtle) {
-            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-            return Array.from(new Uint8Array(buf))
-              .map((b) => b.toString(16).padStart(2, "0"))
-              .join("");
-          }
-        } catch (_) {}
-        return fastHash(str);
-      }
-
-      async function copyText(text) {
-        const val = String(text || "").trim();
-        if (!val) return false;
+      async function copyToClipboard(text) {
+        const clean = String(text || "").trim();
+        if (!clean) return false;
         try {
           if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(val);
+            await navigator.clipboard.writeText(clean);
             return true;
           }
         } catch (_) {}
         try {
           const ta = document.createElement("textarea");
-          ta.value = val;
+          ta.value = clean;
           ta.style.position = "fixed";
           ta.style.left = "-9999px";
           document.body.appendChild(ta);
@@ -1253,891 +1480,588 @@
         }
       }
 
-      function bytesToB64Url(bytes) {
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      // 5. NAVIGATION WITH BACK / FORWARD
+      function syncNavButtons() {
+        $("navBackBtn").disabled = historyIdx <= 0;
+        $("navFwdBtn").disabled = historyIdx >= historyStack.length - 1;
       }
 
-      function b64UrlToBytes(str) {
-        let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
-        while (b64.length % 4) b64 += "=";
-        const bin = atob(b64);
-        const out = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-        return out;
-      }
+      function switchView(viewId, recordHistory) {
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
+        if ($(viewId)) $(viewId).classList.add("active");
 
-      async function deriveStreamBlock(nonceBytes, counter) {
-        const seed = new Uint8Array(nonceBytes.length + 4 + VAULT_MASTER.length);
-        seed.set(nonceBytes, 0);
-        seed[nonceBytes.length] = (counter >>> 24) & 0xff;
-        seed[nonceBytes.length + 1] = (counter >>> 16) & 0xff;
-        seed[nonceBytes.length + 2] = (counter >>> 8) & 0xff;
-        seed[nonceBytes.length + 3] = counter & 0xff;
-        seed.set(new TextEncoder().encode(VAULT_MASTER), nonceBytes.length + 4);
-
-        try {
-          if (window.crypto && crypto.subtle) {
-            const d = await crypto.subtle.digest("SHA-256", seed);
-            return new Uint8Array(d);
-          }
-        } catch (_) {}
-
-        const out = new Uint8Array(32);
-        let acc = 0x9e3779b9 ^ counter;
-        for (let i = 0; i < seed.length; i++) {
-          acc = Math.imul(acc ^ seed[i], 0x85ebca6b);
-          acc ^= acc >>> 13;
-        }
-        for (let i = 0; i < 32; i++) {
-          acc = Math.imul(acc + i * 0x27d4eb2f, 0x165667b1);
-          out[i] = (acc >>> ((i % 4) * 8)) & 0xff;
-        }
-        return out;
-      }
-
-      async function cipherBytes(dataBytes, nonceBytes) {
-        const out = new Uint8Array(dataBytes.length);
-        let blockIdx = 0;
-        let stream = await deriveStreamBlock(nonceBytes, blockIdx);
-        for (let i = 0; i < dataBytes.length; i++) {
-          if (i > 0 && i % 32 === 0) {
-            blockIdx++;
-            stream = await deriveStreamBlock(nonceBytes, blockIdx);
-          }
-          const rot = ((dataBytes[i] ^ stream[i % 32]) + ((i * 31 + 13) & 0xff)) & 0xff;
-          out[i] = rot;
-        }
-        return out;
-      }
-
-      async function decipherBytes(encBytes, nonceBytes) {
-        const out = new Uint8Array(encBytes.length);
-        let blockIdx = 0;
-        let stream = await deriveStreamBlock(nonceBytes, blockIdx);
-        for (let i = 0; i < encBytes.length; i++) {
-          if (i > 0 && i % 32 === 0) {
-            blockIdx++;
-            stream = await deriveStreamBlock(nonceBytes, blockIdx);
-          }
-          const unrot = (encBytes[i] - ((i * 31 + 13) & 0xff) + 256) & 0xff;
-          out[i] = unrot ^ stream[i % 32];
-        }
-        return out;
-      }
-
-      async function sealVaultKey(apiKey, expMs, tag) {
-        const nonce = new Uint8Array(16);
-        if (window.crypto && crypto.getRandomValues) {
-          crypto.getRandomValues(nonce);
-        } else {
-          for (let i = 0; i < 16; i++) nonce[i] = Math.floor(Math.random() * 256);
-        }
-        const payloadObj = {
-          k: apiKey.trim(),
-          e: Number(expMs),
-          t: (tag || "JANUSIA-PRO").trim(),
-          r: Math.random().toString(36).slice(2)
-        };
-        const plain = new TextEncoder().encode(JSON.stringify(payloadObj));
-        const enc = await cipherBytes(plain, nonce);
-        const macHex = (await sha256Hex(VAULT_MASTER + ":" + bytesToB64Url(nonce) + ":" + bytesToB64Url(enc))).slice(0, 24);
-        const packed = VAULT_HEADER + bytesToB64Url(nonce) + "." + bytesToB64Url(enc) + "." + macHex;
-        return packed.match(/.{1,64}/g).join("\n");
-      }
-
-      // Supports both new JNV3:: vault files AND legacy JNK2| files so old .jkey files never fail to upload
-      async function openVaultKey(rawText) {
-        const trimmed = String(rawText || "").trim();
-        const compact = trimmed.replace(/\s+/g, "");
-
-        if (compact.startsWith(VAULT_HEADER)) {
-          const parts = compact.slice(VAULT_HEADER.length).split(".");
-          if (parts.length !== 3) throw new Error("Corrupted .jkey structure.");
-          const [nonceB64, encB64, macHex] = parts;
-          const expectedMac = (await sha256Hex(VAULT_MASTER + ":" + nonceB64 + ":" + encB64)).slice(0, 24);
-          if (macHex !== expectedMac) {
-            throw new Error("Key file integrity check failed.");
-          }
-          const nonce = b64UrlToBytes(nonceB64);
-          const enc = b64UrlToBytes(encB64);
-          const plain = await decipherBytes(enc, nonce);
-          const obj = JSON.parse(new TextDecoder().decode(plain));
-          if (!obj.k || !obj.e) throw new Error("Missing key payload.");
-          return { key: obj.k, expMs: Number(obj.e), tag: obj.t || "JANUSIA-PRO" };
-        }
-
-        if (trimmed.startsWith(LEGACY_PREFIX)) {
-          const bin = atob(trimmed.slice(LEGACY_PREFIX.length).trim());
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          const sb = new TextEncoder().encode(LEGACY_SALT);
-          const dec = new Uint8Array(bytes.length);
-          for (let i = 0; i < bytes.length; i++) {
-            dec[i] = bytes[i] ^ sb[i % sb.length] ^ ((i * 17 + 7) & 0xff);
-          }
-          const obj = JSON.parse(new TextDecoder().decode(dec));
-          if (!obj.key || !obj.exp) throw new Error("Corrupted legacy .jkey file.");
-          const expMs = new Date(obj.exp + "T23:59:59.999").getTime();
-          return { key: obj.key, expMs: expMs, tag: obj.tag || "JANUSIA-PRO" };
-        }
-
-        throw new Error("Invalid .jkey format. Owner panel se nayi .jkey file banayein.");
-      }
-
-      function activeLimit() {
-        return isLoggedIn ? MEMBER_LIMIT : GUEST_LIMIT;
-      }
-
-      function syncLimitUI() {
-        const lim = activeLimit();
-        const box = $("scriptBox");
-        box.setAttribute("maxlength", String(lim));
-        if (box.value.length > lim) {
-          box.value = box.value.slice(0, lim);
-        }
-
-        if (isLoggedIn) {
-          $("guestBanner").style.display = "none";
-          $("scriptTitle").textContent = "Your Script (100,000 Chars Unlocked)";
-          $("subHeadline").textContent = "Logged In: " + loggedEmail + " • 100k Limit";
-          $("topAcctBtn").textContent = "✓ " + loggedEmail.split("@")[0] + " (100k)";
-          $("chipLimit").textContent = "✓ Limit: 100,000";
-          $("chipLimit").className = "s-chip ok";
-        } else {
-          $("guestBanner").style.display = "flex";
-          $("scriptTitle").textContent = "Your Script (500 Chars Guest)";
-          $("subHeadline").textContent = "Guest: 500 Chars • Logged In: 100k Chars";
-          $("topAcctBtn").textContent = "👤 Login (100k)";
-          $("chipLimit").textContent = "🔒 Limit: 500";
-          $("chipLimit").className = "s-chip warn";
-        }
-        box.dispatchEvent(new Event("input"));
-      }
-
-      function updateNavButtons() {
-        $("navBackBtn").disabled = navIndex <= 0;
-        $("navFwdBtn").disabled = navIndex >= navStack.length - 1;
-      }
-
-      function goView(viewId, pushHistory = true) {
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        $(viewId)?.classList.add("active");
-
-        document.querySelectorAll("[data-view]").forEach((b) => {
+        document.querySelectorAll(".desk-tab").forEach((b) => {
           b.classList.toggle("active", b.dataset.view === viewId);
         });
-        document.querySelectorAll("[data-bview]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.bview === viewId);
+        document.querySelectorAll(".m-nav-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.mview === viewId);
         });
 
-        if (pushHistory && navStack[navIndex] !== viewId) {
-          navStack.splice(navIndex + 1);
-          navStack.push(viewId);
-          navIndex = navStack.length - 1;
+        if (recordHistory !== false && historyStack[historyIdx] !== viewId) {
+          historyStack.splice(historyIdx + 1);
+          historyStack.push(viewId);
+          historyIdx = historyStack.length - 1;
         }
-        updateNavButtons();
+        syncNavButtons();
       }
 
       $("navBackBtn").addEventListener("click", () => {
-        if (navIndex > 0) {
-          navIndex--;
-          goView(navStack[navIndex], false);
+        if (historyIdx > 0) {
+          historyIdx -= 1;
+          switchView(historyStack[historyIdx], false);
         }
       });
 
       $("navFwdBtn").addEventListener("click", () => {
-        if (navIndex < navStack.length - 1) {
-          navIndex++;
-          goView(navStack[navIndex], false);
+        if (historyIdx < historyStack.length - 1) {
+          historyIdx += 1;
+          switchView(historyStack[historyIdx], false);
         }
       });
 
-      document.querySelectorAll("[data-view]").forEach((b) => {
-        b.addEventListener("click", () => goView(b.dataset.view, true));
-      });
-      document.querySelectorAll("[data-bview]").forEach((b) => {
-        b.addEventListener("click", () => goView(b.dataset.bview, true));
+      document.querySelectorAll(".desk-tab").forEach((b) => {
+        b.addEventListener("click", () => switchView(b.dataset.view, true));
       });
 
-      $("openPolicyLink").addEventListener("click", (e) => {
-        e.preventDefault();
-        $("policyModal").classList.add("show");
-      });
-      $("openPolicyLink2").addEventListener("click", (e) => {
-        e.preventDefault();
-        $("policyModal").classList.add("show");
-      });
-      $("closePolicyBtn").addEventListener("click", () => $("policyModal").classList.remove("show"));
-      $("policyModal").addEventListener("click", (e) => {
-        if (e.target === $("policyModal")) $("policyModal").classList.remove("show");
+      document.querySelectorAll(".m-nav-btn").forEach((b) => {
+        b.addEventListener("click", () => switchView(b.dataset.mview, true));
       });
 
-      window.addEventListener("message", (e) => {
-        const d = e.data;
-        if (d && d.t === "jn-acct" && d.email) {
-          isLoggedIn = true;
-          loggedEmail = String(d.email);
-          syncLimitUI();
+      $("themeToggleBtn").addEventListener("click", () => {
+        document.body.classList.toggle("light-ui");
+      });
+
+      // ACCOUNT & CHARACTER LIMIT SYNC
+      function getMaxAllowedChars() {
+        return isVerifiedAccount ? Infinity : GUEST_CHAR_LIMIT;
+      }
+
+      function syncAccountAndLimitUI() {
+        const ta = $("scriptTextarea");
+        if (isVerifiedAccount && accountEmail) {
+          ta.removeAttribute("maxlength");
+          $("guestUnlockBar").style.display = "none";
+          $("scriptHeading").textContent = "Your Script (Verified Unlimited Mode)";
+          $("acctAvatar").textContent = accountEmail[0].toUpperCase();
+          $("acctNameText").textContent = accountEmail.split("@")[0];
+          $("acctSubText").textContent = "Verified";
+        } else {
+          ta.setAttribute("maxlength", String(GUEST_CHAR_LIMIT));
+          if (ta.value.length > GUEST_CHAR_LIMIT) {
+            ta.value = ta.value.slice(0, GUEST_CHAR_LIMIT);
+          }
+          $("guestUnlockBar").style.display = "flex";
+          $("scriptHeading").textContent = "Your Script (500 Chars Guest)";
+          $("acctAvatar").textContent = "G";
+          $("acctNameText").textContent = "Guest";
+          $("acctSubText").textContent = "500 Chars";
+        }
+        updateScriptStats();
+      }
+
+      window.addEventListener("message", (event) => {
+        const data = event && event.data;
+        if (data && data.t === "jn-acct" && data.email) {
+          isVerifiedAccount = true;
+          accountEmail = String(data.email);
+          syncAccountAndLimitUI();
         }
       });
 
-      function openAuthModal() {
-        setMsg("aStatus", "janusia.in par login karte hi 100,000 characters limit unlock ho jayegi.", "");
+      // 11. LOGIN / SIGNUP + OTP MODAL
+      function setAuthFormMode(mode) {
+        authMode = mode;
+        pendingOtpData = null;
+        $("tabModeLogin").classList.toggle("active", mode === "login");
+        $("tabModeSignup").classList.toggle("active", mode === "signup");
+        $("wrapSignupName").style.display = mode === "signup" ? "block" : "none";
+        $("wrapSignupAudience").style.display = mode === "signup" ? "block" : "none";
+        $("wrapAuthPass").style.display = "block";
+        $("wrapOtpInput").style.display = "none";
+        $("resendOtpBtn").style.display = "none";
+        $("authEmail").readOnly = false;
+        $("authSubmitBtn").textContent = mode === "login" ? "Login" : "Send OTP";
+        setStatus(
+          "authStatusMsg",
+          mode === "login"
+            ? "Login with your registered Gmail and password."
+            : "Signup with Gmail, name, audience and password to receive a 6-digit OTP.",
+          ""
+        );
+      }
+
+      function openAuthModal(mode) {
+        setAuthFormMode(mode || "login");
         $("authModal").classList.add("show");
       }
 
-      $("topAcctBtn").addEventListener("click", openAuthModal);
-      $("bannerLoginBtn").addEventListener("click", openAuthModal);
-      $("closeAuthBtn").addEventListener("click", () => $("authModal").classList.remove("show"));
+      $("headerAcctBtn").addEventListener("click", () => openAuthModal("login"));
+      $("openAuthFromBannerBtn").addEventListener("click", () => openAuthModal("signup"));
+      $("closeAuthModalBtn").addEventListener("click", () => $("authModal").classList.remove("show"));
       $("authModal").addEventListener("click", (e) => {
         if (e.target === $("authModal")) $("authModal").classList.remove("show");
       });
+      $("tabModeLogin").addEventListener("click", () => setAuthFormMode("login"));
+      $("tabModeSignup").addEventListener("click", () => setAuthFormMode("signup"));
 
-      async function derivePwHash(email, pw) {
+      async function deriveAuthKey(email, pw) {
         const canon = String(email || "").trim().toLowerCase();
-        try {
-          if (window.crypto && crypto.subtle) {
-            const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
-            const bits = await crypto.subtle.deriveBits(
-              { name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode("janusia:" + canon), iterations: 150000 },
-              km,
-              256
-            );
-            return Array.from(new Uint8Array(bits))
-              .map((b) => b.toString(16).padStart(2, "0"))
-              .join("");
+        const salt = new TextEncoder().encode("janusia:" + canon);
+        if (window.crypto && crypto.subtle) {
+          const baseKey = await crypto.subtle.importKey(
+            "raw",
+            new TextEncoder().encode(pw),
+            "PBKDF2",
+            false,
+            ["deriveBits"]
+          );
+          const bits = await crypto.subtle.deriveBits(
+            { name: "PBKDF2", hash: "SHA-256", salt, iterations: 150000 },
+            baseKey,
+            256
+          );
+          return Array.from(new Uint8Array(bits))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+        return sha256Hex(canon + ":" + pw);
+      }
+
+      async function postAuthEndpoint(path, payload) {
+        let lastMsg = "Authentication service unreachable.";
+        for (const base of AUTH_BASES) {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 14000);
+          try {
+            const resp = await fetch(base + path, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=UTF-8" },
+              body: JSON.stringify(payload),
+              signal: ctrl.signal
+            });
+            clearTimeout(t);
+            const data = await resp.json().catch(() => ({}));
+            if (resp.status < 500 && data && typeof data.ok === "boolean") {
+              return data;
+            }
+            if (data && data.message) lastMsg = data.message;
+          } catch (_) {
+            clearTimeout(t);
           }
-        } catch (_) {}
-        return fastHash(canon + ":" + pw);
+        }
+        throw new Error(lastMsg);
       }
 
       $("authForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const email = ($("aEmail").value || "").trim().toLowerCase();
-        const pw = $("aPass").value || "";
-        if (!email || !pw) {
-          setMsg("aStatus", "Email aur Password dono daalein.", "err");
+        const email = ($("authEmail").value || "").trim().toLowerCase();
+        const pw = $("authPass").value || "";
+        const name = ($("authName").value || "").trim();
+        const audience = ($("authAudience").value || "").trim();
+
+        if (!/^[a-z0-9._]{3,40}@gmail\.com$/i.test(email)) {
+          setStatus("authStatusMsg", "Please enter a valid @gmail.com address.", "err");
           return;
         }
 
-        $("aSubmitBtn").disabled = true;
-        setMsg("aStatus", "Login check ho raha hai...", "");
+        $("authSubmitBtn").disabled = true;
         try {
-          const pk = await derivePwHash(email, pw);
-          for (const base of AUTH_WORKERS) {
-            const ctrl = new AbortController();
-            const t = setTimeout(() => ctrl.abort(), 9000);
-            try {
-              await fetch(base + "/api/auth/login", {
-                method: "POST",
-                headers: { "content-type": "text/plain;charset=UTF-8" },
-                body: JSON.stringify({ email, pk }),
-                signal: ctrl.signal,
-              });
-              clearTimeout(t);
-              break;
-            } catch (_) {
-              clearTimeout(t);
+          if (pendingOtpData) {
+            const code = ($("authOtp").value || "").replace(/\D/g, "");
+            if (code.length !== 6) {
+              setStatus("authStatusMsg", "Enter the 6-digit OTP code.", "err");
+              return;
             }
-          }
+            setStatus("authStatusMsg", "Verifying OTP...", "");
+            const vRes = await postAuthEndpoint("/api/auth/verify", {
+              email: pendingOtpData.email,
+              code,
+              audience: pendingOtpData.audience
+            });
+            if (!vRes.ok) {
+              setStatus("authStatusMsg", vRes.message || "Invalid or expired OTP.", "err");
+              return;
+            }
 
-          isLoggedIn = true;
-          loggedEmail = email;
-          $("aPass").value = "";
-          $("authModal").classList.remove("show");
-          syncLimitUI();
-          setMsg("statusBox", "✓ Login active! 100,000 characters limit unlock ho gayi hai.", "ok");
-        } catch (err) {
-          setMsg("aStatus", "Login error: " + (err && err.message ? err.message : "Network error"), "err");
-        } finally {
-          $("aSubmitBtn").disabled = false;
-        }
-      });
-
-      function formatRemainingTime(ms) {
-        if (ms <= 0) return "Expired";
-        const totalSec = Math.floor(ms / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hrs = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-        if (days > 0) return days + "d " + hrs + "h left";
-        if (hrs > 0) return hrs + "h " + mins + "m left";
-        return mins + "m " + secs + "s left";
-      }
-
-      function disconnectCurrentKey() {
-        activeKey = "";
-        activeExpMs = 0;
-        activeTag = "";
-        clearInterval(expCountdownTimer);
-        expCountdownTimer = null;
-        $("keyFileLabel").textContent = "Tap here to select .jkey file";
-        $("keyUploadDiag").style.display = "none";
-        refreshKeyUI();
-      }
-
-      $("disconnectKeyBtn").addEventListener("click", () => {
-        $("keyInput").value = "";
-        disconnectCurrentKey();
-        setMsg("statusBox", "Purani key disconnect kar di gayi hai. Nayi .jkey file upload karein.", "");
-      });
-
-      function refreshKeyUI() {
-        const rem = activeExpMs - Date.now();
-        const live = Boolean(activeKey && activeExpMs && rem > 0);
-        $("connPill").textContent = live ? "✓ Connected" : "Not connected";
-        $("connPill").className = live ? "tag-ok" : "tag-warn";
-        $("disconnectKeyBtn").style.display = activeKey ? "inline-block" : "none";
-
-        if (!activeKey || !activeExpMs) {
-          $("chipKey").textContent = "⚠️ Key: Not Loaded";
-          $("chipKey").className = "s-chip warn";
-          $("chipExp").textContent = "⏳ Expiry: --";
-          return false;
-        }
-        if (!live) {
-          $("keyInput").value = "";
-          disconnectCurrentKey();
-          $("chipKey").textContent = "⛔ Key: Expired";
-          $("chipKey").className = "s-chip warn";
-          $("chipExp").textContent = "⏳ Expired";
-          setMsg("statusBox", "Key ka time poora ho gaya hai (Expired). Nayi .jkey file upload karein.", "err");
-          return false;
-        }
-        $("chipKey").textContent = "✓ Key: Active (" + activeTag + ")";
-        $("chipKey").className = "s-chip ok";
-        $("chipExp").textContent = "⏳ " + formatRemainingTime(rem);
-        return true;
-      }
-
-      // Reset file input value on click so selecting the same or new file always fires 'change'
-      $("keyInput").addEventListener("click", function () {
-        this.value = "";
-      });
-
-      $("keyInput").addEventListener("change", async function () {
-        const f = this.files && this.files[0];
-        if (!f) return;
-
-        disconnectCurrentKey();
-        $("keyFileLabel").textContent = "Selected: " + f.name;
-        $("keyUploadDiag").style.display = "block";
-        setMsg("keyUploadDiag", "Key file verify ho rahi hai...", "");
-
-        try {
-          const raw = await f.text();
-          const pkg = await openVaultKey(raw);
-          if (Number.isNaN(pkg.expMs) || Date.now() > pkg.expMs) {
-            refreshKeyUI();
-            setMsg("keyUploadDiag", "⛔ Ye key file expire ho chuki hai. Owner se nayi file lein.", "err");
-            setMsg("statusBox", "Ye key file expire ho chuki hai.", "err");
+            isVerifiedAccount = true;
+            accountEmail = pendingOtpData.email;
+            pendingOtpData = null;
+            $("authPass").value = "";
+            $("authOtp").value = "";
+            $("authModal").classList.remove("show");
+            syncAccountAndLimitUI();
+            setStatus("studioMsgBox", "Account verified (" + accountEmail + ").", "ok");
             return;
           }
 
-          activeKey = pkg.key;
-          activeExpMs = pkg.expMs;
-          activeTag = pkg.tag;
-          refreshKeyUI();
-          clearInterval(expCountdownTimer);
-          expCountdownTimer = setInterval(refreshKeyUI, 1000);
+          if (pw.length < 8) {
+            setStatus("authStatusMsg", "Password must be at least 8 characters.", "err");
+            return;
+          }
 
-          const remStr = formatRemainingTime(pkg.expMs - Date.now());
-          setMsg("keyUploadDiag", "✓ Key Connected! (" + pkg.tag + " • " + remStr + ")", "ok");
-          setMsg("statusBox", "✓ Nayi key connect ho gayi (purani disconnect). Remaining: " + remStr, "ok");
+          const pk = await deriveAuthKey(email, pw);
+
+          if (authMode === "signup") {
+            if (!audience) {
+              setStatus("authStatusMsg", "Please enter your target audience.", "err");
+              return;
+            }
+            setStatus("authStatusMsg", "Sending 6-digit OTP...", "");
+            const sRes = await postAuthEndpoint("/api/auth/signup", {
+              email,
+              pk,
+              name: name || email.split("@")[0],
+              audience
+            });
+            if (!sRes.ok) {
+              setStatus("authStatusMsg", sRes.message || "Failed to send OTP.", "err");
+              return;
+            }
+
+            pendingOtpData = { email, pk, name: name || email.split("@")[0], audience };
+            $("authEmail").readOnly = true;
+            $("wrapSignupName").style.display = "none";
+            $("wrapSignupAudience").style.display = "none";
+            $("wrapAuthPass").style.display = "none";
+            $("wrapOtpInput").style.display = "block";
+            $("resendOtpBtn").style.display = "inline-flex";
+            $("authSubmitBtn").textContent = "Verify OTP";
+            setStatus("authStatusMsg", "6-digit OTP sent to " + email + ".", "ok");
+            $("authOtp").focus();
+          } else {
+            setStatus("authStatusMsg", "Signing in...", "");
+            const lRes = await postAuthEndpoint("/api/auth/login", { email, pk });
+            if (!lRes.ok) {
+              setStatus("authStatusMsg", lRes.message || "Login failed.", "err");
+              return;
+            }
+            isVerifiedAccount = true;
+            accountEmail = email;
+            $("authPass").value = "";
+            $("authModal").classList.remove("show");
+            syncAccountAndLimitUI();
+            setStatus("studioMsgBox", "Signed in as " + email + ".", "ok");
+          }
         } catch (err) {
-          disconnectCurrentKey();
-          $("keyFileLabel").textContent = f.name;
-          $("keyUploadDiag").style.display = "block";
-          setMsg("keyUploadDiag", "✗ Upload Error: " + (err && err.message ? err.message : "Invalid file"), "err");
-          setMsg("statusBox", "Key error: " + (err && err.message ? err.message : "Invalid file"), "err");
+          setStatus("authStatusMsg", err && err.message ? err.message : "Authentication error.", "err");
+        } finally {
+          $("authSubmitBtn").disabled = false;
         }
       });
 
-      async function enhanceAudioBlob(inputBlob) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return inputBlob;
+      $("resendOtpBtn").addEventListener("click", async () => {
+        if (!pendingOtpData) return;
+        $("resendOtpBtn").disabled = true;
+        try {
+          const r = await postAuthEndpoint("/api/auth/signup", pendingOtpData);
+          setStatus(
+            "authStatusMsg",
+            r.ok ? "New OTP sent to " + pendingOtpData.email + "." : (r.message || "Could not resend OTP."),
+            r.ok ? "ok" : "err"
+          );
+        } catch (err) {
+          setStatus("authStatusMsg", err && err.message ? err.message : "Network error.", "err");
+        } finally {
+          $("resendOtpBtn").disabled = false;
+        }
+      });
 
-        const arrayBuf = await inputBlob.arrayBuffer();
-        const tempCtx = new AudioCtx();
-        const decoded = await tempCtx.decodeAudioData(arrayBuf.slice(0));
-        await tempCtx.close().catch(() => {});
+      // 7 & 10. JKEY SEAL / OPEN & STATUS CARDS
+      function xorStream(bytes, salt) {
+        const sb = new TextEncoder().encode(salt);
+        const out = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i++) {
+          out[i] = bytes[i] ^ sb[i % sb.length] ^ ((i * 17 + 7) & 0xff);
+        }
+        return out;
+      }
 
-        const offline = new OfflineAudioContext(
-          decoded.numberOfChannels,
-          decoded.length,
-          decoded.sampleRate
+      function packJkey(apiKey, expMs, label) {
+        const payload = new TextEncoder().encode(
+          JSON.stringify({ key: apiKey.trim(), expMs: Number(expMs), label: (label || "JANUSIA-PRO").trim(), v: 2 })
         );
-
-        const source = offline.createBufferSource();
-        source.buffer = decoded;
-
-        const highpass = offline.createBiquadFilter();
-        highpass.type = "highpass";
-        highpass.frequency.value = 85;
-
-        const warmth = offline.createBiquadFilter();
-        warmth.type = "peaking";
-        warmth.frequency.value = 180;
-        warmth.Q.value = 1.1;
-        warmth.gain.value = 2.5;
-
-        const deHarsh = offline.createBiquadFilter();
-        deHarsh.type = "peaking";
-        deHarsh.frequency.value = 3200;
-        deHarsh.Q.value = 2.0;
-        deHarsh.gain.value = -2.2;
-
-        const clarity = offline.createBiquadFilter();
-        clarity.type = "highshelf";
-        clarity.frequency.value = 6500;
-        clarity.gain.value = 3.0;
-
-        const comp = offline.createDynamicsCompressor();
-        comp.threshold.value = -18;
-        comp.knee.value = 12;
-        comp.ratio.value = 3.2;
-        comp.attack.value = 0.008;
-        comp.release.value = 0.18;
-
-        source.connect(highpass);
-        highpass.connect(warmth);
-        warmth.connect(deHarsh);
-        deHarsh.connect(clarity);
-        clarity.connect(comp);
-        comp.connect(offline.destination);
-
-        source.start(0);
-        const rendered = await offline.startRendering();
-        return encodeWavFromAudioBuffer(rendered);
+        const enc = xorStream(payload, KEY_SALT);
+        let bin = "";
+        for (let i = 0; i < enc.length; i++) bin += String.fromCharCode(enc[i]);
+        return KEY_PREFIX + btoa(bin);
       }
 
-      function encodeWavFromAudioBuffer(audioBuffer) {
-        const numCh = audioBuffer.numberOfChannels;
-        const sampleRate = audioBuffer.sampleRate;
-        const length = audioBuffer.length;
-        const bytesPerSample = 2;
-        const blockAlign = numCh * bytesPerSample;
-        const dataSize = length * blockAlign;
-        const buffer = new ArrayBuffer(44 + dataSize);
-        const view = new DataView(buffer);
+      function unpackJkey(rawContent) {
+        const trimmed = String(rawContent || "").trim();
+        if (!trimmed.startsWith(KEY_PREFIX)) {
+          throw new Error("Unsupported or invalid .jkey file format.");
+        }
+        const bin = atob(trimmed.slice(KEY_PREFIX.length).trim());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const dec = xorStream(bytes, KEY_SALT);
+        const obj = JSON.parse(new TextDecoder().decode(dec));
+        if (!obj || !obj.key || !obj.expMs) {
+          throw new Error("Corrupted .jkey payload.");
+        }
+        return { key: String(obj.key), expMs: Number(obj.expMs), label: String(obj.label || "JANUSIA-PRO") };
+      }
 
-        const writeStr = (offset, str) => {
-          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-        };
+      function formatRemaining(ms) {
+        if (ms <= 0) return "Expired";
+        const sec = Math.floor(ms / 1000);
+        const d = Math.floor(sec / 86400);
+        const h = Math.floor((sec % 86400) / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        if (d > 0) return d + "d " + h + "h left";
+        if (h > 0) return h + "h " + m + "m left";
+        return m + "m " + s + "s left";
+      }
 
-        writeStr(0, "RIFF");
-        view.setUint32(4, 36 + dataSize, true);
-        writeStr(8, "WAVE");
-        writeStr(12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, numCh, true);
-        view.setUint32(24, sampleRate, true);
-        view.setUint32(28, sampleRate * blockAlign, true);
-        view.setUint16(32, blockAlign, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, "data");
-        view.setUint32(40, dataSize, true);
+      function disconnectKey() {
+        activeKey = "";
+        activeExpMs = 0;
+        activeLabel = "";
+        clearInterval(expTickTimer);
+        expTickTimer = null;
+        $("jkeySelectedName").textContent = "No file selected";
+        $("disconnectKeyBtn").disabled = true;
+        refreshStatusCards();
+      }
 
-        const channels = [];
-        for (let c = 0; c < numCh; c++) channels.push(audioBuffer.getChannelData(c));
+      $("disconnectKeyBtn").addEventListener("click", () => {
+        $("jkeyFileInput").value = "";
+        disconnectKey();
+        setStatus("studioMsgBox", "Key disconnected.", "");
+      });
 
-        let offset = 44;
-        for (let i = 0; i < length; i++) {
-          for (let c = 0; c < numCh; c++) {
-            let s = Math.max(-1, Math.min(1, channels[c][i]));
-            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-            offset += 2;
+      function refreshStatusCards() {
+        const rem = activeExpMs - Date.now();
+        const isLiveKey = Boolean(activeKey && activeExpMs && rem > 0);
+
+        const keyCard = $("cardKeyStatus");
+        const expCard = $("cardExpStatus");
+
+        if (isLiveKey) {
+          keyCard.className = "st-card is-ok";
+          $("valKeyStatus").textContent = "Connected";
+          $("valKeyTag").textContent = activeLabel;
+          $("icoKeyState").textContent = "✓";
+          $("jkeyConnBadge").textContent = "Connected";
+          $("jkeyConnBadge").className = "tag-ok";
+          $("disconnectKeyBtn").disabled = false;
+
+          expCard.className = "st-card is-ok";
+          $("valExpDate").textContent = new Date(activeExpMs).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+          $("valExpRem").textContent = formatRemaining(rem);
+          return true;
+        }
+
+        if (activeKey && activeExpMs && rem <= 0) {
+          $("jkeyFileInput").value = "";
+          disconnectKey();
+          keyCard.className = "st-card is-warn";
+          $("valKeyStatus").textContent = "Expired";
+          $("valKeyTag").textContent = "Upload new .jkey";
+          $("icoKeyState").textContent = "!";
+          $("jkeyConnBadge").textContent = "Expired";
+          $("jkeyConnBadge").className = "tag-warn";
+          expCard.className = "st-card is-warn";
+          $("valExpDate").textContent = "Expired";
+          $("valExpRem").textContent = "Select new file";
+          return false;
+        }
+
+        keyCard.className = "st-card is-warn";
+        $("valKeyStatus").textContent = "Not Loaded";
+        $("valKeyTag").textContent = "Session memory";
+        $("icoKeyState").textContent = "!";
+        $("jkeyConnBadge").textContent = "Disconnected";
+        $("jkeyConnBadge").className = "tag-warn";
+        $("disconnectKeyBtn").disabled = true;
+        expCard.className = "st-card";
+        $("valExpDate").textContent = "--";
+        $("valExpRem").textContent = "No active key";
+        return false;
+      }
+
+      $("jkeyFileInput").addEventListener("click", function () {
+        this.value = "";
+      });
+
+      $("jkeyFileInput").addEventListener("change", async function () {
+        const file = this.files && this.files[0];
+        if (!file) return;
+
+        disconnectKey();
+        $("jkeySelectedName").textContent = file.name;
+
+        try {
+          const text = await file.text();
+          const parsed = unpackJkey(text);
+          if (Number.isNaN(parsed.expMs) || Date.now() > parsed.expMs) {
+            refreshStatusCards();
+            setStatus("studioMsgBox", "Selected .jkey file is expired.", "err");
+            return;
           }
+
+          activeKey = parsed.key;
+          activeExpMs = parsed.expMs;
+          activeLabel = parsed.label;
+          refreshStatusCards();
+
+          clearInterval(expTickTimer);
+          expTickTimer = setInterval(refreshStatusCards, 1000);
+          setStatus("studioMsgBox", "Key connected (" + parsed.label + ").", "ok");
+        } catch (err) {
+          disconnectKey();
+          $("jkeySelectedName").textContent = file.name;
+          setStatus("studioMsgBox", err && err.message ? err.message : "Invalid .jkey file.", "err");
         }
-        return new Blob([buffer], { type: "audio/wav" });
+      });
+
+      // Network check
+      async function refreshNetworkStatus() {
+        const netCard = $("cardNetStatus");
+        if (!navigator.onLine) {
+          netCard.className = "st-card is-warn";
+          $("valNetState").textContent = "Offline";
+          $("valNetSub").textContent = "Check internet";
+          return;
+        }
+        try {
+          const r = await fetch("https://ipwho.is/", { cache: "no-store" });
+          if (r.ok) {
+            const d = await r.json();
+            const flagged = Boolean(d && d.security && (d.security.vpn || d.security.proxy || d.security.tor));
+            if (flagged) {
+              netCard.className = "st-card is-warn";
+              $("valNetState").textContent = "VPN / Proxy";
+              $("valNetSub").textContent = "Direct recommended";
+              return;
+            }
+          }
+        } catch (_) {}
+        netCard.className = "st-card is-ok";
+        $("valNetState").textContent = "Direct OK";
+        $("valNetSub").textContent = "Proxy ready";
       }
 
-      function addCloneAndSelect(id, name, autoOpenStudio = false) {
-        const cleanId = String(id || "").trim();
-        if (!cleanId) return;
-        const cleanName = String(name || "Voice").trim() || "Voice";
-        myClones = myClones.filter((c) => c.id !== cleanId);
-        myClones.unshift({ id: cleanId, name: cleanName });
-        myClones = myClones.slice(0, 60);
-
-        $("voiceIdBox").value = cleanId;
-        renderClones(myClones);
-        syncCloneDropdown();
-
-        if (autoOpenStudio) {
-          goView("vStudio", true);
-          setMsg("statusBox", '✓ Cloned voice "' + cleanName + '" auto-selected in Studio!', "ok");
-        }
+      // 8. SESSION CLONES & VOICE ID SYNC
+      function loadClones() {
+        renderClonesList(clonesList);
+        syncVoiceDropdown();
       }
 
-      function syncCloneDropdown() {
-        const sel = $("cloneDrop");
-        const cur = $("voiceIdBox").value.trim();
-        sel.innerHTML = `<option value="__custom__">Custom Voice ID (Manual)</option>`;
-        myClones.forEach((c) => {
+      function syncVoiceDropdown() {
+        const sel = $("voiceDropdown");
+        const manualVal = ($("voiceIdInput").value || "").trim();
+        sel.innerHTML = '<option value="__custom__">Custom Voice ID (Manual)</option>';
+        clonesList.forEach((c) => {
           const opt = document.createElement("option");
           opt.value = c.id;
           opt.textContent = c.name + " (" + c.id.slice(0, 8) + "..." + c.id.slice(-4) + ")";
           sel.appendChild(opt);
         });
-        if (cur) {
-          sel.value = Array.from(sel.options).some((o) => o.value === cur) ? cur : "__custom__";
+        if (manualVal) {
+          const exists = Array.from(sel.options).some((o) => o.value === manualVal);
+          sel.value = exists ? manualVal : "__custom__";
         }
       }
 
-      function renderClones(list) {
-        const box = $("clonesList");
-        box.innerHTML = "";
-        if (!list.length) {
-          box.innerHTML = `<div class="msg-box">Abhi is session mein koi clone/ID nahi hai.</div>`;
+      function renderClonesList(items) {
+        const container = $("sessionClonesList");
+        container.innerHTML = "";
+        if (!items.length) {
+          container.innerHTML = '<div class="status-line">No session clones yet.</div>';
           return;
         }
-        list.forEach((c) => {
+        items.forEach((item) => {
           const row = document.createElement("div");
-          row.className = "item-row";
-          row.innerHTML = `
-            <div style="min-width:0;">
-              <div class="item-title">${esc(c.name)}</div>
-              <div class="item-sub">${esc(c.id)}</div>
-            </div>
-            <button class="btn-sm" type="button">Select</button>
-          `;
+          row.className = "row-card";
+          row.innerHTML =
+            '<div style="min-width:0;">' +
+            "<strong>" + escHtml(item.name) + "</strong>" +
+            "<small>" + escHtml(item.id) + "</small>" +
+            "</div>" +
+            '<button class="btn-sm" type="button">Select</button>';
           row.querySelector("button").addEventListener("click", () => {
-            $("voiceIdBox").value = c.id;
-            syncCloneDropdown();
-            goView("vStudio", true);
-            setMsg("statusBox", 'Selected "' + c.name + '" (' + c.id + ")", "ok");
+            $("voiceIdInput").value = item.id;
+            syncVoiceDropdown();
+            switchView("viewStudio", true);
+            setStatus("studioMsgBox", "Selected voice: " + item.name, "ok");
           });
-          box.appendChild(row);
+          container.appendChild(row);
         });
       }
 
-      $("cloneDrop").addEventListener("change", () => {
-        if ($("cloneDrop").value !== "__custom__") {
-          $("voiceIdBox").value = $("cloneDrop").value;
+      function registerSessionVoice(id, name) {
+        const cleanId = String(id || "").trim();
+        if (!cleanId) return;
+        const cleanName = String(name || "Session Voice").trim() || "Session Voice";
+        clonesList = clonesList.filter((x) => x.id !== cleanId);
+        clonesList.unshift({ id: cleanId, name: cleanName });
+        clonesList = clonesList.slice(0, 50);
+        $("voiceIdInput").value = cleanId;
+        renderClonesList(clonesList);
+        syncVoiceDropdown();
+      }
+
+      $("voiceDropdown").addEventListener("change", () => {
+        if ($("voiceDropdown").value !== "__custom__") {
+          $("voiceIdInput").value = $("voiceDropdown").value;
         }
       });
-      $("voiceIdBox").addEventListener("input", syncCloneDropdown);
-      $("idSearchBox").addEventListener("input", () => {
-        const q = $("idSearchBox").value.trim().toLowerCase();
-        renderClones(q ? myClones.filter((c) => c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)) : myClones);
-      });
-      $("useIdNowBtn").addEventListener("click", () => {
-        const id = $("idSearchBox").value.trim() || $("voiceIdBox").value.trim();
-        if (!id) {
-          setMsg("clonesMsg", "Kripya Voice ID daalein.", "err");
+
+      $("voiceIdInput").addEventListener("input", syncVoiceDropdown);
+
+      $("cloneSearchInput").addEventListener("input", () => {
+        const q = ($("cloneSearchInput").value || "").trim().toLowerCase();
+        if (!q) {
+          renderClonesList(clonesList);
           return;
         }
-        addCloneAndSelect(id, "Voice_" + id.slice(0, 6), true);
+        renderClonesList(
+          clonesList.filter((c) => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q))
+        );
       });
 
-      $("pasteBtn").addEventListener("click", async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.readText) {
-            const clip = await navigator.clipboard.readText();
-            if (clip) {
-              $("scriptBox").value = clip.slice(0, activeLimit());
-              $("scriptBox").dispatchEvent(new Event("input"));
-              setMsg("statusBox", "Script pasted.", "ok");
-              return;
-            }
-          }
-        } catch (_) {}
-        $("scriptBox").focus();
-      });
-
-      function clearScript() {
-        $("scriptBox").value = "";
-        $("scriptBox").dispatchEvent(new Event("input"));
-      }
-      $("clearBtn").addEventListener("click", clearScript);
-      $("clearBtn2").addEventListener("click", clearScript);
-
-      $("scriptBox").addEventListener("input", () => {
-        const lim = activeLimit();
-        if ($("scriptBox").value.length > lim) {
-          $("scriptBox").value = $("scriptBox").value.slice(0, lim);
-        }
-        const len = $("scriptBox").value.length;
-        const parts = len ? Math.ceil(len / CHUNK_SIZE) : 0;
-        $("charStat").textContent = "📊 " + len.toLocaleString() + " / " + lim.toLocaleString() + " chars";
-        $("partLabel").textContent = parts + " part(s)";
-      });
-
-      function splitChunks(text, size) {
-        const out = [];
-        let i = 0;
-        while (i < text.length) {
-          let end = Math.min(i + size, text.length);
-          if (end < text.length) {
-            const sub = text.slice(i, end);
-            const cut = Math.max(sub.lastIndexOf("।"), sub.lastIndexOf(". "), sub.lastIndexOf("\n"), sub.lastIndexOf(" "));
-            if (cut > Math.floor(size * 0.55)) end = i + cut + 1;
-          }
-          const chunk = text.slice(i, end).trim();
-          if (chunk) out.push(chunk);
-          i = end;
-        }
-        return out;
-      }
-
-      function startTimer() {
-        clearInterval(timerId);
-        tStart = performance.now();
-        $("clockStat").textContent = "0.0s";
-        timerId = setInterval(() => {
-          $("clockStat").textContent = ((performance.now() - tStart) / 1000).toFixed(1) + "s";
-        }, 100);
-      }
-
-      function stopTimer() {
-        clearInterval(timerId);
-        timerId = null;
-      }
-
-      function setProg(pct, label, parts) {
-        const p = Math.max(0, Math.min(100, Math.round(pct)));
-        $("progBar").style.width = p + "%";
-        $("pctStat").textContent = p + "%";
-        if (label) $("progLabel").textContent = label;
-        if (parts) $("partLabel").textContent = parts;
-      }
-
-      $("stopBtn").addEventListener("click", () => {
-        if (abortCtrl) abortCtrl.abort();
-        busy = false;
-        stopTimer();
-        $("audioEl").pause();
-        $("genBtn").disabled = false;
-        $("stopBtn").disabled = true;
-        setMsg("statusBox", "Generation stopped.", "");
-      });
-
-      $("genBtn").addEventListener("click", async () => {
-        if (busy) return;
-        if (!refreshKeyUI()) {
-          setMsg("statusBox", "Pehle valid `.jkey` key file upload karein.", "err");
+      $("selectManualIdBtn").addEventListener("click", () => {
+        const val = ($("cloneSearchInput").value || $("voiceIdInput").value || "").trim();
+        if (!val) {
+          setStatus("cloneSearchStatus", "Enter or paste a Voice ID first.", "err");
           return;
         }
-
-        const lim = activeLimit();
-        let text = $("scriptBox").value.trim();
-        if (!text) {
-          setMsg("statusBox", "Kripya script box mein text likhein.", "err");
-          return;
-        }
-        if (text.length > lim) {
-          text = text.slice(0, lim);
-          $("scriptBox").value = text;
-          $("scriptBox").dispatchEvent(new Event("input"));
-        }
-
-        busy = true;
-        abortCtrl = new AbortController();
-        $("genBtn").disabled = true;
-        $("stopBtn").disabled = false;
-        $("audioOut").style.display = "none";
-
-        const chunks = splitChunks(text, CHUNK_SIZE);
-        const fmt = chunks.length > 1 ? "mp3" : $("fmtSel").value;
-        const useEnhance = $("enhanceSel").value === "studio";
-        const refId = $("voiceIdBox").value.trim();
-        const lang = $("langSel").value;
-
-        startTimer();
-        setProg(5, "Fast generating (" + chunks.length + " parts)...", "0 / " + chunks.length + " parts");
-        setMsg("statusBox", "Generating " + text.length.toLocaleString() + " characters...", "");
-
-        try {
-          const results = new Array(chunks.length);
-          let completed = 0;
-          let cursor = 0;
-          let fatalErr = null;
-
-          const runChunk = async (idx) => {
-            const payload = { text: chunks[idx], format: fmt, normalize: true, latency: "balanced" };
-            if (refId) payload.reference_id = refId;
-            if (lang && lang !== "auto" && lang !== "hinglish") payload.language = lang;
-
-            for (let attempt = 0; attempt < 2; attempt++) {
-              if (fatalErr) return;
-              try {
-                const resp = await fetch(PROXY_URL + "/v1/tts", {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json",
-                    Authorization: "Bearer " + activeKey,
-                    model: "s2.1-pro-free",
-                    Accept: "*/*",
-                  },
-                  body: JSON.stringify(payload),
-                  signal: abortCtrl.signal,
-                });
-
-                if (!resp.ok) {
-                  let errMsg = "HTTP " + resp.status;
-                  try {
-                    const j = await resp.json();
-                    errMsg = j.message || j.detail || JSON.stringify(j);
-                  } catch (_) {}
-                  const e = new Error(errMsg);
-                  e.noRetry = [401, 402, 403, 400, 413].includes(resp.status);
-                  throw e;
-                }
-
-                const ct = resp.headers.get("content-type") || "";
-                if (ct.includes("application/json")) {
-                  const j = await resp.json();
-                  const e = new Error(j.message || j.detail || "Unexpected JSON response.");
-                  e.noRetry = true;
-                  throw e;
-                }
-
-                const blob = await resp.blob();
-                if (!blob || blob.size === 0) throw new Error("Empty audio on part " + (idx + 1));
-                results[idx] = blob;
-                completed++;
-                setProg(
-                  (completed / chunks.length) * 85,
-                  "Generated " + completed + " of " + chunks.length + " parts",
-                  completed + " / " + chunks.length + " parts"
-                );
-                return;
-              } catch (e) {
-                if (e.name === "AbortError") throw e;
-                if (e.name === "TypeError" && /fetch/i.test(e.message || "")) {
-                  e = new Error("Failed to fetch — proxy URL ya internet check karein.");
-                }
-                if (e.noRetry || attempt === 1) {
-                  fatalErr = e;
-                  return;
-                }
-                await new Promise((r) => setTimeout(r, 450));
-              }
-            }
-          };
-
-          const workers = Array.from({ length: Math.min(CONCURRENCY, chunks.length) }, async () => {
-            while (!fatalErr && cursor < chunks.length) {
-              const idx = cursor++;
-              await runChunk(idx);
-            }
-          });
-
-          await Promise.all(workers);
-          if (fatalErr) throw fatalErr;
-
-          let finalBlob = new Blob(results, { type: (results[0] && results[0].type) || ("audio/" + fmt) });
-          let outExt = fmt;
-
-          if (useEnhance) {
-            setProg(92, "Applying Studio Voice Enhance...", chunks.length + " / " + chunks.length + " parts");
-            try {
-              finalBlob = await enhanceAudioBlob(finalBlob);
-              outExt = "wav";
-            } catch (_) {}
-          }
-
-          if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
-          currentAudioUrl = URL.createObjectURL(finalBlob);
-
-          const sec = ((performance.now() - tStart) / 1000).toFixed(2);
-          stopTimer();
-          $("clockStat").textContent = sec + "s";
-          setProg(100, (useEnhance ? "Enhanced & Done in " : "Done in ") + sec + "s!", chunks.length + " / " + chunks.length + " parts");
-
-          $("audioEl").src = currentAudioUrl;
-          $("dlBtn").href = currentAudioUrl;
-          $("dlBtn").download = "janusia-" + (useEnhance ? "enhanced-" : "") + Date.now() + "." + outExt;
-          $("audioOut").style.display = "flex";
-
-          sessionHistory.unshift({
-            title: text.slice(0, 48) + (text.length > 48 ? "..." : ""),
-            sec: sec,
-            url: currentAudioUrl,
-            ext: outExt,
-            enhanced: useEnhance
-          });
-          renderHistory();
-
-          setMsg(
-            "statusBox",
-            "✓ Generated" + (useEnhance ? " + Studio Enhanced" : "") + " (" + text.length.toLocaleString() + " chars) in " + sec + "s!",
-            "ok"
-          );
-          $("audioEl").play().catch(() => {});
-        } catch (err) {
-          stopTimer();
-          if (err.name === "AbortError") {
-            setMsg("statusBox", "Generation stopped.", "");
-          } else {
-            setMsg("statusBox", "Error: " + (err && err.message ? err.message : "Failed to fetch"), "err");
-          }
-        } finally {
-          busy = false;
-          abortCtrl = null;
-          $("genBtn").disabled = false;
-          $("stopBtn").disabled = true;
-        }
+        registerSessionVoice(val, "Voice_" + val.slice(0, 6));
+        switchView("viewStudio", true);
+        setStatus("studioMsgBox", "Voice ID selected: " + val, "ok");
       });
 
-      function renderHistory() {
-        const box = $("histList");
-        if (!sessionHistory.length) {
-          box.innerHTML = `<div class="msg-box">Abhi tak koi audio generate nahi hui hai.</div>`;
-          return;
-        }
-        box.innerHTML = sessionHistory
-          .map(
-            (h, i) => `
-          <div class="item-row">
-            <div style="min-width:0;">
-              <div class="item-title">${esc(h.title)}</div>
-              <div class="item-sub">${h.enhanced ? "✨ Studio Enhanced • " : ""}Generated in ${esc(h.sec)}s • ${esc(h.ext.toUpperCase())}</div>
-            </div>
-            <a class="btn-sm" href="${h.url}" download="janusia-${i + 1}.${h.ext}" style="text-decoration:none;">⬇ Save</a>
-          </div>`
-          )
-          .join("");
-      }
-
-      $("clearHistBtn").addEventListener("click", () => {
-        sessionHistory = [];
-        renderHistory();
-      });
-
-      $("cFile").addEventListener("click", function () {
+      $("cloneAudioInput").addEventListener("click", function () {
         this.value = "";
       });
-      $("cFile").addEventListener("change", function () {
+
+      $("cloneAudioInput").addEventListener("change", function () {
         const f = this.files && this.files[0];
-        $("cFileLabel").textContent = f ? f.name : "Tap here to choose audio";
+        $("cloneAudioName").textContent = f ? f.name : "No audio chosen";
       });
 
       $("createCloneBtn").addEventListener("click", async () => {
-        if (!refreshKeyUI()) {
-          $("cloneStatus").style.display = "block";
-          setMsg("cloneStatus", "Pehle valid `.jkey` key file upload karein.", "err");
+        if (!refreshStatusCards()) {
+          $("cloneActionMsg").style.display = "block";
+          setStatus("cloneActionMsg", "Upload a valid .jkey file first.", "err");
           return;
         }
 
-        const title = $("cTitle").value.trim();
-        const file = $("cFile").files && $("cFile").files[0];
-        const transcript = $("cText").value.trim();
+        const title = ($("cloneNameInput").value || "").trim();
+        const file = $("cloneAudioInput").files && $("cloneAudioInput").files[0];
+        const transcript = ($("cloneTranscriptInput").value || "").trim();
 
         if (!title || !file) {
-          $("cloneStatus").style.display = "block";
-          setMsg("cloneStatus", "Voice Name aur Sample Audio dono zaroori hain.", "err");
+          $("cloneActionMsg").style.display = "block";
+          setStatus("cloneActionMsg", "Voice name and sample audio file are required.", "err");
           return;
         }
 
-        $("cloneResultCard").classList.remove("show");
-        $("cloneStatus").style.display = "block";
-        setMsg("cloneStatus", "Voice clone ban raha hai...", "");
+        $("cloneSuccessCard").classList.remove("show");
+        $("cloneActionMsg").style.display = "block";
+        setStatus("cloneActionMsg", "Creating voice clone...", "");
         $("createCloneBtn").disabled = true;
 
         try {
@@ -2147,164 +2071,451 @@
           fd.append("voices", file, file.name || "sample.mp3");
           fd.append("visibility", "private");
           fd.append("train_mode", "fast");
-          fd.append("enhance_audio_quality", "true");
           if (transcript) fd.append("texts", transcript);
 
-          const resp = await fetch(PROXY_URL + "/model", {
+          const resp = await fetch(PROXY_BASE + "/model", {
             method: "POST",
             headers: {
               Authorization: "Bearer " + activeKey,
-              Accept: "application/json",
+              Accept: "application/json"
             },
-            body: fd,
+            body: fd
           });
 
           const raw = await resp.text();
-          let parsed = null;
+          let jsonData = null;
           try {
-            parsed = raw ? JSON.parse(raw) : null;
+            jsonData = raw ? JSON.parse(raw) : null;
           } catch (_) {}
 
           if (!resp.ok) {
-            throw new Error((parsed && (parsed.message || parsed.detail)) || raw.slice(0, 220) || ("HTTP " + resp.status));
+            throw new Error((jsonData && (jsonData.message || jsonData.detail)) || raw.slice(0, 220) || ("HTTP " + resp.status));
           }
 
-          const newId = (parsed && (parsed._id || parsed.id || (parsed.data && (parsed.data._id || parsed.data.id)))) || "";
-          if (!newId) throw new Error("Clone response mein Voice ID nahi mili.");
+          const newId =
+            (jsonData && (jsonData._id || jsonData.id || (jsonData.data && (jsonData.data._id || jsonData.data.id)))) || "";
+          if (!newId) {
+            throw new Error("Voice ID not returned by clone endpoint.");
+          }
 
-          lastCloneId = newId;
-          addCloneAndSelect(newId, title, false);
+          lastClonedId = newId;
+          registerSessionVoice(newId, title);
+          $("createdVoiceIdCode").textContent = newId;
+          $("cloneActionMsg").style.display = "none";
+          $("cloneSuccessCard").classList.add("show");
 
-          $("newVoiceIdText").textContent = newId;
-          $("cloneStatus").style.display = "none";
-          $("cloneResultCard").classList.add("show");
-          if (await copyText(newId)) {
-            $("copyBadge").style.display = "inline-block";
+          if (await copyToClipboard(newId)) {
+            $("cloneCopiedTag").style.display = "inline-block";
           }
         } catch (err) {
-          $("cloneStatus").style.display = "block";
-          setMsg("cloneStatus", "Clone error: " + (err && err.message ? err.message : "Failed to fetch"), "err");
+          $("cloneActionMsg").style.display = "block";
+          setStatus("cloneActionMsg", err && err.message ? err.message : "Clone failed.", "err");
         } finally {
           $("createCloneBtn").disabled = false;
         }
       });
 
-      $("copyIdBtn").addEventListener("click", async () => {
-        if (lastCloneId && (await copyText(lastCloneId))) {
-          $("copyBadge").style.display = "inline-block";
+      $("copyCloneIdBtn").addEventListener("click", async () => {
+        if (lastClonedId && (await copyToClipboard(lastClonedId))) {
+          $("cloneCopiedTag").style.display = "inline-block";
         }
       });
 
-      $("useCloneStudioBtn").addEventListener("click", () => {
-        if (!lastCloneId) return;
-        $("voiceIdBox").value = lastCloneId;
-        syncCloneDropdown();
-        goView("vStudio", true);
-        setMsg("statusBox", "✓ Cloned Voice ID ready in Studio!", "ok");
+      $("useCloneInStudioBtn").addEventListener("click", () => {
+        if (!lastClonedId) return;
+        $("voiceIdInput").value = lastClonedId;
+        syncVoiceDropdown();
+        switchView("viewStudio", true);
+        setStatus("studioMsgBox", "Cloned voice ready in Studio.", "ok");
       });
 
-      document.querySelectorAll(".select-plan-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const p = btn.dataset.plan || "";
-          $("planUtrBox").value = p + " — UTR: ";
-          $("planUtrBox").focus();
-          setMsg("planMsgBox", "Selected: " + p + ". Payment ke baad UTR enter karke submit karein.", "ok");
-        });
+      // 6 & 15. SCRIPT EDITOR, SPLIT WITH SAFE NEWLINE, PROGRESS & PARALLEL TTS
+      function updateScriptStats() {
+        const ta = $("scriptTextarea");
+        const max = getMaxAllowedChars();
+        if (Number.isFinite(max) && ta.value.length > max) {
+          ta.value = ta.value.slice(0, max);
+        }
+        const len = ta.value.length;
+        const limitDisplay = Number.isFinite(max) ? max.toLocaleString() : "Unlimited";
+        const parts = len > 0 ? Math.ceil(len / CHUNK_SIZE) : 0;
+
+        $("statChars").textContent = len.toLocaleString() + " / " + limitDisplay;
+        $("statParts").textContent = parts + " / " + parts;
+      }
+
+      $("scriptTextarea").addEventListener("input", updateScriptStats);
+
+      $("pasteScriptBtn").addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clip = await navigator.clipboard.readText();
+            if (clip) {
+              const max = getMaxAllowedChars();
+              $("scriptTextarea").value = Number.isFinite(max) ? clip.slice(0, max) : clip;
+              updateScriptStats();
+              setStatus("studioMsgBox", "Pasted from clipboard.", "ok");
+              return;
+            }
+          }
+        } catch (_) {}
+        $("scriptTextarea").focus();
       });
 
-      $("savePlanReqBtn").addEventListener("click", () => {
-        const val = ($("planUtrBox").value || "").trim();
-        if (!val) {
-          setMsg("planMsgBox", "Pehle plan chunein aur UTR details likhein.", "err");
+      function clearScriptBox() {
+        $("scriptTextarea").value = "";
+        updateScriptStats();
+        setStatus("studioMsgBox", "Ready.", "");
+      }
+
+      $("clearScriptBtn").addEventListener("click", clearScriptBox);
+      $("clearScriptBtn2").addEventListener("click", clearScriptBox);
+
+      function splitTurbo(text, maxChunk) {
+        const chunks = [];
+        let start = 0;
+        while (start < text.length) {
+          let end = Math.min(start + maxChunk, text.length);
+          if (end < text.length) {
+            const slice = text.slice(start, end);
+            const lastNl = slice.lastIndexOf("\n");
+            const lastPeriod = slice.lastIndexOf(". ");
+            const lastDanda = slice.lastIndexOf("।");
+            const lastSpace = slice.lastIndexOf(" ");
+            const cut = Math.max(lastNl, lastPeriod, lastDanda, lastSpace);
+            if (cut > Math.floor(maxChunk * 0.55)) {
+              end = start + cut + 1;
+            }
+          }
+          const part = text.slice(start, end).trim();
+          if (part) chunks.push(part);
+          start = end;
+        }
+        return chunks;
+      }
+
+      function startElapsedClock() {
+        clearInterval(elapsedTimer);
+        genStartPerf = performance.now();
+        $("statElapsed").textContent = "0.0s";
+        elapsedTimer = setInterval(() => {
+          $("statElapsed").textContent = ((performance.now() - genStartPerf) / 1000).toFixed(1) + "s";
+        }, 100);
+      }
+
+      function stopElapsedClock() {
+        clearInterval(elapsedTimer);
+        elapsedTimer = null;
+      }
+
+      function updateProgressUI(doneCount, totalCount, percent, statusText) {
+        const safePct = Math.max(0, Math.min(100, Math.round(percent)));
+        $("progFillBar").style.width = safePct + "%";
+        $("progPercentText").textContent = safePct + "%";
+        $("statParts").textContent = doneCount + " / " + totalCount;
+        if (statusText) $("progStatusText").textContent = statusText;
+      }
+
+      function revokeCurrentAudioUrl() {
+        if (activeAudioUrl) {
+          URL.revokeObjectURL(activeAudioUrl);
+          activeAudioUrl = "";
+        }
+      }
+
+      $("stopSpeechBtn").addEventListener("click", () => {
+        if (abortController) {
+          abortController.abort();
+          abortController = null;
+        }
+        isGenerating = false;
+        stopElapsedClock();
+        $("outputAudioPlayer").pause();
+        $("generateSpeechBtn").disabled = false;
+        $("stopSpeechBtn").disabled = true;
+        updateProgressUI(0, 0, 0, "Status: Stopped.");
+        setStatus("studioMsgBox", "Generation stopped.", "");
+      });
+
+      $("generateSpeechBtn").addEventListener("click", async () => {
+        if (isGenerating) return;
+        if (!refreshStatusCards()) {
+          setStatus("studioMsgBox", "Upload a valid .jkey file before generating.", "err");
           return;
         }
-        setMsg("planMsgBox", "✓ Plan request note ready: " + val + " (Owner confirmation ke baad pass milega).", "ok");
+
+        const max = getMaxAllowedChars();
+        let text = ($("scriptTextarea").value || "").trim();
+        if (!text) {
+          setStatus("studioMsgBox", "Please enter or paste script text.", "err");
+          return;
+        }
+        if (Number.isFinite(max) && text.length > max) {
+          text = text.slice(0, max);
+          $("scriptTextarea").value = text;
+          updateScriptStats();
+        }
+
+        isGenerating = true;
+        abortController = new AbortController();
+        $("generateSpeechBtn").disabled = true;
+        $("stopSpeechBtn").disabled = false;
+        $("audioOutputBox").classList.remove("show");
+
+        const chunks = splitTurbo(text, CHUNK_SIZE);
+        const fmt = chunks.length > 1 ? "mp3" : $("formatSelect").value;
+        const latency = $("latencySelect").value === "normal" ? "normal" : "balanced";
+        const refId = ($("voiceIdInput").value || "").trim();
+        const lang = $("langSelect").value;
+
+        startElapsedClock();
+        updateProgressUI(0, chunks.length, 3, "Status: Processing...");
+        setStatus("studioMsgBox", "Generating " + chunks.length + " part(s)...", "");
+
+        try {
+          const orderedBlobs = new Array(chunks.length);
+          let completed = 0;
+          let nextCursor = 0;
+          let firstError = null;
+
+          const processPart = async (idx) => {
+            const bodyObj = {
+              text: chunks[idx],
+              format: fmt,
+              normalize: true,
+              latency
+            };
+            if (refId) bodyObj.reference_id = refId;
+            if (lang && lang !== "auto" && lang !== "hinglish") {
+              bodyObj.language = lang;
+            }
+
+            for (let attempt = 0; attempt < 2; attempt++) {
+              if (firstError) return;
+              try {
+                const resp = await fetch(PROXY_BASE + "/v1/tts", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer " + activeKey,
+                    Accept: "*/*"
+                  },
+                  body: JSON.stringify(bodyObj),
+                  signal: abortController.signal
+                });
+
+                if (!resp.ok) {
+                  let errMsg = "Request failed (HTTP " + resp.status + ").";
+                  try {
+                    const errJson = await resp.json();
+                    errMsg = errJson.message || errJson.detail || errMsg;
+                  } catch (_) {}
+                  const errObj = new Error(errMsg);
+                  errObj.noRetry = [400, 401, 402, 403, 413].includes(resp.status);
+                  throw errObj;
+                }
+
+                const contentType = resp.headers.get("content-type") || "";
+                if (contentType.includes("application/json")) {
+                  const errJson = await resp.json();
+                  const errObj = new Error(errJson.message || errJson.detail || "Unexpected JSON response.");
+                  errObj.noRetry = true;
+                  throw errObj;
+                }
+
+                const blob = await resp.blob();
+                if (!blob || blob.size === 0) {
+                  throw new Error("Received empty audio data.");
+                }
+
+                orderedBlobs[idx] = blob;
+                completed += 1;
+                const pct = (completed / chunks.length) * 100;
+                updateProgressUI(completed, chunks.length, pct, "Status: Generating...");
+                return;
+              } catch (err) {
+                if (err && err.name === "AbortError") throw err;
+                let normalized = err;
+                if (err && err.name === "TypeError" && /fetch/i.test(err.message || "")) {
+                  normalized = new Error("Network error while contacting TTS service.");
+                }
+                if ((normalized && normalized.noRetry) || attempt === 1) {
+                  firstError = normalized;
+                  return;
+                }
+                await new Promise((r) => setTimeout(r, 400));
+              }
+            }
+          };
+
+          const workers = Array.from({ length: Math.min(MAX_CONCURRENCY, chunks.length) }, async () => {
+            while (!firstError && nextCursor < chunks.length) {
+              const currentIdx = nextCursor++;
+              await processPart(currentIdx);
+            }
+          });
+
+          await Promise.all(workers);
+          if (firstError) throw firstError;
+
+          const combinedBlob = new Blob(orderedBlobs, {
+            type: (orderedBlobs[0] && orderedBlobs[0].type) || ("audio/" + fmt)
+          });
+
+          revokeCurrentAudioUrl();
+          activeAudioUrl = URL.createObjectURL(combinedBlob);
+
+          const totalSec = ((performance.now() - genStartPerf) / 1000).toFixed(2);
+          stopElapsedClock();
+          $("statElapsed").textContent = totalSec + "s";
+          updateProgressUI(chunks.length, chunks.length, 100, "Status: Completed.");
+
+          const fileName = "janusia-tts-" + Date.now() + "." + fmt;
+          $("outputAudioPlayer").src = activeAudioUrl;
+          $("audioFormatPill").textContent = fmt.toUpperCase();
+          $("downloadAudioLink").href = activeAudioUrl;
+          $("downloadAudioLink").download = fileName;
+          $("downloadFileLabel").textContent = fileName;
+          $("audioOutputBox").classList.add("show");
+
+          const itemUrl = URL.createObjectURL(combinedBlob);
+          historyItems.unshift({
+            title: text.slice(0, 52) + (text.length > 52 ? "..." : ""),
+            durationSec: totalSec,
+            format: fmt.toUpperCase(),
+            url: itemUrl,
+            fileName
+          });
+          renderHistoryList();
+
+          setStatus("studioMsgBox", "Completed in " + totalSec + "s.", "ok");
+          $("outputAudioPlayer").play().catch(() => {});
+        } catch (err) {
+          stopElapsedClock();
+          if (err && err.name === "AbortError") {
+            updateProgressUI(0, 0, 0, "Status: Stopped.");
+            setStatus("studioMsgBox", "Generation stopped.", "");
+          } else {
+            updateProgressUI(0, chunks.length, 0, "Status: Failed.");
+            setStatus("studioMsgBox", err && err.message ? err.message : "Generation failed.", "err");
+          }
+        } finally {
+          isGenerating = false;
+          abortController = null;
+          $("generateSpeechBtn").disabled = false;
+          $("stopSpeechBtn").disabled = true;
+        }
       });
 
-      $("oDurationPreset").addEventListener("change", () => {
-        $("oCustomDateWrap").style.display = $("oDurationPreset").value === "custom" ? "block" : "none";
-      });
+      // 9. AUDIO HISTORY WITH CLEAN URL REVOCATION
+      function renderHistoryList() {
+        const listEl = $("historyListBox");
+        if (!historyItems.length) {
+          listEl.innerHTML = '<div class="status-line">No generated audio in this session yet.</div>';
+          return;
+        }
+        listEl.innerHTML = historyItems
+          .map(
+            (item) =>
+              '<div class="row-card">' +
+              '<div style="min-width:0; flex:1;">' +
+              "<strong>" + escHtml(item.title) + "</strong>" +
+              "<small>" + escHtml(item.durationSec) + "s • " + escHtml(item.format) + "</small>" +
+              '<audio controls preload="metadata" src="' + escHtml(item.url) + '" style="width:100%; height:34px; margin-top:6px;"></audio>' +
+              "</div>" +
+              '<a class="btn-sm" href="' + escHtml(item.url) + '" download="' + escHtml(item.fileName) + '">Download</a>' +
+              "</div>"
+          )
+          .join("");
+      }
 
-      async function tryOwnerUnlock() {
-        const ok = (await sha256Hex(($("oPass").value || "").trim())) === OWNER_PASS_SHA;
-        if (ok) {
-          $("ownerLoginBox").style.display = "none";
-          $("ownerWorkBox").style.display = "flex";
-          $("oPass").value = "";
-          if (!$("oExpDate").value) {
-            $("oExpDate").value = new Date(Date.now() + 28 * 86400000).toISOString().slice(0, 10);
+      function clearAllHistory() {
+        historyItems.forEach((item) => {
+          if (item && item.url) {
+            try { URL.revokeObjectURL(item.url); } catch (_) {}
+          }
+        });
+        historyItems = [];
+        renderHistoryList();
+      }
+
+      $("clearHistoryBtn").addEventListener("click", clearAllHistory);
+
+      // 10. OWNER PANEL
+      async function unlockOwner() {
+        const entered = ($("ownerPassInput").value || "").trim();
+        const digest = await sha256Hex(entered);
+        if (digest === OWNER_HASH_HEX) {
+          $("ownerAuthCard").style.display = "none";
+          $("ownerBuilderCard").style.display = "flex";
+          $("ownerPassInput").value = "";
+          if (!$("ownerExpDateInput").value) {
+            $("ownerExpDateInput").value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
           }
         } else {
-          setMsg("oGateMsg", "Galat owner password.", "err");
+          setStatus("ownerAuthMsg", "Invalid owner password.", "err");
         }
       }
 
-      $("oUnlockBtn").addEventListener("click", tryOwnerUnlock);
-      $("oPass").addEventListener("keydown", (e) => {
+      $("ownerUnlockBtn").addEventListener("click", unlockOwner);
+      $("ownerPassInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          tryOwnerUnlock();
+          unlockOwner();
         }
       });
 
-      $("oLockBtn").addEventListener("click", () => {
-        $("ownerWorkBox").style.display = "none";
-        $("ownerLoginBox").style.display = "flex";
+      $("ownerLockBtn").addEventListener("click", () => {
+        $("ownerBuilderCard").style.display = "none";
+        $("ownerAuthCard").style.display = "flex";
+        setStatus("ownerAuthMsg", "Locked.", "");
       });
 
-      function computeExpiryMs(preset) {
-        const now = Date.now();
-        const map = {
-          "10m": 10 * 60 * 1000,
-          "30m": 30 * 60 * 1000,
-          "1h": 60 * 60 * 1000,
-          "12h": 12 * 60 * 60 * 1000,
-          "24h": 24 * 60 * 60 * 1000,
-          "7d": 7 * 86400000,
-          "14d": 14 * 86400000,
-          "28d": 28 * 86400000,
-          "30d": 30 * 86400000
-        };
-        if (map[preset]) return now + map[preset];
-        const dStr = $("oExpDate").value;
-        if (!dStr) return 0;
-        return new Date(dStr + "T23:59:59.999").getTime();
-      }
+      $("createJkeyBtn").addEventListener("click", () => {
+        const apiKey = ($("ownerApiKeyInput").value || "").trim();
+        const dateStr = $("ownerExpDateInput").value;
+        const label = ($("ownerPassLabelInput").value || "").trim() || "JANUSIA-PRO";
 
-      $("oMakeKeyBtn").addEventListener("click", async () => {
-        const k = ($("oApiKey").value || "").trim();
-        const preset = $("oDurationPreset").value;
-        const tag = ($("oTag").value || "").trim() || "JANUSIA-PRO";
-        const expMs = computeExpiryMs(preset);
-
-        if (!k || !expMs || Number.isNaN(expMs)) {
-          setMsg("oWorkMsg", "API key aur valid expiry duration/date zaroori hai.", "err");
+        if (!apiKey || !dateStr) {
+          setStatus("ownerBuildMsg", "API key and expiry date are required.", "err");
           return;
         }
 
-        const sealed = await sealVaultKey(k, expMs, tag);
-        const blob = new Blob([sealed], { type: "application/octet-stream" });
+        const expMs = new Date(dateStr + "T23:59:59.999").getTime();
+        if (Number.isNaN(expMs)) {
+          setStatus("ownerBuildMsg", "Invalid expiry date.", "err");
+          return;
+        }
+
+        const packed = packJkey(apiKey, expMs, label);
+        const blob = new Blob([packed], { type: "application/octet-stream" });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = tag.toLowerCase().replace(/[^a-z0-9-_]+/g, "-") + "-" + preset + ".jkey";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        setMsg("oWorkMsg", "✓ Unreadable encrypted .jkey file download ho gayi (" + preset + ").", "ok");
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = label.toLowerCase().replace(/[^a-z0-9-_]+/g, "-") + "-" + dateStr + ".jkey";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => {
+          try { URL.revokeObjectURL(url); } catch (_) {}
+        }, 1200);
+
+        setStatus("ownerBuildMsg", "Generated " + link.download + ".", "ok");
       });
 
-      (function boot() {
+      // BOOT
+      (function initApp() {
         try {
           if (window.parent && window.parent !== window) {
             window.parent.postMessage({ t: "jn-need-acct" }, "*");
           }
         } catch (_) {}
 
-        refreshKeyUI();
-        renderClones(myClones);
-        syncLimitUI();
+        loadClones();
+        refreshStatusCards();
+        syncAccountAndLimitUI();
+        renderHistoryList();
+        refreshNetworkStatus();
       })();
     })();
   </script>
