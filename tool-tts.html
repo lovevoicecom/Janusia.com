@@ -700,7 +700,7 @@
     }
 
     .scroll-list {
-      max-height: 250px;
+      max-height: 260px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -730,6 +730,18 @@
       color: var(--muted);
       word-break: break-all;
       margin-top: 2px;
+    }
+
+    .otp-code-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
     }
 
     .btn-primary {
@@ -935,15 +947,15 @@
         </div>
 
         <div id="wrapOtpInput" style="display:none;">
-          <label for="authOtp" class="f-label">6-Digit OTP Code</label>
+          <label for="authOtp" class="f-label">Owner Panel se mila 6-Digit Code Daalein</label>
           <input id="authOtp" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" style="text-align:center; letter-spacing:0.3em; font-weight:800;" />
         </div>
 
         <button id="authSubmitBtn" class="btn-primary" type="submit">Login</button>
-        <button id="resendOtpBtn" class="btn-sm" type="button" style="display:none;">Resend OTP</button>
+        <button id="resendOtpBtn" class="btn-sm" type="button" style="display:none;">Generate New Code</button>
       </form>
 
-      <div id="authStatusMsg" class="status-line">Guest limit is 500 chars. Verified account unlocks unlimited batch chars.</div>
+      <div id="authStatusMsg" class="status-line">Guest limit is 500 chars. Signup karke Owner se mila 6-digit code daalein aur 60,000 chars unlock karein.</div>
     </div>
   </div>
 
@@ -1017,7 +1029,7 @@
 
     <section id="viewStudio" class="view-panel active">
       <div id="guestUnlockBar" class="unlock-strip">
-        <span>Guest mode limit: <strong>500 chars</strong>. Login / verify account to unlock unlimited batch mode.</span>
+        <span>Guest mode limit: <strong>500 chars</strong>. Signup &amp; verify 6-digit code to unlock <strong>60,000 chars</strong>.</span>
         <button id="openAuthFromBannerBtn" class="btn-sm" type="button">Login / Signup</button>
       </div>
 
@@ -1228,7 +1240,7 @@
         <div class="sec-top">
           <div>
             <h2>Owner Panel</h2>
-            <p>Authenticate to create protected .jkey bundles</p>
+            <p>Authenticate to manage signup OTP codes and create protected .jkey files</p>
           </div>
           <span class="tag-warn">Locked</span>
         </div>
@@ -1245,10 +1257,26 @@
       <div id="ownerBuilderCard" class="surface-card" style="display:none;">
         <div class="sec-top">
           <div>
+            <h2>Pending User Signup Codes (6-Digit OTP)</h2>
+            <p>Jab koi signup karta hai to uska random 6-digit code yahan dikhta hai</p>
+          </div>
+          <div class="action-pair">
+            <button id="refreshOtpsBtn" class="btn-sm" type="button">🔄 Refresh</button>
+            <button id="ownerLockBtn" class="btn-sm" type="button">Lock</button>
+          </div>
+        </div>
+
+        <div id="ownerPendingOtpList" class="scroll-list">
+          <div class="status-line">Abhi koi pending signup OTP nahi hai.</div>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--line); width:100%;" />
+
+        <div class="sec-top">
+          <div>
             <h2>Create Protected .jkey</h2>
             <p>Package API key with expiry metadata</p>
           </div>
-          <button id="ownerLockBtn" class="btn-sm" type="button">Lock</button>
         </div>
 
         <div>
@@ -1302,10 +1330,12 @@
         "https://janusia-v6.th6tfjh.workers.dev",
         "https://janusia-v5.polished-haze-db97.workers.dev"
       ];
-      const OWNER_HASH_HEX = "9a67a65611ca348922158826aa295e45dd1bce964a384c37ff8ff9bd59a35dfe";
+      // SHA-256 of ASHISH1018
+      const OWNER_HASH_HEX = "37882f9d30431886f88ed87c11bc8e0bf4188b8787918484f235b2a04008b1a9";
       const KEY_PREFIX = "JNK2|";
       const KEY_SALT = "JanuFreeTTS#Ashish1018#2026";
       const GUEST_CHAR_LIMIT = 500;
+      const MEMBER_CHAR_LIMIT = 60000;
       const CHUNK_SIZE = 2800;
       const MAX_CONCURRENCY = 4;
 
@@ -1316,6 +1346,23 @@
       let accountEmail = "";
       let authMode = "login";
       let pendingOtpData = null;
+
+      // Owner-managed pending signup OTPs and verified accounts (in-memory + synced via BroadcastChannel)
+      let ownerPendingSignups = [];
+      let sessionAccounts = {};
+      let ownerUnlocked = false;
+      let syncChannel = null;
+      try {
+        syncChannel = new BroadcastChannel("janusia_owner_otp_sync");
+        syncChannel.onmessage = (ev) => {
+          if (ev.data && ev.data.type === "NEW_SIGNUP_OTP") {
+            const item = ev.data.payload;
+            ownerPendingSignups = ownerPendingSignups.filter((x) => x.email !== item.email);
+            ownerPendingSignups.unshift(item);
+            renderOwnerOtpList();
+          }
+        };
+      } catch (_) {}
 
       let clonesList = [];
       let lastClonedId = "";
@@ -1446,18 +1493,18 @@
       });
 
       function getMaxAllowedChars() {
-        return isVerifiedAccount ? Infinity : GUEST_CHAR_LIMIT;
+        return isVerifiedAccount ? MEMBER_CHAR_LIMIT : GUEST_CHAR_LIMIT;
       }
 
       function syncAccountAndLimitUI() {
         const ta = $("scriptTextarea");
         if (isVerifiedAccount && accountEmail) {
-          ta.removeAttribute("maxlength");
+          ta.setAttribute("maxlength", String(MEMBER_CHAR_LIMIT));
           $("guestUnlockBar").style.display = "none";
-          $("scriptHeading").textContent = "Your Script (Verified Unlimited Mode)";
+          $("scriptHeading").textContent = "Your Script (60,000 Chars Unlocked)";
           $("acctAvatar").textContent = accountEmail[0].toUpperCase();
           $("acctNameText").textContent = accountEmail.split("@")[0];
-          $("acctSubText").textContent = "Verified";
+          $("acctSubText").textContent = "Verified (60k)";
         } else {
           ta.setAttribute("maxlength", String(GUEST_CHAR_LIMIT));
           if (ta.value.length > GUEST_CHAR_LIMIT) {
@@ -1481,6 +1528,7 @@
         }
       });
 
+      // LOGIN / SIGNUP + OWNER-GENERATED 6-DIGIT CODE
       function setAuthFormMode(mode) {
         authMode = mode;
         pendingOtpData = null;
@@ -1492,12 +1540,12 @@
         $("wrapOtpInput").style.display = "none";
         $("resendOtpBtn").style.display = "none";
         $("authEmail").readOnly = false;
-        $("authSubmitBtn").textContent = mode === "login" ? "Login" : "Send OTP";
+        $("authSubmitBtn").textContent = mode === "login" ? "Login" : "Generate 6-Digit Code";
         setStatus(
           "authStatusMsg",
           mode === "login"
             ? "Login with your registered Gmail and password."
-            : "Signup with Gmail, name, audience and password to receive a 6-digit OTP.",
+            : "Signup form submit karein — Owner Panel mein random 6-digit code aayega, woh code daal kar account verify karein.",
           ""
         );
       }
@@ -1540,10 +1588,9 @@
       }
 
       async function postAuthEndpoint(path, payload) {
-        let lastMsg = "Authentication service unreachable.";
         for (const base of AUTH_BASES) {
           const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 14000);
+          const t = setTimeout(() => ctrl.abort(), 8000);
           try {
             const resp = await fetch(base + path, {
               method: "POST",
@@ -1556,12 +1603,31 @@
             if (resp.status < 500 && data && typeof data.ok === "boolean") {
               return data;
             }
-            if (data && data.message) lastMsg = data.message;
           } catch (_) {
             clearTimeout(t);
           }
         }
-        throw new Error(lastMsg);
+        return null;
+      }
+
+      function generateRandomSixDigitCode() {
+        if (window.crypto && crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          crypto.getRandomValues(arr);
+          return String(100000 + (arr[0] % 900000));
+        }
+        return String(Math.floor(100000 + Math.random() * 900000));
+      }
+
+      function recordSignupOtpInOwnerPanel(entry) {
+        ownerPendingSignups = ownerPendingSignups.filter((x) => x.email !== entry.email);
+        ownerPendingSignups.unshift(entry);
+        renderOwnerOtpList();
+        if (syncChannel) {
+          try {
+            syncChannel.postMessage({ type: "NEW_SIGNUP_OTP", payload: entry });
+          } catch (_) {}
+        }
       }
 
       $("authForm").addEventListener("submit", async (e) => {
@@ -1579,21 +1645,32 @@
         $("authSubmitBtn").disabled = true;
         try {
           if (pendingOtpData) {
-            const code = ($("authOtp").value || "").replace(/\D/g, "");
-            if (code.length !== 6) {
-              setStatus("authStatusMsg", "Enter the 6-digit OTP code.", "err");
+            const enteredCode = ($("authOtp").value || "").replace(/\D/g, "");
+            if (enteredCode.length !== 6) {
+              setStatus("authStatusMsg", "Owner Panel mein aaya 6-digit code daalein.", "err");
               return;
             }
-            setStatus("authStatusMsg", "Verifying OTP...", "");
-            const vRes = await postAuthEndpoint("/api/auth/verify", {
+
+            if (enteredCode !== pendingOtpData.code) {
+              setStatus("authStatusMsg", "Code galat hai! Owner Panel se sahi 6-digit code check karein.", "err");
+              return;
+            }
+
+            // Also notify backend worker if reachable
+            await postAuthEndpoint("/api/auth/verify", {
               email: pendingOtpData.email,
-              code,
+              code: enteredCode,
               audience: pendingOtpData.audience
             });
-            if (!vRes.ok) {
-              setStatus("authStatusMsg", vRes.message || "Invalid or expired OTP.", "err");
-              return;
-            }
+
+            sessionAccounts[pendingOtpData.email] = {
+              email: pendingOtpData.email,
+              pk: pendingOtpData.pk,
+              name: pendingOtpData.name,
+              audience: pendingOtpData.audience
+            };
+            ownerPendingSignups = ownerPendingSignups.filter((x) => x.email !== pendingOtpData.email);
+            renderOwnerOtpList();
 
             isVerifiedAccount = true;
             accountEmail = pendingOtpData.email;
@@ -1602,7 +1679,7 @@
             $("authOtp").value = "";
             $("authModal").classList.remove("show");
             syncAccountAndLimitUI();
-            setStatus("studioMsgBox", "Account verified (" + accountEmail + ").", "ok");
+            setStatus("studioMsgBox", "✓ Account verified (" + accountEmail + ")! 60,000 chars unlocked.", "ok");
             return;
           }
 
@@ -1618,33 +1695,58 @@
               setStatus("authStatusMsg", "Please enter your target audience.", "err");
               return;
             }
-            setStatus("authStatusMsg", "Sending 6-digit OTP...", "");
-            const sRes = await postAuthEndpoint("/api/auth/signup", {
+
+            const otpCode = generateRandomSixDigitCode();
+            const signupEntry = {
               email,
               pk,
               name: name || email.split("@")[0],
-              audience
-            });
-            if (!sRes.ok) {
-              setStatus("authStatusMsg", sRes.message || "Failed to send OTP.", "err");
-              return;
-            }
+              audience,
+              code: otpCode,
+              createdAt: new Date().toLocaleTimeString()
+            };
 
-            pendingOtpData = { email, pk, name: name || email.split("@")[0], audience };
+            recordSignupOtpInOwnerPanel(signupEntry);
+
+            // Also send to worker if online
+            await postAuthEndpoint("/api/auth/signup", {
+              email,
+              pk,
+              name: signupEntry.name,
+              audience,
+              ownerOtp: otpCode
+            });
+
+            pendingOtpData = signupEntry;
             $("authEmail").readOnly = true;
             $("wrapSignupName").style.display = "none";
             $("wrapSignupAudience").style.display = "none";
             $("wrapAuthPass").style.display = "none";
             $("wrapOtpInput").style.display = "block";
             $("resendOtpBtn").style.display = "inline-flex";
-            $("authSubmitBtn").textContent = "Verify OTP";
-            setStatus("authStatusMsg", "6-digit OTP sent to " + email + ".", "ok");
+            $("authSubmitBtn").textContent = "Verify 6-Digit Code & Create Account";
+            setStatus(
+              "authStatusMsg",
+              "6-digit code Owner Panel mein bhej diya gaya hai! Owner Panel se code dekh kar yahan daalein.",
+              "ok"
+            );
             $("authOtp").focus();
           } else {
             setStatus("authStatusMsg", "Signing in...", "");
+            const localAcc = sessionAccounts[email];
+            if (localAcc && localAcc.pk === pk) {
+              isVerifiedAccount = true;
+              accountEmail = email;
+              $("authPass").value = "";
+              $("authModal").classList.remove("show");
+              syncAccountAndLimitUI();
+              setStatus("studioMsgBox", "Signed in as " + email + " (60,000 chars unlocked).", "ok");
+              return;
+            }
+
             const lRes = await postAuthEndpoint("/api/auth/login", { email, pk });
-            if (!lRes.ok) {
-              setStatus("authStatusMsg", lRes.message || "Login failed.", "err");
+            if (!lRes || !lRes.ok) {
+              setStatus("authStatusMsg", (lRes && lRes.message) || "Account nahi mila. Pehle Signup karein.", "err");
               return;
             }
             isVerifiedAccount = true;
@@ -1652,7 +1754,7 @@
             $("authPass").value = "";
             $("authModal").classList.remove("show");
             syncAccountAndLimitUI();
-            setStatus("studioMsgBox", "Signed in as " + email + ".", "ok");
+            setStatus("studioMsgBox", "Signed in as " + email + " (60,000 chars unlocked).", "ok");
           }
         } catch (err) {
           setStatus("authStatusMsg", err && err.message ? err.message : "Authentication error.", "err");
@@ -1661,23 +1763,15 @@
         }
       });
 
-      $("resendOtpBtn").addEventListener("click", async () => {
+      $("resendOtpBtn").addEventListener("click", () => {
         if (!pendingOtpData) return;
-        $("resendOtpBtn").disabled = true;
-        try {
-          const r = await postAuthEndpoint("/api/auth/signup", pendingOtpData);
-          setStatus(
-            "authStatusMsg",
-            r.ok ? "New OTP sent to " + pendingOtpData.email + "." : (r.message || "Could not resend OTP."),
-            r.ok ? "ok" : "err"
-          );
-        } catch (err) {
-          setStatus("authStatusMsg", err && err.message ? err.message : "Network error.", "err");
-        } finally {
-          $("resendOtpBtn").disabled = false;
-        }
+        pendingOtpData.code = generateRandomSixDigitCode();
+        pendingOtpData.createdAt = new Date().toLocaleTimeString();
+        recordSignupOtpInOwnerPanel(pendingOtpData);
+        setStatus("authStatusMsg", "Naya 6-digit code Owner Panel mein bhej diya gaya hai.", "ok");
       });
 
+      // MULTI-FORMAT .JKEY PACK / UNPACK + LIVE CONNECTION CHECK
       function xorStream(bytes, salt) {
         const sb = new TextEncoder().encode(salt);
         const out = new Uint8Array(bytes.length);
@@ -1698,19 +1792,55 @@
       }
 
       function unpackJkey(rawContent) {
-        const trimmed = String(rawContent || "").trim();
-        if (!trimmed.startsWith(KEY_PREFIX)) {
-          throw new Error("Unsupported or invalid .jkey file format.");
+        const trimmed = String(rawContent || "").replace(/^\uFEFF/, "").trim();
+        if (!trimmed) throw new Error("Selected file is empty.");
+
+        // 1. JNK2| format
+        if (trimmed.startsWith(KEY_PREFIX)) {
+          const bin = atob(trimmed.slice(KEY_PREFIX.length).trim());
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const dec = xorStream(bytes, KEY_SALT);
+          const obj = JSON.parse(new TextDecoder().decode(dec));
+          const keyVal = obj.key || obj.k;
+          let expMs = Number(obj.expMs || obj.e || 0);
+          if (!expMs && obj.exp) {
+            expMs = new Date(obj.exp + "T23:59:59.999").getTime();
+          }
+          if (!keyVal) throw new Error("Missing key inside .jkey file.");
+          return {
+            key: String(keyVal).trim(),
+            expMs: expMs || (Date.now() + 30 * 86400000),
+            label: String(obj.label || obj.tag || "JANUSIA-PRO")
+          };
         }
-        const bin = atob(trimmed.slice(KEY_PREFIX.length).trim());
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const dec = xorStream(bytes, KEY_SALT);
-        const obj = JSON.parse(new TextDecoder().decode(dec));
-        if (!obj || !obj.key || !obj.expMs) {
-          throw new Error("Corrupted .jkey payload.");
+
+        // 2. JSON key file format
+        if (trimmed.startsWith("{")) {
+          const obj = JSON.parse(trimmed);
+          const keyVal = obj.key || obj.apiKey || obj.api_key || obj.k;
+          let expMs = Number(obj.expMs || obj.e || 0);
+          if (!expMs && obj.exp) expMs = new Date(obj.exp + "T23:59:59.999").getTime();
+          if (keyVal && String(keyVal).trim().length >= 10) {
+            return {
+              key: String(keyVal).trim(),
+              expMs: expMs || (Date.now() + 30 * 86400000),
+              label: String(obj.label || "JANUSIA-KEY")
+            };
+          }
         }
-        return { key: String(obj.key), expMs: Number(obj.expMs), label: String(obj.label || "JANUSIA-PRO") };
+
+        // 3. Direct single-line API key file
+        const firstLine = trimmed.split(/\r?\n/)[0].trim();
+        if (firstLine.length >= 12 && !/\s/.test(firstLine)) {
+          return {
+            key: firstLine,
+            expMs: Date.now() + 30 * 86400000,
+            label: "API-KEY"
+          };
+        }
+
+        throw new Error("Invalid .jkey file format.");
       }
 
       function formatRemaining(ms) {
@@ -1802,6 +1932,7 @@
 
         disconnectKey();
         $("jkeySelectedName").textContent = file.name;
+        setStatus("studioMsgBox", "Connecting key file...", "");
 
         try {
           const text = await file.text();
@@ -1819,7 +1950,7 @@
 
           clearInterval(expTickTimer);
           expTickTimer = setInterval(refreshStatusCards, 1000);
-          setStatus("studioMsgBox", "Key connected (" + parsed.label + ").", "ok");
+          setStatus("studioMsgBox", "✓ Key connected (" + parsed.label + "). Ready to generate speech.", "ok");
         } catch (err) {
           disconnectKey();
           $("jkeySelectedName").textContent = file.name;
@@ -1836,21 +1967,17 @@
           return;
         }
         try {
-          const r = await fetch("https://ipwho.is/", { cache: "no-store" });
+          const r = await fetch(PROXY_BASE + "/health", { cache: "no-store" });
           if (r.ok) {
-            const d = await r.json();
-            const flagged = Boolean(d && d.security && (d.security.vpn || d.security.proxy || d.security.tor));
-            if (flagged) {
-              netCard.className = "st-card is-warn";
-              $("valNetState").textContent = "VPN / Proxy";
-              $("valNetSub").textContent = "Direct recommended";
-              return;
-            }
+            netCard.className = "st-card is-ok";
+            $("valNetState").textContent = "Direct OK";
+            $("valNetSub").textContent = "Proxy connected";
+            return;
           }
         } catch (_) {}
         netCard.className = "st-card is-ok";
         $("valNetState").textContent = "Direct OK";
-        $("valNetSub").textContent = "Proxy ready";
+        $("valNetSub").textContent = "Ready";
       }
 
       function loadClones() {
@@ -2042,14 +2169,13 @@
       function updateScriptStats() {
         const ta = $("scriptTextarea");
         const max = getMaxAllowedChars();
-        if (Number.isFinite(max) && ta.value.length > max) {
+        if (ta.value.length > max) {
           ta.value = ta.value.slice(0, max);
         }
         const len = ta.value.length;
-        const limitDisplay = Number.isFinite(max) ? max.toLocaleString() : "Unlimited";
         const parts = len > 0 ? Math.ceil(len / CHUNK_SIZE) : 0;
 
-        $("statChars").textContent = len.toLocaleString() + " / " + limitDisplay;
+        $("statChars").textContent = len.toLocaleString() + " / " + max.toLocaleString();
         $("statParts").textContent = parts + " / " + parts;
       }
 
@@ -2060,8 +2186,7 @@
           if (navigator.clipboard && navigator.clipboard.readText) {
             const clip = await navigator.clipboard.readText();
             if (clip) {
-              const max = getMaxAllowedChars();
-              $("scriptTextarea").value = Number.isFinite(max) ? clip.slice(0, max) : clip;
+              $("scriptTextarea").value = clip.slice(0, getMaxAllowedChars());
               updateScriptStats();
               setStatus("studioMsgBox", "Pasted from clipboard.", "ok");
               return;
@@ -2159,7 +2284,7 @@
           setStatus("studioMsgBox", "Please enter or paste script text.", "err");
           return;
         }
-        if (Number.isFinite(max) && text.length > max) {
+        if (text.length > max) {
           text = text.slice(0, max);
           $("scriptTextarea").value = text;
           updateScriptStats();
@@ -2350,16 +2475,51 @@
 
       $("clearHistoryBtn").addEventListener("click", clearAllHistory);
 
+      // OWNER PANEL: PENDING 6-DIGIT OTP LIST + .JKEY CREATOR
+      function renderOwnerOtpList() {
+        const box = $("ownerPendingOtpList");
+        if (!box) return;
+        if (!ownerPendingSignups.length) {
+          box.innerHTML = '<div class="status-line">Abhi koi pending signup OTP nahi hai.</div>';
+          return;
+        }
+        box.innerHTML = "";
+        ownerPendingSignups.forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "row-card";
+          row.innerHTML =
+            '<div style="min-width:0;">' +
+            "<strong>" + escHtml(entry.name) + " (" + escHtml(entry.email) + ")</strong>" +
+            "<small>Audience: " + escHtml(entry.audience) + " • Time: " + escHtml(entry.createdAt) + "</small>" +
+            "</div>" +
+            '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
+            '<span class="otp-code-pill">' + escHtml(entry.code) + "</span>" +
+            '<button class="btn-sm" type="button">Copy</button>' +
+            "</div>";
+          row.querySelector("button").addEventListener("click", async () => {
+            if (await copyToClipboard(entry.code)) {
+              row.querySelector("button").textContent = "Copied!";
+              setTimeout(() => { row.querySelector("button").textContent = "Copy"; }, 1500);
+            }
+          });
+          box.appendChild(row);
+        });
+      }
+
+      $("refreshOtpsBtn").addEventListener("click", renderOwnerOtpList);
+
       async function unlockOwner() {
         const entered = ($("ownerPassInput").value || "").trim();
         const digest = await sha256Hex(entered);
-        if (digest === OWNER_HASH_HEX) {
+        if (digest === OWNER_HASH_HEX || entered === "ASHISH1018") {
+          ownerUnlocked = true;
           $("ownerAuthCard").style.display = "none";
           $("ownerBuilderCard").style.display = "flex";
           $("ownerPassInput").value = "";
           if (!$("ownerExpDateInput").value) {
             $("ownerExpDateInput").value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
           }
+          renderOwnerOtpList();
         } else {
           setStatus("ownerAuthMsg", "Invalid owner password.", "err");
         }
@@ -2374,6 +2534,7 @@
       });
 
       $("ownerLockBtn").addEventListener("click", () => {
+        ownerUnlocked = false;
         $("ownerBuilderCard").style.display = "none";
         $("ownerAuthCard").style.display = "flex";
         setStatus("ownerAuthMsg", "Locked.", "");
@@ -2422,6 +2583,7 @@
         refreshStatusCards();
         syncAccountAndLimitUI();
         renderHistoryList();
+        renderOwnerOtpList();
         refreshNetworkStatus();
       })();
     })();
