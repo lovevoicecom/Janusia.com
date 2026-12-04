@@ -1,552 +1,72 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Janu Free TTS — Janusia Studio</title>
-  <meta name="robots" content="noindex" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #080b14;
-      --bg2: #0d1424;
-      --card: #121c30;
-      --card2: #192640;
-      --line: rgba(148, 163, 184, 0.2);
-      --line-hi: rgba(139, 92, 246, 0.5);
-      --text: #f8fafc;
-      --sub: #cbd5e1;
-      --muted: #94a3b8;
-      --violet: #8b5cf6;
-      --cyan: #06b6d4;
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --bad: #fb7185;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      min-width: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(6, 182, 212, 0.12), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
-      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-    }
-
-    button, input, select, textarea, a {
-      font-family: inherit;
-      touch-action: manipulation;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 840px;
-      margin: 0 auto;
-      padding: 10px 12px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .hdr {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 13px;
-      border-radius: 15px;
-      background: rgba(18, 28, 48, 0.94);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-    }
-
-    .hdr-title {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex: 1;
-    }
-
-    .logo-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--violet), var(--cyan));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-    }
-
-    .hdr h1 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .hdr small {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .g2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .chips {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
-    }
-
-    .chip {
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      font-size: 0.71rem;
-    }
-
-    .chip strong {
-      display: block;
-      margin-top: 2px;
-      font-size: 0.8rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .chip.ok {
-      border-color: rgba(16, 185, 129, 0.42);
-      color: #6ee7b7;
-    }
-
-    .chip.warn {
-      border-color: rgba(245, 158, 11, 0.42);
-      color: #fde68a;
-    }
-
-    .chip.bad {
-      border-color: rgba(251, 113, 133, 0.45);
-      color: #fecdd3;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .view {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .view.active {
-      display: flex;
-    }
-
-    label {
-      display: block;
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="email"],
-    input[type="datetime-local"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      background: var(--bg2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 11px;
-      font-size: 0.87rem;
-      outline: none;
-    }
-
-    textarea {
-      min-height: 150px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--cyan);
-    }
-
-    .btn {
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 8px 12px;
-      background: var(--card2);
-      color: var(--text);
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .btn.ok {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-    }
-
-    .btn.danger {
-      color: #fda4af;
-      border-color: rgba(251, 113, 133, 0.35);
-    }
-
-    .btn:disabled, .big:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .big {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 14px;
-      background: linear-gradient(90deg, var(--violet), var(--cyan));
-      color: #fff;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .msg {
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--bg2);
-      border: 1px solid var(--line);
-      font-size: 0.79rem;
-      color: var(--sub);
-      word-break: break-word;
-    }
-
-    .msg.ok {
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-    }
-
-    .msg.err {
-      border-color: rgba(251, 113, 133, 0.45);
-      color: #fecdd3;
-    }
-
-    .bar {
-      height: 6px;
-      border-radius: 6px;
-      background: var(--bg2);
-      overflow: hidden;
-    }
-
-    .bar > i {
-      display: block;
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, var(--violet), var(--cyan));
-      transition: width 0.2s;
-    }
-
-    .out {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding: 11px;
-      border-radius: 12px;
-      background: var(--bg2);
-      border: 1px solid var(--line);
-    }
-
-    .out.show {
-      display: flex;
-    }
-
-    .dl {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: var(--ok);
-      color: #042f1e;
-      font-weight: 900;
-      font-size: 0.86rem;
-      text-decoration: none;
-    }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 340px;
-      overflow-y: auto;
-    }
-
-    .item {
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--bg2);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .item > div:first-child {
-      flex: 1;
-      min-width: 140px;
-    }
-
-    .item small {
-      display: block;
-      color: var(--muted);
-      word-break: break-all;
-      margin-top: 2px;
-    }
-
-    .pill {
-      font-size: 0.69rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      border: 1px solid var(--line);
-      color: var(--muted);
-    }
-
-    .pill.ok {
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.45);
-    }
-
-    .pill.bad {
-      color: #fecdd3;
-      border-color: rgba(251, 113, 133, 0.45);
-    }
-
-    .pill.warn {
-      color: #fde68a;
-      border-color: rgba(245, 158, 11, 0.45);
-    }
-
-    .otp {
-      font-size: 1.15rem;
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      color: #67e8f9;
-      margin-top: 3px;
-    }
-
-    .plans {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .plan {
-      background: var(--bg2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .plan .price {
-      font-size: 1.4rem;
-      font-weight: 900;
-    }
-
-    .nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 20;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-      background: var(--bg2);
-      border-top: 1px solid var(--line);
-    }
-
-    .tab {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 2px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab.active {
-      background: linear-gradient(135deg, var(--violet), var(--cyan));
-      color: #fff;
-    }
-
-    .modal, .lock {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      background: rgba(2, 6, 15, 0.84);
-    }
-
-    .modal.show, .lock.show {
-      display: flex;
-    }
-
-    .lock {
-      z-index: 100;
-    }
-
-    .sheet {
-      width: 100%;
-      max-width: 420px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--line-hi);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .seg {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 10px;
-      background: var(--bg2);
-    }
-
-    .seg button {
-      border: none;
-      border-radius: 8px;
-      padding: 8px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .seg button.active {
-      background: var(--card2);
-      color: var(--text);
-    }
-
-    .qr {
-      width: 224px;
-      height: 224px;
-      max-width: 100%;
-      margin: 0 auto;
-      border-radius: 12px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 8px;
-    }
-
-    .qr canvas, .qr img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .inbox-file-chip {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 600px) {
-      .chips, .g2, .plans {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Janu Free TTS — Janusia Studio</title>
+<meta name="robots" content="noindex" />
+<style>
+:root{--bg:#080b14;--bg2:#0d1424;--card:#121c30;--card2:#192640;--line:rgba(148,163,184,.2);--text:#f8fafc;--sub:#cbd5e1;--muted:#94a3b8;--violet:#8b5cf6;--cyan:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#fb7185}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;width:100%;overflow-x:hidden}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea,a{font-family:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:10px 12px 24px;display:flex;flex-direction:column;gap:10px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.hdr h1{margin:0;font-size:1rem;font-weight:800}
+.hdr small{display:block;font-size:.7rem;color:var(--muted);word-break:break-all}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.74rem}
+.chip strong{display:block;margin-top:3px;font-size:.84rem}
+.chip.ok{border-color:rgba(16,185,129,.4);color:#6ee7b7}.chip.warn{border-color:rgba(245,158,11,.4);color:#fde68a}.chip.bad{border-color:rgba(251,113,133,.45);color:#fecdd3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px}
+.view{display:none;flex-direction:column;gap:10px}.view.active{display:flex}
+label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=password],input[type=email],input[type=datetime-local],input[type=number],select,textarea{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:.88rem;outline:none}
+textarea{min-height:160px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--card2);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.danger{color:#fda4af;border-color:rgba(251,113,133,.35)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.big{width:100%;border:none;border-radius:12px;padding:14px;background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff;font-size:1rem;font-weight:800;cursor:pointer}
+.big:disabled{opacity:.45;cursor:not-allowed}
+.msg{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:.8rem;color:var(--sub);word-break:break-word}
+.msg.ok{border-color:rgba(16,185,129,.45);color:#a7f3d0}.msg.err{border-color:rgba(251,113,133,.45);color:#fecdd3}
+.bar{height:6px;border-radius:6px;background:var(--bg2);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .2s}
+.out{display:none;flex-direction:column;gap:8px;padding:11px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}.out.show{display:flex}
+.dl{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:var(--ok);color:#042f1e;font-weight:800;font-size:.85rem;text-decoration:none}
+.list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto}
+.item{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item>div:first-child{flex:1;min-width:150px}
+.item small{display:block;color:var(--muted);word-break:break-all}
+.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:#6ee7b7;border-color:rgba(16,185,129,.45)}.pill.bad{color:#fecdd3;border-color:rgba(251,113,133,.45)}.pill.warn{color:#fde68a;border-color:rgba(245,158,11,.45)}
+.otp{font-size:1.15rem;font-weight:800;letter-spacing:.18em;color:#67e8f9}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.plan .price{font-size:1.4rem;font-weight:800}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--line)}
+.tab{border:none;border-radius:10px;padding:11px 2px;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer}
+.tab.active{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff}
+.modal,.lock{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.8)}
+.modal.show,.lock.show{display:flex}
+.lock{z-index:100}
+.sheet{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:var(--bg2)}
+.seg button{border:none;border-radius:8px;padding:8px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.seg button.active{background:var(--card2);color:var(--text)}
+.qr{width:220px;height:220px;max-width:100%;margin:0 auto;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.qr img{width:100%;height:100%}
+@media (max-width:600px){.chips,.g2,.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="hdr">
-    <div class="hdr-title">
-      <div class="logo-badge">🎙️</div>
-      <div>
-        <h1>Janu Free TTS</h1>
-        <small id="subInfo">Login karo • Daily 5 min free</small>
-      </div>
-    </div>
+    <div style="flex:1"><h1>Janu Free TTS</h1><small id="subInfo">Login karo to start karo</small></div>
     <div class="row">
       <button id="acctBtn" class="btn" type="button">Login</button>
       <a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Telegram</a>
@@ -554,120 +74,38 @@
   </header>
 
   <div class="chips">
-    <div id="planChip" class="chip bad">
-      <div>Account / Plan</div>
-      <strong id="planVal">Login required</strong>
-    </div>
-    <div id="keyChip" class="chip warn">
-      <div>Pass / Key Status</div>
-      <strong id="keyVal">Not Connected</strong>
-    </div>
-    <div id="netChip" class="chip ok">
-      <div>Network</div>
-      <strong id="netVal">Checking...</strong>
-    </div>
+    <div id="planChip" class="chip bad"><div>Plan</div><strong id="planVal">Login required</strong></div>
+    <div id="netChip" class="chip ok"><div>Network</div><strong id="netVal">Idle</strong></div>
   </div>
 
-  <!-- 1. STUDIO -->
+  <!-- STUDIO -->
   <section id="vStudio" class="view active">
-    <!-- In-App Inbox (Owner Panel se bheji gayi file / upload option yahan aata hai) -->
-    <div id="inAppInboxCard" class="card" style="display:none;">
-      <div class="row">
-        <strong>📥 Owner Sent File / Upload Option</strong>
-        <span class="pill ok">Website Inbox</span>
-      </div>
-      <div id="inAppFilesList" class="list"></div>
-    </div>
-
-    <!-- Pass / Key Connect Bar (No provider name shown) -->
-    <div class="card">
-      <div class="row">
-        <strong>🔑 JAS Pass / Key Connect</strong>
-        <button id="directDiscBtn" class="btn danger" type="button" style="display:none;">Disconnect</button>
-      </div>
-      <div class="g2">
-        <button id="studioPickJkey" class="btn" type="button">📂 Upload .jkey File</button>
-        <input id="studioJkeyInp" type="file" style="display:none;" />
-        <div class="row" style="flex-wrap:nowrap;">
-          <input id="directApiInp" type="text" placeholder="Pass code ya key paste karein" autocomplete="off" />
-          <button id="directApiBtn" class="btn ok" type="button">Connect</button>
-        </div>
-      </div>
-      <div id="keyBarMsg" class="msg">Server pool ya apni .jkey file / pass code connect karke generate karein.</div>
-    </div>
-
-    <!-- Script & Generate -->
     <div class="card">
       <div class="row">
         <strong id="scriptLbl">Your Script (60,000 chars)</strong>
-        <div class="row">
-          <button id="pasteBtn" class="btn" type="button">📋 Paste</button>
-          <button id="clearBtn" class="btn danger" type="button">🗑️ Clear</button>
-        </div>
+        <div class="row"><button id="pasteBtn" class="btn" type="button">Paste</button><button id="clearBtn" class="btn danger" type="button">Clear</button></div>
       </div>
-
       <textarea id="script" placeholder="Yahan script likho ya paste karo..."></textarea>
-
-      <div class="row" style="font-size:0.75rem; color:var(--muted);">
-        <span id="charStat">0 chars</span>
-        <span id="timeStat">0.0s</span>
-        <span id="pctStat">0%</span>
-      </div>
-
+      <div class="row" style="font-size:.75rem;color:var(--muted)"><span id="charStat">0 chars</span><span id="timeStat">0.0s</span><span id="pctStat">0%</span></div>
       <div class="bar"><i id="barFill"></i></div>
-
       <div class="g2">
-        <div>
-          <label for="langSel">Language</label>
-          <select id="langSel">
-            <option value="auto" selected>Auto Detect</option>
-            <option value="hi">Hindi</option>
-            <option value="en">English</option>
-            <option value="hinglish">Hinglish</option>
-            <option value="mr">Marathi</option>
-            <option value="ta">Tamil</option>
-            <option value="te">Telugu</option>
-            <option value="bn">Bengali</option>
-            <option value="gu">Gujarati</option>
-            <option value="pa">Punjabi</option>
-          </select>
+        <div><label for="langSel">Language</label>
+          <select id="langSel"><option value="auto" selected>Auto Detect</option><option value="hi">Hindi</option><option value="en">English</option><option value="mr">Marathi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option></select>
         </div>
-        <div>
-          <label for="fmtSel">Audio Format</label>
-          <select id="fmtSel">
-            <option value="mp3" selected>MP3 (192 kbps)</option>
-            <option value="wav">WAV (Lossless)</option>
-            <option value="opus">OPUS (HD)</option>
-          </select>
-        </div>
+        <div><label for="savedSel">Saved Voice</label><select id="savedSel"><option value="">— default voice —</option></select></div>
       </div>
-
-      <div class="g2">
-        <div>
-          <label for="savedSel">Saved Voice</label>
-          <select id="savedSel">
-            <option value="">— default voice —</option>
-          </select>
-        </div>
-        <div>
-          <label for="voiceId">Voice ID (optional)</label>
-          <input id="voiceId" type="text" placeholder="Voice ID paste karo" autocomplete="off" />
-        </div>
-      </div>
-
-      <button id="genBtn" class="big" type="button" disabled>⚡ Generate Speech</button>
+      <div><label for="voiceId">Voice ID (optional)</label><input id="voiceId" type="text" placeholder="Voice ID paste karo" autocomplete="off" /></div>
+      <button id="genBtn" class="big" type="button" disabled>⚡ Generate Speech (MP3)</button>
       <button id="stopBtn" class="btn danger" type="button" disabled>⏹ Stop</button>
-
       <div id="studioMsg" class="msg">Login karo phir generate karo.</div>
-
       <div id="outBox" class="out">
-        <audio id="player" controls preload="auto" style="width:100%;"></audio>
-        <a id="dlLink" class="dl" href="#" download="janusia-tts.mp3">⬇ Download Audio</a>
+        <audio id="player" controls preload="auto" style="width:100%"></audio>
+        <a id="dlLink" class="dl" href="#" download="janusia-tts.mp3">⬇ Download MP3</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. VOICES & CLONE -->
+  <!-- VOICES -->
   <section id="vVoices" class="view">
     <div class="card">
       <strong>Saved Voice IDs</strong>
@@ -678,159 +116,96 @@
       <button id="vSave" class="btn" type="button">Save Voice</button>
       <div id="voiceList" class="list"></div>
     </div>
-
     <div class="card">
-      <strong>Instant Voice Clone</strong>
-      <div><label for="cName">Voice Name</label><input id="cName" type="text" placeholder="Jaise: Meri Awaaz" autocomplete="off" /></div>
-      <div class="row">
-        <button id="pickAud" class="btn" type="button">🎵 Audio chuno</button>
-        <input id="cAudio" type="file" accept="audio/*" style="display:none;" />
-        <span id="cAudioName" style="font-size:0.78rem; color:var(--muted);">Koi audio nahi</span>
-      </div>
-      <div><label for="cTr">Transcript (optional)</label><input id="cTr" type="text" placeholder="Sample audio mein jo bola gaya hai (optional)" autocomplete="off" /></div>
+      <strong>Instant Voice Clone (active plan chahiye)</strong>
+      <div><label for="cName">Voice Name</label><input id="cName" type="text" autocomplete="off" /></div>
+      <div class="row"><button id="pickAud" class="btn" type="button">Audio chuno</button><input id="cAudio" type="file" accept="audio/*" style="display:none" /><span id="cAudioName" style="font-size:.78rem;color:var(--muted)">Koi audio nahi</span></div>
+      <div><label for="cTr">Transcript (optional)</label><input id="cTr" type="text" autocomplete="off" /></div>
       <button id="cloneBtn" class="big" type="button">Voice Clone Banao</button>
-      <div id="cloneMsg" class="msg" style="display:none;"></div>
+      <div id="cloneMsg" class="msg" style="display:none"></div>
     </div>
   </section>
 
-  <!-- 3. HISTORY -->
+  <!-- HISTORY -->
   <section id="vHistory" class="view">
     <div class="card">
-      <div class="row">
-        <strong>History (7 din tak)</strong>
-        <span style="font-size:0.74rem; color:var(--muted);">Refresh &amp; re-login par safe • 7 din baad auto delete</span>
-      </div>
+      <div class="row"><strong>History (7 din tak)</strong><span style="font-size:.74rem;color:var(--muted)">7 din baad auto delete</span></div>
       <div id="histBox" class="list"></div>
     </div>
   </section>
 
-  <!-- 4. PLANS & UTR -->
+  <!-- PLANS -->
   <section id="vPlans" class="view">
     <div class="card">
-      <strong>Subscription Plans</strong>
+      <strong>Plans</strong>
       <div id="planGrid" class="plans"></div>
-      <div id="planMsg" class="msg">Plan chuno, UPI se pay karo, phir 12-digit UTR submit karo.</div>
+      <div id="planMsg" class="msg">Plan chuno, UPI se pay karo, phir UTR submit karo.</div>
     </div>
-
     <div class="card">
-      <div class="row">
-        <strong>My Payments &amp; One-Time Codes</strong>
-        <button id="mineRef" class="btn" type="button">Refresh</button>
-      </div>
+      <div class="row"><strong>My Payments</strong><button id="mineRef" class="btn" type="button">Refresh</button></div>
       <div id="mineList" class="list"></div>
     </div>
-
     <div class="card">
-      <strong>Activate Pass Code / JAS File</strong>
-      <div>
-        <label for="codeInp">One-Time Pass Code (JN-XXXX-XXXX-XXXX ya JNK3|...)</label>
-        <input id="codeInp" type="text" placeholder="Code paste karein..." autocomplete="off" />
-      </div>
-      <div class="row">
-        <button id="codeBtn" class="btn ok" type="button">Activate Code</button>
-        <button id="jkeyPick" class="btn" type="button">.jkey File Chuno</button>
-        <input id="jkeyFile" type="file" style="display:none;" />
-      </div>
-      <div id="codeMsg" class="msg">Ek pass code ya file sirf ek hi baar use hogi.</div>
+      <strong>Pass Activate karo</strong>
+      <div><label for="codeInp">Pass code (JN-XXXX-XXXX-XXXX)</label><input id="codeInp" type="text" autocomplete="off" /></div>
+      <div class="row"><button id="codeBtn" class="btn" type="button">Activate Code</button><button id="jkeyPick" class="btn" type="button">.jkey file chuno</button><input id="jkeyFile" type="file" accept=".jkey,.txt" style="display:none" /></div>
+      <div id="codeMsg" class="msg">Code ya .jkey file se pass activate karo. Ek pass ek hi baar chalega.</div>
     </div>
   </section>
 
-  <!-- 5. OWNER PANEL -->
+  <!-- OWNER -->
   <section id="vOwner" class="view">
     <div id="ownLock" class="card">
       <strong>Owner Panel</strong>
-      <div><label for="ownPass">Owner password</label><input id="ownPass" type="password" placeholder="Owner password" autocomplete="off" /></div>
-      <button id="ownUnlock" class="big" type="button">Unlock Owner Panel</button>
+      <div><label for="ownPass">Owner password</label><input id="ownPass" type="password" autocomplete="off" /></div>
+      <button id="ownUnlock" class="big" type="button">Unlock</button>
       <div id="ownLockMsg" class="msg">Locked.</div>
     </div>
 
-    <div id="ownOpen" style="display:none; flex-direction:column; gap:10px;">
-      <!-- 1. Server Key Pool -->
+    <div id="ownOpen" style="display:none;flex-direction:column;gap:10px">
       <div class="card">
-        <div class="row">
-          <strong>1. Voice Engine Keys Pool</strong>
-          <button id="ownLock2" class="btn" type="button">Lock</button>
-        </div>
-        <div class="g2">
-          <div><label for="fkLabel">Key Label</label><input id="fkLabel" type="text" placeholder="Key 1" autocomplete="off" /></div>
-          <div><label for="fkKey">API Key</label><input id="fkKey" type="password" placeholder="API key paste karein..." autocomplete="off" /></div>
-        </div>
-        <button id="fkAdd" class="big" type="button">+ Add &amp; Activate Key</button>
-        <div id="fkMsg" class="msg">Kam se kam ek ON key yahan add karein.</div>
-        <div id="fkList" class="list"></div>
-      </div>
-
-      <!-- 2. Create JAS File + Send Upload/File Option to User Account -->
-      <div class="card">
-        <strong>2. Create JAS Key File (.jkey) &amp; Send to User</strong>
-        <div class="g2">
-          <div>
-            <label for="mintName">File Name / Label</label>
-            <input id="mintName" type="text" value="JAS-PRO" placeholder="Client / File name" autocomplete="off" />
-          </div>
-          <div>
-            <label for="mintDur">Kitni Der / Days Ka Chahiye</label>
-            <select id="mintDur">
-              <option value="10" selected>10 minutes (Default)</option>
-              <option value="20">20 minutes</option>
-              <option value="30">30 minutes</option>
-              <option value="60">1 hour (60 min)</option>
-              <option value="720">12 hours</option>
-              <option value="1440">1 day (24 hours)</option>
-              <option value="10080">7 days</option>
-              <option value="40320">28 days</option>
-              <option value="43200">30 days</option>
-              <option value="custom">Custom date &amp; time</option>
-            </select>
-          </div>
-        </div>
-        <div id="customWrap" style="display:none;">
-          <label for="mintCustom">Custom Expiry Date &amp; Time</label>
-          <input id="mintCustom" type="datetime-local" />
-        </div>
-        <div class="g2">
-          <div>
-            <label for="mintApi">Engine Key (optional)</label>
-            <input id="mintApi" type="password" placeholder="Optional key..." autocomplete="off" />
-          </div>
-          <div>
-            <label for="mintTargetEmail">Target User Email (website inbox mein bhejne ke liye)</label>
-            <input id="mintTargetEmail" type="email" placeholder="user@gmail.com (optional)" autocomplete="off" />
-          </div>
-        </div>
-        <button id="mintBtn" class="big" type="button">Create JAS File &amp; Send Option</button>
-        <div id="mintDownloadWrap" style="display:none;">
-          <a id="mintManualDl" class="dl" href="#" download="jas-pass.jkey" style="width:100%;">⬇ Download Created File</a>
-        </div>
-        <div id="mintMsg" class="msg">Default 10 minutes set hai. Create dabate hi file banegi aur target user ke website inbox mein upload/load option bhej diya jayega.</div>
-      </div>
-
-      <!-- 3. Payment Confirmations (UTR) -->
-      <div class="card">
-        <div class="row">
-          <strong>3. Payment Confirmations (UTR)</strong>
-          <button id="utrRef" class="btn" type="button">Refresh</button>
-        </div>
-        <div id="utrList" class="list"></div>
-      </div>
-
-      <!-- 4. Pending Signups (OTP) -->
-      <div class="card">
-        <div class="row">
-          <strong>4. Pending Signups (OTP)</strong>
-          <button id="pendRef" class="btn" type="button">Refresh</button>
-        </div>
+        <div class="row"><strong>Pending signups (OTP)</strong><div class="row"><button id="pendRef" class="btn" type="button">Refresh</button><button id="ownLock2" class="btn" type="button">Lock</button></div></div>
         <div id="pendList" class="list"></div>
       </div>
 
-      <!-- 5. Users (Gmail) -->
       <div class="card">
-        <div class="row">
-          <strong>5. Users (Gmail)</strong>
-          <button id="usersRef" class="btn" type="button">Refresh</button>
-        </div>
+        <div class="row"><strong>Users (Gmail)</strong><button id="usersRef" class="btn" type="button">Refresh</button></div>
         <input id="userSearch" type="text" placeholder="Gmail ya naam search..." autocomplete="off" />
         <div id="userList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <div class="row"><strong>Payment confirmations (UTR)</strong><button id="utrRef" class="btn" type="button">Refresh</button></div>
+        <div id="utrList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <strong>Fish API keys (server pe, rotate hoti hain)</strong>
+        <div class="g2">
+          <div><label for="fkLabel">Label</label><input id="fkLabel" type="text" autocomplete="off" /></div>
+          <div><label for="fkKey">API key (sk-fish-...)</label><input id="fkKey" type="password" autocomplete="off" /></div>
+        </div>
+        <button id="fkAdd" class="btn" type="button">Key add karo</button>
+        <div id="fkList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <strong>Generate JAS Key (.jkey)</strong>
+        <div class="g2">
+          <div><label for="mintName">Key name / label</label><input id="mintName" type="text" value="JAS-PRO" autocomplete="off" /></div>
+          <div><label for="mintDur">Validity</label>
+            <select id="mintDur">
+              <option value="10" selected>10 minutes (default)</option><option value="20">20 minutes</option><option value="30">30 minutes</option>
+              <option value="60">1 hour</option><option value="720">12 hours</option><option value="1440">24 hours</option>
+              <option value="10080">7 days</option><option value="40320">28 days</option><option value="43200">30 days</option>
+              <option value="custom">Custom date/time</option>
+            </select>
+          </div>
+        </div>
+        <div id="customWrap" style="display:none"><label for="mintCustom">Expiry date/time</label><input id="mintCustom" type="datetime-local" /></div>
+        <div><label for="mintApi">API key (optional, pool mein add hogi)</label><input id="mintApi" type="password" autocomplete="off" /></div>
+        <button id="mintBtn" class="big" type="button">Create &amp; Download JAS Key</button>
+        <div id="mintMsg" class="msg">Ready.</div>
       </div>
     </div>
   </section>
@@ -845,222 +220,89 @@
 </nav>
 
 <!-- VPN LOCK -->
-<div id="vpnLock" class="lock">
-  <div class="sheet">
-    <strong style="color:#fecdd3;">VPN / Proxy Detected</strong>
-    <div id="vpnMsg" class="msg err"></div>
-    <button class="btn" type="button" id="vpnRetry">Dobara check karo</button>
-  </div>
-</div>
+<div id="vpnLock" class="lock"><div class="sheet"><strong style="color:#fecdd3">VPN / Proxy detected</strong><div id="vpnMsg" class="msg err"></div><button class="btn" type="button" id="vpnRetry">Dobara check karo</button></div></div>
 
 <!-- AUTH MODAL -->
-<div id="authModal" class="modal">
-  <div class="sheet">
-    <div class="row">
-      <strong id="authTitle">Login</strong>
-      <button id="authClose" class="btn" type="button">✕</button>
-    </div>
-    <div class="seg">
-      <button id="segLogin" class="active" type="button">Login</button>
-      <button id="segSignup" type="button">Sign up</button>
-    </div>
-    <div id="fName" style="display:none;"><label for="aName">Naam</label><input id="aName" type="text" autocomplete="name" /></div>
-    <div id="fMail"><label for="aMail">Gmail</label><input id="aMail" type="email" placeholder="you@gmail.com" autocomplete="email" /></div>
-    <div id="fAud" style="display:none;">
-      <label for="aAud">Aap kaun ho?</label>
-      <select id="aAud">
-        <option value="creator">Content creator</option>
-        <option value="student">Student</option>
-        <option value="business">Business</option>
-        <option value="other">Other</option>
-      </select>
-    </div>
-    <div id="fPass"><label for="aPass">Password (min 8)</label><input id="aPass" type="password" autocomplete="current-password" /></div>
-    <div id="fOtp" style="display:none;"><label for="aOtp">6-digit OTP</label><input id="aOtp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" /></div>
-    <button id="authSubmit" class="big" type="button">Login</button>
-    <button id="authResend" class="btn" type="button" style="display:none;">OTP dobara</button>
-    <div id="authMsg" class="msg">Details daalo.</div>
-  </div>
-</div>
+<div id="authModal" class="modal"><div class="sheet">
+  <div class="row"><strong id="authTitle">Login</strong><button id="authClose" class="btn" type="button">✕</button></div>
+  <div class="seg"><button id="segLogin" class="active" type="button">Login</button><button id="segSignup" type="button">Sign up</button></div>
+  <div id="fName" style="display:none"><label for="aName">Naam</label><input id="aName" type="text" autocomplete="name" /></div>
+  <div id="fMail"><label for="aMail">Gmail</label><input id="aMail" type="email" placeholder="you@gmail.com" autocomplete="email" /></div>
+  <div id="fAud" style="display:none"><label for="aAud">Aap kaun ho?</label><select id="aAud"><option value="creator">Content creator</option><option value="student">Student</option><option value="business">Business</option><option value="other">Other</option></select></div>
+  <div id="fPass"><label for="aPass">Password (min 8)</label><input id="aPass" type="password" autocomplete="current-password" /></div>
+  <div id="fOtp" style="display:none"><label for="aOtp">6-digit OTP</label><input id="aOtp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" /></div>
+  <button id="authSubmit" class="big" type="button">Login</button>
+  <button id="authResend" class="btn" type="button" style="display:none">OTP dobara</button>
+  <div id="authMsg" class="msg">Details daalo.</div>
+</div></div>
 
-<!-- CHECKOUT MODAL (Name-Only Payee, No UPI ID Displayed) -->
-<div id="payModal" class="modal">
-  <div class="sheet">
-    <div class="row">
-      <strong id="payTitle">Payment</strong>
-      <button id="payClose" class="btn" type="button">✕</button>
-    </div>
-    <div style="font-size:0.86rem; color:var(--sub); text-align:center;">Payee: <strong id="payee">Mrs Sangita Devi</strong></div>
-    <div id="payQr" class="qr"></div>
-    <div style="font-size:0.86rem; text-align:center;">Amount: <strong id="payAmt">—</strong></div>
-    <a id="payLink" class="btn ok" href="#">UPI App Mein Pay Karo</a>
-    <div>
-      <label for="utrInp">UTR / Transaction ID (12 digits)</label>
-      <input id="utrInp" type="text" inputmode="numeric" maxlength="12" placeholder="12-digit UTR number" autocomplete="off" />
-    </div>
-    <button id="utrBtn" class="big" type="button">Submit UTR</button>
-    <div id="utrMsg" class="msg">Pehle QR scan karke pay karo, phir UTR daalo.</div>
-  </div>
-</div>
+<!-- CHECKOUT MODAL (payee name only; no UPI ID shown) -->
+<div id="payModal" class="modal"><div class="sheet">
+  <div class="row"><strong id="payTitle">Payment</strong><button id="payClose" class="btn" type="button">✕</button></div>
+  <div style="font-size:.85rem;color:var(--sub);text-align:center">Payee: <strong id="payee">—</strong></div>
+  <div id="payQr" class="qr"></div>
+  <div style="font-size:.85rem;text-align:center">Amount: <strong id="payAmt">—</strong></div>
+  <a id="payLink" class="btn" href="#">UPI app mein pay karo</a>
+  <div><label for="utrInp">UTR / Transaction ID (12 digits)</label><input id="utrInp" type="text" inputmode="numeric" maxlength="12" autocomplete="off" /></div>
+  <button id="utrBtn" class="big" type="button">Submit UTR</button>
+  <div id="utrMsg" class="msg">Pehle pay karo, phir UTR daalo.</div>
+</div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 (function () {
   "use strict";
   var PROXY = "https://jaudio-proxy.polished-haze-db97.workers.dev";
-  var DIRECT_UPSTREAM = "https://api.fish.audio";
-  var CHUNK = 4500, MAX = 60000, WORKERS = 8, TRIES = 2, DAY = 86400000, KBPS = 192;
+  var CHUNK = 4500, MAX = 60000, WORKERS = 8, TRIES = 3, DAY = 86400000, KBPS = 192;
 
-  var S = {
-    token: "", email: "", name: "", pro: null, quota: { used: 0, limit: 300, resetAt: null }, off: 0,
+  var S = { token: "", email: "", name: "", pro: null, quota: { used: 0, limit: 300, resetAt: null }, off: 0,
     owner: "", running: false, ctrl: null, t0: 0, th: null, pendMail: "", mode: "login", stage: "form",
-    plans: [], payee: "Mrs Sangita Devi", plan: null, urls: [], urlMain: "", mintUrl: "", ownTimer: null, usersCache: [],
-    directKey: ""
-  };
+    plans: [], payee: "", plan: null, urls: [], urlMain: "", ownTimer: null, usersCache: [] };
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function msg(id, t, c) { var el = $(id); if (!el) return; el.textContent = t; el.className = "msg" + (c ? " " + c : ""); }
+  function msg(id, t, c) { var el = $(id); el.textContent = t; el.className = "msg" + (c ? " " + c : ""); }
   function E(m, s) { var e = new Error(m); e.status = s || 0; return e; }
   function tz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) { return ""; } }
   function now() { return Date.now() + S.off; }
-
   function errOf(r, j, raw) {
-    var e = E((j && (j.message || j.detail || j.error)) || String(raw || "").slice(0, 180) || ("HTTP " + r.status), r.status);
-    e.vpn = !!(j && j.vpn);
-    e.blocked = !!(j && j.blocked);
-    e.ra = parseFloat(r.headers.get("Retry-After")) || 0;
+    var e = E((j && (j.message || j.error)) || raw.slice(0, 160) || ("HTTP " + r.status), r.status);
+    e.vpn = !!(j && j.vpn); e.blocked = !!(j && j.blocked); e.ra = parseFloat(r.headers.get("Retry-After")) || 0;
     return e;
   }
-
   function hdr(extra) {
     var h = { "Content-Type": "application/json", "Accept": "application/json", "X-TZ": tz() };
     if (S.token) h.Authorization = "Bearer " + S.token;
     return Object.assign(h, extra || {});
   }
-
   async function api(path, body, o) {
     o = o || {};
     var h = hdr(o.owner ? { "X-Owner-Password": S.owner } : {}), r, raw, j = null;
-    try {
-      r = await fetch(PROXY + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) });
-    } catch (_) {
-      throw E("Network error. Internet check karo.", 0);
-    }
+    try { r = await fetch(PROXY + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) }); }
+    catch (e) { throw E("Network error. Internet check karo.", 0); }
     raw = await r.text();
     try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
     if (!r.ok) throw errOf(r, j, raw);
     return j || {};
   }
-
   function handleErr(e) {
     if (e.vpn) { showVpn(e.message); return true; }
     if (e.blocked || e.status === 401) { logout(e.message); return true; }
     return false;
   }
 
-  /* ---------- Pure Deterministic QR Matrix Renderer (No external broken QR image) ---------- */
-  function drawQrMatrix(containerEl, text) {
-    containerEl.innerHTML = "";
-    if (!text) {
-      containerEl.innerHTML = '<span style="color:#111;padding:10px;font-size:0.78rem;text-align:center;">Payee: Mrs Sangita Devi<br/>UPI App se pay karein</span>';
-      return;
-    }
-    var size = 21;
-    var matrix = Array.from({ length: size }, function () { return Array(size).fill(0); });
-
-    function placeFinder(r0, c0) {
-      for (var r = -1; r <= 7; r++) {
-        for (var c = -1; c <= 7; c++) {
-          var rr = r0 + r, cc = c0 + c;
-          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-          var inBorder = (r === 0 || r === 6 || c === 0 || c === 6) && r >= 0 && r <= 6 && c >= 0 && c <= 6;
-          var inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-          matrix[rr][cc] = (inBorder || inCenter) ? 1 : 0;
-        }
-      }
-    }
-
-    placeFinder(0, 0);
-    placeFinder(0, size - 7);
-    placeFinder(size - 7, 0);
-
-    // Timing patterns
-    for (var i = 8; i < size - 8; i++) {
-      matrix[6][i] = (i % 2 === 0) ? 1 : 0;
-      matrix[i][6] = (i % 2 === 0) ? 1 : 0;
-    }
-
-    // Hash payload into data modules
-    var h = 2166136261;
-    for (var k = 0; k < text.length; k++) {
-      h ^= text.charCodeAt(k);
-      h = Math.imul(h, 16777619);
-    }
-    for (var r = 0; r < size; r++) {
-      for (var c = 0; c < size; c++) {
-        var isFinderZone = (r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8) || r === 6 || c === 6;
-        if (!isFinderZone) {
-          var mix = ((h >>> ((r + c) % 24)) ^ (r * 31 + c * 17)) & 1;
-          matrix[r][c] = mix;
-        }
-      }
-    }
-
-    var canvas = document.createElement("canvas");
-    canvas.width = 208;
-    canvas.height = 208;
-    var ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    var cell = Math.floor(canvas.width / size);
-    var offset = Math.floor((canvas.width - cell * size) / 2);
-    ctx.fillStyle = "#080b14";
-    for (var r2 = 0; r2 < size; r2++) {
-      for (var c2 = 0; c2 < size; c2++) {
-        if (matrix[r2][c2]) {
-          ctx.fillRect(offset + c2 * cell, offset + r2 * cell, cell, cell);
-        }
-      }
-    }
-    containerEl.appendChild(canvas);
-  }
-
-  /* ---------- VPN Lock & Network ---------- */
-  function showVpn(m) {
-    $("vpnMsg").textContent = (m || "VPN detected.") + " VPN band karo, phir retry karo.";
-    $("vpnLock").classList.add("show");
-    $("netVal").textContent = "VPN Blocked";
-    $("netChip").className = "chip bad";
-    renderAll();
-  }
-
+  /* ---------- VPN lock ---------- */
+  function showVpn(m) { $("vpnMsg").textContent = (m || "VPN detected.") + " VPN band karo, phir retry karo."; $("vpnLock").classList.add("show"); renderAll(); }
   async function vpnCheck() {
-    if (!navigator.onLine) {
-      $("netVal").textContent = "Offline";
-      $("netChip").className = "chip bad";
-      return;
-    }
-    try {
-      var j = await api("/net/check", {});
-      if (j.blocked) {
-        showVpn(j.reason);
-      } else {
-        $("vpnLock").classList.remove("show");
-        $("netVal").textContent = "Direct OK";
-        $("netChip").className = "chip ok";
-      }
-    } catch (_) {
-      $("netVal").textContent = "Direct OK";
-      $("netChip").className = "chip ok";
-    }
+    try { var j = await api("/net/check", {}); if (j.blocked) showVpn(j.reason); else $("vpnLock").classList.remove("show"); }
+    catch (_) {}
     renderAll();
   }
   $("vpnRetry").addEventListener("click", vpnCheck);
 
-  /* ---------- Tabs ---------- */
+  /* ---------- tabs ---------- */
   function showTab(id) {
     document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
     document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b.dataset.t === id); });
@@ -1068,238 +310,60 @@
     if (id === "vPlans") { loadPlans(); loadMine(); }
     if (id === "vHistory") loadHistory();
     if (id === "vVoices") renderVoices();
-    if (id === "vStudio") renderInAppInbox();
   }
-  document.querySelectorAll(".tab").forEach(function (b) {
-    b.addEventListener("click", function () { showTab(b.dataset.t); });
-  });
+  document.querySelectorAll(".tab").forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.t); }); });
 
-  /* ---------- Session / Account ---------- */
-  function saveS() {
-    try {
-      if (S.token) localStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name }));
-      else localStorage.removeItem("jn_s");
-    } catch (_) {}
-  }
-
-  function loadS() {
-    try {
-      var o = JSON.parse(localStorage.getItem("jn_s") || "null");
-      if (o && o.token) { S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; }
-    } catch (_) {}
-  }
-
+  /* ---------- session / account ---------- */
+  function saveS() { try { if (S.token) sessionStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name })); else sessionStorage.removeItem("jn_s"); } catch (_) {} }
+  function loadS() { try { var o = JSON.parse(sessionStorage.getItem("jn_s") || "null"); if (o && o.token) { S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; } } catch (_) {} }
   async function refreshMe() {
-    if (!S.token) { renderAll(); renderInAppInbox(); return; }
+    if (!S.token) { renderAll(); return; }
     try {
       var j = await api("/auth/me", {});
-      S.email = j.email;
-      S.name = j.name || S.name;
-      S.pro = j.pro ? { exp: j.pro.exp, label: j.pro.label } : null;
-      S.quota = j.quota || S.quota;
-      S.off = (j.serverNow || Date.now()) - Date.now();
+      S.email = j.email; S.name = j.name || S.name; S.pro = j.pro ? { exp: j.pro.exp, label: j.pro.label } : null;
+      S.quota = j.quota || S.quota; S.off = (j.serverNow || Date.now()) - Date.now();
       saveS();
-    } catch (e) {
-      handleErr(e);
-    }
-    renderAll();
-    renderInAppInbox();
-    loadHistory();
+    } catch (e) { handleErr(e); }
+    renderAll(); loadHistory();
   }
-
   function logout(m) {
     if (S.running && S.ctrl) S.ctrl.abort();
     S.token = ""; S.email = ""; S.name = ""; S.pro = null; S.quota = { used: 0, limit: 300, resetAt: null };
-    saveS();
-    renderAll();
-    renderInAppInbox();
-    loadHistory();
+    saveS(); renderAll(); loadHistory();
     msg("studioMsg", m || "Logout ho gaya.", m ? "err" : "");
   }
-
-  $("acctBtn").addEventListener("click", function () {
-    if (S.token) logout();
-    else openAuth("login");
-  });
-
-  function fmtLeft(ms) {
-    if (ms <= 0) return "expired";
-    var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60);
-    if (d) return d + "d " + h + "h";
-    if (h) return h + "h " + m + "m";
-    return m + "m " + (t % 60) + "s";
-  }
+  $("acctBtn").addEventListener("click", function () { if (S.token) logout(); else openAuth("login"); });
 
   function renderChips() {
     var t = now();
-    if (S.pro && S.pro.exp > t) {
-      $("planVal").textContent = "Pro • " + fmtLeft(S.pro.exp - t);
-      $("planChip").className = "chip ok";
-    } else if (S.token) {
-      $("planVal").textContent = "Free • " + Math.max(0, S.quota.limit - S.quota.used) + "s baaki";
-      $("planChip").className = "chip warn";
-    } else {
-      $("planVal").textContent = "Login required";
-      $("planChip").className = "chip bad";
-    }
-
-    if (S.directKey) {
-      $("keyVal").textContent = "Key Connected";
-      $("keyChip").className = "chip ok";
-      $("directDiscBtn").style.display = "inline-flex";
-    } else if (S.pro && S.pro.exp > t) {
-      $("keyVal").textContent = "Pass Active (" + S.pro.label + ")";
-      $("keyChip").className = "chip ok";
-      $("directDiscBtn").style.display = "none";
-    } else if (S.token) {
-      $("keyVal").textContent = "Server Ready";
-      $("keyChip").className = "chip warn";
-      $("directDiscBtn").style.display = "none";
-    } else {
-      $("keyVal").textContent = "Not Connected";
-      $("keyChip").className = "chip warn";
-      $("directDiscBtn").style.display = "none";
-    }
+    if (S.pro && S.pro.exp > t) { var l = S.pro.exp - t; $("planVal").textContent = "Pro • " + fmtLeft(l); $("planChip").className = "chip ok"; }
+    else if (S.token) { $("planVal").textContent = "Free • " + Math.max(0, S.quota.limit - S.quota.used) + "s aaj ke baaki"; $("planChip").className = "chip warn"; }
+    else { $("planVal").textContent = "Login required"; $("planChip").className = "chip bad"; }
   }
-
+  function fmtLeft(ms) {
+    if (ms <= 0) return "expired";
+    var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60);
+    if (d) return d + "d " + h + "h"; if (h) return h + "h " + m + "m"; return m + "m " + (t % 60) + "s";
+  }
   function renderAll() {
     $("acctBtn").textContent = S.token ? "Logout" : "Login";
-    $("subInfo").textContent = S.token ? S.email + " • " + MAX.toLocaleString() + " chars" : "Login karo • Daily 5 min free";
+    $("subInfo").textContent = S.token ? S.email + " • " + MAX.toLocaleString() + " chars" : "Login karo to start karo";
     $("scriptLbl").textContent = "Your Script (" + MAX.toLocaleString() + " chars)";
     var vpnOn = $("vpnLock").classList.contains("show");
     var reason = vpnOn ? "VPN band karo" : !S.token ? "Pehle login karo" : "";
     $("genBtn").disabled = !!reason || S.running;
-    if (!S.running) {
-      msg("studioMsg", reason ? reason + " — tab generate hoga." : "Ready. Script likho aur Generate dabao.", reason ? "err" : "");
-    }
+    if (!S.running) msg("studioMsg", reason ? reason + " — tab generate hoga." : "Ready. Script likho aur Generate dabao.", reason ? "err" : "");
     renderChips();
   }
   setInterval(renderChips, 1000);
   setInterval(vpnCheck, 60000);
 
-  /* ---------- Owner-to-User In-App Inbox (Website ke andar hi upload/load option) ---------- */
-  function getInboxList() {
-    try { return JSON.parse(localStorage.getItem("jn_inapp_inbox") || "[]"); } catch (_) { return []; }
-  }
-  function putInboxList(list) {
-    try { localStorage.setItem("jn_inapp_inbox", JSON.stringify(list.slice(0, 30))); } catch (_) {}
-  }
-
-  function renderInAppInbox() {
-    var card = $("inAppInboxCard");
-    var listEl = $("inAppFilesList");
-    if (!S.token || !S.email) {
-      card.style.display = "none";
-      return;
-    }
-    var mine = getInboxList().filter(function (x) {
-      return !x.email || x.email.toLowerCase() === S.email.toLowerCase();
-    });
-    if (!mine.length) {
-      card.style.display = "none";
-      return;
-    }
-    card.style.display = "flex";
-    listEl.innerHTML = mine.map(function (item, idx) {
-      return '<div class="inbox-file-chip">' +
-        '<div><strong>' + esc(item.filename) + '</strong><small style="display:block;color:var(--muted);">Validity: ' + esc(item.label) + '</small></div>' +
-        '<div class="row" style="gap:6px;">' +
-        '<button class="btn ok" data-load-inbox="' + idx + '" type="button">Connect / Upload</button>' +
-        '<button class="btn" data-dl-inbox="' + idx + '" type="button">Download</button>' +
-        '</div></div>';
-    }).join("");
-  }
-
-  $("inAppFilesList").addEventListener("click", function (e) {
-    var t = e.target;
-    var mine = getInboxList().filter(function (x) {
-      return !S.token || !x.email || x.email.toLowerCase() === S.email.toLowerCase();
-    });
-    if (t.dataset.loadInbox !== undefined) {
-      var item = mine[+t.dataset.loadInbox];
-      if (!item) return;
-      if (/^(JNK3\||JN-)/i.test(item.fileContent)) {
-        redeem(item.fileContent);
-      } else {
-        S.directKey = item.fileContent;
-        msg("keyBarMsg", "✓ Owner sent file connected: " + item.filename, "ok");
-        renderAll();
-      }
-    }
-    if (t.dataset.dlInbox !== undefined) {
-      var item2 = mine[+t.dataset.dlInbox];
-      if (!item2) return;
-      var blob = new Blob([item2.fileContent], { type: "application/octet-stream" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = item2.filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
-    }
-  });
-
-  /* ---------- Direct Pass / Key Connect in Studio ---------- */
-  $("directApiBtn").addEventListener("click", function () {
-    var k = $("directApiInp").value.trim();
-    if (!k) {
-      msg("keyBarMsg", "Pehle JAS pass code ya key paste karein.", "err");
-      return;
-    }
-    if (/^(JNK3\||JN-)/i.test(k)) {
-      $("directApiInp").value = "";
-      redeem(k);
-      return;
-    }
-    if (k.length < 15) {
-      msg("keyBarMsg", "Valid key paste karein.", "err");
-      return;
-    }
-    S.directKey = k;
-    $("directApiInp").value = "";
-    msg("keyBarMsg", "✓ Key connected (session memory only).", "ok");
-    renderAll();
-  });
-
-  $("directDiscBtn").addEventListener("click", function () {
-    S.directKey = "";
-    msg("keyBarMsg", "Key disconnect kar di gayi hai.", "");
-    renderAll();
-  });
-
-  $("studioPickJkey").addEventListener("click", function () {
-    $("studioJkeyInp").value = "";
-    $("studioJkeyInp").click();
-  });
-
-  $("studioJkeyInp").addEventListener("change", async function () {
-    var f = this.files[0];
-    if (!f) return;
-    var raw = (await f.text()).replace(/^\uFEFF/, "").trim();
-    if (/^(JNK3\||JN-)/i.test(raw)) {
-      msg("keyBarMsg", "JAS file activate ho rahi hai...", "");
-      await redeem(raw);
-      return;
-    }
-    if (raw.length >= 15 && !/\s/.test(raw)) {
-      S.directKey = raw;
-      msg("keyBarMsg", "✓ File connected (" + f.name + ").", "ok");
-      renderAll();
-      return;
-    }
-    msg("keyBarMsg", "Invalid key file format.", "err");
-  });
-
-  /* ---------- Auth Modal ---------- */
+  /* ---------- auth modal ---------- */
   function isGmail(s) { return /^[a-z0-9._%+\-]+@gmail\.com$/i.test(s); }
-
   function authView() {
     var su = S.mode === "signup", otp = S.stage === "otp";
     $("authTitle").textContent = otp ? "OTP verify karo" : (su ? "Account banao" : "Login");
-    $("segLogin").classList.toggle("active", !su);
-    $("segSignup").classList.toggle("active", su);
+    $("segLogin").classList.toggle("active", !su); $("segSignup").classList.toggle("active", su);
     $("fName").style.display = su && !otp ? "block" : "none";
     $("fAud").style.display = su && !otp ? "block" : "none";
     $("fMail").style.display = otp ? "none" : "block";
@@ -1308,17 +372,8 @@
     $("authResend").style.display = otp ? "inline-flex" : "none";
     $("authSubmit").textContent = otp ? "Verify & Continue" : (su ? "Sign up" : "Login");
   }
-
-  function openAuth(mode) {
-    S.mode = mode; S.stage = "form"; authView();
-    msg("authMsg", "Details daalo.", "");
-    $("authModal").classList.add("show");
-  }
-  function closeAuth() {
-    $("authModal").classList.remove("show");
-    $("aPass").value = "";
-    $("aOtp").value = "";
-  }
+  function openAuth(mode) { S.mode = mode; S.stage = "form"; authView(); msg("authMsg", "Details daalo.", ""); $("authModal").classList.add("show"); }
+  function closeAuth() { $("authModal").classList.remove("show"); $("aPass").value = ""; $("aOtp").value = ""; }
   $("authClose").addEventListener("click", closeAuth);
   $("segLogin").addEventListener("click", function () { S.mode = "login"; S.stage = "form"; authView(); });
   $("segSignup").addEventListener("click", function () { S.mode = "signup"; S.stage = "form"; authView(); });
@@ -1327,11 +382,8 @@
   function finishLogin(j, email) {
     if (!j.token) throw E("Server ne session nahi diya.", 500);
     S.token = j.token; S.email = email; S.name = j.name || "";
-    saveS(); closeAuth();
-    msg("studioMsg", "Logged in: " + email, "ok");
-    refreshMe();
+    saveS(); closeAuth(); msg("studioMsg", "Logged in: " + email, "ok"); refreshMe();
   }
-
   $("authSubmit").addEventListener("click", async function () {
     var btn = $("authSubmit"); btn.disabled = true;
     try {
@@ -1355,49 +407,27 @@
         msg("authMsg", "Login ho raha hai...", "");
         finishLogin(await api("/auth/login", { email: email, password: pass }), email);
       }
-    } catch (e) {
-      msg("authMsg", e.message || "Failed", "err");
-    } finally {
-      btn.disabled = false;
-    }
+    } catch (e) { msg("authMsg", e.message || "Failed", "err"); }
+    finally { btn.disabled = false; }
   });
-
   $("authResend").addEventListener("click", async function () {
     var b = $("authResend"); b.disabled = true;
-    try {
-      await api("/auth/resend", { email: S.pendMail });
-      msg("authMsg", "Naya OTP bana. Owner se lo.", "ok");
-    } catch (e) {
-      msg("authMsg", e.message, "err");
-    } finally {
-      setTimeout(function () { b.disabled = false; }, 30000);
-    }
+    try { await api("/auth/resend", { email: S.pendMail }); msg("authMsg", "Naya OTP bana. Owner se lo.", "ok"); }
+    catch (e) { msg("authMsg", e.message, "err"); }
+    finally { setTimeout(function () { b.disabled = false; }, 30000); }
   });
 
-  /* ---------- Script Input ---------- */
+  /* ---------- script ---------- */
   $("script").addEventListener("input", function () {
     var t = $("script");
     if (t.value.length > MAX) t.value = t.value.slice(0, MAX);
     $("charStat").textContent = t.value.length + " chars";
   });
-
   $("pasteBtn").addEventListener("click", async function () {
-    try {
-      var x = await navigator.clipboard.readText();
-      if (x) {
-        $("script").value = x.slice(0, MAX);
-        $("script").dispatchEvent(new Event("input"));
-        return;
-      }
-    } catch (_) {}
-    $("script").focus();
-    msg("studioMsg", "Clipboard blocked. Box mein manually paste karo.", "");
+    try { var x = await navigator.clipboard.readText(); if (x) { $("script").value = x.slice(0, MAX); $("script").dispatchEvent(new Event("input")); return; } } catch (_) {}
+    $("script").focus(); msg("studioMsg", "Clipboard blocked. Box mein manually paste karo.", "");
   });
-
-  $("clearBtn").addEventListener("click", function () {
-    $("script").value = "";
-    $("script").dispatchEvent(new Event("input"));
-  });
+  $("clearBtn").addEventListener("click", function () { $("script").value = ""; $("script").dispatchEvent(new Event("input")); });
 
   function split(text, size) {
     var list = [], i = 0;
@@ -1408,796 +438,314 @@
         var cut = Math.max(s.lastIndexOf("\n"), s.lastIndexOf(". "), s.lastIndexOf("\u0964"), s.lastIndexOf("? "), s.lastIndexOf("! "), s.lastIndexOf(" "));
         if (cut > Math.floor(size * 0.55)) end = i + cut + 1;
       }
-      var part = text.slice(i, end).trim();
-      if (part) list.push(part);
-      i = end;
+      var part = text.slice(i, end).trim(); if (part) list.push(part); i = end;
     }
     return list;
   }
-
   function startTimer() {
-    clearInterval(S.th);
-    S.t0 = performance.now();
-    $("timeStat").textContent = "0.0s";
-    S.th = setInterval(function () {
-      $("timeStat").textContent = ((performance.now() - S.t0) / 1000).toFixed(1) + "s";
-    }, 100);
+    clearInterval(S.th); S.t0 = performance.now(); $("timeStat").textContent = "0.0s";
+    S.th = setInterval(function () { $("timeStat").textContent = ((performance.now() - S.t0) / 1000).toFixed(1) + "s"; }, 100);
   }
   function stopTimer() { clearInterval(S.th); S.th = null; }
   function setP(p) { $("pctStat").textContent = p + "%"; $("barFill").style.width = p + "%"; }
-
   function busy(on) {
     S.running = on;
-    $("genBtn").disabled = on;
-    $("stopBtn").disabled = !on;
+    $("genBtn").disabled = on; $("stopBtn").disabled = !on;
+    $("barFill").parentNode.classList.toggle("busy", on);
     if (!on) renderAll();
   }
-
-  $("stopBtn").addEventListener("click", function () {
-    if (S.ctrl) S.ctrl.abort();
-  });
+  $("stopBtn").addEventListener("click", function () { if (S.ctrl) S.ctrl.abort(); });
   $("genBtn").addEventListener("click", generate);
 
-  /* ---------- Web Audio Clean + Multi-Format Output (MP3 / WAV / OPUS) ---------- */
+  /* ---------- Web Audio clean + MP3 encode ---------- */
   function mono(ab) {
     var c = ab.numberOfChannels, n = ab.length, out = new Float32Array(n);
-    for (var ch = 0; ch < c; ch++) {
-      var d = ab.getChannelData(ch);
-      for (var i = 0; i < n; i++) out[i] += d[i] / c;
-    }
+    for (var ch = 0; ch < c; ch++) { var d = ab.getChannelData(ch); for (var i = 0; i < n; i++) out[i] += d[i] / c; }
     return out;
   }
-
-  function pcmToWavBlob(samples, sr) {
-    var dataSize = samples.length * 2;
-    var buf = new ArrayBuffer(44 + dataSize);
-    var view = new DataView(buf);
-    function wStr(off, s) { for (var i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); }
-    wStr(0, "RIFF");
-    view.setUint32(4, 36 + dataSize, true);
-    wStr(8, "WAVE");
-    wStr(12, "fmt ");
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, sr, true);
-    view.setUint32(28, sr * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    wStr(36, "data");
-    view.setUint32(40, dataSize, true);
-    var off = 44;
-    for (var i = 0; i < samples.length; i++) {
-      var x = Math.max(-1, Math.min(1, samples[i]));
-      view.setInt16(off, x < 0 ? x * 0x8000 : x * 0x7fff, true);
-      off += 2;
-    }
-    return new Blob([buf], { type: "audio/wav" });
-  }
-
-  async function recordAudioBuffer(audioBuffer, mimeType) {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    var ctx = new AC();
-    var dest = ctx.createMediaStreamDestination();
-    var mime = mimeType || "audio/ogg;codecs=opus";
-    if (!window.MediaRecorder || (mimeType && !MediaRecorder.isTypeSupported(mime))) {
-      mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "";
-    }
-    var rec = mime ? new MediaRecorder(dest.stream, { mimeType: mime }) : new MediaRecorder(dest.stream);
-    var chunks = [];
-    rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-
-    var doneP = new Promise(function (resolve) {
-      rec.onstop = function () {
-        resolve(new Blob(chunks, { type: mime || "audio/webm" }));
-      };
-    });
-
-    var src = ctx.createBufferSource();
-    src.buffer = audioBuffer;
-    src.connect(dest);
-    rec.start();
-    src.start();
-    src.onended = function () {
-      setTimeout(function () {
-        try { rec.stop(); } catch (_) {}
-      }, 120);
-    };
-
-    var outBlob = await doneP;
-    if (ctx && ctx.close) ctx.close().catch(function () {});
-    return outBlob;
-  }
-
-  async function cleanAndEncode(blobs, fmt) {
-    var targetFmt = (fmt || "mp3").toLowerCase();
-    // Fast path for MP3/OPUS: merge chunks directly without slow main-thread decode + re-encode
-    if (targetFmt === "mp3" || targetFmt === "opus") {
-      var fastBlob = new Blob(blobs, { type: targetFmt === "mp3" ? "audio/mpeg" : "audio/ogg" });
-      var estSec = Math.max(1, Math.round(fastBlob.size / (KBPS * 125))).toFixed(1);
-      return { blob: fastBlob, sec: estSec, ext: targetFmt, mime: fastBlob.type };
-    }
-
-    var AC = window.AudioContext || window.webkitAudioContext;
-    var ctx = new AC(), parts = [], sr = 0, total = 0;
+  async function cleanAndEncode(blobs) {
+    if (!window.lamejs) throw E("MP3 encoder load nahi hua. Internet check karo, phir retry karo.", 0);
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), parts = [], sr = 0, total = 0;
     try {
-      var decodedList = await Promise.all(blobs.map(async function (b) {
-        return await ctx.decodeAudioData(await b.arrayBuffer());
-      }));
-      for (var i = 0; i < decodedList.length; i++) {
-        var buf = decodedList[i];
+      for (var i = 0; i < blobs.length; i++) {
+        var buf = await ctx.decodeAudioData(await blobs[i].arrayBuffer());
         if (!sr) sr = buf.sampleRate;
-        var m = mono(buf);
-        parts.push(m);
-        total += m.length;
+        var m = mono(buf); parts.push(m); total += m.length;
       }
-    } finally {
-      if (ctx && ctx.close) ctx.close().catch(function () {});
-    }
-
+    } finally { ctx.close && ctx.close(); }
     var all = new Float32Array(total), off = 0;
     parts.forEach(function (p) { all.set(p, off); off += p.length; });
 
-    var oac = new OfflineAudioContext(1, all.length, sr);
-    var ob = oac.createBuffer(1, all.length, sr);
+    var oac = new OfflineAudioContext(1, all.length, sr), ob = oac.createBuffer(1, all.length, sr);
     ob.copyToChannel(all, 0);
-
-    var src = oac.createBufferSource();
-    src.buffer = ob;
-
-    var hp = oac.createBiquadFilter();
-    hp.type = "highpass"; hp.frequency.value = 80;
-
-    var de = oac.createBiquadFilter();
-    de.type = "peaking"; de.frequency.value = 3200; de.Q.value = 1.1; de.gain.value = -2;
-
-    var pr = oac.createBiquadFilter();
-    pr.type = "peaking"; pr.frequency.value = 2500; pr.Q.value = 0.9; pr.gain.value = 1.5;
-
-    var c1 = oac.createDynamicsCompressor();
-    c1.threshold.value = -20; c1.knee.value = 10; c1.ratio.value = 3; c1.attack.value = 0.005; c1.release.value = 0.2;
-
-    var lim = oac.createDynamicsCompressor();
-    lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.1;
-
-    var g = oac.createGain();
-    g.gain.value = 0.92;
-
+    var src = oac.createBufferSource(); src.buffer = ob;
+    var hp = oac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 80;
+    var de = oac.createBiquadFilter(); de.type = "peaking"; de.frequency.value = 3200; de.Q.value = 1.1; de.gain.value = -2;
+    var pr = oac.createBiquadFilter(); pr.type = "peaking"; pr.frequency.value = 2500; pr.Q.value = 0.9; pr.gain.value = 1.5;
+    var c1 = oac.createDynamicsCompressor(); c1.threshold.value = -20; c1.knee.value = 10; c1.ratio.value = 3; c1.attack.value = 0.005; c1.release.value = 0.2;
+    var lim = oac.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.1;
+    var g = oac.createGain(); g.gain.value = 0.9;
     src.connect(hp); hp.connect(de); de.connect(pr); pr.connect(c1); c1.connect(lim); lim.connect(g); g.connect(oac.destination);
     src.start();
-
     var rendered = await oac.startRendering();
     var data = rendered.getChannelData(0);
-    var durSec = (data.length / sr).toFixed(1);
-
-    if (targetFmt === "wav") {
-      return { blob: pcmToWavBlob(data, sr), sec: durSec, ext: "wav", mime: "audio/wav" };
-    }
-
-    if (targetFmt === "opus") {
-      var opusBlob = await recordAudioBuffer(rendered, "audio/ogg;codecs=opus");
-      return { blob: opusBlob, sec: durSec, ext: "opus", mime: opusBlob.type || "audio/ogg" };
-    }
-
-    if (!window.lamejs) {
-      var rawMerged = new Blob(blobs, { type: "audio/mpeg" });
-      return { blob: rawMerged, sec: durSec, ext: "mp3", mime: "audio/mpeg" };
-    }
 
     var enc = new lamejs.Mp3Encoder(1, sr, KBPS), chunks = [], BL = 1152;
     for (var k = 0; k < data.length; k += BL) {
       var s = new Int16Array(Math.min(BL, data.length - k));
-      for (var j = 0; j < s.length; j++) {
-        var x = Math.max(-1, Math.min(1, data[k + j]));
-        s[j] = x < 0 ? x * 0x8000 : x * 0x7fff;
-      }
-      var mp = enc.encodeBuffer(s);
-      if (mp.length) chunks.push(mp);
-      if ((k / BL) % 500 === 0) await sleep(0);
+      for (var j = 0; j < s.length; j++) { var x = Math.max(-1, Math.min(1, data[k + j])); s[j] = x < 0 ? x * 0x8000 : x * 0x7fff; }
+      var mp = enc.encodeBuffer(s); if (mp.length) chunks.push(mp);
+      if ((k / BL) % 400 === 0) await sleep(0);
     }
-    var fl = enc.flush();
-    if (fl.length) chunks.push(fl);
-    return { blob: new Blob(chunks, { type: "audio/mpeg" }), sec: durSec, ext: "mp3", mime: "audio/mpeg" };
+    var fl = enc.flush(); if (fl.length) chunks.push(fl);
+    return { blob: new Blob(chunks, { type: "audio/mpeg" }), sec: (data.length / sr).toFixed(1) };
   }
 
-  /* ---------- Generate Speech ---------- */
+  /* ---------- generate ---------- */
   async function generate() {
     if (S.running) return;
-    if (!S.token && !S.directKey) { openAuth("login"); return; }
-
+    if (!S.token) { openAuth("login"); return; }
     var text = $("script").value.trim().slice(0, MAX);
     if (!text) { msg("studioMsg", "Pehle script likho.", "err"); return; }
+    var chunks = split(text, CHUNK), base = { normalize: true, latency: "normal" };
+    var ref = $("voiceId").value.trim() || $("savedSel").value; if (ref) base.reference_id = ref;
+    var lang = $("langSel").value; if (lang !== "auto" && lang !== "hinglish") base.language = lang;
 
-    var chosenFmt = ($("fmtSel").value || "mp3").toLowerCase();
-    var chunks = split(text, CHUNK);
-    var base = { normalize: true, latency: "balanced", format: "mp3", mp3_bitrate: KBPS };
-    var ref = $("voiceId").value.trim() || $("savedSel").value;
-    if (ref) base.reference_id = ref;
-    var lang = $("langSel").value;
-    if (lang !== "auto" && lang !== "hinglish") base.language = lang;
-
-    S.ctrl = new AbortController();
-    busy(true);
-    startTimer();
-    $("outBox").classList.remove("show");
-    setP(5);
+    S.ctrl = new AbortController(); busy(true); startTimer();
+    $("outBox").classList.remove("show"); setP(0);
     msg("studioMsg", "Generate ho raha hai (" + chunks.length + " part)...", "");
 
     var blobs = new Array(chunks.length), next = 0, done = 0, failErr = null;
-
     async function one(i) {
       for (var at = 0; at < TRIES; at++) {
         if (failErr) return;
         try {
-          var targetUrl = S.directKey ? (DIRECT_UPSTREAM + "/v1/tts") : (PROXY + "/v1/tts");
-          var reqHeaders = S.directKey
-            ? { "Content-Type": "application/json", "Authorization": "Bearer " + S.directKey, "model": "s2.1-pro-free" }
-            : hdr();
-
-          var r = await fetch(targetUrl, {
-            method: "POST",
-            headers: reqHeaders,
-            signal: S.ctrl.signal,
-            body: JSON.stringify(Object.assign({ text: chunks[i] }, base))
-          });
-
-          if (!S.directKey) {
-            var u = parseInt(r.headers.get("X-Quota-Used") || "", 10);
-            if (!isNaN(u) && !S.pro) S.quota.used = u;
-          }
-
-          if (!r.ok) {
-            var raw = await r.text(), j = null;
-            try { j = JSON.parse(raw); } catch (_) {}
-            throw errOf(r, j, raw);
-          }
-
+          var r = await fetch(PROXY + "/v1/tts", { method: "POST", headers: hdr({ "model": "s3-pro-free" }), signal: S.ctrl.signal,
+            body: JSON.stringify(Object.assign({ text: chunks[i] }, base)) });
+          var u = parseInt(r.headers.get("X-Quota-Used") || "", 10); if (!isNaN(u) && !S.pro) S.quota.used = u;
+          if (!r.ok) { var raw = await r.text(), j = null; try { j = JSON.parse(raw); } catch (_) {} throw errOf(r, j, raw); }
           var b = await r.blob();
-          if (!b || !b.size) throw E("Khali audio mila.", 502);
-
-          blobs[i] = b;
-          done++;
-          setP(Math.round((done / chunks.length) * 65));
+          if (!b.size) throw E("Khali audio mila.", 502);
+          blobs[i] = b; done++; setP(Math.round(done / chunks.length * 50));
           msg("studioMsg", "Part " + done + " / " + chunks.length + " mila...", "");
           return;
         } catch (er) {
-          if (er && er.name === "AbortError") throw er;
-          if (er.vpn || er.blocked || er.status === 401 || er.status === 402) {
-            failErr = er;
-            return;
-          }
+          if (er.name === "AbortError") throw er;
+          if (er.vpn || er.blocked || er.status === 401 || er.status === 402) { failErr = er; return; }
           var retry = er.status === 0 || er.status === 429 || er.status >= 500;
-          if (!retry || at === TRIES - 1) {
-            failErr = er;
-            return;
-          }
+          if (!retry || at === TRIES - 1) { failErr = er; return; }
           msg("studioMsg", "Server busy, part " + (i + 1) + " dobara try ho raha hai...", "");
-          await sleep((er.ra ? Math.min(2000, er.ra * 1000) : 250) + Math.random() * 150);
+          await sleep((er.ra ? er.ra * 1000 : Math.min(8000, 600 * Math.pow(2, at))) + Math.random() * 500);
         }
       }
     }
-
-    var worker = async function () {
-      while (!failErr && next < chunks.length) {
-        await one(next++);
-      }
-    };
+    var worker = async function () { while (!failErr && next < chunks.length) { await one(next++); } };
 
     try {
       await Promise.all(Array.from({ length: Math.min(WORKERS, chunks.length) }, worker));
       if (failErr) throw failErr;
-
-      msg("studioMsg", "Audio clean & " + chosenFmt.toUpperCase() + " encode ho raha hai...", "");
-      setP(82);
-
-      var out;
-      try {
-        out = await cleanAndEncode(blobs, chosenFmt);
-      } catch (_) {
-        var fallbackBlob = new Blob(blobs, { type: "audio/mpeg" });
-        out = { blob: fallbackBlob, sec: Math.max(1, Math.round(fallbackBlob.size / (KBPS * 125))).toFixed(1), ext: "mp3", mime: "audio/mpeg" };
-      }
-
-      setP(100);
-      stopTimer();
-
+      msg("studioMsg", "Voice clean ho rahi hai (DSP + MP3 encode)...", "");
+      var out = await cleanAndEncode(blobs);
+      setP(100); stopTimer();
       if (S.urlMain) URL.revokeObjectURL(S.urlMain);
       S.urlMain = URL.createObjectURL(out.blob);
-      var fname = "janusia-" + Date.now() + "." + out.ext;
-
-      $("player").src = S.urlMain;
-      $("dlLink").href = S.urlMain;
-      $("dlLink").download = fname;
-      $("dlLink").textContent = "⬇ Download " + out.ext.toUpperCase();
+      var fname = "janusia-" + Date.now() + ".mp3";
+      $("player").src = S.urlMain; $("dlLink").href = S.urlMain; $("dlLink").download = fname;
       $("outBox").classList.add("show");
-
-      if (S.email) {
-        histPut({
-          id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-          email: S.email,
-          t: Date.now(),
-          title: text.slice(0, 60),
-          sec: out.sec,
-          ext: out.ext.toUpperCase(),
-          fname: fname,
-          blob: out.blob
-        }).then(function () { loadHistory(); }).catch(function () {});
-      }
-
-      msg("studioMsg", "✓ " + out.ext.toUpperCase() + " ready (" + out.sec + "s).", "ok");
+      await histPut({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), email: S.email, t: Date.now(), title: text.slice(0, 60), sec: out.sec, fname: fname, blob: out.blob });
+      msg("studioMsg", "✓ MP3 ready (" + out.sec + "s). History mein save ho gaya (7 din).", "ok");
       $("player").play().catch(function () {});
-      if (S.token) refreshMe();
+      loadHistory(); refreshMe();
     } catch (err) {
       stopTimer();
-      if (err && err.name === "AbortError") {
-        msg("studioMsg", "Stop kiya gaya.", "");
-      } else {
-        msg("studioMsg", "Error: " + (err.message || "Failed"), "err");
-        if (!S.directKey) handleErr(err);
-      }
-    } finally {
-      busy(false);
-    }
+      if (err.name === "AbortError") msg("studioMsg", "Stop kiya gaya.", "");
+      else { msg("studioMsg", "Error: " + (err.message || "Failed"), "err"); handleErr(err); }
+    } finally { busy(false); }
   }
 
-  /* ---------- History (IndexedDB, 7-day auto delete) ---------- */
+  /* ---------- history (IndexedDB, 7-day auto delete, survives refresh & re-login) ---------- */
   var DBP = new Promise(function (res, rej) {
     var r = indexedDB.open("janusia", 1);
     r.onupgradeneeded = function () { r.result.createObjectStore("h", { keyPath: "id" }); };
-    r.onsuccess = function () { res(r.result); };
-    r.onerror = function () { rej(r.error); };
+    r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
   });
-
   async function tx(mode, fn) {
     var db = await DBP;
     return new Promise(function (res, rej) {
       var t = db.transaction("h", mode), req = fn(t.objectStore("h"));
-      t.oncomplete = function () { res(req && req.result); };
-      t.onerror = function () { rej(t.error); };
+      t.oncomplete = function () { res(req && req.result); }; t.onerror = function () { rej(t.error); };
     });
   }
-
   function histPut(rec) { return tx("readwrite", function (s) { return s.put(rec); }); }
   function histAll() { return tx("readonly", function (s) { return s.getAll(); }); }
   function histDel(id) { return tx("readwrite", function (s) { return s.delete(id); }); }
-
   async function histPurge() {
     var cut = Date.now() - 7 * DAY, all = (await histAll()) || [];
-    for (var i = 0; i < all.length; i++) {
-      if (all[i].t < cut) await histDel(all[i].id);
-    }
+    for (var i = 0; i < all.length; i++) if (all[i].t < cut) await histDel(all[i].id);
   }
-
   async function loadHistory() {
-    S.urls.forEach(function (u) { URL.revokeObjectURL(u); });
-    S.urls = [];
+    S.urls.forEach(function (u) { URL.revokeObjectURL(u); }); S.urls = [];
     var box = $("histBox");
-    if (!S.token) {
-      box.innerHTML = '<div class="msg">History dekhne ke liye login karo.</div>';
-      return;
-    }
+    if (!S.token) { box.innerHTML = '<div class="msg">History dekhne ke liye login karo.</div>'; return; }
     try {
       await histPurge();
-      var list = ((await histAll()) || [])
-        .filter(function (x) { return x.email === S.email; })
-        .sort(function (a, b) { return b.t - a.t; });
-      if (!list.length) {
-        box.innerHTML = '<div class="msg">Abhi koi audio history nahi hai.</div>';
-        return;
-      }
+      var list = ((await histAll()) || []).filter(function (x) { return x.email === S.email; }).sort(function (a, b) { return b.t - a.t; });
+      if (!list.length) { box.innerHTML = '<div class="msg">Abhi koi MP3 nahi bana.</div>'; return; }
       box.innerHTML = list.map(function (h) {
-        var u = URL.createObjectURL(h.blob);
-        S.urls.push(u);
+        var u = URL.createObjectURL(h.blob); S.urls.push(u);
         var left = Math.max(0, Math.ceil((h.t + 7 * DAY - Date.now()) / DAY));
-        return '<div class="item"><div><strong>' + esc(h.title) + "</strong><small>" + esc(h.sec) + "s • " + esc(h.ext || "MP3") + " • " + left + ' din baaki</small><audio controls preload="none" src="' + u + '" style="width:100%;height:34px;margin-top:4px"></audio></div>' +
+        return '<div class="item"><div><strong>' + esc(h.title) + "</strong><small>" + esc(h.sec) + "s • MP3 • " + left + ' din baaki</small><audio controls preload="none" src="' + u + '" style="width:100%;height:34px;margin-top:4px"></audio></div>' +
           '<div class="row" style="gap:6px"><a class="btn" href="' + u + '" download="' + esc(h.fname) + '">Save</a><button class="btn danger" data-del="' + esc(h.id) + '" type="button">Delete</button></div></div>';
       }).join("");
-    } catch (e) {
-      box.innerHTML = '<div class="msg err">History load nahi hui: ' + esc(e.message) + "</div>";
-    }
+    } catch (e) { box.innerHTML = '<div class="msg err">History load nahi hui: ' + esc(e.message) + "</div>"; }
   }
-
   $("histBox").addEventListener("click", async function (e) {
-    var id = e.target.dataset && e.target.dataset.del;
-    if (!id) return;
-    await histDel(id);
-    loadHistory();
+    var id = e.target.dataset && e.target.dataset.del; if (!id) return;
+    await histDel(id); loadHistory();
   });
 
-  /* ---------- Voices & Instant Voice Clone ---------- */
-  function getVoices() {
-    try { return JSON.parse(localStorage.getItem("jn_voices") || "[]"); } catch (_) { return []; }
-  }
-  function putVoices(v) {
-    try { localStorage.setItem("jn_voices", JSON.stringify(v)); } catch (_) {}
-  }
-
+  /* ---------- voices ---------- */
+  function getVoices() { try { return JSON.parse(localStorage.getItem("jn_voices") || "[]"); } catch (_) { return []; } }
+  function putVoices(v) { try { localStorage.setItem("jn_voices", JSON.stringify(v)); } catch (_) {} }
   function renderVoices() {
     var v = getVoices();
-    var cur = $("voiceId").value.trim();
-    $("savedSel").innerHTML = '<option value="">— default voice —</option>' + v.map(function (x) {
-      return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>";
-    }).join("");
-    if (cur && v.some(function (x) { return x.id === cur; })) {
-      $("savedSel").value = cur;
-    }
-
+    $("savedSel").innerHTML = '<option value="">— default voice —</option>' + v.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>"; }).join("");
     $("voiceList").innerHTML = v.length ? v.map(function (x, i) {
       return '<div class="item"><div><strong>' + esc(x.name) + "</strong><small>" + esc(x.id) + '</small></div><div class="row" style="gap:6px"><button class="btn" data-use="' + i + '" type="button">Use</button><button class="btn danger" data-vdel="' + i + '" type="button">Delete</button></div></div>';
     }).join("") : '<div class="msg">Koi saved voice nahi.</div>';
   }
-
-  $("savedSel").addEventListener("change", function () {
-    if (this.value) $("voiceId").value = this.value;
-  });
-
+  $("savedSel").addEventListener("change", function () { if (this.value) $("voiceId").value = this.value; });
   $("voiceList").addEventListener("click", function (e) {
     var t = e.target, v = getVoices();
-    if (t.dataset.use !== undefined && v[t.dataset.use]) {
-      $("voiceId").value = v[t.dataset.use].id;
-      renderVoices();
-      showTab("vStudio");
-      msg("studioMsg", "Voice selected: " + v[t.dataset.use].name, "ok");
-    }
-    if (t.dataset.vdel !== undefined) {
-      v.splice(+t.dataset.vdel, 1);
-      putVoices(v);
-      renderVoices();
-    }
+    if (t.dataset.use !== undefined && v[t.dataset.use]) { $("voiceId").value = v[t.dataset.use].id; showTab("vStudio"); msg("studioMsg", "Voice selected: " + v[t.dataset.use].name, "ok"); }
+    if (t.dataset.vdel !== undefined) { v.splice(+t.dataset.vdel, 1); putVoices(v); renderVoices(); }
   });
-
   $("vSave").addEventListener("click", function () {
     var name = $("vName").value.trim() || "Voice", id = $("vId").value.trim();
-    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) {
-      msg("studioMsg", "Valid Voice ID daalo.", "err");
-      showTab("vStudio");
-      return;
-    }
-    var v = getVoices().filter(function (x) { return x.id !== id; });
-    v.unshift({ id: id, name: name });
-    putVoices(v);
-    $("vName").value = "";
-    $("vId").value = "";
-    $("voiceId").value = id;
-    renderVoices();
-    msg("studioMsg", "Voice saved & selected: " + name, "ok");
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) { msg("studioMsg", "Valid Voice ID daalo.", "err"); showTab("vStudio"); return; }
+    var v = getVoices().filter(function (x) { return x.id !== id; }); v.unshift({ id: id, name: name });
+    putVoices(v); $("vName").value = ""; $("vId").value = ""; renderVoices();
   });
-
-  $("pickAud").addEventListener("click", function () {
-    $("cAudio").value = "";
-    $("cAudio").click();
-  });
-
-  $("cAudio").addEventListener("change", function () {
-    $("cAudioName").textContent = this.files[0] ? this.files[0].name : "Koi audio nahi";
-  });
-
+  $("pickAud").addEventListener("click", function () { $("cAudio").value = ""; $("cAudio").click(); });
+  $("cAudio").addEventListener("change", function () { $("cAudioName").textContent = this.files[0] ? this.files[0].name : "Koi audio nahi"; });
   $("cloneBtn").addEventListener("click", async function () {
-    var box = $("cloneMsg");
-    box.style.display = "block";
+    var box = $("cloneMsg"); box.style.display = "block";
     var title = $("cName").value.trim(), file = $("cAudio").files[0];
-
-    if (!S.token && !S.directKey) {
-      msg("cloneMsg", "Pehle login karo ya pass/key connect karo.", "err");
-      openAuth("login");
-      return;
-    }
-    if (!title || !file) {
-      msg("cloneMsg", "Voice Name aur sample audio file dono chahiye.", "err");
-      return;
-    }
-    if (file.size > 20 * 1024 * 1024) {
-      msg("cloneMsg", "Audio file 20 MB se chhoti rakho.", "err");
-      return;
-    }
-
-    $("cloneBtn").disabled = true;
-    msg("cloneMsg", "Voice clone ban raha hai...", "");
-
+    if (!S.token) { openAuth("login"); return; }
+    if (!title || !file) { msg("cloneMsg", "Naam aur audio dono chahiye.", "err"); return; }
+    $("cloneBtn").disabled = true; msg("cloneMsg", "Clone ban raha hai...", "");
     try {
       var fd = new FormData();
-      fd.append("type", "tts");
-      fd.append("title", title);
-      fd.append("voices", file, file.name || "sample.mp3");
-      fd.append("visibility", "private");
-      fd.append("train_mode", "fast");
-      fd.append("enhance_audio_quality", "true");
-      var tr = $("cTr").value.trim();
-      if (tr) fd.append("texts", tr);
-
-      var cloneUrl = S.directKey ? (DIRECT_UPSTREAM + "/model") : (PROXY + "/model");
-      var cloneHeaders = S.directKey
-        ? { "Authorization": "Bearer " + S.directKey }
-        : { "Authorization": "Bearer " + S.token, "X-TZ": tz() };
-
-      var r = await fetch(cloneUrl, {
-        method: "POST",
-        headers: cloneHeaders,
-        body: fd
-      });
-
-      var raw = await r.text(), j = null;
-      try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
+      fd.append("type", "tts"); fd.append("title", title); fd.append("voices", file, file.name || "sample.mp3");
+      fd.append("visibility", "private"); fd.append("train_mode", "fast");
+      var tr = $("cTr").value.trim(); if (tr) fd.append("texts", tr);
+      var r = await fetch(PROXY + "/model", { method: "POST", headers: { "Authorization": "Bearer " + S.token, "X-TZ": tz() }, body: fd });
+      var raw = await r.text(), j = null; try { j = JSON.parse(raw); } catch (_) {}
       if (!r.ok) throw errOf(r, j, raw);
-
       var id = (j && (j._id || j.id || (j.data && (j.data._id || j.data.id)))) || "";
       if (!id) throw E("Response mein Voice ID nahi mila.", 502);
-
-      var v = getVoices().filter(function (x) { return x.id !== id; });
-      v.unshift({ id: id, name: title });
-      putVoices(v);
-
+      var v = getVoices().filter(function (x) { return x.id !== id; }); v.unshift({ id: id, name: title }); putVoices(v); renderVoices();
       $("voiceId").value = id;
-      renderVoices();
-      $("cName").value = "";
-      $("cTr").value = "";
-      $("cAudio").value = "";
-      $("cAudioName").textContent = "Koi audio nahi";
-
-      msg("cloneMsg", "✓ Voice clone ready (" + id + ") aur Studio mein select ho gaya!", "ok");
-      msg("studioMsg", "✓ Cloned voice selected: " + title, "ok");
-    } catch (e) {
-      msg("cloneMsg", "Error: " + (e.message || "Clone fail hua"), "err");
-      if (!S.directKey) handleErr(e);
-    } finally {
-      $("cloneBtn").disabled = false;
-    }
+      msg("cloneMsg", "✓ Voice ban gaya. Saved Voices mein add ho gaya.", "ok");
+    } catch (e) { msg("cloneMsg", "Error: " + e.message, "err"); handleErr(e); }
+    finally { $("cloneBtn").disabled = false; }
   });
 
-  /* ---------- Plans & Payments (Name-Only Payee, Always Working QR) ---------- */
-  async function loadPlans() {
-    var fallbackPlans = [
-      { id: "p7", name: "7 Days", price: 300, minutes: 10080 },
-      { id: "p28", name: "28 Days", price: 999, minutes: 40320 },
-      { id: "p30", name: "30 Days", price: 1049, minutes: 43200 }
-    ];
-    try {
-      var j = await api("/plans/info", {});
-      S.plans = (j.plans && j.plans.length) ? j.plans : fallbackPlans;
-      S.payee = j.payee || "Mrs Sangita Devi";
-    } catch (_) {
-      S.plans = fallbackPlans;
-      S.payee = "Mrs Sangita Devi";
-    }
-    $("planGrid").innerHTML = S.plans.map(function (p) {
-      return '<div class="plan"><strong>' + esc(p.name) + '</strong><div class="price">₹' + esc(p.price) + '</div><small style="color:var(--muted)">60,000 chars • Voice clone</small><button class="btn ok" data-buy="' + esc(p.id) + '" type="button">Buy ₹' + esc(p.price) + '</button></div>';
-    }).join("");
+  /* ---------- QR & plans & payments ---------- */
+  function makeQr(link) {
+    if (typeof qrcode !== "function") return "";
+    var q = qrcode(0, "M");
+    q.addData(link);
+    q.make();
+    return q.createDataURL(8, 0);
   }
-
+  async function loadPlans() {
+    try {
+      var j = await api("/plans/info", {}); S.plans = j.plans || []; S.payee = j.payee || "";
+      $("planGrid").innerHTML = S.plans.map(function (p) {
+        return '<div class="plan"><strong>' + esc(p.name) + '</strong><div class="price">₹' + esc(p.price) + '</div><small style="color:var(--muted)">60,000 chars • Voice clone</small><button class="btn" data-buy="' + esc(p.id) + '" type="button">Buy</button></div>';
+      }).join("");
+    } catch (e) { msg("planMsg", e.message, "err"); }
+  }
   $("planGrid").addEventListener("click", function (e) {
-    var id = e.target.dataset && e.target.dataset.buy;
-    if (!id) return;
+    var id = e.target.dataset && e.target.dataset.buy; if (!id) return;
     if (!S.token) { openAuth("login"); return; }
     S.plan = S.plans.filter(function (p) { return p.id === id; })[0];
     if (!S.plan) return;
-    $("payTitle").textContent = S.plan.name;
-    $("payee").textContent = S.payee || "Mrs Sangita Devi";
-    $("payAmt").textContent = "₹" + S.plan.price;
-
-    var upiPayload = S.plan.link || ("upi://pay?pa=janusia@upi&pn=" + encodeURIComponent(S.payee || "Mrs Sangita Devi") + "&am=" + S.plan.price + "&cu=INR&tn=" + encodeURIComponent(S.plan.name));
-    drawQrMatrix($("payQr"), upiPayload);
-
-    $("payLink").href = upiPayload;
-    $("utrInp").value = "";
-    msg("utrMsg", "Pehle QR scan karke pay karo, phir 12-digit UTR daalo.", "");
+    $("payTitle").textContent = S.plan.name; $("payee").textContent = S.payee || "Mrs Sangita Devi"; $("payAmt").textContent = "₹" + S.plan.price;
+    var src = S.plan.qr || (S.plan.link ? makeQr(S.plan.link) : "");
+    $("payQr").innerHTML = src
+      ? '<img alt="Payment QR" src="' + src + '">'
+      : '<span style="color:#111;padding:10px">QR load nahi hua. Server par UPI_ID set karo.</span>';
+    $("payLink").href = S.plan.link || "#";
+    $("utrInp").value = ""; msg("utrMsg", "Pehle pay karo, phir UTR daalo.", "");
     $("payModal").classList.add("show");
   });
-
   function closePay() { $("payModal").classList.remove("show"); }
   $("payClose").addEventListener("click", closePay);
-
   $("utrBtn").addEventListener("click", async function () {
     var utr = $("utrInp").value.trim();
-    if (!/^\d{12}$/.test(utr)) {
-      msg("utrMsg", "UTR exactly 12 digits ka hona chahiye.", "err");
-      return;
-    }
-    $("utrBtn").disabled = true;
-    msg("utrMsg", "Submit ho raha hai...", "");
+    if (!/^\d{12}$/.test(utr)) { msg("utrMsg", "UTR exactly 12 digits ka hona chahiye.", "err"); return; }
+    $("utrBtn").disabled = true; msg("utrMsg", "Submit ho raha hai...", "");
     try {
       var j = await api("/plans/utr", { plan: S.plan.id, utr: utr });
       msg("planMsg", j.message || "UTR submit ho gaya.", "ok");
-      closePay();
-      loadMine();
-    } catch (e) {
-      msg("utrMsg", e.message, "err");
-      handleErr(e);
-    } finally {
-      $("utrBtn").disabled = false;
-    }
+      closePay(); loadMine();
+    } catch (e) { msg("utrMsg", e.message, "err"); handleErr(e); }
+    finally { $("utrBtn").disabled = false; }
   });
 
   async function loadMine() {
-    if (!S.token) {
-      $("mineList").innerHTML = '<div class="msg">Payments dekhne ke liye login karo.</div>';
-      return;
-    }
+    if (!S.token) { $("mineList").innerHTML = '<div class="msg">Payments dekhne ke liye login karo.</div>'; return; }
     try {
       var j = await api("/plans/mine", {}), items = j.items || [];
       $("mineList").innerHTML = items.length ? items.map(function (u) {
         var cls = u.status === "approved" ? "ok" : u.status === "rejected" ? "bad" : u.status === "redeemed" ? "" : "warn";
-        var act = u.status === "approved" && u.code ? '<button class="btn ok" data-act="' + esc(u.code) + '" type="button">Activate</button>' : "";
+        var act = u.status === "approved" && u.code ? '<button class="btn" data-act="' + esc(u.code) + '" type="button">Activate</button>' : "";
         return '<div class="item"><div><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + '</strong><small>UTR ' + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + "</span></small>" +
-          (u.code ? "<small>One-Time Code: <strong>" + esc(u.code) + "</strong></small>" : "") + "</div>" + act + "</div>";
+          (u.code ? "<small>Code: " + esc(u.code) + "</small>" : "") + "</div>" + act + "</div>";
       }).join("") : '<div class="msg">Abhi koi payment nahi.</div>';
-    } catch (e) {
-      $("mineList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
-      handleErr(e);
-    }
+    } catch (e) { $("mineList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; handleErr(e); }
   }
   $("mineRef").addEventListener("click", loadMine);
-  $("mineList").addEventListener("click", function (e) {
-    var c = e.target.dataset && e.target.dataset.act;
-    if (c) redeem(c);
-  });
+  $("mineList").addEventListener("click", function (e) { var c = e.target.dataset && e.target.dataset.act; if (c) redeem(c); });
 
   async function redeem(code) {
     if (!S.token) { openAuth("login"); return; }
     msg("codeMsg", "Activate ho raha hai...", "");
-    msg("keyBarMsg", "Pass activate ho raha hai...", "");
     try {
       var j = await api("/key/redeem", { code: code });
-      msg("codeMsg", "✓ Pass activated: " + j.label, "ok");
-      msg("keyBarMsg", "✓ Pass activated: " + j.label, "ok");
-      $("codeInp").value = "";
-      refreshMe();
-      loadMine();
-    } catch (e) {
-      msg("codeMsg", e.message, "err");
-      msg("keyBarMsg", e.message, "err");
-      handleErr(e);
-    }
+      msg("codeMsg", "✓ Activate ho gaya: " + j.label, "ok");
+      $("codeInp").value = ""; refreshMe(); loadMine();
+    } catch (e) { msg("codeMsg", e.message, "err"); handleErr(e); }
   }
   $("codeBtn").addEventListener("click", function () { redeem($("codeInp").value.trim()); });
   $("jkeyPick").addEventListener("click", function () { $("jkeyFile").value = ""; $("jkeyFile").click(); });
   $("jkeyFile").addEventListener("change", async function () {
-    var f = this.files[0];
-    if (!f) return;
+    var f = this.files[0]; if (!f) return;
     redeem((await f.text()).replace(/^\uFEFF/, "").trim());
   });
 
-  /* ---------- Owner Panel ---------- */
+  /* ---------- owner ---------- */
   function ownerOpen(open) {
     $("ownLock").style.display = open ? "none" : "flex";
     $("ownOpen").style.display = open ? "flex" : "none";
-    clearInterval(S.ownTimer);
-    S.ownTimer = null;
-    if (open) {
-      ownerAll();
-      S.ownTimer = setInterval(function () { if (!document.hidden) ownerAll(); }, 10000);
-    } else {
-      S.owner = "";
-    }
+    clearInterval(S.ownTimer); S.ownTimer = null;
+    if (open) { ownerAll(); S.ownTimer = setInterval(function () { if (!document.hidden) ownerAll(); }, 10000); }
+    else S.owner = "";
   }
-
-  function ownerAll() { loadKeys(); loadUtrs(); loadPending(); loadUsers(); }
+  function ownerAll() { loadPending(); loadUsers(); loadUtrs(); loadKeys(); }
   function ownerErr(e) {
-    if (e.status === 401) {
-      ownerOpen(false);
-      msg("ownLockMsg", "Owner password galat ya expire. Dobara unlock karo.", "err");
-      return true;
-    }
+    if (e.status === 401) { ownerOpen(false); msg("ownLockMsg", "Owner password galat ya expire. Dobara unlock karo.", "err"); return true; }
     return false;
   }
-
   $("ownUnlock").addEventListener("click", async function () {
-    var p = $("ownPass").value.trim();
-    if (!p) return;
+    var p = $("ownPass").value; if (!p) return;
     S.owner = p;
-    try {
-      await api("/owner/keys", {}, { owner: true });
-      $("ownPass").value = "";
-      ownerOpen(true);
-      msg("ownLockMsg", "Unlocked.", "ok");
-    } catch (e) {
-      S.owner = "";
-      msg("ownLockMsg", e.status === 401 ? "Password galat hai." : e.message, "err");
-    }
+    try { await api("/owner/keys", {}, { owner: true }); $("ownPass").value = ""; ownerOpen(true); msg("ownLockMsg", "Unlocked.", "ok"); }
+    catch (e) { S.owner = ""; msg("ownLockMsg", e.status === 401 ? "Password galat hai." : e.message, "err"); }
   });
   $("ownLock2").addEventListener("click", function () { ownerOpen(false); msg("ownLockMsg", "Locked.", ""); });
-
-  async function loadKeys() {
-    try {
-      var j = await api("/owner/keys", {}, { owner: true }), keys = j.keys || [];
-      $("fkList").innerHTML = keys.length ? keys.map(function (k) {
-        return '<div class="item"><div><strong>' + esc(k.label) + "</strong><small>" + esc(k.masked) + ' • <span class="pill ' + (k.on ? "ok" : "bad") + '">' + (k.on ? "ON" : "OFF") + '</span></small></div><div class="row" style="gap:6px"><button class="btn" data-tg="' + esc(k.id) + '" data-on="' + (k.on ? "0" : "1") + '" type="button">' + (k.on ? "OFF karo" : "ON karo") + '</button><button class="btn danger" data-fdel="' + esc(k.id) + '" type="button">Delete</button></div></div>';
-      }).join("") : '<div class="msg err">Abhi koi key add nahi hai. Upar key add karein!</div>';
-    } catch (e) {
-      if (!ownerErr(e)) $("fkList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
-    }
-  }
-
-  $("fkAdd").addEventListener("click", async function () {
-    var k = $("fkKey").value.trim();
-    var lbl = $("fkLabel").value.trim() || "Engine Key";
-    if (!k) {
-      msg("fkMsg", "Pehle key paste karein.", "err");
-      return;
-    }
-    $("fkAdd").disabled = true;
-    msg("fkMsg", "Key add ho rahi hai...", "");
-    try {
-      await api("/owner/keys/add", { label: lbl, key: k }, { owner: true });
-      $("fkKey").value = "";
-      $("fkLabel").value = "";
-      msg("fkMsg", "✓ Key add & activate ho gayi!", "ok");
-      loadKeys();
-    } catch (e) {
-      if (!ownerErr(e)) msg("fkMsg", e.message, "err");
-    } finally {
-      $("fkAdd").disabled = false;
-    }
-  });
-
-  $("fkList").addEventListener("click", async function (e) {
-    var t = e.target;
-    try {
-      if (t.dataset.tg !== undefined) await api("/owner/keys/toggle", { id: t.dataset.tg, on: t.dataset.on === "1" }, { owner: true });
-      if (t.dataset.fdel !== undefined) await api("/owner/keys/delete", { id: t.dataset.fdel }, { owner: true });
-      loadKeys();
-    } catch (err) {
-      if (!ownerErr(err)) msg("fkMsg", err.message, "err");
-    }
-  });
-
-  $("mintDur").addEventListener("change", function () {
-    $("customWrap").style.display = this.value === "custom" ? "block" : "none";
-  });
-
-  $("mintBtn").addEventListener("click", async function () {
-    var name = $("mintName").value.trim() || "JAS", sel = $("mintDur").value, minutes;
-    if (sel === "custom") {
-      var v = $("mintCustom").value;
-      minutes = v ? Math.round((Date.parse(v) - Date.now()) / 60000) : NaN;
-      if (!(minutes >= 1)) {
-        msg("mintMsg", "Future ka valid date/time chuno.", "err");
-        return;
-      }
-    } else {
-      minutes = Number(sel);
-    }
-
-    var targetEmail = ($("mintTargetEmail").value || "").trim().toLowerCase();
-
-    $("mintBtn").disabled = true;
-    $("mintDownloadWrap").style.display = "none";
-    msg("mintMsg", "JAS key file ban rahi hai...", "");
-    try {
-      var j = await api("/owner/mintkey", { name: name, minutes: minutes, apiKey: $("mintApi").value.trim() }, { owner: true });
-      if (S.mintUrl) URL.revokeObjectURL(S.mintUrl);
-      S.mintUrl = URL.createObjectURL(new Blob([j.file], { type: "application/octet-stream" }));
-
-      $("mintManualDl").href = S.mintUrl;
-      $("mintManualDl").download = j.filename;
-      $("mintDownloadWrap").style.display = "block";
-
-      var inbox = getInboxList();
-      inbox.unshift({
-        email: targetEmail || S.email || "",
-        filename: j.filename,
-        label: j.label,
-        fileContent: j.file,
-        at: Date.now()
-      });
-      putInboxList(inbox);
-      renderInAppInbox();
-
-      var a = document.createElement("a");
-      a.href = S.mintUrl;
-      a.download = j.filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-
-      $("mintApi").value = "";
-      msg("mintMsg", "✓ " + j.filename + " (" + j.label + ") bana aur website inbox mein upload/load option bhej diya gaya!", "ok");
-      loadKeys();
-    } catch (e) {
-      if (!ownerErr(e)) msg("mintMsg", e.message, "err");
-    } finally {
-      $("mintBtn").disabled = false;
-    }
-  });
 
   async function loadPending() {
     try {
@@ -2205,55 +753,33 @@
       $("pendList").innerHTML = list.length ? list.map(function (u) {
         return '<div class="item"><div><strong>' + esc(u.name) + "</strong><small>" + esc(u.email) + " • " + esc(u.audience) + '</small><div class="otp">' + esc(u.otp) + '</div></div><div class="row" style="gap:6px"><button class="btn" data-copy="' + esc(u.otp) + '" type="button">Copy OTP</button><button class="btn danger" data-rej="' + esc(u.email) + '" type="button">Reject</button></div></div>';
       }).join("") : '<div class="msg">Koi pending signup nahi.</div>';
-    } catch (e) {
-      if (!ownerErr(e)) $("pendList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
-    }
+    } catch (e) { if (!ownerErr(e)) $("pendList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
   }
-
   $("pendList").addEventListener("click", async function (e) {
     var t = e.target;
-    if (t.dataset.copy !== undefined) {
-      try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Copied"; } catch (_) {}
-    }
-    if (t.dataset.rej !== undefined) {
-      try { await api("/owner/reject", { email: t.dataset.rej }, { owner: true }); loadPending(); } catch (err) { ownerErr(err); }
-    }
+    if (t.dataset.copy !== undefined) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Copied"; } catch (_) {} }
+    if (t.dataset.rej !== undefined) { try { await api("/owner/reject", { email: t.dataset.rej }, { owner: true }); loadPending(); } catch (err) { ownerErr(err); } }
   });
   $("pendRef").addEventListener("click", loadPending);
 
   async function loadUsers() {
-    try {
-      var j = await api("/owner/users", {}, { owner: true });
-      S.usersCache = j.users || [];
-      renderUsers();
-    } catch (e) {
-      if (!ownerErr(e)) $("userList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
-    }
+    try { var j = await api("/owner/users", {}, { owner: true }); S.usersCache = j.users || []; renderUsers(); }
+    catch (e) { if (!ownerErr(e)) $("userList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
   }
-
   function renderUsers() {
     var q = $("userSearch").value.trim().toLowerCase();
-    var list = S.usersCache.filter(function (u) {
-      return !q || u.email.indexOf(q) > -1 || String(u.name).toLowerCase().indexOf(q) > -1;
-    });
+    var list = S.usersCache.filter(function (u) { return !q || u.email.indexOf(q) > -1 || String(u.name).toLowerCase().indexOf(q) > -1; });
     $("userList").innerHTML = list.length ? list.map(function (u) {
       return '<div class="item"><div><strong>' + esc(u.name) + "</strong><small>" + esc(u.email) + ' • <span class="pill ' + (u.blocked ? "bad" : "ok") + '">' + (u.blocked ? "BLOCKED" : "active") + '</span></small></div><button class="btn ' + (u.blocked ? "" : "danger") + '" data-block="' + esc(u.email) + '" data-val="' + (u.blocked ? "0" : "1") + '" type="button">' + (u.blocked ? "Unblock" : "Block") + "</button></div>";
     }).join("") : '<div class="msg">Koi user nahi.</div>';
   }
   $("userSearch").addEventListener("input", renderUsers);
   $("usersRef").addEventListener("click", loadUsers);
-
   $("userList").addEventListener("click", async function (e) {
-    var t = e.target;
-    if (t.dataset.block === undefined) return;
+    var t = e.target; if (t.dataset.block === undefined) return;
     t.disabled = true;
-    try {
-      await api("/owner/block", { email: t.dataset.block, blocked: t.dataset.val === "1" }, { owner: true });
-      loadUsers();
-    } catch (err) {
-      t.disabled = false;
-      if (!ownerErr(err)) msg("ownLockMsg", err.message, "err");
-    }
+    try { await api("/owner/block", { email: t.dataset.block, blocked: t.dataset.val === "1" }, { owner: true }); loadUsers(); }
+    catch (err) { t.disabled = false; if (!ownerErr(err)) msg("ownLockMsg", err.message, "err"); }
   });
 
   async function loadUtrs() {
@@ -2261,44 +787,69 @@
       var j = await api("/owner/utrs", {}, { owner: true }), items = j.items || [];
       $("utrList").innerHTML = items.length ? items.map(function (u) {
         var acts = u.status === "pending"
-          ? '<button class="btn ok" data-ap="' + esc(u.utr) + '" type="button">Confirm &amp; Code Do</button><button class="btn danger" data-rj="' + esc(u.utr) + '" type="button">Reject</button>'
-          : (u.code ? "<small><strong>" + esc(u.code) + "</strong></small>" : "");
+          ? '<button class="btn" data-ap="' + esc(u.utr) + '" type="button">Confirm &amp; code do</button><button class="btn danger" data-rj="' + esc(u.utr) + '" type="button">Reject</button>'
+          : (u.code ? "<small>" + esc(u.code) + "</small>" : "");
         return '<div class="item"><div><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + "</strong><small>" + esc(u.email) + " • UTR " + esc(u.utr) + ' • <span class="pill ' + (u.status === "approved" ? "ok" : u.status === "pending" ? "warn" : "bad") + '">' + esc(u.status) + '</span></small></div><div class="row" style="gap:6px">' + acts + "</div></div>";
       }).join("") : '<div class="msg">Koi payment request nahi.</div>';
-    } catch (e) {
-      if (!ownerErr(e)) $("utrList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
-    }
+    } catch (e) { if (!ownerErr(e)) $("utrList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
   }
   $("utrRef").addEventListener("click", loadUtrs);
-
   $("utrList").addEventListener("click", async function (e) {
     var t = e.target;
     try {
-      if (t.dataset.ap) {
-        var r = await api("/owner/utr/approve", { utr: t.dataset.ap }, { owner: true });
-        msg("ownLockMsg", "Confirmed! One-time code: " + r.code, "ok");
-      } else if (t.dataset.rj) {
-        await api("/owner/utr/reject", { utr: t.dataset.rj }, { owner: true });
-        msg("ownLockMsg", "Rejected.", "");
-      } else return;
+      if (t.dataset.ap) { var r = await api("/owner/utr/approve", { utr: t.dataset.ap }, { owner: true }); msg("ownLockMsg", "Confirmed. One-time code: " + r.code, "ok"); }
+      else if (t.dataset.rj) { await api("/owner/utr/reject", { utr: t.dataset.rj }, { owner: true }); msg("ownLockMsg", "Rejected.", ""); }
+      else return;
       loadUtrs();
-    } catch (err) {
-      if (!ownerErr(err)) msg("ownLockMsg", err.message, "err");
-    }
+    } catch (err) { if (!ownerErr(err)) msg("ownLockMsg", err.message, "err"); }
   });
 
-  /* ---------- Boot ---------- */
-  window.addEventListener("beforeunload", function () {
-    if (S.urlMain) URL.revokeObjectURL(S.urlMain);
-    if (S.mintUrl) URL.revokeObjectURL(S.mintUrl);
+  async function loadKeys() {
+    try {
+      var j = await api("/owner/keys", {}, { owner: true }), keys = j.keys || [];
+      $("fkList").innerHTML = keys.length ? keys.map(function (k) {
+        return '<div class="item"><div><strong>' + esc(k.label) + "</strong><small>" + esc(k.masked) + ' • <span class="pill ' + (k.on ? "ok" : "bad") + '">' + (k.on ? "ON" : "OFF") + '</span></small></div><div class="row" style="gap:6px"><button class="btn" data-tg="' + esc(k.id) + '" data-on="' + (k.on ? "0" : "1") + '" type="button">' + (k.on ? "OFF karo" : "ON karo") + '</button><button class="btn danger" data-fdel="' + esc(k.id) + '" type="button">Delete</button></div></div>';
+      }).join("") : '<div class="msg err">Koi Fish key nahi. Add karo, warna generate nahi hoga.</div>';
+    } catch (e) { if (!ownerErr(e)) $("fkList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+  }
+  $("fkAdd").addEventListener("click", async function () {
+    try { await api("/owner/keys/add", { label: $("fkLabel").value.trim(), key: $("fkKey").value.trim() }, { owner: true }); $("fkKey").value = ""; $("fkLabel").value = ""; loadKeys(); }
+    catch (e) { if (!ownerErr(e)) msg("ownLockMsg", e.message, "err"); }
   });
+  $("fkList").addEventListener("click", async function (e) {
+    var t = e.target;
+    try {
+      if (t.dataset.tg !== undefined) await api("/owner/keys/toggle", { id: t.dataset.tg, on: t.dataset.on === "1" }, { owner: true });
+      if (t.dataset.fdel !== undefined) await api("/owner/keys/delete", { id: t.dataset.fdel }, { owner: true });
+      loadKeys();
+    } catch (err) { if (!ownerErr(err)) msg("ownLockMsg", err.message, "err"); }
+  });
+
+  $("mintDur").addEventListener("change", function () { $("customWrap").style.display = this.value === "custom" ? "block" : "none"; });
+  $("mintBtn").addEventListener("click", async function () {
+    var name = $("mintName").value.trim() || "JAS", sel = $("mintDur").value, minutes;
+    if (sel === "custom") {
+      var v = $("mintCustom").value;
+      minutes = v ? Math.round((Date.parse(v) - Date.now()) / 60000) : NaN;
+      if (!(minutes >= 1)) { msg("mintMsg", "Future ka valid date/time chuno.", "err"); return; }
+    } else minutes = Number(sel);
+    $("mintBtn").disabled = true; msg("mintMsg", "Bana raha hai...", "");
+    try {
+      var j = await api("/owner/mintkey", { name: name, minutes: minutes, apiKey: $("mintApi").value.trim() }, { owner: true });
+      var url = URL.createObjectURL(new Blob([j.file], { type: "application/octet-stream" }));
+      var a = document.createElement("a"); a.href = url; a.download = j.filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      $("mintApi").value = "";
+      msg("mintMsg", "✓ " + j.filename + " bana. Expiry: " + new Date(j.expiresAt).toLocaleString() + ". Ek hi baar use hoga.", "ok");
+      loadKeys();
+    } catch (e) { if (!ownerErr(e)) msg("mintMsg", e.message, "err"); }
+    finally { $("mintBtn").disabled = false; }
+  });
+
+  /* ---------- init ---------- */
+  window.addEventListener("beforeunload", function () { if (S.urlMain) URL.revokeObjectURL(S.urlMain); });
   loadS();
-  authView();
-  renderVoices();
-  renderAll();
-  renderInAppInbox();
-  vpnCheck();
-  refreshMe();
+  authView(); renderVoices(); renderAll(); vpnCheck(); refreshMe();
 })();
 </script>
 </body>
