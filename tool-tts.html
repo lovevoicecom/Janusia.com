@@ -63,6 +63,39 @@ textarea{min-height:145px;resize:vertical}
 code{word-break:break-all;font-size:.8rem}
 @media (max-width:600px){.status-3,.g2,.plans{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 20% 20%,rgba(139,92,246,.22),transparent 70%),radial-gradient(35% 30% at 80% 70%,rgba(6,182,212,.18),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(6%,4%,0) scale(1.12)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes stripes{to{background-position:28px 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.35)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+.view.active>.card,.view.active>.plans{animation:fadeUp .4s ease both}
+.view.active>.card:nth-child(2){animation-delay:.07s}
+.view.active>.card:nth-child(3){animation-delay:.14s}
+.card{transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(139,92,246,.45)}
+.hdr h1{background:linear-gradient(90deg,#c4b5fd,#67e8f9,#c4b5fd);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.btn-gen{background-size:200% 100%;transition:transform .15s,box-shadow .25s,background-position .5s}
+.btn-gen:hover:not(:disabled){background-position:100% 0;box-shadow:0 6px 22px rgba(139,92,246,.4);transform:translateY(-1px)}
+.btn-gen:active:not(:disabled){transform:scale(.97)}
+.btn-sm{transition:transform .15s,background .2s,border-color .2s}
+.btn-sm:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-1px)}
+.btn-sm:active:not(:disabled){transform:scale(.95)}
+.tab-btn{transition:background .25s,color .25s,transform .15s}
+.tab-btn:active{transform:scale(.93)}
+.chip-card{transition:border-color .3s,color .3s}
+.chip-card.ok{animation:pulse 2.4s ease-in-out infinite}
+.sheet{animation:pop .28s cubic-bezier(.2,.9,.3,1.2) both}
+.modal{backdrop-filter:blur(4px)}
+.list-item{animation:slideIn .3s ease both}
+.plan{transition:transform .25s,border-color .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(139,92,246,.25)}
+.bar.busy>i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--violet),var(--cyan));background-size:28px 28px,100% 100%;animation:stripes .6s linear infinite}
+.otp{font-size:1.15rem;font-weight:800;letter-spacing:.18em;color:#67e8f9}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -211,11 +244,16 @@ code{word-break:break-all;font-size:.8rem}
       <div class="row"><strong>Create Protected .jkey</strong><button id="ownLockBtn" class="btn-sm" type="button">Lock</button></div>
       <div><label for="ownKeyInp">API Key</label><input id="ownKeyInp" type="password" placeholder="Paste API key" autocomplete="off" /></div>
       <div class="g2">
-        <div><label for="ownExpInp">Expiry Date</label><input id="ownExpInp" type="date" /></div>
+        <div><label for="ownDurSel">Valid for</label><select id="ownDurSel"></select></div>
         <div><label for="ownTagInp">Pass Tag</label><input id="ownTagInp" type="text" value="JANUSIA-PRO" autocomplete="off" /></div>
       </div>
       <button id="ownCreateBtn" class="btn-gen" type="button">Download .jkey File</button>
       <div id="ownCreateMsg" class="msg">Ready.</div>
+    </div>
+    <div id="ownerPendCard" class="card" style="display:none">
+      <div class="row"><strong>Pending signups (OTP)</strong><button id="pendRefresh" class="btn-sm" type="button">Refresh</button></div>
+      <div style="font-size:.76rem;color:var(--muted)">Give the OTP to the user. It is checked when they enter it in the signup box.</div>
+      <div id="pendList" class="list-box"></div>
     </div>
   </section>
 </div>
@@ -264,14 +302,16 @@ code{word-break:break-all;font-size:.8rem}
 
   /* ===== CONFIG ===== */
   var PROXY = "https://jaudio-proxy.polished-haze-db97.workers.dev";
+  var AUTH_BASE = PROXY;               /* Worker that serves /auth/* and /owner/* (see janusia-auth-worker.js) */
   var MODEL = "s3-pro-free";
-  var OWNER_HASH = "37882f9d30431886f88ed87c11bc8e0bf4188b8787918484f235b2a04008b1a9";
+  var OWNER_HASH = "85bae2238d982ae770ce4bcaf7f99cbbe9061ff8084d8b705f99c6ca218fa020";
   var PREFIX = "JNK2|";
   var SALT = "JanuFreeTTS#Ashish1018#2026";
   var GUEST_MAX = 500;
   var MEMBER_MAX = 60000;
   var CHUNK_LEN = 2800;
   var WORKERS = 4;
+  var MAX_TRIES = 5;
   var UPI_ID = "yourupi@bank";            /* TODO: set your UPI ID */
   var QR_IMAGE = "";                      /* optional: data: URI of your QR image */
   var PLANS = [
@@ -307,10 +347,10 @@ code{word-break:break-all;font-size:.8rem}
     return "";
   }
 
-  async function api(path, body) {
+  async function api(path, body, extraHeaders) {
     var res;
     try {
-      res = await fetch(PROXY + path, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) });
+      res = await fetch(AUTH_BASE + path, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", "Accept": "application/json" }, extraHeaders || {}), body: JSON.stringify(body) });
     } catch (e) { throw new Error("Network error: " + (e.message || "request failed")); }
     var raw = await res.text(), j = null;
     try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
@@ -384,10 +424,10 @@ code{word-break:break-all;font-size:.8rem}
       if (authMode === "signup") {
         var name = $("aName").value.trim();
         if (name.length < 2) throw new Error("Enter your name.");
-        setMsg("authMsg", "Sending OTP...", "");
+        setMsg("authMsg", "Creating request...", "");
         await api("/auth/signup", { name: name, email: email, audience: $("aAud").value, password: pass });
         pendingMail = email; authStage = "otp"; authView();
-        setMsg("authMsg", "OTP sent to " + email + ". Check inbox and spam.", "ok");
+        setMsg("authMsg", "Request sent. Ask the owner on Telegram for your 6-digit OTP, then enter it here.", "ok");
       } else {
         setMsg("authMsg", "Logging in...", "");
         var j = await api("/auth/login", { email: email, password: pass });
@@ -399,7 +439,7 @@ code{word-break:break-all;font-size:.8rem}
 
   $("authResend").addEventListener("click", async function () {
     var btn = $("authResend"); btn.disabled = true;
-    try { await api("/auth/resend", { email: pendingMail }); setMsg("authMsg", "New OTP sent.", "ok"); }
+    try { await api("/auth/resend", { email: pendingMail }); setMsg("authMsg", "New OTP generated. Ask the owner for it.", "ok"); }
     catch (e) { setMsg("authMsg", e.message || "Failed", "err"); }
     finally { setTimeout(function () { btn.disabled = false; }, 30000); }
   });
@@ -446,11 +486,17 @@ code{word-break:break-all;font-size:.8rem}
     $("keyVal").textContent = label || "Not Loaded";
     $("expCard").className = "chip-card"; $("expVal").textContent = "--";
   }
+  function fmtLeft(ms) {
+    var t = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sc = t % 60;
+    if (d) return d + "d " + h + "h left";
+    if (h) return h + "h " + m + "m left";
+    return m + "m " + sc + "s left";
+  }
   function checkKey() {
     if (!keyVal) return false;
     if (!expMs || Date.now() > expMs) { clearKey("Expired"); return false; }
     $("keyCard").className = "chip-card ok"; $("keyVal").textContent = "Connected (" + keyTag + ")";
-    $("expCard").className = "chip-card ok"; $("expVal").textContent = new Date(expMs).toLocaleDateString("en-GB");
+    $("expCard").className = "chip-card ok"; $("expVal").textContent = fmtLeft(expMs - Date.now()); $("expVal").title = new Date(expMs).toLocaleString();
     $("discBtn").disabled = false;
     return true;
   }
@@ -535,7 +581,7 @@ code{word-break:break-all;font-size:.8rem}
     running = true; ctrl = new AbortController();
     var sig = ctrl.signal;
     $("generateSpeechBtn").disabled = true; $("stopSpeechBtn").disabled = false;
-    $("outBox").classList.remove("show"); setProgress(0);
+    $("outBox").classList.remove("show"); setProgress(0); $("barFill").parentNode.classList.add("busy");
 
     var chunks = splitTurbo(text, CHUNK_LEN);
     var fmt = chunks.length > 1 ? "mp3" : $("fmtSel").value;   /* only mp3 can be safely concatenated */
@@ -549,7 +595,7 @@ code{word-break:break-all;font-size:.8rem}
         var payload = { text: chunks[idx], format: fmt, normalize: true, latency: "balanced" };
         if (refId) payload.reference_id = refId;
         if (lang && lang !== "auto" && lang !== "hinglish") payload.language = lang;
-        for (var attempt = 0; attempt < 2; attempt++) {
+        for (var attempt = 0; attempt < MAX_TRIES; attempt++) {
           if (fail) return;
           try {
             var res = await fetch(PROXY + "/v1/tts", {
@@ -562,6 +608,7 @@ code{word-break:break-all;font-size:.8rem}
               try { var j = await res.json(); errTxt = "HTTP " + res.status + ": " + (j.message || j.detail || j.error || errTxt); } catch (_) {}
               var e = new Error(errTxt);
               e.noRetry = [400, 401, 402, 403, 413, 422].indexOf(res.status) > -1;
+              if (res.status === 429 || res.status === 503) { e.busy = true; e.retryAfter = parseFloat(res.headers.get("retry-after")) || 0; }
               throw e;
             }
             var ct = res.headers.get("content-type") || "";
@@ -578,15 +625,25 @@ code{word-break:break-all;font-size:.8rem}
             return;
           } catch (er) {
             if (er && er.name === "AbortError") throw er;
-            if (er.noRetry || attempt === 1) { fail = er; return; }
-            await new Promise(function (r) { setTimeout(r, 400); });
+            if (er.noRetry || attempt === MAX_TRIES - 1) { fail = er; return; }
+            if (er.busy) { activeWorkers = Math.max(1, activeWorkers - 1); setMsg("studioMsg", "Server busy, retrying automatically...", ""); }
+            var wait = er.retryAfter ? er.retryAfter * 1000 : Math.min(8000, 600 * Math.pow(2, attempt));
+            wait += Math.random() * 500;   /* jitter so many users do not retry together */
+            await new Promise(function (r) { setTimeout(r, wait); });
           }
         }
       };
       var pool = [];
-      for (var w = 0; w < Math.min(WORKERS, chunks.length); w++) {
-        pool.push((async function () { while (!fail && cursor < chunks.length) { var i = cursor++; await runOne(i); } })());
-      }
+      var activeWorkers = WORKERS, started = 0;
+      var spawn = function (n) {
+        return (async function () {
+          while (!fail && cursor < chunks.length) {
+            if (n >= activeWorkers && n > 0) { await new Promise(function (r) { setTimeout(r, 300); }); continue; }  /* throttled worker waits */
+            var i = cursor++; await runOne(i);
+          }
+        })();
+      };
+      for (var w = 0; w < Math.min(WORKERS, chunks.length); w++) { pool.push(spawn(w)); started++; }
       await Promise.all(pool);
       if (fail) throw fail;
 
@@ -612,7 +669,7 @@ code{word-break:break-all;font-size:.8rem}
         setMsg("studioMsg", "Error: " + m, "err");
       }
     } finally {
-      running = false; ctrl = null;
+      running = false; ctrl = null; $("barFill").parentNode.classList.remove("busy");
       $("generateSpeechBtn").disabled = false; $("stopSpeechBtn").disabled = true;
     }
   });
@@ -743,30 +800,59 @@ code{word-break:break-all;font-size:.8rem}
   });
 
   /* ===== OWNER ===== */
+  var ownerPass = "", pendTimer = null;
+  var DURS = [[10, "10 minutes"], [30, "30 minutes"], [60, "1 hour"], [120, "2 hours"], [360, "6 hours"], [720, "12 hours"], [1440, "1 day"], [10080, "7 days"], [20160, "14 days"], [43200, "30 days"]];
+  $("ownDurSel").innerHTML = DURS.map(function (d) { return '<option value="' + d[0] + '">' + d[1] + "</option>"; }).join("");
+  $("ownDurSel").value = "60";
+
+  function ownerCall(path, body) { return api(path, body || {}, { "X-Owner-Password": ownerPass }); }
+  async function loadPending() {
+    if (!ownerPass) return;
+    var box = $("pendList");
+    try {
+      var j = await ownerCall("/owner/pending");
+      var list = j.pending || [];
+      if (!list.length) { box.innerHTML = '<div class="msg">No pending signups.</div>'; return; }
+      box.innerHTML = list.map(function (u) {
+        return '<div class="list-item"><div style="flex:1"><strong>' + esc(u.name) + "</strong><small>" + esc(u.email) + " • " + esc(u.audience) + '</small><div class="otp">' + esc(u.otp) + '</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn-sm" data-copy="' + esc(u.otp) + '" type="button">Copy</button><button class="btn-sm danger" data-rej="' + esc(u.email) + '" type="button">Reject</button></div></div>';
+      }).join("");
+      box.querySelectorAll("[data-copy]").forEach(function (b2) {
+        b2.addEventListener("click", async function () { try { await navigator.clipboard.writeText(b2.dataset.copy); b2.textContent = "Copied"; } catch (_) { b2.textContent = b2.dataset.copy; } });
+      });
+      box.querySelectorAll("[data-rej]").forEach(function (b2) {
+        b2.addEventListener("click", async function () { try { await ownerCall("/owner/reject", { email: b2.dataset.rej }); loadPending(); } catch (e) { box.innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; } });
+      });
+    } catch (e) { box.innerHTML = '<div class="msg err">' + esc(e.message || "Failed") + " (Is the auth Worker deployed?)</div>"; }
+  }
+  function ownerOpen(open) {
+    $("ownerLockCard").style.display = open ? "none" : "flex";
+    $("ownerOpenCard").style.display = open ? "flex" : "none";
+    $("ownerPendCard").style.display = open ? "flex" : "none";
+    clearInterval(pendTimer); pendTimer = null;
+    if (open) { loadPending(); pendTimer = setInterval(function () { if (!document.hidden) loadPending(); }, 8000); }
+  }
+  $("pendRefresh").addEventListener("click", loadPending);
   $("ownUnlockBtn").addEventListener("click", async function () {
     var p = ($("ownPass").value || "").trim();
     var h = await hashPass(p);
-    if (h && h === OWNER_HASH) {
-      $("ownerLockCard").style.display = "none"; $("ownerOpenCard").style.display = "flex"; $("ownPass").value = "";
-      if (!$("ownExpInp").value) $("ownExpInp").value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
-    } else setMsg("ownLockMsg", h ? "Wrong password." : "Secure context (HTTPS) required for password check.", "err");
+    if (h && h === OWNER_HASH) { ownerPass = p; $("ownPass").value = ""; ownerOpen(true); }
+    else setMsg("ownLockMsg", h ? "Wrong password." : "Secure context (HTTPS) required for password check.", "err");
   });
   $("ownLockBtn").addEventListener("click", function () {
-    $("ownKeyInp").value = ""; $("ownerOpenCard").style.display = "none"; $("ownerLockCard").style.display = "flex";
-    setMsg("ownLockMsg", "Locked.", "");
+    ownerPass = ""; $("ownKeyInp").value = ""; ownerOpen(false); setMsg("ownLockMsg", "Locked.", "");
   });
   $("ownCreateBtn").addEventListener("click", function () {
-    var k = ($("ownKeyInp").value || "").trim(), d = $("ownExpInp").value, tag = ($("ownTagInp").value || "").trim() || "JANUSIA-PRO";
-    if (!k || !d) { setMsg("ownCreateMsg", "API key and expiry date are both required.", "err"); return; }
-    var ms = new Date(d + "T23:59:59.999").getTime();
-    if (isNaN(ms) || ms < Date.now()) { setMsg("ownCreateMsg", "Expiry must be a future date.", "err"); return; }
+    var k = ($("ownKeyInp").value || "").trim(), mins = Number($("ownDurSel").value), tag = ($("ownTagInp").value || "").trim() || "JANUSIA-PRO";
+    if (!k) { setMsg("ownCreateMsg", "Paste the API key first.", "err"); return; }
+    if (!mins) { setMsg("ownCreateMsg", "Choose a duration.", "err"); return; }
+    var ms = Date.now() + mins * 60000, label = $("ownDurSel").options[$("ownDurSel").selectedIndex].text;
     var blob = new Blob([packKey(k, ms, tag)], { type: "application/octet-stream" });
     var url = URL.createObjectURL(blob), a = document.createElement("a");
-    a.href = url; a.download = tag.toLowerCase().replace(/[^a-z0-9\-_]+/g, "-") + "-" + d + ".jkey";
+    a.href = url; a.download = tag.toLowerCase().replace(/[^a-z0-9\-_]+/g, "-") + "-" + label.replace(/\s+/g, "") + ".jkey";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { try { URL.revokeObjectURL(url); } catch (_) {} }, 1500);
     $("ownKeyInp").value = "";
-    setMsg("ownCreateMsg", "✓ Downloaded " + a.download, "ok");
+    setMsg("ownCreateMsg", "✓ Created " + a.download + " — expires " + new Date(ms).toLocaleString(), "ok");
   });
 
   /* ===== INIT ===== */
@@ -774,7 +860,10 @@ code{word-break:break-all;font-size:.8rem}
     if (curAudioUrl) URL.revokeObjectURL(curAudioUrl);
     historyList.forEach(function (h) { try { URL.revokeObjectURL(h.url); } catch (_) {} });
   });
-  loadSession(); clearKey(); loadClones(); renderHistory(); renderPlans(); authView(); renderAccount();
+  setInterval(function () { if (keyVal) checkKey(); }, 1000);
+  loadSession();
+  if (user) api("/auth/me", { token: user.token }).catch(function (e) { if (/401|invalid|expired|session/i.test(e.message || "")) { user = null; saveSession(); renderAccount(); } });
+  clearKey(); loadClones(); renderHistory(); renderPlans(); authView(); renderAccount();
 })();
 </script>
 </body>
