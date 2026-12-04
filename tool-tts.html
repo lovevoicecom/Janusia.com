@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,81 +7,75 @@
 <meta name="robots" content="noindex" />
 <style>
 :root{--bg:#080b14;--bg2:#0d1424;--card:#121c30;--card2:#192640;--line:rgba(148,163,184,.2);--text:#f8fafc;--sub:#cbd5e1;--muted:#94a3b8;--violet:#8b5cf6;--cyan:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#fb7185}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
-html,body{margin:0;padding:0;width:100%;max-width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));padding-top:env(safe-area-inset-top,0px)}
-button,a,input,select,textarea{font-family:inherit}
-.wrap{width:100%;max-width:820px;margin:0 auto;padding:10px 12px 24px;display:flex;flex-direction:column;gap:10px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;width:100%;overflow-x:hidden}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea,a{font-family:inherit;touch-action:manipulation}
+.wrap{max-width:820px;margin:0 auto;padding:10px 12px 24px;display:flex;flex-direction:column;gap:10px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .hdr h1{margin:0;font-size:1rem;font-weight:800}
-.hdr small{display:block;font-size:.7rem;color:var(--muted);word-break:break-word}
-.btn-sm{border:1px solid var(--line);border-radius:9px;padding:7px 11px;background:var(--card2);color:var(--text);font-size:.76rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn-sm.danger{color:#fda4af;border-color:rgba(251,113,133,.35)}
-.btn-sm:disabled,.btn-gen:disabled{opacity:.45;cursor:not-allowed}
-.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.chip-card{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.74rem;word-break:break-word}
-.chip-card strong{display:block;margin-top:3px;font-size:.84rem}
-.chip-card.ok{border-color:rgba(16,185,129,.4);color:#6ee7b7}
-.chip-card.warn{border-color:rgba(245,158,11,.4);color:#fde68a}
-.chip-card.bad{border-color:rgba(251,113,133,.45);color:#fecdd3}
-.view{display:none;flex-direction:column;gap:10px}
-.view.active{display:flex}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px}
+.hdr small{display:block;font-size:.7rem;color:var(--muted);word-break:break-all}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.74rem}
+.chip strong{display:block;margin-top:3px;font-size:.84rem}
+.chip.ok{border-color:rgba(16,185,129,.4);color:#6ee7b7}.chip.warn{border-color:rgba(245,158,11,.4);color:#fde68a}.chip.bad{border-color:rgba(251,113,133,.45);color:#fecdd3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px}
+.view{display:none;flex-direction:column;gap:10px}.view.active{display:flex}
 label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:4px}
-textarea,input[type=text],input[type=password],input[type=email],input[type=number],select{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:.88rem;outline:none}
-textarea{min-height:145px;resize:vertical}
+input[type=text],input[type=password],input[type=email],input[type=datetime-local],input[type=number],select,textarea{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:.88rem;outline:none}
+textarea{min-height:160px;resize:vertical}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
-.btn-gen{width:100%;border:none;border-radius:12px;padding:13px 14px;background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff;font-size:.95rem;font-weight:800;cursor:pointer}
+.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--card2);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.danger{color:#fda4af;border-color:rgba(251,113,133,.35)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.big{width:100%;border:none;border-radius:12px;padding:14px;background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff;font-size:1rem;font-weight:800;cursor:pointer}
+.big:disabled{opacity:.45;cursor:not-allowed}
 .msg{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:.8rem;color:var(--sub);word-break:break-word}
-.msg.ok{border-color:rgba(16,185,129,.45);color:#a7f3d0}
-.msg.err{border-color:rgba(251,113,133,.45);color:#fecdd3}
+.msg.ok{border-color:rgba(16,185,129,.45);color:#a7f3d0}.msg.err{border-color:rgba(251,113,133,.45);color:#fecdd3}
 .bar{height:6px;border-radius:6px;background:var(--bg2);overflow:hidden}
 .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .2s}
-.out-box{display:none;flex-direction:column;gap:8px;padding:11px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
-.out-box.show{display:flex}
-.btn-dl{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:var(--ok);color:#042f1e;font-weight:800;font-size:.85rem;text-decoration:none}
-.list-box{display:flex;flex-direction:column;gap:7px;max-height:340px;overflow-y:auto}
-.list-item{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.list-item small{display:block;color:var(--muted);word-break:break-all}
-.plan{background:var(--bg2);border:1px solid var(--violet);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.plan .price{font-size:1.5rem;font-weight:800}
-.plan ul{margin:0;padding-left:18px;color:var(--sub);font-size:.8rem;line-height:1.5}
+.out{display:none;flex-direction:column;gap:8px;padding:11px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}.out.show{display:flex}
+.dl{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:var(--ok);color:#042f1e;font-weight:800;font-size:.85rem;text-decoration:none}
+.list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto}
+.item{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item>div:first-child{flex:1;min-width:150px}
+.item small{display:block;color:var(--muted);word-break:break-all}
+.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:#6ee7b7;border-color:rgba(16,185,129,.45)}.pill.bad{color:#fecdd3;border-color:rgba(251,113,133,.45)}.pill.warn{color:#fde68a;border-color:rgba(245,158,11,.45)}
+.otp{font-size:1.15rem;font-weight:800;letter-spacing:.18em;color:#67e8f9}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.plan .price{font-size:1.4rem;font-weight:800}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--line)}
-.tab-btn{border:none;border-radius:10px;padding:11px 2px;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer}
-.tab-btn.active{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff}
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.75)}
-.modal.show{display:flex}
+.tab{border:none;border-radius:10px;padding:11px 2px;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer}
+.tab.active{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff}
+.modal,.lock{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.8)}
+.modal.show,.lock.show{display:flex}
+.lock{z-index:100}
 .sheet{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:var(--bg2)}
 .seg button{border:none;border-radius:8px;padding:8px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
 .seg button.active{background:var(--card2);color:var(--text)}
-.otp{font-size:1.15rem;font-weight:800;letter-spacing:.18em;color:#67e8f9}
-.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-.pill.ok{color:#6ee7b7;border-color:rgba(16,185,129,.45)}
-.pill.bad{color:#fecdd3;border-color:rgba(251,113,133,.45)}
-.pill.warn{color:#fde68a;border-color:rgba(245,158,11,.45)}
-@media (max-width:600px){.chips,.g2{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.qr{width:220px;height:220px;max-width:100%;margin:0 auto;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.qr img{width:100%;height:100%}
+@media (max-width:600px){.chips,.g2,.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hdr">
-    <div style="flex:1">
-      <h1>Janu Free TTS</h1>
-      <small id="subInfo">Login karo to start karo</small>
-    </div>
+    <div style="flex:1"><h1>Janu Free TTS</h1><small id="subInfo">Login karo to start karo</small></div>
     <div class="row">
-      <button id="acctBtn" class="btn-sm" type="button">Login</button>
-      <a class="btn-sm" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <button id="acctBtn" class="btn" type="button">Login</button>
+      <a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Telegram</a>
     </div>
   </header>
 
   <div class="chips">
-    <div id="planCard" class="chip-card bad"><div>Plan</div><strong id="planVal">Login required</strong></div>
-    <div id="netCard" class="chip-card ok"><div>Network</div><strong id="netVal">Idle</strong></div>
+    <div id="planChip" class="chip bad"><div>Plan</div><strong id="planVal">Login required</strong></div>
+    <div id="netChip" class="chip ok"><div>Network</div><strong id="netVal">Checking...</strong></div>
   </div>
 
   <!-- STUDIO -->
@@ -89,53 +83,24 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <div class="card">
       <div class="row">
         <strong id="scriptLbl">Your Script (60,000 chars)</strong>
-        <div class="row">
-          <button id="pasteBtn" class="btn-sm" type="button">Paste</button>
-          <button id="clearBtn" class="btn-sm danger" type="button">Clear</button>
-        </div>
+        <div class="row"><button id="pasteBtn" class="btn" type="button">Paste</button><button id="clearBtn" class="btn danger" type="button">Clear</button></div>
       </div>
-      <textarea id="scriptBox" placeholder="Write or paste your script here..."></textarea>
-      <div class="row" style="font-size:.75rem;color:var(--muted)">
-        <span id="charStat">0 chars</span>
-        <span id="timeStat">Elapsed: 0.0s</span>
-        <span id="pctStat">0%</span>
-      </div>
+      <textarea id="script" placeholder="Yahan script likho ya paste karo..."></textarea>
+      <div class="row" style="font-size:.75rem;color:var(--muted)"><span id="charStat">0 chars</span><span id="timeStat">0.0s</span><span id="pctStat">0%</span></div>
       <div class="bar"><i id="barFill"></i></div>
       <div class="g2">
-        <div>
-          <label for="langSel">Language</label>
-          <select id="langSel">
-            <option value="auto" selected>Auto Detect</option>
-            <option value="hi">Hindi</option><option value="en">English</option>
-            <option value="hinglish">Hinglish</option><option value="mr">Marathi</option>
-            <option value="ta">Tamil</option><option value="te">Telugu</option>
-            <option value="bn">Bengali</option><option value="gu">Gujarati</option>
-            <option value="pa">Punjabi</option>
-          </select>
+        <div><label for="langSel">Language</label>
+          <select id="langSel"><option value="auto" selected>Auto Detect</option><option value="hi">Hindi</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="mr">Marathi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option></select>
         </div>
-        <div>
-          <label for="fmtSel">Format (multi-part scripts are always MP3)</label>
-          <select id="fmtSel"><option value="mp3" selected>MP3 (192 kbps)</option><option value="wav">WAV</option><option value="opus">OPUS</option></select>
-        </div>
+        <div><label for="savedSel">Saved Voice</label><select id="savedSel"><option value="">— default voice —</option></select></div>
       </div>
-      <div class="g2">
-        <div>
-          <label for="savedSel">Saved Voices</label>
-          <select id="savedSel"><option value="">— choose —</option></select>
-        </div>
-        <div>
-          <label for="voiceIdInp">Voice ID (optional)</label>
-          <input id="voiceIdInp" type="text" placeholder="Paste Voice ID..." autocomplete="off" />
-        </div>
-      </div>
-      <div class="g2">
-        <button id="generateSpeechBtn" class="btn-gen" type="button">⚡ Generate Speech</button>
-        <button id="stopSpeechBtn" class="btn-sm danger" type="button" disabled>⏹ Stop</button>
-      </div>
-      <div id="studioMsg" class="msg">Ready.</div>
-      <div id="outBox" class="out-box">
-        <audio id="audioPlayer" controls preload="auto" style="width:100%"></audio>
-        <a id="dlLink" class="btn-dl" href="#" download="janusia-tts.mp3">⬇ Download Audio</a>
+      <div><label for="voiceId">Voice ID (optional)</label><input id="voiceId" type="text" placeholder="Voice ID paste karo" autocomplete="off" /></div>
+      <button id="genBtn" class="big" type="button" disabled>⚡ Generate Speech (MP3)</button>
+      <button id="stopBtn" class="btn danger" type="button" disabled>⏹ Stop</button>
+      <div id="studioMsg" class="msg">Login karo phir generate karo.</div>
+      <div id="outBox" class="out">
+        <audio id="player" controls preload="auto" style="width:100%"></audio>
+        <a id="dlLink" class="dl" href="#" download="janusia-tts.mp3">⬇ Download MP3</a>
       </div>
     </div>
   </section>
@@ -143,22 +108,20 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   <!-- VOICES -->
   <section id="vVoices" class="view">
     <div class="card">
-      <div class="row"><strong>Saved Voice IDs</strong></div>
-      <div><label for="vName">Name</label><input id="vName" type="text" placeholder="Voice name" autocomplete="off" /></div>
-      <div><label for="vId">Voice ID</label><input id="vId" type="text" placeholder="Paste Voice ID" autocomplete="off" /></div>
-      <button id="vSaveBtn" class="btn-sm" type="button">Save Voice</button>
-      <div id="voiceList" class="list-box"></div>
+      <strong>Saved Voice IDs</strong>
+      <div class="g2">
+        <div><label for="vName">Name</label><input id="vName" type="text" placeholder="Voice name" autocomplete="off" /></div>
+        <div><label for="vId">Voice ID</label><input id="vId" type="text" placeholder="Voice ID" autocomplete="off" /></div>
+      </div>
+      <button id="vSave" class="btn" type="button">Save Voice</button>
+      <div id="voiceList" class="list"></div>
     </div>
     <div class="card">
-      <strong>Instant Voice Clone (Pro only)</strong>
-      <div><label for="cName">Voice Name</label><input id="cName" type="text" placeholder="Voice name" autocomplete="off" /></div>
-      <div class="row">
-        <button id="pickAudioBtn" class="btn-sm" type="button">Choose Audio</button>
-        <input id="cAudio" type="file" accept="audio/*" style="display:none" />
-        <span id="cAudioName" style="font-size:.78rem;color:var(--muted)">No audio chosen</span>
-      </div>
-      <div><label for="cTranscript">Sample Transcript (optional)</label><input id="cTranscript" type="text" placeholder="Optional transcript..." autocomplete="off" /></div>
-      <button id="makeCloneBtn" class="btn-gen" type="button">Create Voice Clone</button>
+      <strong>Instant Voice Clone (active plan chahiye)</strong>
+      <div><label for="cName">Voice Name</label><input id="cName" type="text" placeholder="Jaise: Meri Awaaz" autocomplete="off" /></div>
+      <div class="row"><button id="pickAud" class="btn" type="button">Audio chuno</button><input id="cAudio" type="file" accept="audio/*" style="display:none" /><span id="cAudioName" style="font-size:.78rem;color:var(--muted)">Koi audio nahi</span></div>
+      <div><label for="cTr">Transcript (optional)</label><input id="cTr" type="text" placeholder="Sample audio mein jo bola gaya hai (optional)" autocomplete="off" /></div>
+      <button id="cloneBtn" class="big" type="button">Voice Clone Banao</button>
       <div id="cloneMsg" class="msg" style="display:none"></div>
     </div>
   </section>
@@ -166,225 +129,317 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   <!-- HISTORY -->
   <section id="vHistory" class="view">
     <div class="card">
-      <div class="row"><strong>Session Audio History</strong><button id="clrHistBtn" class="btn-sm danger" type="button">Clear History</button></div>
-      <div id="histBox" class="list-box"></div>
+      <div class="row"><strong>History (7 din tak)</strong><span style="font-size:.74rem;color:var(--muted)">7 din baad auto delete</span></div>
+      <div id="histBox" class="list"></div>
     </div>
   </section>
 
   <!-- PLANS -->
   <section id="vPlans" class="view">
     <div class="card">
-      <strong>Plans &amp; Upgrade</strong>
-      <div id="planGrid"></div>
-      <div id="planMsg" class="msg">UPI se pay karo, phir UTR submit karo. Owner confirm karega to code yahan aayega.</div>
+      <strong>Plans</strong>
+      <div id="planGrid" class="plans"></div>
+      <div id="planMsg" class="msg">Plan chuno, UPI se pay karo, phir UTR submit karo.</div>
     </div>
     <div class="card">
-      <div class="row"><strong>My Payments</strong><button id="mineRefresh" class="btn-sm" type="button">Refresh</button></div>
-      <div id="mineList" class="list-box"></div>
+      <div class="row"><strong>My Payments</strong><button id="mineRef" class="btn" type="button">Refresh</button></div>
+      <div id="mineList" class="list"></div>
     </div>
     <div class="card">
-      <strong>Activate a Pass</strong>
+      <strong>Pass Activate karo</strong>
       <div><label for="codeInp">Pass code (JN-XXXX-XXXX-XXXX)</label><input id="codeInp" type="text" autocomplete="off" /></div>
-      <div class="row">
-        <button id="codeBtn" class="btn-sm" type="button">Activate Code</button>
-        <button id="pickJkeyBtn" class="btn-sm" type="button">Choose .jkey File</button>
-        <input id="jkeyFile" type="file" accept=".jkey,.txt" style="display:none" />
-      </div>
-      <div id="codeMsg" class="msg">Code ya .jkey file se pass activate karo.</div>
+      <div class="row"><button id="codeBtn" class="btn" type="button">Activate Code</button><button id="jkeyPick" class="btn" type="button">.jkey file chuno</button><input id="jkeyFile" type="file" accept=".jkey,.txt" style="display:none" /></div>
+      <div id="codeMsg" class="msg">Code ya .jkey file se pass activate karo. Ek pass ek hi baar chalega.</div>
     </div>
   </section>
 
   <!-- OWNER -->
   <section id="vOwner" class="view">
-    <div id="ownerLockCard" class="card">
-      <strong>Owner Panel Lock</strong>
-      <div><label for="ownPass">Owner Password</label><input id="ownPass" type="password" placeholder="Enter password" autocomplete="off" /></div>
-      <button id="ownUnlockBtn" class="btn-gen" type="button">Unlock Owner Panel</button>
+    <div id="ownLock" class="card">
+      <strong>Owner Panel</strong>
+      <div><label for="ownPass">Owner password</label><input id="ownPass" type="password" autocomplete="off" /></div>
+      <button id="ownUnlock" class="big" type="button">Unlock</button>
       <div id="ownLockMsg" class="msg">Locked.</div>
     </div>
 
-    <div id="ownerOpenCard" style="display:none;flex-direction:column;gap:10px">
+    <div id="ownOpen" style="display:none;flex-direction:column;gap:10px">
       <div class="card">
-        <div class="row"><strong>Pending signups (OTP)</strong><div class="row"><button id="pendRefresh" class="btn-sm" type="button">Refresh</button><button id="ownLockBtn" class="btn-sm" type="button">Lock</button></div></div>
-        <div id="pendList" class="list-box"></div>
+        <div class="row"><strong>Pending signups (OTP)</strong><div class="row"><button id="pendRef" class="btn" type="button">Refresh</button><button id="ownLock2" class="btn" type="button">Lock</button></div></div>
+        <div id="pendList" class="list"></div>
       </div>
 
       <div class="card">
-        <div class="row"><strong>Users (Gmail)</strong><button id="usersRefresh" class="btn-sm" type="button">Refresh</button></div>
-        <input id="userSearch" type="text" placeholder="Search Gmail or name..." autocomplete="off" />
-        <div id="userList" class="list-box"></div>
+        <div class="row"><strong>Users (Gmail)</strong><button id="usersRef" class="btn" type="button">Refresh</button></div>
+        <input id="userSearch" type="text" placeholder="Gmail ya naam search..." autocomplete="off" />
+        <div id="userList" class="list"></div>
       </div>
 
       <div class="card">
-        <div class="row"><strong>Payment requests (UTR)</strong><button id="utrRefresh" class="btn-sm" type="button">Refresh</button></div>
-        <div id="utrList" class="list-box"></div>
+        <div class="row"><strong>Payment confirmations (UTR)</strong><button id="utrRef" class="btn" type="button">Refresh</button></div>
+        <div id="utrList" class="list"></div>
       </div>
 
       <div class="card">
-        <strong>Create pass file (.jkey)</strong>
+        <strong>Fish API keys (server pe, rotate hoti hain)</strong>
         <div class="g2">
-          <div><label for="mintName">Pass name</label><input id="mintName" type="text" value="JANUSIA-PRO" autocomplete="off" /></div>
-          <div><label for="mintDur">Valid for</label>
+          <div><label for="fkLabel">Label</label><input id="fkLabel" type="text" autocomplete="off" /></div>
+          <div><label for="fkKey">API key (sk-fish-...)</label><input id="fkKey" type="password" autocomplete="off" /></div>
+        </div>
+        <button id="fkAdd" class="btn" type="button">Key add karo</button>
+        <div id="fkList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <strong>Generate JAS Key (.jkey)</strong>
+        <div class="g2">
+          <div><label for="mintName">Key name / label</label><input id="mintName" type="text" value="JAS-PRO" autocomplete="off" /></div>
+          <div><label for="mintDur">Validity</label>
             <select id="mintDur">
-              <option value="60">1 hour</option><option value="1440">1 day</option>
-              <option value="10080">7 days</option><option value="20160">14 days</option>
-              <option value="43200" selected>30 days</option>
+              <option value="10" selected>10 minutes (default)</option><option value="20">20 minutes</option><option value="30">30 minutes</option>
+              <option value="60">1 hour</option><option value="720">12 hours</option><option value="1440">24 hours</option>
+              <option value="10080">7 days</option><option value="40320">28 days</option><option value="43200">30 days</option>
+              <option value="custom">Custom date/time</option>
             </select>
           </div>
         </div>
-        <button id="mintBtn" class="btn-gen" type="button">Create & Download .jkey</button>
+        <div id="customWrap" style="display:none"><label for="mintCustom">Expiry date/time</label><input id="mintCustom" type="datetime-local" /></div>
+        <div><label for="mintApi">API key (optional, pool mein add hogi)</label><input id="mintApi" type="password" autocomplete="off" /></div>
+        <button id="mintBtn" class="big" type="button">Create &amp; Download JAS Key</button>
         <div id="mintMsg" class="msg">Ready.</div>
       </div>
     </div>
   </section>
 </div>
 
-<nav class="nav" aria-label="Main">
-  <button class="tab-btn active" data-t="vStudio" type="button">Studio</button>
-  <button class="tab-btn" data-t="vVoices" type="button">Voices</button>
-  <button class="tab-btn" data-t="vHistory" type="button">History</button>
-  <button class="tab-btn" data-t="vPlans" type="button">Plans</button>
-  <button class="tab-btn" data-t="vOwner" type="button">Owner</button>
+<nav class="nav">
+  <button class="tab active" data-t="vStudio" type="button">Studio</button>
+  <button class="tab" data-t="vVoices" type="button">Voices</button>
+  <button class="tab" data-t="vHistory" type="button">History</button>
+  <button class="tab" data-t="vPlans" type="button">Plans</button>
+  <button class="tab" data-t="vOwner" type="button">Owner</button>
 </nav>
 
+<!-- VPN LOCK -->
+<div id="vpnLock" class="lock"><div class="sheet"><strong style="color:#fecdd3">VPN / Proxy detected</strong><div id="vpnMsg" class="msg err"></div><button class="btn" type="button" id="vpnRetry">Dobara check karo</button></div></div>
+
 <!-- AUTH MODAL -->
-<div id="authModal" class="modal" role="dialog" aria-modal="true" aria-label="Login or Sign up">
-  <div class="sheet">
-    <div class="row"><strong id="authTitle">Login</strong><button id="authClose" class="btn-sm" type="button">✕</button></div>
-    <div class="seg"><button id="segLogin" class="active" type="button">Login</button><button id="segSignup" type="button">Sign up</button></div>
-    <div id="fName" style="display:none"><label for="aName">Name</label><input id="aName" type="text" autocomplete="name" /></div>
-    <div id="fMail"><label for="aMail">Gmail</label><input id="aMail" type="email" placeholder="you@gmail.com" autocomplete="email" /></div>
-    <div id="fAud" style="display:none"><label for="aAud">Audience</label>
-      <select id="aAud"><option value="creator">Content creator</option><option value="student">Student</option><option value="business">Business</option><option value="other">Other</option></select></div>
-    <div id="fPass"><label for="aPass">Password (min 8 characters)</label><input id="aPass" type="password" autocomplete="current-password" /></div>
-    <div id="fOtp" style="display:none"><label for="aOtp">6-digit OTP</label><input id="aOtp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" /></div>
-    <button id="authSubmit" class="btn-gen" type="button">Login</button>
-    <button id="authResend" class="btn-sm" type="button" style="display:none">Resend OTP</button>
-    <div id="authMsg" class="msg">Enter your details.</div>
-  </div>
-</div>
+<div id="authModal" class="modal"><div class="sheet">
+  <div class="row"><strong id="authTitle">Login</strong><button id="authClose" class="btn" type="button">✕</button></div>
+  <div class="seg"><button id="segLogin" class="active" type="button">Login</button><button id="segSignup" type="button">Sign up</button></div>
+  <div id="fName" style="display:none"><label for="aName">Naam</label><input id="aName" type="text" autocomplete="name" /></div>
+  <div id="fMail"><label for="aMail">Gmail</label><input id="aMail" type="email" placeholder="you@gmail.com" autocomplete="email" /></div>
+  <div id="fAud" style="display:none"><label for="aAud">Aap kaun ho?</label><select id="aAud"><option value="creator">Content creator</option><option value="student">Student</option><option value="business">Business</option><option value="other">Other</option></select></div>
+  <div id="fPass"><label for="aPass">Password (min 8)</label><input id="aPass" type="password" autocomplete="current-password" /></div>
+  <div id="fOtp" style="display:none"><label for="aOtp">6-digit OTP</label><input id="aOtp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" /></div>
+  <button id="authSubmit" class="big" type="button">Login</button>
+  <button id="authResend" class="btn" type="button" style="display:none">OTP dobara</button>
+  <div id="authMsg" class="msg">Details daalo.</div>
+</div></div>
 
-<!-- CHECKOUT MODAL -->
-<div id="qrModal" class="modal" role="dialog" aria-modal="true" aria-label="Checkout">
-  <div class="sheet">
-    <div class="row"><strong id="qrTitle">Checkout</strong><button id="qrClose" class="btn-sm" type="button">✕</button></div>
-    <div style="font-size:.8rem;color:var(--sub);text-align:center">Pay <strong id="qrAmt"></strong> to <code id="qrUpi"></code></div>
-    <a id="qrPayLink" class="btn-sm" href="#">UPI app mein pay karo</a>
-    <div><label for="utrInp">UTR / Transaction ID (12 digits)</label><input id="utrInp" type="text" inputmode="numeric" maxlength="12" autocomplete="off" /></div>
-    <button id="utrBtn" class="btn-gen" type="button">Submit UTR</button>
-    <div id="utrMsg" class="msg">Pehle pay karo, phir UTR daalo.</div>
-  </div>
-</div>
+<!-- CHECKOUT MODAL (payee name only; no UPI ID shown) -->
+<div id="payModal" class="modal"><div class="sheet">
+  <div class="row"><strong id="payTitle">Payment</strong><button id="payClose" class="btn" type="button">✕</button></div>
+  <div style="font-size:.85rem;color:var(--sub);text-align:center">Payee: <strong id="payee">—</strong></div>
+  <div id="payQr" class="qr"></div>
+  <div style="font-size:.85rem;text-align:center">Amount: <strong id="payAmt">—</strong></div>
+  <a id="payLink" class="btn" href="#">UPI app mein pay karo</a>
+  <div><label for="utrInp">UTR / Transaction ID (12 digits)</label><input id="utrInp" type="text" inputmode="numeric" maxlength="12" autocomplete="off" /></div>
+  <button id="utrBtn" class="big" type="button">Submit UTR</button>
+  <div id="utrMsg" class="msg">Pehle pay karo, phir UTR daalo.</div>
+</div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 <script>
 (function () {
   "use strict";
-
-  /* ===== CONFIG ===== */
   var PROXY = "https://jaudio-proxy.polished-haze-db97.workers.dev";
-  var CHUNK_LEN = 2800, MAX_CHARS = 60000, WORKERS = 3, MAX_TRIES = 5;
-  var UPI_ID = "yourupi@bank";           /* TODO: set your UPI ID */
-  var PLANS = [{ id: "p30", name: "Pro 30 Days", price: 349, perks: ["60,000 chars per script", "Voice cloning", "No daily limit"] }];
+  var CHUNK = 2800, MAX = 60000, WORKERS = 3, TRIES = 5, DAY = 86400000, KBPS = 192;
 
-  /* ===== STATE (nothing secret here) ===== */
-  var S = { token: "", email: "", name: "", pro: null, used: 0, limit: 300, offset: 0,
-    ownerPass: "", history: [], running: false, ctrl: null, t0: 0, tHandle: null,
-    pendingMail: "", authMode: "login", authStage: "form", selPlan: null, audioUrl: "", ownTimer: null };
+  var S = {
+    token: "", email: "", name: "", pro: null, quota: { used: 0, limit: 300, resetAt: null }, off: 0,
+    owner: "", running: false, ctrl: null, t0: 0, th: null, pendMail: "", mode: "login", stage: "form",
+    plans: [], payee: "", plan: null, urls: [], urlMain: "", ownTimer: null, usersCache: []
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function setMsg(id, txt, cls) { var el = $(id); if (!el) return; el.textContent = txt; el.className = "msg" + (cls ? " " + cls : ""); }
-  function setNet(t, cls) { $("netVal").textContent = t; $("netCard").className = "chip-card " + cls; }
-  function mk(msg, status) { var e = new Error(msg); e.status = status || 0; return e; }
-  function nowServer() { return Date.now() + S.offset; }
-  function fmtLeft(ms) {
-    if (ms <= 0) return "expired";
-    var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60);
-    if (d) return d + "d " + h + "h left";
-    if (h) return h + "h " + m + "m left";
-    return m + "m " + (t % 60) + "s left";
-  }
-  function showTab(id) {
-    document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
-    document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.t === id); });
-    $(id).classList.add("active");
-    if (id === "vPlans") loadMine();
-  }
-  document.querySelectorAll(".tab-btn").forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.t); }); });
+  function msg(id, t, c) { var el = $(id); el.textContent = t; el.className = "msg" + (c ? " " + c : ""); }
+  function E(m, s) { var e = new Error(m); e.status = s || 0; return e; }
+  function tz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) { return ""; } }
+  function now() { return Date.now() + S.off; }
 
-  /* ===== API ===== */
-  async function api(path, body, o) {
-    o = o || {};
-    var h = { "Content-Type": "application/json", "Accept": "application/json", "X-TZ": Intl.DateTimeFormat().resolvedOptions().timeZone || "" };
-    if (S.token) h["Authorization"] = "Bearer " + S.token;
-    if (o.owner) h["X-Owner-Password"] = S.ownerPass;
-    var res;
-    try { res = await fetch(PROXY + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) }); }
-    catch (e) { throw mk("Network error. Connection check karo.", 0); }
-    var raw = await res.text(), j = null;
-    try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
-    if (!res.ok) throw apiErr(res, j, raw);
-    return j || {};
-  }
-  function apiErr(res, j, raw) {
-    var e = mk((j && (j.message || j.error)) || raw.slice(0, 160) || ("HTTP " + res.status), res.status);
-    e.blocked = !!(j && j.blocked); e.vpn = !!(j && j.vpn); e.quota = !!(j && j.quota);
-    e.retryAfter = parseFloat(res.headers.get("Retry-After")) || 0;
+  function errOf(r, j, raw) {
+    var e = E((j && (j.message || j.detail || j.error)) || String(raw || "").slice(0, 180) || ("HTTP " + r.status), r.status);
+    e.vpn = !!(j && j.vpn);
+    e.blocked = !!(j && j.blocked);
+    e.ra = parseFloat(r.headers.get("Retry-After")) || 0;
     return e;
   }
-  function handleAuthErr(e) {
-    if (e.status === 401 || e.blocked) { logout(e.message); return true; }
+
+  function hdr(extra) {
+    var h = { "Content-Type": "application/json", "Accept": "application/json", "X-TZ": tz() };
+    if (S.token) h.Authorization = "Bearer " + S.token;
+    return Object.assign(h, extra || {});
+  }
+
+  async function api(path, body, o) {
+    o = o || {};
+    var h = hdr(o.owner ? { "X-Owner-Password": S.owner } : {}), r, raw, j = null;
+    try {
+      r = await fetch(PROXY + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) });
+    } catch (_) {
+      throw E("Network error. Internet check karo.", 0);
+    }
+    raw = await r.text();
+    try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
+    if (!r.ok) throw errOf(r, j, raw);
+    return j || {};
+  }
+
+  function handleErr(e) {
+    if (e.vpn) { showVpn(e.message); return true; }
+    if (e.blocked || e.status === 401) { logout(e.message); return true; }
     return false;
   }
 
-  /* ===== SESSION / ACCOUNT ===== */
-  function saveSession() {
-    try { if (S.token) sessionStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name })); else sessionStorage.removeItem("jn_s"); } catch (_) {}
+  /* ---------- VPN lock & Network Status ---------- */
+  function showVpn(m) {
+    $("vpnMsg").textContent = (m || "VPN detected.") + " VPN band karo, phir retry karo.";
+    $("vpnLock").classList.add("show");
+    $("netVal").textContent = "VPN Blocked";
+    $("netChip").className = "chip bad";
+    renderAll();
   }
-  function loadSession() {
-    try { var o = JSON.parse(sessionStorage.getItem("jn_s") || "null"); if (o && o.token) { S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; } } catch (_) {}
+
+  async function vpnCheck() {
+    if (!navigator.onLine) {
+      $("netVal").textContent = "Offline";
+      $("netChip").className = "chip bad";
+      return;
+    }
+    try {
+      var j = await api("/net/check", {});
+      if (j.blocked) {
+        showVpn(j.reason);
+      } else {
+        $("vpnLock").classList.remove("show");
+        $("netVal").textContent = "Direct OK";
+        $("netChip").className = "chip ok";
+      }
+    } catch (_) {
+      $("netVal").textContent = "Connected";
+      $("netChip").className = "chip ok";
+    }
+    renderAll();
   }
+  $("vpnRetry").addEventListener("click", vpnCheck);
+
+  /* ---------- Tabs ---------- */
+  function showTab(id) {
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b.dataset.t === id); });
+    $(id).classList.add("active");
+    if (id === "vPlans") { loadPlans(); loadMine(); }
+    if (id === "vHistory") loadHistory();
+    if (id === "vVoices") renderVoices();
+  }
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.addEventListener("click", function () { showTab(b.dataset.t); });
+  });
+
+  /* ---------- Session / Account ---------- */
+  function saveS() {
+    try {
+      if (S.token) localStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name }));
+      else localStorage.removeItem("jn_s");
+    } catch (_) {}
+  }
+
+  function loadS() {
+    try {
+      var o = JSON.parse(localStorage.getItem("jn_s") || "null");
+      if (o && o.token) { S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; }
+    } catch (_) {}
+  }
+
   async function refreshMe() {
-    if (!S.token) return;
-    try { applyMe(await api("/auth/me", {})); }
-    catch (e) { handleAuthErr(e); if (e.vpn) setMsg("studioMsg", e.message, "err"); }
+    if (!S.token) { renderAll(); return; }
+    try {
+      var j = await api("/auth/me", {});
+      S.email = j.email;
+      S.name = j.name || S.name;
+      S.pro = j.pro ? { exp: j.pro.exp, label: j.pro.label } : null;
+      S.quota = j.quota || S.quota;
+      S.off = (j.serverNow || Date.now()) - Date.now();
+      saveS();
+    } catch (e) {
+      handleErr(e);
+    }
+    renderAll();
+    loadHistory();
   }
-  function applyMe(j) {
-    S.email = j.email; S.name = j.name || S.name;
-    S.pro = j.pro ? { exp: j.pro.exp, label: j.pro.label } : null;
-    S.used = j.used || 0; S.limit = j.limit || 300;
-    S.offset = (j.serverNow || Date.now()) - Date.now();   /* server clock; device clock ignored */
-    saveSession(); renderAccount();
+
+  function logout(m) {
+    if (S.running && S.ctrl) S.ctrl.abort();
+    S.token = ""; S.email = ""; S.name = ""; S.pro = null; S.quota = { used: 0, limit: 300, resetAt: null };
+    saveS();
+    renderAll();
+    loadHistory();
+    msg("studioMsg", m || "Logout ho gaya.", m ? "err" : "");
   }
-  function renderAccount() {
+
+  $("acctBtn").addEventListener("click", function () {
+    if (S.token) logout();
+    else openAuth("login");
+  });
+
+  function fmtLeft(ms) {
+    if (ms <= 0) return "expired";
+    var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60);
+    if (d) return d + "d " + h + "h";
+    if (h) return h + "h " + m + "m";
+    return m + "m " + (t % 60) + "s";
+  }
+
+  function renderChips() {
+    var t = now();
+    if (S.pro && S.pro.exp > t) {
+      var l = S.pro.exp - t;
+      $("planVal").textContent = "Pro • " + fmtLeft(l);
+      $("planChip").className = "chip ok";
+    } else if (S.token) {
+      $("planVal").textContent = "Free • " + Math.max(0, S.quota.limit - S.quota.used) + "s aaj ke baaki";
+      $("planChip").className = "chip warn";
+    } else {
+      $("planVal").textContent = "Login required";
+      $("planChip").className = "chip bad";
+    }
+  }
+
+  function renderAll() {
     $("acctBtn").textContent = S.token ? "Logout" : "Login";
-    $("subInfo").textContent = S.token ? (S.email + " • " + MAX_CHARS.toLocaleString() + " chars") : "Login karo to start karo";
-    $("scriptLbl").textContent = "Your Script (" + MAX_CHARS.toLocaleString() + " chars)";
+    $("subInfo").textContent = S.token ? S.email + " • " + MAX.toLocaleString() + " chars" : "Login karo to start karo";
+    $("scriptLbl").textContent = "Your Script (" + MAX.toLocaleString() + " chars)";
+    var vpnOn = $("vpnLock").classList.contains("show");
+    var reason = vpnOn ? "VPN band karo" : !S.token ? "Pehle login karo" : "";
+    $("genBtn").disabled = !!reason || S.running;
+    if (!S.running) {
+      msg("studioMsg", reason ? reason + " — tab generate hoga." : "Ready. Script likho aur Generate dabao.", reason ? "err" : "");
+    }
     renderChips();
   }
-  function renderChips() {
-    var now = nowServer();
-    if (S.pro && S.pro.exp > now) { $("planVal").textContent = "Pro • " + fmtLeft(S.pro.exp - now); $("planCard").className = "chip-card ok"; }
-    else if (S.token) { $("planVal").textContent = "Free today • " + Math.max(0, S.limit - S.used) + "s left"; $("planCard").className = "chip-card warn"; }
-    else { $("planVal").textContent = "Login required"; $("planCard").className = "chip-card bad"; }
-    $("charStat").textContent = $("scriptBox").value.length + " chars";
-  }
-  function logout(msg) {
-    if (S.running && S.ctrl) S.ctrl.abort();
-    S.token = ""; S.email = ""; S.name = ""; S.pro = null; S.used = 0;
-    saveSession(); renderAccount();
-    setMsg("studioMsg", msg || "Logged out.", msg ? "err" : "");
-  }
-  $("acctBtn").addEventListener("click", function () { if (S.token) logout(); else openAuth("login"); });
   setInterval(renderChips, 1000);
+  setInterval(vpnCheck, 60000);
 
-  /* ===== AUTH MODAL ===== */
+  /* ---------- Auth Modal ---------- */
   function isGmail(s) { return /^[a-z0-9._%+\-]+@gmail\.com$/i.test(s); }
+
   function authView() {
-    var su = S.authMode === "signup", otp = S.authStage === "otp";
-    $("authTitle").textContent = otp ? "Verify OTP" : (su ? "Create account" : "Login");
-    $("segLogin").classList.toggle("active", !su); $("segSignup").classList.toggle("active", su);
+    var su = S.mode === "signup", otp = S.stage === "otp";
+    $("authTitle").textContent = otp ? "OTP verify karo" : (su ? "Account banao" : "Login");
+    $("segLogin").classList.toggle("active", !su);
+    $("segSignup").classList.toggle("active", su);
     $("fName").style.display = su && !otp ? "block" : "none";
     $("fAud").style.display = su && !otp ? "block" : "none";
     $("fMail").style.display = otp ? "none" : "block";
@@ -392,74 +447,99 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     $("fOtp").style.display = otp ? "block" : "none";
     $("authResend").style.display = otp ? "inline-flex" : "none";
     $("authSubmit").textContent = otp ? "Verify & Continue" : (su ? "Sign up" : "Login");
-    $("aPass").autocomplete = su ? "new-password" : "current-password";
   }
-  function openAuth(mode) { S.authMode = mode; S.authStage = "form"; authView(); setMsg("authMsg", "Enter your details.", ""); $("authModal").classList.add("show"); }
-  function closeAuth() { $("authModal").classList.remove("show"); $("aPass").value = ""; $("aOtp").value = ""; }
+
+  function openAuth(mode) {
+    S.mode = mode; S.stage = "form"; authView();
+    msg("authMsg", "Details daalo.", "");
+    $("authModal").classList.add("show");
+  }
+  function closeAuth() {
+    $("authModal").classList.remove("show");
+    $("aPass").value = "";
+    $("aOtp").value = "";
+  }
   $("authClose").addEventListener("click", closeAuth);
-  $("authModal").addEventListener("click", function (e) { if (e.target === $("authModal")) closeAuth(); });
-  $("segLogin").addEventListener("click", function () { S.authMode = "login"; S.authStage = "form"; authView(); });
-  $("segSignup").addEventListener("click", function () { S.authMode = "signup"; S.authStage = "form"; authView(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeAuth(); closeQr(); } });
+  $("segLogin").addEventListener("click", function () { S.mode = "login"; S.stage = "form"; authView(); });
+  $("segSignup").addEventListener("click", function () { S.mode = "signup"; S.stage = "form"; authView(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeAuth(); closePay(); } });
 
   function finishLogin(j, email) {
-    if (!j.token) throw mk("Server did not return a session.", 500);
+    if (!j.token) throw E("Server ne session nahi diya.", 500);
     S.token = j.token; S.email = email; S.name = j.name || "";
-    saveSession(); closeAuth(); refreshMe();
-    setMsg("studioMsg", "Logged in as " + email + ".", "ok");
+    saveS(); closeAuth();
+    msg("studioMsg", "Logged in: " + email, "ok");
+    refreshMe();
   }
+
   $("authSubmit").addEventListener("click", async function () {
     var btn = $("authSubmit"); btn.disabled = true;
     try {
-      if (S.authStage === "otp") {
+      if (S.stage === "otp") {
         var otp = $("aOtp").value.trim();
-        if (!/^\d{6}$/.test(otp)) throw mk("Enter the 6-digit OTP.");
-        setMsg("authMsg", "Verifying...", "");
-        finishLogin(await api("/auth/verify", { email: S.pendingMail, otp: otp }), S.pendingMail);
+        if (!/^\d{6}$/.test(otp)) throw E("6-digit OTP daalo.");
+        msg("authMsg", "Verify ho raha hai...", "");
+        finishLogin(await api("/auth/verify", { email: S.pendMail, otp: otp }), S.pendMail);
         return;
       }
       var email = $("aMail").value.trim().toLowerCase(), pass = $("aPass").value;
-      if (!isGmail(email)) throw mk("Valid Gmail address daalo (name@gmail.com).");
-      if (pass.length < 8) throw mk("Password kam se kam 8 characters ka ho.");
-      if (S.authMode === "signup") {
+      if (!isGmail(email)) throw E("Valid Gmail daalo (name@gmail.com).");
+      if (pass.length < 8) throw E("Password kam se kam 8 characters ka ho.");
+      if (S.mode === "signup") {
         var name = $("aName").value.trim();
-        if (name.length < 2) throw mk("Apna naam daalo.");
-        setMsg("authMsg", "Request bhej rahe hain...", "");
+        if (name.length < 2) throw E("Apna naam daalo.");
         await api("/auth/signup", { name: name, email: email, audience: $("aAud").value, password: pass });
-        S.pendingMail = email; S.authStage = "otp"; authView();
-        setMsg("authMsg", "Request sent. Owner se 6-digit OTP lo aur yahan daalo.", "ok");
+        S.pendMail = email; S.stage = "otp"; authView();
+        msg("authMsg", "Request bheji. Owner se 6-digit OTP lo aur yahan daalo.", "ok");
       } else {
-        setMsg("authMsg", "Logging in...", "");
+        msg("authMsg", "Login ho raha hai...", "");
         finishLogin(await api("/auth/login", { email: email, password: pass }), email);
       }
-    } catch (e) { setMsg("authMsg", e.message || "Failed", "err"); }
-    finally { btn.disabled = false; }
-  });
-  $("authResend").addEventListener("click", async function () {
-    var btn = $("authResend"); btn.disabled = true;
-    try { await api("/auth/resend", { email: S.pendingMail }); setMsg("authMsg", "Naya OTP bana. Owner se lo.", "ok"); }
-    catch (e) { setMsg("authMsg", e.message || "Failed", "err"); }
-    finally { setTimeout(function () { btn.disabled = false; }, 30000); }
+    } catch (e) {
+      msg("authMsg", e.message || "Failed", "err");
+    } finally {
+      btn.disabled = false;
+    }
   });
 
-  /* ===== SCRIPT ===== */
-  $("scriptBox").addEventListener("input", function () {
-    var ta = $("scriptBox");
-    if (ta.value.length > MAX_CHARS) ta.value = ta.value.slice(0, MAX_CHARS);
-    var n = ta.value.length, parts = n ? Math.ceil(n / CHUNK_LEN) : 0;
-    $("charStat").textContent = n + " chars";
-    if (!S.running) setMsg("studioMsg", parts ? "Ready (" + parts + " part(s))." : "Ready.", "");
+  $("authResend").addEventListener("click", async function () {
+    var b = $("authResend"); b.disabled = true;
+    try {
+      await api("/auth/resend", { email: S.pendMail });
+      msg("authMsg", "Naya OTP bana. Owner se lo.", "ok");
+    } catch (e) {
+      msg("authMsg", e.message, "err");
+    } finally {
+      setTimeout(function () { b.disabled = false; }, 30000);
+    }
   });
+
+  /* ---------- Script Input ---------- */
+  $("script").addEventListener("input", function () {
+    var t = $("script");
+    if (t.value.length > MAX) t.value = t.value.slice(0, MAX);
+    $("charStat").textContent = t.value.length + " chars";
+  });
+
   $("pasteBtn").addEventListener("click", async function () {
     try {
-      var txt = await navigator.clipboard.readText();
-      if (txt) { $("scriptBox").value = txt.slice(0, MAX_CHARS); $("scriptBox").dispatchEvent(new Event("input")); return; }
+      var x = await navigator.clipboard.readText();
+      if (x) {
+        $("script").value = x.slice(0, MAX);
+        $("script").dispatchEvent(new Event("input"));
+        return;
+      }
     } catch (_) {}
-    $("scriptBox").focus(); setMsg("studioMsg", "Clipboard blocked. Box mein manually paste karo.", "");
+    $("script").focus();
+    msg("studioMsg", "Clipboard blocked. Box mein manually paste karo.", "");
   });
-  $("clearBtn").addEventListener("click", function () { $("scriptBox").value = ""; $("scriptBox").dispatchEvent(new Event("input")); });
 
-  function splitText(text, size) {
+  $("clearBtn").addEventListener("click", function () {
+    $("script").value = "";
+    $("script").dispatchEvent(new Event("input"));
+  });
+
+  function split(text, size) {
     var list = [], i = 0;
     while (i < text.length) {
       var end = Math.min(i + size, text.length);
@@ -474,341 +554,750 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     }
     return list;
   }
+
   function startTimer() {
-    clearInterval(S.tHandle); S.t0 = performance.now(); $("timeStat").textContent = "Elapsed: 0.0s";
-    S.tHandle = setInterval(function () { $("timeStat").textContent = "Elapsed: " + ((performance.now() - S.t0) / 1000).toFixed(1) + "s"; }, 100);
+    clearInterval(S.th);
+    S.t0 = performance.now();
+    $("timeStat").textContent = "0.0s";
+    S.th = setInterval(function () {
+      $("timeStat").textContent = ((performance.now() - S.t0) / 1000).toFixed(1) + "s";
+    }, 100);
   }
-  function stopTimer() { clearInterval(S.tHandle); S.tHandle = null; }
-  function setProgress(p) { $("pctStat").textContent = p + "%"; $("barFill").style.width = p + "%"; }
+  function stopTimer() { clearInterval(S.th); S.th = null; }
+  function setP(p) { $("pctStat").textContent = p + "%"; $("barFill").style.width = p + "%"; }
 
-  async function ttsError(res) {
-    var raw = await res.text(), j = null; try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
-    return apiErr(res, j, raw);
+  function busy(on) {
+    S.running = on;
+    $("genBtn").disabled = on;
+    $("stopBtn").disabled = !on;
+    if (!on) renderAll();
   }
 
-  $("stopSpeechBtn").addEventListener("click", function () { if (S.ctrl) S.ctrl.abort(); });
-  $("generateSpeechBtn").addEventListener("click", generate);
+  $("stopBtn").addEventListener("click", function () {
+    if (S.ctrl) S.ctrl.abort();
+  });
+  $("genBtn").addEventListener("click", generate);
 
+  /* ---------- Web Audio Clean + MP3 Encode (Safe Fallback if lamejs slow/unavailable) ---------- */
+  function mono(ab) {
+    var c = ab.numberOfChannels, n = ab.length, out = new Float32Array(n);
+    for (var ch = 0; ch < c; ch++) {
+      var d = ab.getChannelData(ch);
+      for (var i = 0; i < n; i++) out[i] += d[i] / c;
+    }
+    return out;
+  }
+
+  async function cleanAndEncode(blobs) {
+    // Fallback directly to merged MP3 blob if lamejs CDN is blocked on mobile network
+    if (!window.lamejs) {
+      var rawMerged = new Blob(blobs, { type: "audio/mpeg" });
+      return { blob: rawMerged, sec: Math.max(1, Math.round(rawMerged.size / (KBPS * 125))).toFixed(1) };
+    }
+
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = new AC(), parts = [], sr = 0, total = 0;
+    try {
+      for (var i = 0; i < blobs.length; i++) {
+        var buf = await ctx.decodeAudioData(await blobs[i].arrayBuffer());
+        if (!sr) sr = buf.sampleRate;
+        var m = mono(buf);
+        parts.push(m);
+        total += m.length;
+      }
+    } finally {
+      if (ctx && ctx.close) ctx.close().catch(function () {});
+    }
+
+    var all = new Float32Array(total), off = 0;
+    parts.forEach(function (p) { all.set(p, off); off += p.length; });
+
+    var oac = new OfflineAudioContext(1, all.length, sr);
+    var ob = oac.createBuffer(1, all.length, sr);
+    ob.copyToChannel(all, 0);
+
+    var src = oac.createBufferSource();
+    src.buffer = ob;
+
+    var hp = oac.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 80;
+
+    var de = oac.createBiquadFilter();
+    de.type = "peaking"; de.frequency.value = 3200; de.Q.value = 1.1; de.gain.value = -2;
+
+    var pr = oac.createBiquadFilter();
+    pr.type = "peaking"; pr.frequency.value = 2500; pr.Q.value = 0.9; pr.gain.value = 1.5;
+
+    var c1 = oac.createDynamicsCompressor();
+    c1.threshold.value = -20; c1.knee.value = 10; c1.ratio.value = 3; c1.attack.value = 0.005; c1.release.value = 0.2;
+
+    var lim = oac.createDynamicsCompressor();
+    lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.1;
+
+    var g = oac.createGain();
+    g.gain.value = 0.92;
+
+    src.connect(hp); hp.connect(de); de.connect(pr); pr.connect(c1); c1.connect(lim); lim.connect(g); g.connect(oac.destination);
+    src.start();
+
+    var rendered = await oac.startRendering();
+    var data = rendered.getChannelData(0);
+
+    var enc = new lamejs.Mp3Encoder(1, sr, KBPS), chunks = [], BL = 1152;
+    for (var k = 0; k < data.length; k += BL) {
+      var s = new Int16Array(Math.min(BL, data.length - k));
+      for (var j = 0; j < s.length; j++) {
+        var x = Math.max(-1, Math.min(1, data[k + j]));
+        s[j] = x < 0 ? x * 0x8000 : x * 0x7fff;
+      }
+      var mp = enc.encodeBuffer(s);
+      if (mp.length) chunks.push(mp);
+      if ((k / BL) % 500 === 0) await sleep(0);
+    }
+    var fl = enc.flush();
+    if (fl.length) chunks.push(fl);
+    return { blob: new Blob(chunks, { type: "audio/mpeg" }), sec: (data.length / sr).toFixed(1) };
+  }
+
+  /* ---------- Generate Speech ---------- */
   async function generate() {
     if (S.running) return;
     if (!S.token) { openAuth("login"); return; }
-    var text = $("scriptBox").value.trim().slice(0, MAX_CHARS);
-    if (!text) { setMsg("studioMsg", "Pehle script likho.", "err"); return; }
 
-    var chunks = splitText(text, CHUNK_LEN);
-    var fmt = chunks.length > 1 ? "mp3" : $("fmtSel").value;   /* only mp3 concatenates cleanly */
-    var base = { format: fmt, normalize: true, latency: "normal" };
-    var ref = $("voiceIdInp").value.trim(); if (ref) base.reference_id = ref;
-    var lang = $("langSel").value; if (lang !== "auto" && lang !== "hinglish") base.language = lang;
+    var text = $("script").value.trim().slice(0, MAX);
+    if (!text) { msg("studioMsg", "Pehle script likho.", "err"); return; }
 
-    S.running = true; S.ctrl = new AbortController();
-    $("generateSpeechBtn").disabled = true; $("stopSpeechBtn").disabled = false;
-    $("outBox").classList.remove("show"); setProgress(0); $("barFill").parentNode.classList.add("busy");
-    startTimer(); setNet("Working", "warn");
-    setMsg("studioMsg", "Generating (" + chunks.length + " part(s))...", "");
+    var chunks = split(text, CHUNK);
+    var base = { normalize: true, latency: "balanced" };
+    var ref = $("voiceId").value.trim() || $("savedSel").value;
+    if (ref) base.reference_id = ref;
+    var lang = $("langSel").value;
+    if (lang !== "auto" && lang !== "hinglish") base.language = lang;
+
+    S.ctrl = new AbortController();
+    busy(true);
+    startTimer();
+    $("outBox").classList.remove("show");
+    setP(5);
+    msg("studioMsg", "Generate ho raha hai (" + chunks.length + " part)...", "");
 
     var blobs = new Array(chunks.length), next = 0, done = 0, failErr = null;
 
     async function one(i) {
-      for (var at = 0; at < MAX_TRIES; at++) {
+      for (var at = 0; at < TRIES; at++) {
         if (failErr) return;
         try {
-          var res = await fetch(PROXY + "/v1/tts", {
+          var r = await fetch(PROXY + "/v1/tts", {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "*/*", "X-TZ": Intl.DateTimeFormat().resolvedOptions().timeZone || "", "Authorization": "Bearer " + S.token },
-            body: JSON.stringify(Object.assign({ text: chunks[i] }, base)),
-            signal: S.ctrl.signal
+            headers: hdr(),
+            signal: S.ctrl.signal,
+            body: JSON.stringify(Object.assign({ text: chunks[i] }, base))
           });
-          var used = parseInt(res.headers.get("X-Quota-Used") || "", 10);
-          if (!isNaN(used)) S.used = used;
-          if (!res.ok) throw await ttsError(res);
-          var b = await res.blob();
-          if (!b || !b.size) throw mk("Empty audio received.", 502);
-          blobs[i] = b; done++;
-          setProgress(Math.round(done / chunks.length * 100));
-          setMsg("studioMsg", "Generated " + done + " / " + chunks.length + " part(s)...", "");
+          var u = parseInt(r.headers.get("X-Quota-Used") || "", 10);
+          if (!isNaN(u) && !S.pro) S.quota.used = u;
+
+          if (!r.ok) {
+            var raw = await r.text(), j = null;
+            try { j = JSON.parse(raw); } catch (_) {}
+            throw errOf(r, j, raw);
+          }
+
+          var b = await r.blob();
+          if (!b || !b.size) throw E("Khali audio mila.", 502);
+
+          blobs[i] = b;
+          done++;
+          setP(Math.round((done / chunks.length) * 65));
+          msg("studioMsg", "Part " + done + " / " + chunks.length + " mila...", "");
           return;
         } catch (er) {
-          if (er.name === "AbortError") throw er;
+          if (er && er.name === "AbortError") throw er;
+          if (er.vpn || er.blocked || er.status === 401 || er.status === 402) {
+            failErr = er;
+            return;
+          }
           var retry = er.status === 0 || er.status === 429 || er.status >= 500;
-          if (!retry || at === MAX_TRIES - 1) { failErr = er; return; }
-          var wait = er.retryAfter ? er.retryAfter * 1000 : Math.min(8000, 600 * Math.pow(2, at));
-          setMsg("studioMsg", "Server busy, part " + (i + 1) + " dobara try ho raha hai...", "");
-          await sleep(wait + Math.random() * 500);
+          if (!retry || at === TRIES - 1) {
+            failErr = er;
+            return;
+          }
+          msg("studioMsg", "Server busy, part " + (i + 1) + " dobara try ho raha hai...", "");
+          await sleep((er.ra ? er.ra * 1000 : Math.min(6000, 500 * Math.pow(2, at))) + Math.random() * 400);
         }
       }
     }
-    var worker = async function () { while (!failErr && next < chunks.length) { await one(next++); } };
+
+    var worker = async function () {
+      while (!failErr && next < chunks.length) {
+        await one(next++);
+      }
+    };
 
     try {
       await Promise.all(Array.from({ length: Math.min(WORKERS, chunks.length) }, worker));
       if (failErr) throw failErr;
 
-      var finalBlob = new Blob(blobs, { type: blobs[0].type || ("audio/" + fmt) });
-      if (S.audioUrl) URL.revokeObjectURL(S.audioUrl);
-      S.audioUrl = URL.createObjectURL(finalBlob);
-      var sec = ((performance.now() - S.t0) / 1000).toFixed(2);
-      stopTimer(); $("timeStat").textContent = "Elapsed: " + sec + "s"; setProgress(100);
-      var fname = "janusia-tts-" + Date.now() + "." + fmt;
-      $("audioPlayer").src = S.audioUrl; $("dlLink").href = S.audioUrl; $("dlLink").download = fname;
+      msg("studioMsg", "Voice clean & MP3 encode ho rahi hai...", "");
+      setP(82);
+
+      var out;
+      try {
+        out = await cleanAndEncode(blobs);
+      } catch (_) {
+        var fallbackBlob = new Blob(blobs, { type: "audio/mpeg" });
+        out = { blob: fallbackBlob, sec: Math.max(1, Math.round(fallbackBlob.size / (KBPS * 125))).toFixed(1) };
+      }
+
+      setP(100);
+      stopTimer();
+
+      if (S.urlMain) URL.revokeObjectURL(S.urlMain);
+      S.urlMain = URL.createObjectURL(out.blob);
+      var fname = "janusia-" + Date.now() + ".mp3";
+
+      $("player").src = S.urlMain;
+      $("dlLink").href = S.urlMain;
+      $("dlLink").download = fname;
       $("outBox").classList.add("show");
-      S.history.unshift({ title: text.slice(0, 45), sec: sec, fmt: fmt.toUpperCase(), url: URL.createObjectURL(finalBlob), fname: fname });
-      renderHistory();
-      setNet("OK", "ok"); setMsg("studioMsg", "✓ Generated in " + sec + "s", "ok");
-      $("audioPlayer").play().catch(function () {});
+
+      await histPut({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        email: S.email,
+        t: Date.now(),
+        title: text.slice(0, 60),
+        sec: out.sec,
+        fname: fname,
+        blob: out.blob
+      });
+
+      msg("studioMsg", "✓ MP3 ready (" + out.sec + "s). History mein save ho gaya (7 din).", "ok");
+      $("player").play().catch(function () {});
+      loadHistory();
+      refreshMe();
     } catch (err) {
       stopTimer();
-      if (err && err.name === "AbortError") { setNet("Idle", "ok"); setMsg("studioMsg", "Stopped.", ""); }
-      else {
-        var m = (err && err.message) || "Failed";
-        setNet(err.status ? "API error" : "Offline?", "bad");
-        setMsg("studioMsg", "Error: " + m, "err");
-        handleAuthErr(err);
+      if (err && err.name === "AbortError") {
+        msg("studioMsg", "Stop kiya gaya.", "");
+      } else {
+        msg("studioMsg", "Error: " + (err.message || "Failed"), "err");
+        handleErr(err);
       }
     } finally {
-      S.running = false; S.ctrl = null; $("barFill").parentNode.classList.remove("busy");
-      $("generateSpeechBtn").disabled = false; $("stopSpeechBtn").disabled = true;
-      renderChips();
+      busy(false);
     }
   }
 
-  /* ===== VOICES ===== */
-  function getVoices() { try { return JSON.parse(localStorage.getItem("jn_voices") || "[]"); } catch (_) { return []; } }
-  function putVoices(v) { try { localStorage.setItem("jn_voices", JSON.stringify(v)); } catch (_) {} }
+  /* ---------- History (IndexedDB, 7-day auto delete, survives refresh & re-login) ---------- */
+  var DBP = new Promise(function (res, rej) {
+    var r = indexedDB.open("janusia", 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore("h", { keyPath: "id" }); };
+    r.onsuccess = function () { res(r.result); };
+    r.onerror = function () { rej(r.error); };
+  });
+
+  async function tx(mode, fn) {
+    var db = await DBP;
+    return new Promise(function (res, rej) {
+      var t = db.transaction("h", mode), req = fn(t.objectStore("h"));
+      t.oncomplete = function () { res(req && req.result); };
+      t.onerror = function () { rej(t.error); };
+    });
+  }
+
+  function histPut(rec) { return tx("readwrite", function (s) { return s.put(rec); }); }
+  function histAll() { return tx("readonly", function (s) { return s.getAll(); }); }
+  function histDel(id) { return tx("readwrite", function (s) { return s.delete(id); }); }
+
+  async function histPurge() {
+    var cut = Date.now() - 7 * DAY, all = (await histAll()) || [];
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].t < cut) await histDel(all[i].id);
+    }
+  }
+
+  async function loadHistory() {
+    S.urls.forEach(function (u) { URL.revokeObjectURL(u); });
+    S.urls = [];
+    var box = $("histBox");
+    if (!S.token) {
+      box.innerHTML = '<div class="msg">History dekhne ke liye login karo.</div>';
+      return;
+    }
+    try {
+      await histPurge();
+      var list = ((await histAll()) || [])
+        .filter(function (x) { return x.email === S.email; })
+        .sort(function (a, b) { return b.t - a.t; });
+      if (!list.length) {
+        box.innerHTML = '<div class="msg">Abhi koi MP3 nahi bana.</div>';
+        return;
+      }
+      box.innerHTML = list.map(function (h) {
+        var u = URL.createObjectURL(h.blob);
+        S.urls.push(u);
+        var left = Math.max(0, Math.ceil((h.t + 7 * DAY - Date.now()) / DAY));
+        return '<div class="item"><div><strong>' + esc(h.title) + "</strong><small>" + esc(h.sec) + "s • MP3 • " + left + ' din baaki</small><audio controls preload="none" src="' + u + '" style="width:100%;height:34px;margin-top:4px"></audio></div>' +
+          '<div class="row" style="gap:6px"><a class="btn" href="' + u + '" download="' + esc(h.fname) + '">Save</a><button class="btn danger" data-del="' + esc(h.id) + '" type="button">Delete</button></div></div>';
+      }).join("");
+    } catch (e) {
+      box.innerHTML = '<div class="msg err">History load nahi hui: ' + esc(e.message) + "</div>";
+    }
+  }
+
+  $("histBox").addEventListener("click", async function (e) {
+    var id = e.target.dataset && e.target.dataset.del;
+    if (!id) return;
+    await histDel(id);
+    loadHistory();
+  });
+
+  /* ---------- Voices & Instant Voice Clone ---------- */
+  function getVoices() {
+    try { return JSON.parse(localStorage.getItem("jn_voices") || "[]"); } catch (_) { return []; }
+  }
+  function putVoices(v) {
+    try { localStorage.setItem("jn_voices", JSON.stringify(v)); } catch (_) {}
+  }
+
   function renderVoices() {
     var v = getVoices();
-    $("savedSel").innerHTML = '<option value="">— choose —</option>' + v.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>"; }).join("");
+    var cur = $("voiceId").value.trim();
+    $("savedSel").innerHTML = '<option value="">— default voice —</option>' + v.map(function (x) {
+      return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>";
+    }).join("");
+    if (cur && v.some(function (x) { return x.id === cur; })) {
+      $("savedSel").value = cur;
+    }
+
     $("voiceList").innerHTML = v.length ? v.map(function (x, i) {
-      return '<div class="list-item"><div style="flex:1"><strong>' + esc(x.name) + "</strong><small>" + esc(x.id) + '</small></div><div class="row" style="gap:6px"><button class="btn-sm" data-use="' + i + '" type="button">Use</button><button class="btn-sm danger" data-del="' + i + '" type="button">Delete</button></div></div>';
+      return '<div class="item"><div><strong>' + esc(x.name) + "</strong><small>" + esc(x.id) + '</small></div><div class="row" style="gap:6px"><button class="btn" data-use="' + i + '" type="button">Use</button><button class="btn danger" data-vdel="' + i + '" type="button">Delete</button></div></div>';
     }).join("") : '<div class="msg">Koi saved voice nahi.</div>';
   }
-  $("savedSel").addEventListener("change", function () { if (this.value) $("voiceIdInp").value = this.value; });
+
+  $("savedSel").addEventListener("change", function () {
+    if (this.value) $("voiceId").value = this.value;
+  });
+
   $("voiceList").addEventListener("click", function (e) {
     var t = e.target, v = getVoices();
-    if (t.dataset.use !== undefined && v[t.dataset.use]) { $("voiceIdInp").value = v[t.dataset.use].id; showTab("vStudio"); setMsg("studioMsg", "Voice selected: " + v[t.dataset.use].name, "ok"); }
-    if (t.dataset.del !== undefined) { v.splice(+t.dataset.del, 1); putVoices(v); renderVoices(); }
-  });
-  $("vSaveBtn").addEventListener("click", function () {
-    var name = $("vName").value.trim() || "Voice", id = $("vId").value.trim();
-    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) { setMsg("studioMsg", "Valid Voice ID daalo (sirf letters, numbers, - _).", "err"); return; }
-    var v = getVoices().filter(function (x) { return x.id !== id; }); v.unshift({ id: id, name: name });
-    putVoices(v); $("vName").value = ""; $("vId").value = ""; renderVoices();
+    if (t.dataset.use !== undefined && v[t.dataset.use]) {
+      $("voiceId").value = v[t.dataset.use].id;
+      renderVoices();
+      showTab("vStudio");
+      msg("studioMsg", "Voice selected: " + v[t.dataset.use].name, "ok");
+    }
+    if (t.dataset.vdel !== undefined) {
+      v.splice(+t.dataset.vdel, 1);
+      putVoices(v);
+      renderVoices();
+    }
   });
 
-  $("pickAudioBtn").addEventListener("click", function () { $("cAudio").value = ""; $("cAudio").click(); });
-  $("cAudio").addEventListener("change", function () { $("cAudioName").textContent = (this.files && this.files[0]) ? this.files[0].name : "No audio chosen"; });
-  $("makeCloneBtn").addEventListener("click", async function () {
-    var title = $("cName").value.trim(), file = $("cAudio").files && $("cAudio").files[0];
-    var box = $("cloneMsg"); box.style.display = "block";
-    if (!S.token) { openAuth("login"); return; }
-    if (!title || !file) { setMsg("cloneMsg", "Voice name aur audio dono chahiye.", "err"); return; }
-    $("makeCloneBtn").disabled = true; setMsg("cloneMsg", "Clone ban raha hai...", "");
+  $("vSave").addEventListener("click", function () {
+    var name = $("vName").value.trim() || "Voice", id = $("vId").value.trim();
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) {
+      msg("studioMsg", "Valid Voice ID daalo.", "err");
+      showTab("vStudio");
+      return;
+    }
+    var v = getVoices().filter(function (x) { return x.id !== id; });
+    v.unshift({ id: id, name: name });
+    putVoices(v);
+    $("vName").value = "";
+    $("vId").value = "";
+    $("voiceId").value = id;
+    renderVoices();
+    msg("studioMsg", "Voice saved & selected: " + name, "ok");
+  });
+
+  $("pickAud").addEventListener("click", function () {
+    $("cAudio").value = "";
+    $("cAudio").click();
+  });
+
+  $("cAudio").addEventListener("change", function () {
+    $("cAudioName").textContent = this.files[0] ? this.files[0].name : "Koi audio nahi";
+  });
+
+  $("cloneBtn").addEventListener("click", async function () {
+    var box = $("cloneMsg");
+    box.style.display = "block";
+    var title = $("cName").value.trim(), file = $("cAudio").files[0];
+
+    if (!S.token) {
+      msg("cloneMsg", "Pehle login karo.", "err");
+      openAuth("login");
+      return;
+    }
+    if (!title || !file) {
+      msg("cloneMsg", "Voice Name aur sample audio file dono chahiye.", "err");
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      msg("cloneMsg", "Audio file 20 MB se chhoti rakho.", "err");
+      return;
+    }
+
+    $("cloneBtn").disabled = true;
+    msg("cloneMsg", "Voice clone ban raha hai...", "");
+
     try {
       var fd = new FormData();
-      fd.append("type", "tts"); fd.append("title", title); fd.append("voices", file, file.name || "sample.mp3");
-      fd.append("visibility", "private"); fd.append("train_mode", "fast");
-      var tr = $("cTranscript").value.trim(); if (tr) fd.append("texts", tr);
-      var res = await fetch(PROXY + "/model", { method: "POST", headers: { "Authorization": "Bearer " + S.token, "X-TZ": Intl.DateTimeFormat().resolvedOptions().timeZone || "" }, body: fd });
-      if (!res.ok) throw await ttsError(res);
-      var j = await res.json();
+      fd.append("type", "tts");
+      fd.append("title", title);
+      fd.append("voices", file, file.name || "sample.mp3");
+      fd.append("visibility", "private");
+      fd.append("train_mode", "fast");
+      fd.append("enhance_audio_quality", "true");
+      var tr = $("cTr").value.trim();
+      if (tr) fd.append("texts", tr);
+
+      var r = await fetch(PROXY + "/model", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + S.token,
+          "X-TZ": tz()
+        },
+        body: fd
+      });
+
+      var raw = await r.text(), j = null;
+      try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
+      if (!r.ok) throw errOf(r, j, raw);
+
       var id = (j && (j._id || j.id || (j.data && (j.data._id || j.data.id)))) || "";
-      if (!id) throw mk("Voice ID nahi mila response mein.", 502);
-      var v = getVoices().filter(function (x) { return x.id !== id; }); v.unshift({ id: id, name: title }); putVoices(v); renderVoices();
-      $("voiceIdInp").value = id;
-      setMsg("cloneMsg", "✓ Voice ban gaya. ID: " + id + " (Saved Voices mein add ho gaya)", "ok");
-    } catch (e) { setMsg("cloneMsg", "Error: " + (e.message || "Failed"), "err"); handleAuthErr(e); }
-    finally { $("makeCloneBtn").disabled = false; }
+      if (!id) throw E("Response mein Voice ID nahi mila.", 502);
+
+      var v = getVoices().filter(function (x) { return x.id !== id; });
+      v.unshift({ id: id, name: title });
+      putVoices(v);
+
+      $("voiceId").value = id;
+      renderVoices();
+      $("cName").value = "";
+      $("cTr").value = "";
+      $("cAudio").value = "";
+      $("cAudioName").textContent = "Koi audio nahi";
+
+      msg("cloneMsg", "✓ Voice clone ready (" + id + ") aur Studio mein select ho gaya!", "ok");
+      msg("studioMsg", "✓ Cloned voice selected: " + title, "ok");
+    } catch (e) {
+      msg("cloneMsg", "Error: " + (e.message || "Clone fail hua"), "err");
+      handleErr(e);
+    } finally {
+      $("cloneBtn").disabled = false;
+    }
   });
 
-  /* ===== HISTORY ===== */
-  function renderHistory() {
-    var box = $("histBox");
-    if (!S.history.length) { box.innerHTML = '<div class="msg">Abhi koi audio nahi bana.</div>'; return; }
-    box.innerHTML = S.history.map(function (h) {
-      return '<div class="list-item"><div style="flex:1"><strong>' + esc(h.title) + "</strong><small>" + esc(h.sec) + "s • " + esc(h.fmt) + '</small><audio controls src="' + esc(h.url) + '" style="width:100%;height:32px;margin-top:4px"></audio></div><a class="btn-sm" href="' + esc(h.url) + '" download="' + esc(h.fname) + '">Save</a></div>';
-    }).join("");
+  /* ---------- Plans & Payments (Name-Only Payee, No UPI ID Shown) ---------- */
+  async function loadPlans() {
+    try {
+      var j = await api("/plans/info", {});
+      S.plans = j.plans || [];
+      S.payee = j.payee || "Mrs Sangita Devi";
+      $("planGrid").innerHTML = S.plans.map(function (p) {
+        return '<div class="plan"><strong>' + esc(p.name) + '</strong><div class="price">₹' + esc(p.price) + '</div><small style="color:var(--muted)">60,000 chars • Voice clone</small><button class="btn" data-buy="' + esc(p.id) + '" type="button">Buy</button></div>';
+      }).join("");
+    } catch (e) {
+      msg("planMsg", e.message, "err");
+    }
   }
-  $("clrHistBtn").addEventListener("click", function () {
-    S.history.forEach(function (h) { try { URL.revokeObjectURL(h.url); } catch (_) {} });
-    S.history = []; renderHistory();
-  });
 
-  /* ===== PLANS + PAYMENTS ===== */
-  function renderPlans() {
-    $("planGrid").innerHTML = PLANS.map(function (p) {
-      return '<div class="plan"><strong>' + esc(p.name) + '</strong><div class="price">₹' + p.price + '</div><ul>' +
-        p.perks.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><button class="btn-gen" data-plan="' + esc(p.id) + '" type="button">Buy ₹' + p.price + "</button></div>";
-    }).join("");
-  }
   $("planGrid").addEventListener("click", function (e) {
-    var id = e.target.dataset && e.target.dataset.plan; if (id) openQr(id);
-  });
-  function openQr(id) {
-    S.selPlan = PLANS.filter(function (p) { return p.id === id; })[0];
-    if (!S.selPlan) return;
+    var id = e.target.dataset && e.target.dataset.buy;
+    if (!id) return;
     if (!S.token) { openAuth("login"); return; }
-    var link = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=Janusia&am=" + S.selPlan.price + "&cu=INR&tn=" + encodeURIComponent(S.selPlan.name);
-    $("qrTitle").textContent = S.selPlan.name; $("qrAmt").textContent = "₹" + S.selPlan.price; $("qrUpi").textContent = UPI_ID;
-    $("qrPayLink").href = link;
-    $("utrInp").value = ""; setMsg("utrMsg", "Pehle pay karo, phir UTR daalo.", "");
-    $("qrModal").classList.add("show");
-  }
-  function closeQr() { $("qrModal").classList.remove("show"); }
-  $("qrClose").addEventListener("click", closeQr);
-  $("qrModal").addEventListener("click", function (e) { if (e.target === $("qrModal")) closeQr(); });
+    S.plan = S.plans.filter(function (p) { return p.id === id; })[0];
+    if (!S.plan) return;
+    $("payTitle").textContent = S.plan.name;
+    $("payee").textContent = S.payee || "Mrs Sangita Devi";
+    $("payAmt").textContent = "₹" + S.plan.price;
+    $("payQr").innerHTML = S.plan.qr ? '<img alt="Payment QR" src="' + esc(S.plan.qr) + '">' : '<span style="color:#111;padding:10px">QR set nahi hai (owner setup karo)</span>';
+    $("payLink").href = S.plan.link || "#";
+    $("utrInp").value = "";
+    msg("utrMsg", "Pehle pay karo, phir UTR daalo.", "");
+    $("payModal").classList.add("show");
+  });
+
+  function closePay() { $("payModal").classList.remove("show"); }
+  $("payClose").addEventListener("click", closePay);
+
   $("utrBtn").addEventListener("click", async function () {
     var utr = $("utrInp").value.trim();
-    if (!/^\d{12}$/.test(utr)) { setMsg("utrMsg", "UTR exactly 12 digits ka hona chahiye.", "err"); return; }
-    $("utrBtn").disabled = true; setMsg("utrMsg", "Submit ho raha hai...", "");
+    if (!/^\d{12}$/.test(utr)) {
+      msg("utrMsg", "UTR exactly 12 digits ka hona chahiye.", "err");
+      return;
+    }
+    $("utrBtn").disabled = true;
+    msg("utrMsg", "Submit ho raha hai...", "");
     try {
-      var j = await api("/plans/utr", { plan: S.selPlan.id, utr: utr });
-      setMsg("utrMsg", j.message || "UTR submitted.", "ok");
-      setMsg("planMsg", "UTR " + utr + " submit ho gaya (" + S.selPlan.name + ").", "ok");
-      closeQr(); loadMine();
-    } catch (e) { setMsg("utrMsg", e.message || "Failed", "err"); handleAuthErr(e); }
-    finally { $("utrBtn").disabled = false; }
+      var j = await api("/plans/utr", { plan: S.plan.id, utr: utr });
+      msg("planMsg", j.message || "UTR submit ho gaya.", "ok");
+      closePay();
+      loadMine();
+    } catch (e) {
+      msg("utrMsg", e.message, "err");
+      handleErr(e);
+    } finally {
+      $("utrBtn").disabled = false;
+    }
   });
 
   async function loadMine() {
-    if (!S.token) { $("mineList").innerHTML = '<div class="msg">Payments dekhne ke liye login karo.</div>'; return; }
+    if (!S.token) {
+      $("mineList").innerHTML = '<div class="msg">Payments dekhne ke liye login karo.</div>';
+      return;
+    }
     try {
-      var j = await api("/plans/mine", {});
-      var items = j.items || [];
+      var j = await api("/plans/mine", {}), items = j.items || [];
       $("mineList").innerHTML = items.length ? items.map(function (u) {
-        var btn = u.status === "approved" && u.code ? '<button class="btn-sm" data-act="' + esc(u.code) + '" type="button">Activate</button>' : "";
-        return '<div class="list-item"><div style="flex:1"><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + '</strong><small>UTR ' + esc(u.utr) + ' • <span class="pill ' + (u.status === "approved" ? "ok" : u.status === "rejected" ? "bad" : "warn") + '">' + esc(u.status) + "</span></small>" +
-          (u.code ? "<small>" + esc(u.code) + "</small>" : "") + "</div>" + btn + "</div>";
+        var cls = u.status === "approved" ? "ok" : u.status === "rejected" ? "bad" : u.status === "redeemed" ? "" : "warn";
+        var act = u.status === "approved" && u.code ? '<button class="btn" data-act="' + esc(u.code) + '" type="button">Activate</button>' : "";
+        return '<div class="item"><div><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + '</strong><small>UTR ' + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + "</span></small>" +
+          (u.code ? "<small>Code: " + esc(u.code) + "</small>" : "") + "</div>" + act + "</div>";
       }).join("") : '<div class="msg">Abhi koi payment nahi.</div>';
-    } catch (e) { $("mineList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; handleAuthErr(e); }
+    } catch (e) {
+      $("mineList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
+      handleErr(e);
+    }
   }
-  $("mineRefresh").addEventListener("click", loadMine);
+  $("mineRef").addEventListener("click", loadMine);
   $("mineList").addEventListener("click", function (e) {
-    var c = e.target.dataset && e.target.dataset.act; if (c) redeemCode(c);
+    var c = e.target.dataset && e.target.dataset.act;
+    if (c) redeem(c);
   });
 
-  async function redeemCode(code) {
+  async function redeem(code) {
     if (!S.token) { openAuth("login"); return; }
-    setMsg("codeMsg", "Activate ho raha hai...", "");
+    msg("codeMsg", "Activate ho raha hai...", "");
     try {
       var j = await api("/key/redeem", { code: code });
-      setMsg("codeMsg", "✓ Activated: " + j.label, "ok");
+      msg("codeMsg", "✓ Activate ho gaya: " + j.label, "ok");
       $("codeInp").value = "";
-      refreshMe(); loadMine();
-    } catch (e) { setMsg("codeMsg", e.message || "Failed", "err"); handleAuthErr(e); }
+      refreshMe();
+      loadMine();
+    } catch (e) {
+      msg("codeMsg", e.message, "err");
+      handleErr(e);
+    }
   }
-  $("codeBtn").addEventListener("click", function () { redeemCode($("codeInp").value.trim()); });
-  $("pickJkeyBtn").addEventListener("click", function () { $("jkeyFile").value = ""; $("jkeyFile").click(); });
+  $("codeBtn").addEventListener("click", function () { redeem($("codeInp").value.trim()); });
+  $("jkeyPick").addEventListener("click", function () { $("jkeyFile").value = ""; $("jkeyFile").click(); });
   $("jkeyFile").addEventListener("change", async function () {
-    var f = this.files && this.files[0]; if (!f) return;
-    try { redeemCode((await f.text()).replace(/^\uFEFF/, "").trim()); }
-    catch (e) { setMsg("codeMsg", "File read nahi hui.", "err"); }
+    var f = this.files[0];
+    if (!f) return;
+    redeem((await f.text()).replace(/^\uFEFF/, "").trim());
   });
 
-  /* ===== OWNER ===== */
+  /* ---------- Owner Panel ---------- */
   function ownerOpen(open) {
-    $("ownerLockCard").style.display = open ? "none" : "flex";
-    $("ownerOpenCard").style.display = open ? "flex" : "none";
-    clearInterval(S.ownTimer); S.ownTimer = null;
-    if (open) { ownerRefreshAll(); S.ownTimer = setInterval(function () { if (!document.hidden) { loadPending(); loadUsers(); loadUtrs(); } }, 10000); }
-    else { S.ownerPass = ""; }
+    $("ownLock").style.display = open ? "none" : "flex";
+    $("ownOpen").style.display = open ? "flex" : "none";
+    clearInterval(S.ownTimer);
+    S.ownTimer = null;
+    if (open) {
+      ownerAll();
+      S.ownTimer = setInterval(function () { if (!document.hidden) ownerAll(); }, 10000);
+    } else {
+      S.owner = "";
+    }
   }
-  function ownerRefreshAll() { loadPending(); loadUsers(); loadUtrs(); }
-  function ownerFail(e) {
-    if (e.status === 401) { ownerOpen(false); setMsg("ownLockMsg", "Owner password galat ya expire ho gaya. Dobara unlock karo.", "err"); return true; }
+
+  function ownerAll() { loadPending(); loadUsers(); loadUtrs(); loadKeys(); }
+  function ownerErr(e) {
+    if (e.status === 401) {
+      ownerOpen(false);
+      msg("ownLockMsg", "Owner password galat ya expire. Dobara unlock karo.", "err");
+      return true;
+    }
     return false;
   }
 
-  $("ownUnlockBtn").addEventListener("click", async function () {
-    var p = $("ownPass").value;
+  $("ownUnlock").addEventListener("click", async function () {
+    var p = $("ownPass").value.trim();
     if (!p) return;
-    S.ownerPass = p;
+    S.owner = p;
     try {
-      await api("/owner/users", {}, { owner: true });
-      $("ownPass").value = ""; ownerOpen(true); setMsg("ownLockMsg", "Unlocked.", "ok");
-    } catch (e) { S.ownerPass = ""; setMsg("ownLockMsg", e.status === 401 ? "Wrong password." : e.message, "err"); }
+      await api("/owner/keys", {}, { owner: true });
+      $("ownPass").value = "";
+      ownerOpen(true);
+      msg("ownLockMsg", "Unlocked.", "ok");
+    } catch (e) {
+      S.owner = "";
+      msg("ownLockMsg", e.status === 401 ? "Password galat hai." : e.message, "err");
+    }
   });
-  $("ownLockBtn").addEventListener("click", function () { ownerOpen(false); $("ownPass").value = ""; setMsg("ownLockMsg", "Locked.", ""); });
+  $("ownLock2").addEventListener("click", function () { ownerOpen(false); msg("ownLockMsg", "Locked.", ""); });
 
   async function loadPending() {
     try {
       var j = await api("/owner/pending", {}, { owner: true }), list = j.pending || [];
       $("pendList").innerHTML = list.length ? list.map(function (u) {
-        return '<div class="list-item"><div style="flex:1"><strong>' + esc(u.name) + "</strong><small>" + esc(u.email) + " • " + esc(u.audience) + '</small><div class="otp">' + esc(u.otp) + '</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn-sm" data-copy="' + esc(u.otp) + '" type="button">Copy</button><button class="btn-sm danger" data-rej="' + esc(u.email) + '" type="button">Reject</button></div></div>';
+        return '<div class="item"><div><strong>' + esc(u.name) + "</strong><small>" + esc(u.email) + " • " + esc(u.audience) + '</small><div class="otp">' + esc(u.otp) + '</div></div><div class="row" style="gap:6px"><button class="btn" data-copy="' + esc(u.otp) + '" type="button">Copy OTP</button><button class="btn danger" data-rej="' + esc(u.email) + '" type="button">Reject</button></div></div>';
       }).join("") : '<div class="msg">Koi pending signup nahi.</div>';
-    } catch (e) { if (!ownerFail(e)) $("pendList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+    } catch (e) {
+      if (!ownerErr(e)) $("pendList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
+    }
   }
+
   $("pendList").addEventListener("click", async function (e) {
     var t = e.target;
-    if (t.dataset.copy !== undefined) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Copied"; } catch (_) {} }
-    if (t.dataset.rej !== undefined) { try { await api("/owner/reject", { email: t.dataset.rej }, { owner: true }); loadPending(); } catch (err) { ownerFail(err); } }
+    if (t.dataset.copy !== undefined) {
+      try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Copied"; } catch (_) {}
+    }
+    if (t.dataset.rej !== undefined) {
+      try { await api("/owner/reject", { email: t.dataset.rej }, { owner: true }); loadPending(); } catch (err) { ownerErr(err); }
+    }
   });
-  $("pendRefresh").addEventListener("click", loadPending);
+  $("pendRef").addEventListener("click", loadPending);
 
-  var usersCache = [];
   async function loadUsers() {
     try {
       var j = await api("/owner/users", {}, { owner: true });
-      usersCache = j.users || [];
+      S.usersCache = j.users || [];
       renderUsers();
-    } catch (e) { if (!ownerFail(e)) $("userList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+    } catch (e) {
+      if (!ownerErr(e)) $("userList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
+    }
   }
+
   function renderUsers() {
     var q = $("userSearch").value.trim().toLowerCase();
-    var list = usersCache.filter(function (u) { return !q || u.email.indexOf(q) > -1 || String(u.name).toLowerCase().indexOf(q) > -1; });
+    var list = S.usersCache.filter(function (u) {
+      return !q || u.email.indexOf(q) > -1 || String(u.name).toLowerCase().indexOf(q) > -1;
+    });
     $("userList").innerHTML = list.length ? list.map(function (u) {
-      return '<div class="list-item"><div style="flex:1"><strong>' + esc(u.name) + '</strong><small>' + esc(u.email) + " • " + esc(u.audience) + ' • <span class="pill ' + (u.blocked ? "bad" : "ok") + '">' + (u.blocked ? "BLOCKED" : "active") + '</span></small></div><button class="btn-sm ' + (u.blocked ? "" : "danger") + '" data-block="' + esc(u.email) + '" data-val="' + (u.blocked ? "0" : "1") + '" type="button">' + (u.blocked ? "Unblock" : "Block") + "</button></div>";
-    }).join("") : '<div class="msg">Koi user nahi mila.</div>';
+      return '<div class="item"><div><strong>' + esc(u.name) + "</strong><small>" + esc(u.email) + ' • <span class="pill ' + (u.blocked ? "bad" : "ok") + '">' + (u.blocked ? "BLOCKED" : "active") + '</span></small></div><button class="btn ' + (u.blocked ? "" : "danger") + '" data-block="' + esc(u.email) + '" data-val="' + (u.blocked ? "0" : "1") + '" type="button">' + (u.blocked ? "Unblock" : "Block") + "</button></div>";
+    }).join("") : '<div class="msg">Koi user nahi.</div>';
   }
   $("userSearch").addEventListener("input", renderUsers);
-  $("usersRefresh").addEventListener("click", loadUsers);
+  $("usersRef").addEventListener("click", loadUsers);
+
   $("userList").addEventListener("click", async function (e) {
-    var t = e.target; if (t.dataset.block === undefined) return;
+    var t = e.target;
+    if (t.dataset.block === undefined) return;
     t.disabled = true;
-    try { await api("/owner/block", { email: t.dataset.block, blocked: t.dataset.val === "1" }, { owner: true }); loadUsers(); }
-    catch (err) { t.disabled = false; setMsg("ownLockMsg", err.message, "err"); ownerFail(err); }
+    try {
+      await api("/owner/block", { email: t.dataset.block, blocked: t.dataset.val === "1" }, { owner: true });
+      loadUsers();
+    } catch (err) {
+      t.disabled = false;
+      if (!ownerErr(err)) msg("ownLockMsg", err.message, "err");
+    }
   });
 
   async function loadUtrs() {
     try {
       var j = await api("/owner/utrs", {}, { owner: true }), items = j.items || [];
       $("utrList").innerHTML = items.length ? items.map(function (u) {
-        var acts = u.status === "pending" ? '<button class="btn-sm" data-ap="' + esc(u.utr) + '" type="button">Approve</button><button class="btn-sm danger" data-rj="' + esc(u.utr) + '" type="button">Reject</button>' : (u.code ? "<small>" + esc(u.code) + "</small>" : "");
-        return '<div class="list-item"><div style="flex:1"><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + '</strong><small>' + esc(u.email) + " • UTR " + esc(u.utr) + ' • <span class="pill ' + (u.status === "approved" ? "ok" : u.status === "pending" ? "warn" : "bad") + '">' + esc(u.status) + "</span></small></div><div style=\"display:flex;flex-direction:column;gap:6px\">" + acts + "</div></div>";
+        var acts = u.status === "pending"
+          ? '<button class="btn" data-ap="' + esc(u.utr) + '" type="button">Confirm &amp; code do</button><button class="btn danger" data-rj="' + esc(u.utr) + '" type="button">Reject</button>'
+          : (u.code ? "<small>" + esc(u.code) + "</small>" : "");
+        return '<div class="item"><div><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + "</strong><small>" + esc(u.email) + " • UTR " + esc(u.utr) + ' • <span class="pill ' + (u.status === "approved" ? "ok" : u.status === "pending" ? "warn" : "bad") + '">' + esc(u.status) + '</span></small></div><div class="row" style="gap:6px">' + acts + "</div></div>";
       }).join("") : '<div class="msg">Koi payment request nahi.</div>';
-    } catch (e) { if (!ownerFail(e)) $("utrList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+    } catch (e) {
+      if (!ownerErr(e)) $("utrList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
+    }
   }
-  $("utrRefresh").addEventListener("click", loadUtrs);
+  $("utrRef").addEventListener("click", loadUtrs);
+
   $("utrList").addEventListener("click", async function (e) {
     var t = e.target;
     try {
-      if (t.dataset.ap) { var r = await api("/owner/utr/approve", { utr: t.dataset.ap }, { owner: true }); setMsg("ownLockMsg", "Approved. Code: " + r.code, "ok"); }
-      if (t.dataset.rj) await api("/owner/utr/reject", { utr: t.dataset.rj }, { owner: true });
-      if (t.dataset.ap || t.dataset.rj) loadUtrs();
-    } catch (err) { ownerFail(err); setMsg("ownLockMsg", err.message, "err"); }
+      if (t.dataset.ap) {
+        var r = await api("/owner/utr/approve", { utr: t.dataset.ap }, { owner: true });
+        msg("ownLockMsg", "Confirmed. One-time code: " + r.code, "ok");
+      } else if (t.dataset.rj) {
+        await api("/owner/utr/reject", { utr: t.dataset.rj }, { owner: true });
+        msg("ownLockMsg", "Rejected.", "");
+      } else return;
+      loadUtrs();
+    } catch (err) {
+      if (!ownerErr(err)) msg("ownLockMsg", err.message, "err");
+    }
+  });
+
+  async function loadKeys() {
+    try {
+      var j = await api("/owner/keys", {}, { owner: true }), keys = j.keys || [];
+      $("fkList").innerHTML = keys.length ? keys.map(function (k) {
+        return '<div class="item"><div><strong>' + esc(k.label) + "</strong><small>" + esc(k.masked) + ' • <span class="pill ' + (k.on ? "ok" : "bad") + '">' + (k.on ? "ON" : "OFF") + '</span></small></div><div class="row" style="gap:6px"><button class="btn" data-tg="' + esc(k.id) + '" data-on="' + (k.on ? "0" : "1") + '" type="button">' + (k.on ? "OFF karo" : "ON karo") + '</button><button class="btn danger" data-fdel="' + esc(k.id) + '" type="button">Delete</button></div></div>';
+      }).join("") : '<div class="msg err">Koi Fish key nahi. Add karo, warna generate nahi hoga.</div>';
+    } catch (e) {
+      if (!ownerErr(e)) $("fkList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>";
+    }
+  }
+
+  $("fkAdd").addEventListener("click", async function () {
+    try {
+      await api("/owner/keys/add", { label: $("fkLabel").value.trim(), key: $("fkKey").value.trim() }, { owner: true });
+      $("fkKey").value = "";
+      $("fkLabel").value = "";
+      loadKeys();
+    } catch (e) {
+      if (!ownerErr(e)) msg("ownLockMsg", e.message, "err");
+    }
+  });
+
+  $("fkList").addEventListener("click", async function (e) {
+    var t = e.target;
+    try {
+      if (t.dataset.tg !== undefined) await api("/owner/keys/toggle", { id: t.dataset.tg, on: t.dataset.on === "1" }, { owner: true });
+      if (t.dataset.fdel !== undefined) await api("/owner/keys/delete", { id: t.dataset.fdel }, { owner: true });
+      loadKeys();
+    } catch (err) {
+      if (!ownerErr(err)) msg("ownLockMsg", err.message, "err");
+    }
+  });
+
+  $("mintDur").addEventListener("change", function () {
+    $("customWrap").style.display = this.value === "custom" ? "block" : "none";
   });
 
   $("mintBtn").addEventListener("click", async function () {
-    var name = $("mintName").value.trim(), minutes = Number($("mintDur").value);
-    if (!name) { setMsg("mintMsg", "Pass name daalo.", "err"); return; }
-    $("mintBtn").disabled = true; setMsg("mintMsg", "Bana raha hai...", "");
+    var name = $("mintName").value.trim() || "JAS", sel = $("mintDur").value, minutes;
+    if (sel === "custom") {
+      var v = $("mintCustom").value;
+      minutes = v ? Math.round((Date.parse(v) - Date.now()) / 60000) : NaN;
+      if (!(minutes >= 1)) {
+        msg("mintMsg", "Future ka valid date/time chuno.", "err");
+        return;
+      }
+    } else {
+      minutes = Number(sel);
+    }
+
+    $("mintBtn").disabled = true;
+    msg("mintMsg", "Bana raha hai...", "");
     try {
-      var j = await api("/owner/mintkey", { name: name, minutes: minutes }, { owner: true });
-      var blob = new Blob([j.file], { type: "application/octet-stream" });
-      var url = URL.createObjectURL(blob), a = document.createElement("a");
-      a.href = url; a.download = j.filename; document.body.appendChild(a); a.click(); a.remove();
+      var j = await api("/owner/mintkey", { name: name, minutes: minutes, apiKey: $("mintApi").value.trim() }, { owner: true });
+      var url = URL.createObjectURL(new Blob([j.file], { type: "application/octet-stream" }));
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = j.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      setMsg("mintMsg", "✓ " + j.filename + " download hua (" + j.label + "). Ek hi baar use hoga.", "ok");
-    } catch (e) { setMsg("mintMsg", e.message, "err"); ownerFail(e); }
-    finally { $("mintBtn").disabled = false; }
+      $("mintApi").value = "";
+      msg("mintMsg", "✓ " + j.filename + " bana. Expiry: " + new Date(j.expiresAt).toLocaleString() + ". Ek hi baar use hoga.", "ok");
+      loadKeys();
+    } catch (e) {
+      if (!ownerErr(e)) msg("mintMsg", e.message, "err");
+    } finally {
+      $("mintBtn").disabled = false;
+    }
   });
 
-  /* ===== INIT ===== */
+  /* ---------- Boot ---------- */
   window.addEventListener("beforeunload", function () {
-    if (S.audioUrl) URL.revokeObjectURL(S.audioUrl);
-    S.history.forEach(function (h) { try { URL.revokeObjectURL(h.url); } catch (_) {} });
+    if (S.urlMain) URL.revokeObjectURL(S.urlMain);
   });
-  loadSession();
-  renderPlans(); renderVoices(); renderHistory(); authView(); renderAccount();
+  loadS();
+  authView();
+  renderVoices();
+  renderAll();
+  vpnCheck();
   refreshMe();
 })();
 </script>
