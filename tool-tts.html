@@ -8,105 +8,122 @@
 <style>
 :root{--bg:#080b14;--bg2:#0d1424;--card:#121c30;--card2:#192640;--line:rgba(148,163,184,.2);--text:#f8fafc;--sub:#cbd5e1;--muted:#94a3b8;--violet:#8b5cf6;--cyan:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#fb7185}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;width:100%;overflow-x:hidden}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-button,input,select,textarea,a{font-family:inherit}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;width:100%;max-width:100%;overflow-x:hidden}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 20% 20%,rgba(139,92,246,.2),transparent 70%),radial-gradient(35% 30% at 80% 70%,rgba(6,182,212,.16),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+button,input,select,textarea,a{font-family:inherit;touch-action:manipulation}
 .wrap{max-width:820px;margin:0 auto;padding:10px 12px 24px;display:flex;flex-direction:column;gap:10px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.hdr h1{margin:0;font-size:1rem;font-weight:800}
+.hdr h1{margin:0;font-size:1rem;font-weight:800;background:linear-gradient(90deg,#c4b5fd,#67e8f9,#c4b5fd);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 .hdr small{display:block;font-size:.7rem;color:var(--muted);word-break:break-all}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.chip{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.74rem}
-.chip strong{display:block;margin-top:3px;font-size:.84rem}
+.chip{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.74rem;transition:border-color .3s,color .3s}
+.chip strong{display:block;margin-top:3px;font-size:.84rem;word-break:break-word}
 .chip.ok{border-color:rgba(16,185,129,.4);color:#6ee7b7}.chip.warn{border-color:rgba(245,158,11,.4);color:#fde68a}.chip.bad{border-color:rgba(251,113,133,.45);color:#fecdd3}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px}
 .view{display:none;flex-direction:column;gap:10px}.view.active{display:flex}
+.view.active>.card{animation:fadeUp .4s ease both}
 label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:4px}
 input[type=text],input[type=password],input[type=email],input[type=datetime-local],input[type=number],select,textarea{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:.88rem;outline:none}
 textarea{min-height:160px;resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
-.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--card2);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--card2);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,border-color .2s}
+.btn:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:scale(.95)}
 .btn.danger{color:#fda4af;border-color:rgba(251,113,133,.35)}
+.btn.good{color:#6ee7b7;border-color:rgba(16,185,129,.4)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.big{width:100%;border:none;border-radius:12px;padding:14px;background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff;font-size:1rem;font-weight:800;cursor:pointer}
+.big{width:100%;border:none;border-radius:12px;padding:14px;background:linear-gradient(90deg,var(--violet),var(--cyan));background-size:200% 100%;color:#fff;font-size:1rem;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .25s,background-position .5s}
+.big:hover:not(:disabled){background-position:100% 0;box-shadow:0 6px 22px rgba(139,92,246,.4)}
+.big:active:not(:disabled){transform:scale(.97)}
 .big:disabled{opacity:.45;cursor:not-allowed}
+.sw{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:.82rem;font-weight:700;color:var(--sub);cursor:pointer;margin:0}
+.sw input{width:20px;height:20px;accent-color:var(--violet);flex:none}
 .msg{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:.8rem;color:var(--sub);word-break:break-word}
 .msg.ok{border-color:rgba(16,185,129,.45);color:#a7f3d0}.msg.err{border-color:rgba(251,113,133,.45);color:#fecdd3}
 .bar{height:6px;border-radius:6px;background:var(--bg2);overflow:hidden}
 .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .2s}
+.bar.busy>i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--violet),var(--cyan));background-size:28px 28px,100% 100%;animation:stripes .6s linear infinite}
 .out{display:none;flex-direction:column;gap:8px;padding:11px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}.out.show{display:flex}
 .dl{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:var(--ok);color:#042f1e;font-weight:800;font-size:.85rem;text-decoration:none}
 .list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto}
-.item{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;animation:slideIn .3s ease both}
 .item>div:first-child{flex:1;min-width:150px}
 .item small{display:block;color:var(--muted);word-break:break-all}
 .pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .pill.ok{color:#6ee7b7;border-color:rgba(16,185,129,.45)}.pill.bad{color:#fecdd3;border-color:rgba(251,113,133,.45)}.pill.warn{color:#fde68a;border-color:rgba(245,158,11,.45)}
-.otp{font-size:1.15rem;font-weight:800;letter-spacing:.18em;color:#67e8f9}
+.otp{font-size:1.1rem;font-weight:800;letter-spacing:.14em;color:#67e8f9;word-break:break-all}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.plan{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(139,92,246,.25)}
+.plan.hot{border-color:var(--violet)}
 .plan .price{font-size:1.4rem;font-weight:800}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--line)}
-.tab{border:none;border-radius:10px;padding:11px 2px;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer}
+.tab{border:none;border-radius:10px;padding:11px 2px;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.tab:active{transform:scale(.93)}
 .tab.active{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff}
-.modal,.lock{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.8)}
+.modal,.lock{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.8);backdrop-filter:blur(4px)}
 .modal.show,.lock.show{display:flex}
-.lock{z-index:100}
-.sheet{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lock{z-index:100;background:#05070d}
+.sheet{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;animation:pop .28s cubic-bezier(.2,.9,.3,1.2) both}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:var(--bg2)}
 .seg button{border:none;border-radius:8px;padding:8px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
 .seg button.active{background:var(--card2);color:var(--text)}
-.qr{width:220px;height:220px;max-width:100%;margin:0 auto;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.qr img{width:100%;height:100%}
+.qrimg{width:100%;max-width:300px;margin:0 auto;display:block;border-radius:14px;border:1px solid var(--line);background:#000}
+.pre{white-space:pre-wrap;word-break:break-word;min-height:90px;resize:vertical}
+@keyframes drift{to{transform:translate3d(6%,4%,0) scale(1.12)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes stripes{to{background-position:28px 0,0 0}}
 @media (max-width:600px){.chips,.g2,.plans{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hdr">
-    <div style="flex:1"><h1>Janu Free TTS</h1><small id="subInfo">Login karo to start karo</small></div>
-    <div class="row">
-      <button id="acctBtn" class="btn" type="button">Login</button>
-      <a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Telegram</a>
-    </div>
+    <div style="flex:1"><h1>Janu Free TTS — Janusia Studio</h1><small id="subInfo">Login karo to start karo</small></div>
+    <div class="row"><button id="acctBtn" class="btn" type="button">Login</button><a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Telegram</a></div>
   </header>
 
   <div class="chips">
     <div id="planChip" class="chip bad"><div>Plan</div><strong id="planVal">Login required</strong></div>
-    <div id="netChip" class="chip ok"><div>Network</div><strong id="netVal">Idle</strong></div>
+    <div id="freeChip" class="chip"><div>Free Today</div><strong id="freeVal">--</strong></div>
   </div>
 
   <!-- STUDIO -->
   <section id="vStudio" class="view active">
     <div class="card">
-      <div class="row">
-        <strong id="scriptLbl">Your Script (60,000 chars)</strong>
-        <div class="row"><button id="pasteBtn" class="btn" type="button">Paste</button><button id="clearBtn" class="btn danger" type="button">Clear</button></div>
-      </div>
+      <div class="row"><strong id="scriptLbl">Your Script (60,000 chars)</strong><div class="row"><button id="pasteBtn" class="btn" type="button">Paste</button><button id="clearBtn" class="btn danger" type="button">Clear</button></div></div>
       <textarea id="script" placeholder="Yahan script likho ya paste karo..."></textarea>
       <div class="row" style="font-size:.75rem;color:var(--muted)"><span id="charStat">0 chars</span><span id="timeStat">0.0s</span><span id="pctStat">0%</span></div>
       <div class="bar"><i id="barFill"></i></div>
+
+      <div><label for="modelSel">Janusia Voice Engine — Model</label><select id="modelSel"></select></div>
       <div class="g2">
+        <div><label for="fmtSel">Output Format</label>
+          <select id="fmtSel"><option value="mp3" selected>MP3 (192 kbps)</option><option value="wav">WAV (Lossless PCM)</option></select></div>
         <div><label for="langSel">Language</label>
-          <select id="langSel"><option value="auto" selected>Auto Detect</option><option value="hi">Hindi</option><option value="en">English</option><option value="mr">Marathi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option></select>
-        </div>
+          <select id="langSel"><option value="auto" selected>Auto Detect</option><option value="hi">Hindi</option><option value="en">English</option><option value="mr">Marathi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="pa">Punjabi</option></select></div>
+      </div>
+      <label class="sw" for="enhChk"><input id="enhChk" type="checkbox" checked /> Studio Voice Enhance (Anti-Clipping + Clarity DSP)</label>
+      <div class="g2">
         <div><label for="savedSel">Saved Voice</label><select id="savedSel"><option value="">— default voice —</option></select></div>
+        <div><label for="voiceId">Voice ID (optional)</label><input id="voiceId" type="text" placeholder="Voice ID paste karo" autocomplete="off" /></div>
       </div>
-      <div><label for="voiceId">Voice ID (optional)</label><input id="voiceId" type="text" placeholder="Voice ID paste karo" autocomplete="off" /></div>
-      <button id="genBtn" class="big" type="button" disabled>⚡ Generate Speech (MP3)</button>
-      <button id="stopBtn" class="btn danger" type="button" disabled>⏹ Stop</button>
-      <div id="studioMsg" class="msg">Login karo phir generate karo.</div>
-      <div id="outBox" class="out">
-        <audio id="player" controls preload="auto" style="width:100%"></audio>
-        <a id="dlLink" class="dl" href="#" download="janusia-tts.mp3">⬇ Download MP3</a>
-      </div>
+
+      <div class="g2"><button id="genBtn" class="big" type="button">⚡ Generate Speech</button><button id="stopBtn" class="btn danger" type="button" disabled>⏹ Stop</button></div>
+      <div id="studioMsg" class="msg">Ready.</div>
+      <div id="outBox" class="out"><audio id="player" controls preload="auto" style="width:100%"></audio><a id="dlLink" class="dl" href="#" download="janusia.mp3">⬇ Download</a></div>
     </div>
   </section>
 
-  <!-- VOICES -->
-  <section id="vVoices" class="view">
+  <!-- TOOLS -->
+  <section id="vTools" class="view">
     <div class="card">
       <strong>Saved Voice IDs</strong>
       <div class="g2">
@@ -116,20 +133,33 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       <button id="vSave" class="btn" type="button">Save Voice</button>
       <div id="voiceList" class="list"></div>
     </div>
+
     <div class="card">
-      <strong>Instant Voice Clone (active plan chahiye)</strong>
+      <strong>Instant Voice Clone <span class="pill warn">Active plan</span></strong>
       <div><label for="cName">Voice Name</label><input id="cName" type="text" autocomplete="off" /></div>
       <div class="row"><button id="pickAud" class="btn" type="button">Audio chuno</button><input id="cAudio" type="file" accept="audio/*" style="display:none" /><span id="cAudioName" style="font-size:.78rem;color:var(--muted)">Koi audio nahi</span></div>
       <div><label for="cTr">Transcript (optional)</label><input id="cTr" type="text" autocomplete="off" /></div>
+      <label class="sw" for="cEnh"><input id="cEnh" type="checkbox" checked /> Studio Voice Enhance (clean clone audio)</label>
       <button id="cloneBtn" class="big" type="button">Voice Clone Banao</button>
       <div id="cloneMsg" class="msg" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <strong>Transcribe (Speech → Text)</strong>
+      <div><label for="asrSel">Transcribe Model</label><select id="asrSel"></select></div>
+      <div class="row"><button id="pickAsr" class="btn" type="button">Audio chuno</button><input id="asrFile" type="file" accept="audio/*,video/*" style="display:none" /><span id="asrName" style="font-size:.78rem;color:var(--muted)">Koi audio nahi</span></div>
+      <button id="asrBtn" class="big" type="button">Transcribe Karo</button>
+      <div id="asrMsg" class="msg">Free: 3 transcribe/din. Active plan: unlimited. Max 15 MB.</div>
+      <textarea id="asrOut" class="pre" readonly placeholder="Text yahan aayega..."></textarea>
+      <button id="asrCopy" class="btn" type="button">Copy Text</button>
     </div>
   </section>
 
   <!-- HISTORY -->
   <section id="vHistory" class="view">
     <div class="card">
-      <div class="row"><strong>History (7 din tak)</strong><span style="font-size:.74rem;color:var(--muted)">7 din baad auto delete</span></div>
+      <div class="row"><strong>History</strong><button id="clrHist" class="btn danger" type="button">Clear All</button></div>
+      <div style="font-size:.76rem;color:var(--muted)">Is device par aapke account ke saath save. Refresh aur logout/login ke baad bhi rehta hai. 7 din baad auto delete.</div>
       <div id="histBox" class="list"></div>
     </div>
   </section>
@@ -139,7 +169,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <div class="card">
       <strong>Plans</strong>
       <div id="planGrid" class="plans"></div>
-      <div id="planMsg" class="msg">Plan chuno, UPI se pay karo, phir UTR submit karo.</div>
+      <div id="planMsg" class="msg">Plan chuno, QR scan karke pay karo, phir 12-digit UTR submit karo.</div>
     </div>
     <div class="card">
       <div class="row"><strong>My Payments</strong><button id="mineRef" class="btn" type="button">Refresh</button></div>
@@ -148,8 +178,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <div class="card">
       <strong>Pass Activate karo</strong>
       <div><label for="codeInp">Pass code (JN-XXXX-XXXX-XXXX)</label><input id="codeInp" type="text" autocomplete="off" /></div>
-      <div class="row"><button id="codeBtn" class="btn" type="button">Activate Code</button><button id="jkeyPick" class="btn" type="button">.jkey file chuno</button><input id="jkeyFile" type="file" accept=".jkey,.txt" style="display:none" /></div>
-      <div id="codeMsg" class="msg">Code ya .jkey file se pass activate karo. Ek pass ek hi baar chalega.</div>
+      <div class="row"><button id="codeBtn" class="btn good" type="button">Activate Code</button><button id="jkeyPick" class="btn" type="button">.jkey file chuno</button><input id="jkeyFile" type="file" accept=".jkey,.bin,.dat,.txt,text/plain,application/octet-stream" style="display:none" /></div>
+      <div id="codeMsg" class="msg">Code ya .jkey file se pass activate karo. Ek pass sirf ek baar chalega.</div>
     </div>
   </section>
 
@@ -161,17 +191,34 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       <button id="ownUnlock" class="big" type="button">Unlock</button>
       <div id="ownLockMsg" class="msg">Locked.</div>
     </div>
-
     <div id="ownOpen" style="display:none;flex-direction:column;gap:10px">
       <div class="card">
-        <div class="row"><strong>Pending signups (OTP)</strong><div class="row"><button id="pendRef" class="btn" type="button">Refresh</button><button id="ownLock2" class="btn" type="button">Lock</button></div></div>
-        <div id="pendList" class="list"></div>
+        <div class="row"><strong>Generate JAS Key (.jkey)</strong><button id="ownLock2" class="btn" type="button">Lock</button></div>
+        <div class="g2">
+          <div><label for="mintName">File name / label</label><input id="mintName" type="text" value="JAS-PRO" autocomplete="off" /></div>
+          <div><label for="mintDur">Validity</label>
+            <select id="mintDur">
+              <option value="10" selected>10 minutes (default)</option><option value="20">20 minutes</option><option value="30">30 minutes</option>
+              <option value="60">1 hour</option><option value="720">12 hours</option><option value="1440">1 day</option>
+              <option value="10080">7 days</option><option value="40320">28 days</option><option value="43200">30 days</option>
+              <option value="custom">Custom date/time</option>
+            </select></div>
+        </div>
+        <div id="customWrap" style="display:none"><label for="mintCustom">Expiry date/time</label><input id="mintCustom" type="datetime-local" /></div>
+        <div><label for="mintApi">Engine key (optional — Engine Keys Pool mein add hogi)</label><input id="mintApi" type="password" placeholder="Engine key paste karo" autocomplete="off" /></div>
+        <button id="mintBtn" class="big" type="button">Create &amp; Download JAS Key</button>
+        <div id="mintMsg" class="msg">Ready. Time tab shuru hota hai jab user file activate kare. File sirf ek baar chalti hai.</div>
+        <a id="mintDl" class="dl" href="#" style="display:none">⬇ Download</a>
       </div>
 
       <div class="card">
-        <div class="row"><strong>Users (Gmail)</strong><button id="usersRef" class="btn" type="button">Refresh</button></div>
-        <input id="userSearch" type="text" placeholder="Gmail ya naam search..." autocomplete="off" />
-        <div id="userList" class="list"></div>
+        <div class="row"><strong>Engine Keys Pool</strong><button id="keysRef" class="btn" type="button">Refresh</button></div>
+        <div class="g2">
+          <div><label for="fkLabel">Label</label><input id="fkLabel" type="text" placeholder="JAS Key 1" autocomplete="off" /></div>
+          <div><label for="fkKey">Engine key</label><input id="fkKey" type="password" placeholder="Engine key paste karo" autocomplete="off" /></div>
+        </div>
+        <button id="fkAdd" class="btn" type="button">Key add karo</button>
+        <div id="fkList" class="list"></div>
       </div>
 
       <div class="card">
@@ -180,183 +227,183 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       </div>
 
       <div class="card">
-        <strong>Fish API keys (server pe, rotate hoti hain)</strong>
-        <div class="g2">
-          <div><label for="fkLabel">Label</label><input id="fkLabel" type="text" autocomplete="off" /></div>
-          <div><label for="fkKey">API key (sk-fish-...)</label><input id="fkKey" type="password" autocomplete="off" /></div>
-        </div>
-        <button id="fkAdd" class="btn" type="button">Key add karo</button>
-        <div id="fkList" class="list"></div>
+        <div class="row"><strong>Pending signups (OTP)</strong><button id="pendRef" class="btn" type="button">Refresh</button></div>
+        <div id="pendList" class="list"></div>
       </div>
 
       <div class="card">
-        <strong>Generate JAS Key (.jkey)</strong>
-        <div class="g2">
-          <div><label for="mintName">Key name / label</label><input id="mintName" type="text" value="JAS-PRO" autocomplete="off" /></div>
-          <div><label for="mintDur">Validity</label>
-            <select id="mintDur">
-              <option value="10" selected>10 minutes (default)</option><option value="20">20 minutes</option><option value="30">30 minutes</option>
-              <option value="60">1 hour</option><option value="720">12 hours</option><option value="1440">24 hours</option>
-              <option value="10080">7 days</option><option value="40320">28 days</option><option value="43200">30 days</option>
-              <option value="custom">Custom date/time</option>
-            </select>
-          </div>
-        </div>
-        <div id="customWrap" style="display:none"><label for="mintCustom">Expiry date/time</label><input id="mintCustom" type="datetime-local" /></div>
-        <div><label for="mintApi">API key (optional, pool mein add hogi)</label><input id="mintApi" type="password" autocomplete="off" /></div>
-        <button id="mintBtn" class="big" type="button">Create &amp; Download JAS Key</button>
-        <div id="mintMsg" class="msg">Ready.</div>
+        <div class="row"><strong>Users (Gmail)</strong><button id="usersRef" class="btn" type="button">Refresh</button></div>
+        <input id="userSearch" type="text" placeholder="Gmail ya naam search..." autocomplete="off" />
+        <div id="userList" class="list"></div>
       </div>
+      <div id="ownMsg" class="msg" style="display:none"></div>
     </div>
   </section>
 </div>
 
-<nav class="nav">
+<nav class="nav" aria-label="Main">
   <button class="tab active" data-t="vStudio" type="button">Studio</button>
-  <button class="tab" data-t="vVoices" type="button">Voices</button>
+  <button class="tab" data-t="vTools" type="button">Tools</button>
   <button class="tab" data-t="vHistory" type="button">History</button>
   <button class="tab" data-t="vPlans" type="button">Plans</button>
   <button class="tab" data-t="vOwner" type="button">Owner</button>
 </nav>
 
-<!-- VPN LOCK -->
-<div id="vpnLock" class="lock"><div class="sheet"><strong style="color:#fecdd3">VPN / Proxy detected</strong><div id="vpnMsg" class="msg err"></div><button class="btn" type="button" id="vpnRetry">Dobara check karo</button></div></div>
+<div id="vpnLock" class="lock" role="alert"><div class="sheet"><div style="font-size:2.2rem;text-align:center">🛡️</div><strong style="color:#fecdd3;text-align:center">VPN / Proxy blocked</strong><div id="vpnMsg" class="msg err"></div><button class="big" type="button" id="vpnRetry">Dobara check karo</button></div></div>
 
-<!-- AUTH MODAL -->
-<div id="authModal" class="modal"><div class="sheet">
+<div id="authModal" class="modal" role="dialog" aria-modal="true" aria-label="Login ya Sign up"><div class="sheet">
   <div class="row"><strong id="authTitle">Login</strong><button id="authClose" class="btn" type="button">✕</button></div>
   <div class="seg"><button id="segLogin" class="active" type="button">Login</button><button id="segSignup" type="button">Sign up</button></div>
   <div id="fName" style="display:none"><label for="aName">Naam</label><input id="aName" type="text" autocomplete="name" /></div>
   <div id="fMail"><label for="aMail">Gmail</label><input id="aMail" type="email" placeholder="you@gmail.com" autocomplete="email" /></div>
   <div id="fAud" style="display:none"><label for="aAud">Aap kaun ho?</label><select id="aAud"><option value="creator">Content creator</option><option value="student">Student</option><option value="business">Business</option><option value="other">Other</option></select></div>
   <div id="fPass"><label for="aPass">Password (min 8)</label><input id="aPass" type="password" autocomplete="current-password" /></div>
-  <div id="fOtp" style="display:none"><label for="aOtp">6-digit OTP</label><input id="aOtp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" /></div>
+  <div id="fOtp" style="display:none"><label for="aOtp">6-digit OTP (owner se lo)</label><input id="aOtp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" /></div>
   <button id="authSubmit" class="big" type="button">Login</button>
   <button id="authResend" class="btn" type="button" style="display:none">OTP dobara</button>
   <div id="authMsg" class="msg">Details daalo.</div>
 </div></div>
 
-<!-- CHECKOUT MODAL (payee name only; no UPI ID shown) -->
-<div id="payModal" class="modal"><div class="sheet">
+<div id="payModal" class="modal" role="dialog" aria-modal="true" aria-label="Payment"><div class="sheet">
   <div class="row"><strong id="payTitle">Payment</strong><button id="payClose" class="btn" type="button">✕</button></div>
-  <div style="font-size:.85rem;color:var(--sub);text-align:center">Payee: <strong id="payee">—</strong></div>
-  <div id="payQr" class="qr"></div>
-  <div style="font-size:.85rem;text-align:center">Amount: <strong id="payAmt">—</strong></div>
-  <a id="payLink" class="btn" href="#">UPI app mein pay karo</a>
+  <img id="payQr" class="qrimg" alt="Payment QR scanner" />
+  <div style="text-align:center;font-size:.9rem;color:var(--sub)">Scan karke <strong id="payAmt"></strong> pay karo • Payee: <strong>Mrs Sangita Devi</strong></div>
   <div><label for="utrInp">UTR / Transaction ID (12 digits)</label><input id="utrInp" type="text" inputmode="numeric" maxlength="12" autocomplete="off" /></div>
   <button id="utrBtn" class="big" type="button">Submit UTR</button>
   <div id="utrMsg" class="msg">Pehle pay karo, phir UTR daalo.</div>
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 (function () {
   "use strict";
   var PROXY = "https://jaudio-proxy.polished-haze-db97.workers.dev";
-  var CHUNK = 4500, MAX = 60000, WORKERS = 8, TRIES = 3, DAY = 86400000, KBPS = 192;
+  var CHUNK = 4500, MAX = 60000, WORKERS = 8, TRIES = 3, DAY = 86400000, CPS = 14, FILE_MAX = 15 * 1024 * 1024;
+  var QR_IMG = "data:image/png;base64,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";
+  var PLANS = [{ id: "p7", name: "7 Days", price: 300 }, { id: "p28", name: "28 Days", price: 999, hot: true }, { id: "p30", name: "30 Days", price: 1049 }];
+  var TTS_GROUPS = [
+    ["TTS Models", [["s3-pro", "S3 Pro (Ultra Studio)"], ["s3-pro-free", "S3 Pro Free (Default / Fast)"], ["drama-3", "Drama 3 (Expressive / Storytelling)"], ["s2.1-pro", "S2.1 Pro"], ["s2.1-pro-free", "S2.1 Pro Free"], ["s2-pro", "S2 Pro"], ["s1", "S1 (Classic Fast)"]]],
+    ["Voice Design & Live", [["voice-design-1", "Voice Design 1 (Text-to-Voice Creation)"], ["live3", "Live 3 (Real-Time Low-Latency Voice)"]]]
+  ];
+  var ASR_LIST = [["transcribe-2-pro", "Transcribe 2 Pro"], ["transcribe-stream-2", "Transcribe Stream 2"], ["transcribe-1-pro", "Transcribe 1 Pro"], ["transcribe-stream-1", "Transcribe Stream 1"], ["transcribe-1", "Transcribe 1"]];
 
-  var S = { token: "", email: "", name: "", pro: null, quota: { used: 0, limit: 300, resetAt: null }, off: 0,
-    owner: "", running: false, ctrl: null, t0: 0, th: null, pendMail: "", mode: "login", stage: "form",
-    plans: [], payee: "", plan: null, urls: [], urlMain: "", ownTimer: null, usersCache: [] };
+  var S = { token: "", email: "", name: "", pro: null, quota: { used: 0, limit: 300 }, off: 0, owner: "", running: false, ctrl: null, t0: 0, th: null,
+    pendMail: "", mode: "login", stage: "form", plan: null, urls: [], urlMain: "", ownTimer: null, users: [], mem: [], dbp: null, ownUrl: "" };
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function msg(id, t, c) { var el = $(id); el.textContent = t; el.className = "msg" + (c ? " " + c : ""); }
+  function msg(id, t, c) { var el = $(id); if (!el) return; el.style.display = "block"; el.textContent = t; el.className = "msg" + (c ? " " + c : ""); }
   function E(m, s) { var e = new Error(m); e.status = s || 0; return e; }
   function tz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) { return ""; } }
   function now() { return Date.now() + S.off; }
-  function errOf(r, j, raw) {
+  function fillSel(sel, groups) {
+    groups.forEach(function (g) {
+      var og = document.createElement("optgroup"); og.label = g[0];
+      g[1].forEach(function (m) { var o = document.createElement("option"); o.value = m[0]; o.textContent = m[1]; og.appendChild(o); });
+      sel.appendChild(og);
+    });
+  }
+  fillSel($("modelSel"), TTS_GROUPS); $("modelSel").value = "s3-pro-free";
+  fillSel($("asrSel"), [["Speech-to-Text Models", ASR_LIST]]);
+
+  /* ---------- network ---------- */
+  async function call(path, init) {
+    init = init || {};
+    var h = new Headers(init.headers || {}); h.set("X-TZ", tz());
+    if (S.token && !h.has("Authorization")) h.set("Authorization", "Bearer " + S.token);
+    init.headers = h;
+    try { return await fetch(PROXY + path, init); }
+    catch (e) { if (e && e.name === "AbortError") throw e; throw E("Network error. Internet check karo.", 0); }
+  }
+  async function errFrom(r) {
+    var raw = "", j = null; try { raw = await r.text(); j = JSON.parse(raw); } catch (_) {}
     var e = E((j && (j.message || j.error)) || raw.slice(0, 160) || ("HTTP " + r.status), r.status);
-    e.vpn = !!(j && j.vpn); e.blocked = !!(j && j.blocked); e.ra = parseFloat(r.headers.get("Retry-After")) || 0;
+    e.vpn = !!(j && j.vpn); e.blocked = !!(j && j.blocked); e.quota = !!(j && j.quota); e.ra = parseFloat(r.headers.get("Retry-After")) || 0;
     return e;
   }
-  function hdr(extra) {
-    var h = { "Content-Type": "application/json", "Accept": "application/json", "X-TZ": tz() };
-    if (S.token) h.Authorization = "Bearer " + S.token;
-    return Object.assign(h, extra || {});
-  }
   async function api(path, body, o) {
-    o = o || {};
-    var h = hdr(o.owner ? { "X-Owner-Password": S.owner } : {}), r, raw, j = null;
-    try { r = await fetch(PROXY + path, { method: "POST", headers: h, body: JSON.stringify(body || {}) }); }
-    catch (e) { throw E("Network error. Internet check karo.", 0); }
-    raw = await r.text();
-    try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
-    if (!r.ok) throw errOf(r, j, raw);
-    return j || {};
+    var h = { "Content-Type": "application/json", "Accept": "application/json" };
+    if (o && o.owner) h["X-Owner-Password"] = S.owner;
+    var r = await call(path, { method: "POST", headers: h, body: JSON.stringify(body || {}) });
+    if (!r.ok) { var e = await errFrom(r); handleErr(e, o); throw e; }
+    var t = await r.text(); try { return t ? JSON.parse(t) : {}; } catch (_) { return {}; }
   }
-  function handleErr(e) {
-    if (e.vpn) { showVpn(e.message); return true; }
-    if (e.blocked || e.status === 401) { logout(e.message); return true; }
-    return false;
+  function handleErr(e, o) {
+    if (e.vpn) { showVpn(e.message); return; }
+    if (o && o.owner) return;
+    if (e.blocked || (e.status === 401 && S.token)) logout(e.message);
   }
 
   /* ---------- VPN lock ---------- */
-  function showVpn(m) { $("vpnMsg").textContent = (m || "VPN detected.") + " VPN band karo, phir retry karo."; $("vpnLock").classList.add("show"); renderAll(); }
+  function showVpn(m) { $("vpnMsg").textContent = (m || "VPN detected.") + " VPN band karo, phir dobara check karo."; $("vpnLock").classList.add("show"); renderAll(); }
   async function vpnCheck() {
-    try { var j = await api("/net/check", {}); if (j.blocked) showVpn(j.reason); else $("vpnLock").classList.remove("show"); }
-    catch (_) {}
+    try {
+      var r = await call("/net/check", { method: "GET" }), j = await r.json();
+      if (j.blocked) showVpn(j.reason); else { $("vpnLock").classList.remove("show"); }
+    } catch (_) {}
     renderAll();
   }
-  $("vpnRetry").addEventListener("click", vpnCheck);
+  $("vpnRetry").addEventListener("click", async function () { await vpnCheck(); gateMsg(); });
 
   /* ---------- tabs ---------- */
   function showTab(id) {
     document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
     document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b.dataset.t === id); });
     $(id).classList.add("active");
-    if (id === "vPlans") { loadPlans(); loadMine(); }
+    if (id === "vPlans") loadMine();
     if (id === "vHistory") loadHistory();
-    if (id === "vVoices") renderVoices();
+    if (id === "vTools") renderVoices();
   }
   document.querySelectorAll(".tab").forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.t); }); });
 
-  /* ---------- session / account ---------- */
+  /* ---------- session ---------- */
   function saveS() { try { if (S.token) sessionStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name })); else sessionStorage.removeItem("jn_s"); } catch (_) {} }
   function loadS() { try { var o = JSON.parse(sessionStorage.getItem("jn_s") || "null"); if (o && o.token) { S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; } } catch (_) {} }
+  function fmtLeft(ms) {
+    if (ms <= 0) return "expired";
+    var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60);
+    return d ? d + "d " + h + "h left" : h ? h + "h " + m + "m left" : m + "m " + (t % 60) + "s left";
+  }
+  function renderChips() {
+    var t = now();
+    if (S.pro && S.pro.exp > t) { $("planVal").textContent = "Pro • " + fmtLeft(S.pro.exp - t); $("planChip").className = "chip ok"; $("freeVal").textContent = "Unlimited"; $("freeChip").className = "chip ok"; return; }
+    S.pro = null;
+    if (!S.token) { $("planVal").textContent = "Login required"; $("planChip").className = "chip bad"; $("freeVal").textContent = "--"; $("freeChip").className = "chip"; return; }
+    var left = Math.max(0, S.quota.limit - S.quota.used);
+    $("planVal").textContent = "Free"; $("planChip").className = "chip warn";
+    $("freeVal").textContent = Math.floor(left / 60) + "m " + (left % 60) + "s left"; $("freeChip").className = "chip " + (left ? "ok" : "bad");
+  }
+  function renderAll() {
+    $("acctBtn").textContent = S.token ? "Logout" : "Login";
+    $("subInfo").textContent = S.token ? S.email + " • " + MAX.toLocaleString() + " chars" : "Login karo to start karo";
+    $("genBtn").disabled = S.running || $("vpnLock").classList.contains("show");
+    renderChips();
+  }
+  function gateMsg() {
+    if (S.running) return;
+    if ($("vpnLock").classList.contains("show")) msg("studioMsg", "VPN band karo, tab generate hoga.", "err");
+    else if (!S.token) msg("studioMsg", "Generate ke liye login zaroori hai.", "");
+    else msg("studioMsg", "Ready. Script likho aur Generate dabao.", "");
+  }
   async function refreshMe() {
     if (!S.token) { renderAll(); return; }
     try {
       var j = await api("/auth/me", {});
       S.email = j.email; S.name = j.name || S.name; S.pro = j.pro ? { exp: j.pro.exp, label: j.pro.label } : null;
-      S.quota = j.quota || S.quota; S.off = (j.serverNow || Date.now()) - Date.now();
-      saveS();
-    } catch (e) { handleErr(e); }
-    renderAll(); loadHistory();
+      S.quota = { used: (j.quota && j.quota.used) || 0, limit: (j.quota && j.quota.limit) || 300 }; S.off = (j.serverNow || Date.now()) - Date.now(); saveS();
+    } catch (_) {}
+    renderAll();
   }
   function logout(m) {
     if (S.running && S.ctrl) S.ctrl.abort();
-    S.token = ""; S.email = ""; S.name = ""; S.pro = null; S.quota = { used: 0, limit: 300, resetAt: null };
-    saveS(); renderAll(); loadHistory();
+    S.token = ""; S.email = ""; S.name = ""; S.pro = null; S.quota = { used: 0, limit: 300 };
+    saveS(); renderAll(); loadHistory(); $("mineList").innerHTML = "";
     msg("studioMsg", m || "Logout ho gaya.", m ? "err" : "");
   }
   $("acctBtn").addEventListener("click", function () { if (S.token) logout(); else openAuth("login"); });
-
-  function renderChips() {
-    var t = now();
-    if (S.pro && S.pro.exp > t) { var l = S.pro.exp - t; $("planVal").textContent = "Pro • " + fmtLeft(l); $("planChip").className = "chip ok"; }
-    else if (S.token) { $("planVal").textContent = "Free • " + Math.max(0, S.quota.limit - S.quota.used) + "s aaj ke baaki"; $("planChip").className = "chip warn"; }
-    else { $("planVal").textContent = "Login required"; $("planChip").className = "chip bad"; }
-  }
-  function fmtLeft(ms) {
-    if (ms <= 0) return "expired";
-    var t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60);
-    if (d) return d + "d " + h + "h"; if (h) return h + "h " + m + "m"; return m + "m " + (t % 60) + "s";
-  }
-  function renderAll() {
-    $("acctBtn").textContent = S.token ? "Logout" : "Login";
-    $("subInfo").textContent = S.token ? S.email + " • " + MAX.toLocaleString() + " chars" : "Login karo to start karo";
-    $("scriptLbl").textContent = "Your Script (" + MAX.toLocaleString() + " chars)";
-    var vpnOn = $("vpnLock").classList.contains("show");
-    var reason = vpnOn ? "VPN band karo" : !S.token ? "Pehle login karo" : "";
-    $("genBtn").disabled = !!reason || S.running;
-    if (!S.running) msg("studioMsg", reason ? reason + " — tab generate hoga." : "Ready. Script likho aur Generate dabao.", reason ? "err" : "");
-    renderChips();
-  }
   setInterval(renderChips, 1000);
-  setInterval(vpnCheck, 60000);
+  setInterval(function () { if (!document.hidden) vpnCheck(); }, 60000);
 
   /* ---------- auth modal ---------- */
   function isGmail(s) { return /^[a-z0-9._%+\-]+@gmail\.com$/i.test(s); }
@@ -364,178 +411,186 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     var su = S.mode === "signup", otp = S.stage === "otp";
     $("authTitle").textContent = otp ? "OTP verify karo" : (su ? "Account banao" : "Login");
     $("segLogin").classList.toggle("active", !su); $("segSignup").classList.toggle("active", su);
-    $("fName").style.display = su && !otp ? "block" : "none";
-    $("fAud").style.display = su && !otp ? "block" : "none";
-    $("fMail").style.display = otp ? "none" : "block";
-    $("fPass").style.display = otp ? "none" : "block";
-    $("fOtp").style.display = otp ? "block" : "none";
-    $("authResend").style.display = otp ? "inline-flex" : "none";
+    $("fName").style.display = su && !otp ? "block" : "none"; $("fAud").style.display = su && !otp ? "block" : "none";
+    $("fMail").style.display = otp ? "none" : "block"; $("fPass").style.display = otp ? "none" : "block";
+    $("fOtp").style.display = otp ? "block" : "none"; $("authResend").style.display = otp ? "inline-flex" : "none";
     $("authSubmit").textContent = otp ? "Verify & Continue" : (su ? "Sign up" : "Login");
   }
   function openAuth(mode) { S.mode = mode; S.stage = "form"; authView(); msg("authMsg", "Details daalo.", ""); $("authModal").classList.add("show"); }
   function closeAuth() { $("authModal").classList.remove("show"); $("aPass").value = ""; $("aOtp").value = ""; }
   $("authClose").addEventListener("click", closeAuth);
+  $("authModal").addEventListener("click", function (e) { if (e.target === $("authModal")) closeAuth(); });
   $("segLogin").addEventListener("click", function () { S.mode = "login"; S.stage = "form"; authView(); });
   $("segSignup").addEventListener("click", function () { S.mode = "signup"; S.stage = "form"; authView(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeAuth(); closePay(); } });
-
-  function finishLogin(j, email) {
+  async function finishLogin(j, email) {
     if (!j.token) throw E("Server ne session nahi diya.", 500);
-    S.token = j.token; S.email = email; S.name = j.name || "";
-    saveS(); closeAuth(); msg("studioMsg", "Logged in: " + email, "ok"); refreshMe();
+    S.token = j.token; S.email = email; S.name = j.name || ""; saveS(); closeAuth();
+    await refreshMe(); loadHistory(); msg("studioMsg", "Logged in: " + email, "ok");
   }
   $("authSubmit").addEventListener("click", async function () {
     var btn = $("authSubmit"); btn.disabled = true;
     try {
       if (S.stage === "otp") {
-        var otp = $("aOtp").value.trim();
-        if (!/^\d{6}$/.test(otp)) throw E("6-digit OTP daalo.");
-        msg("authMsg", "Verify ho raha hai...", "");
-        finishLogin(await api("/auth/verify", { email: S.pendMail, otp: otp }), S.pendMail);
-        return;
+        var otp = $("aOtp").value.trim(); if (!/^\d{6}$/.test(otp)) throw E("6-digit OTP daalo.");
+        msg("authMsg", "Verify ho raha hai...", ""); await finishLogin(await api("/auth/verify", { email: S.pendMail, otp: otp }), S.pendMail); return;
       }
       var email = $("aMail").value.trim().toLowerCase(), pass = $("aPass").value;
       if (!isGmail(email)) throw E("Valid Gmail daalo (name@gmail.com).");
       if (pass.length < 8) throw E("Password kam se kam 8 characters ka ho.");
       if (S.mode === "signup") {
-        var name = $("aName").value.trim();
-        if (name.length < 2) throw E("Apna naam daalo.");
+        var name = $("aName").value.trim(); if (name.length < 2) throw E("Apna naam daalo.");
         await api("/auth/signup", { name: name, email: email, audience: $("aAud").value, password: pass });
-        S.pendMail = email; S.stage = "otp"; authView();
-        msg("authMsg", "Request bheji. Owner se 6-digit OTP lo aur yahan daalo.", "ok");
-      } else {
-        msg("authMsg", "Login ho raha hai...", "");
-        finishLogin(await api("/auth/login", { email: email, password: pass }), email);
-      }
+        S.pendMail = email; S.stage = "otp"; authView(); msg("authMsg", "Request bheji. Owner se 6-digit OTP lo (Telegram) aur yahan daalo.", "ok");
+      } else { msg("authMsg", "Login ho raha hai...", ""); await finishLogin(await api("/auth/login", { email: email, password: pass }), email); }
     } catch (e) { msg("authMsg", e.message || "Failed", "err"); }
     finally { btn.disabled = false; }
   });
   $("authResend").addEventListener("click", async function () {
     var b = $("authResend"); b.disabled = true;
-    try { await api("/auth/resend", { email: S.pendMail }); msg("authMsg", "Naya OTP bana. Owner se lo.", "ok"); }
-    catch (e) { msg("authMsg", e.message, "err"); }
+    try { await api("/auth/resend", { email: S.pendMail }); msg("authMsg", "Naya OTP bana. Owner se lo.", "ok"); } catch (e) { msg("authMsg", e.message, "err"); }
     finally { setTimeout(function () { b.disabled = false; }, 30000); }
   });
 
-  /* ---------- script ---------- */
-  $("script").addEventListener("input", function () {
-    var t = $("script");
-    if (t.value.length > MAX) t.value = t.value.slice(0, MAX);
-    $("charStat").textContent = t.value.length + " chars";
-  });
+  /* ---------- script box ---------- */
+  $("script").addEventListener("input", function () { var t = $("script"); if (t.value.length > MAX) t.value = t.value.slice(0, MAX); $("charStat").textContent = t.value.length.toLocaleString() + " chars"; });
   $("pasteBtn").addEventListener("click", async function () {
     try { var x = await navigator.clipboard.readText(); if (x) { $("script").value = x.slice(0, MAX); $("script").dispatchEvent(new Event("input")); return; } } catch (_) {}
     $("script").focus(); msg("studioMsg", "Clipboard blocked. Box mein manually paste karo.", "");
   });
   $("clearBtn").addEventListener("click", function () { $("script").value = ""; $("script").dispatchEvent(new Event("input")); });
-
   function split(text, size) {
     var list = [], i = 0;
     while (i < text.length) {
       var end = Math.min(i + size, text.length);
       if (end < text.length) {
-        var s = text.slice(i, end);
-        var cut = Math.max(s.lastIndexOf("\n"), s.lastIndexOf(". "), s.lastIndexOf("\u0964"), s.lastIndexOf("? "), s.lastIndexOf("! "), s.lastIndexOf(" "));
+        var s = text.slice(i, end), cut = Math.max(s.lastIndexOf("\n"), s.lastIndexOf(". "), s.lastIndexOf("\u0964"), s.lastIndexOf("? "), s.lastIndexOf("! "), s.lastIndexOf(" "));
         if (cut > Math.floor(size * 0.55)) end = i + cut + 1;
       }
       var part = text.slice(i, end).trim(); if (part) list.push(part); i = end;
     }
     return list;
   }
-  function startTimer() {
-    clearInterval(S.th); S.t0 = performance.now(); $("timeStat").textContent = "0.0s";
-    S.th = setInterval(function () { $("timeStat").textContent = ((performance.now() - S.t0) / 1000).toFixed(1) + "s"; }, 100);
-  }
+  function startTimer() { clearInterval(S.th); S.t0 = performance.now(); $("timeStat").textContent = "0.0s"; S.th = setInterval(function () { $("timeStat").textContent = ((performance.now() - S.t0) / 1000).toFixed(1) + "s"; }, 100); }
   function stopTimer() { clearInterval(S.th); S.th = null; }
   function setP(p) { $("pctStat").textContent = p + "%"; $("barFill").style.width = p + "%"; }
-  function busy(on) {
-    S.running = on;
-    $("genBtn").disabled = on; $("stopBtn").disabled = !on;
-    $("barFill").parentNode.classList.toggle("busy", on);
-    if (!on) renderAll();
-  }
+  function busy(on) { S.running = on; $("stopBtn").disabled = !on; $("barFill").parentNode.classList.toggle("busy", on); renderAll(); }
   $("stopBtn").addEventListener("click", function () { if (S.ctrl) S.ctrl.abort(); });
   $("genBtn").addEventListener("click", generate);
 
-  /* ---------- Web Audio clean + MP3 encode ---------- */
-  function mono(ab) {
-    var c = ab.numberOfChannels, n = ab.length, out = new Float32Array(n);
-    for (var ch = 0; ch < c; ch++) { var d = ab.getChannelData(ch); for (var i = 0; i < n; i++) out[i] += d[i] / c; }
-    return out;
+  /* ---------- audio: decode / enhance / encode ---------- */
+  var lameP = null;
+  function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  function ensureLame() {
+    if (window.lamejs) return Promise.resolve(true);
+    if (!lameP) lameP = loadScript("https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js").then(function () { return !!window.lamejs; }).catch(function () { return false; });
+    return lameP;
   }
-  async function cleanAndEncode(blobs) {
-    if (!window.lamejs) throw E("MP3 encoder load nahi hua. Internet check karo, phir retry karo.", 0);
-    var AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), parts = [], sr = 0, total = 0;
-    try {
-      for (var i = 0; i < blobs.length; i++) {
-        var buf = await ctx.decodeAudioData(await blobs[i].arrayBuffer());
-        if (!sr) sr = buf.sampleRate;
-        var m = mono(buf); parts.push(m); total += m.length;
-      }
-    } finally { ctx.close && ctx.close(); }
-    var all = new Float32Array(total), off = 0;
-    parts.forEach(function (p) { all.set(p, off); off += p.length; });
-
-    var oac = new OfflineAudioContext(1, all.length, sr), ob = oac.createBuffer(1, all.length, sr);
-    ob.copyToChannel(all, 0);
-    var src = oac.createBufferSource(); src.buffer = ob;
-    var hp = oac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 80;
-    var de = oac.createBiquadFilter(); de.type = "peaking"; de.frequency.value = 3200; de.Q.value = 1.1; de.gain.value = -2;
-    var pr = oac.createBiquadFilter(); pr.type = "peaking"; pr.frequency.value = 2500; pr.Q.value = 0.9; pr.gain.value = 1.5;
-    var c1 = oac.createDynamicsCompressor(); c1.threshold.value = -20; c1.knee.value = 10; c1.ratio.value = 3; c1.attack.value = 0.005; c1.release.value = 0.2;
-    var lim = oac.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.1;
-    var g = oac.createGain(); g.gain.value = 0.9;
-    src.connect(hp); hp.connect(de); de.connect(pr); pr.connect(c1); c1.connect(lim); lim.connect(g); g.connect(oac.destination);
-    src.start();
-    var rendered = await oac.startRendering();
-    var data = rendered.getChannelData(0);
-
-    var enc = new lamejs.Mp3Encoder(1, sr, KBPS), chunks = [], BL = 1152;
+  async function decodeMono(blob) {
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), ab;
+    try { ab = await ctx.decodeAudioData(await blob.arrayBuffer()); } finally { try { ctx.close(); } catch (_) {} }
+    var n = ab.length, c = ab.numberOfChannels, out = new Float32Array(n);
+    for (var ch = 0; ch < c; ch++) { var d = ab.getChannelData(ch); for (var i = 0; i < n; i++) out[i] += d[i] / c; }
+    return { data: out, sr: ab.sampleRate };
+  }
+  async function enhance(data, sr) {
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var oc = new OAC(1, data.length, sr), b = oc.createBuffer(1, data.length, sr); b.copyToChannel(data, 0);
+    var src = oc.createBufferSource(); src.buffer = b;
+    var hp = oc.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 80; hp.Q.value = 0.707;
+    var de = oc.createBiquadFilter(); de.type = "peaking"; de.frequency.value = 3200; de.Q.value = 1.1; de.gain.value = -2.5;
+    var pr = oc.createBiquadFilter(); pr.type = "peaking"; pr.frequency.value = 2500; pr.Q.value = 0.9; pr.gain.value = 1.5;
+    var cp = oc.createDynamicsCompressor(); cp.threshold.value = -16; cp.knee.value = 12; cp.ratio.value = 3; cp.attack.value = 0.008; cp.release.value = 0.22;
+    var lm = oc.createDynamicsCompressor(); lm.threshold.value = -2; lm.knee.value = 0; lm.ratio.value = 20; lm.attack.value = 0.001; lm.release.value = 0.08;
+    var g = oc.createGain(); g.gain.value = 0.89;
+    src.connect(hp); hp.connect(de); de.connect(pr); pr.connect(cp); cp.connect(lm); lm.connect(g); g.connect(oc.destination); src.start(0);
+    var r = (await oc.startRendering()).getChannelData(0), peak = 0, i;
+    for (i = 0; i < r.length; i++) { var a = r[i] < 0 ? -r[i] : r[i]; if (a > peak) peak = a; }
+    if (peak > 0.97) { var k = 0.97 / peak; for (i = 0; i < r.length; i++) r[i] *= k; }
+    return r;
+  }
+  function toI16(data, s, e) { var o = new Int16Array(e - s); for (var i = s; i < e; i++) { var v = data[i]; v = v < -1 ? -1 : v > 1 ? 1 : v; o[i - s] = v < 0 ? v * 32768 : v * 32767; } return o; }
+  async function encMp3(data, sr) {
+    var enc = new lamejs.Mp3Encoder(1, sr, 192), parts = [], BL = 1152, n = 0;
     for (var k = 0; k < data.length; k += BL) {
-      var s = new Int16Array(Math.min(BL, data.length - k));
-      for (var j = 0; j < s.length; j++) { var x = Math.max(-1, Math.min(1, data[k + j])); s[j] = x < 0 ? x * 0x8000 : x * 0x7fff; }
-      var mp = enc.encodeBuffer(s); if (mp.length) chunks.push(mp);
-      if ((k / BL) % 400 === 0) await sleep(0);
+      var mp = enc.encodeBuffer(toI16(data, k, Math.min(k + BL, data.length))); if (mp.length) parts.push(new Uint8Array(mp));
+      if (++n % 300 === 0) await sleep(0);
     }
-    var fl = enc.flush(); if (fl.length) chunks.push(fl);
-    return { blob: new Blob(chunks, { type: "audio/mpeg" }), sec: (data.length / sr).toFixed(1) };
+    var f = enc.flush(); if (f.length) parts.push(new Uint8Array(f));
+    return parts;
+  }
+  function wavHeader(len, sr) {
+    var b = new ArrayBuffer(44), v = new DataView(b), w = function (o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, "RIFF"); v.setUint32(4, 36 + len * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, len * 2, true);
+    return new Uint8Array(b);
+  }
+  /* one downloaded part -> processed part (runs one at a time to keep memory low) */
+  async function processPart(blob, fmt, enh, single) {
+    if (!enh && (fmt === "mp3" || single)) return { raw: blob };
+    if (fmt === "mp3" && !(await ensureLame())) return { raw: blob, skipped: true };
+    try {
+      var d = await decodeMono(blob), data = enh ? await enhance(d.data, d.sr) : d.data;
+      if (fmt === "mp3") return { mp3: await encMp3(data, d.sr) };
+      return { pcm: toI16(data, 0, data.length), sr: d.sr };
+    } catch (e) {
+      if (fmt === "mp3") return { raw: blob, skipped: true };
+      throw E("Audio process nahi ho paya. Enhance OFF karke try karo.", 0);
+    }
+  }
+  function assemble(res, fmt) {
+    var skipped = res.some(function (r) { return r.skipped; });
+    if (fmt === "mp3") {
+      var parts = []; res.forEach(function (r) { if (r.raw) parts.push(r.raw); else r.mp3.forEach(function (p) { parts.push(p); }); });
+      return { blob: new Blob(parts, { type: "audio/mpeg" }), skipped: skipped };
+    }
+    if (res.length === 1 && res[0].raw) return { blob: new Blob([res[0].raw], { type: "audio/wav" }), skipped: false };
+    var total = 0, sr = res[0].sr; res.forEach(function (r) { total += r.pcm.length; });
+    var bp = [wavHeader(total, sr)]; res.forEach(function (r) { bp.push(r.pcm); });
+    return { blob: new Blob(bp, { type: "audio/wav" }), skipped: false };
   }
 
   /* ---------- generate ---------- */
   async function generate() {
     if (S.running) return;
-    if (!S.token) { openAuth("login"); return; }
+    if (!S.token) { openAuth("login"); msg("studioMsg", "Generate ke liye login zaroori hai.", "err"); return; }
     var text = $("script").value.trim().slice(0, MAX);
     if (!text) { msg("studioMsg", "Pehle script likho.", "err"); return; }
-    var chunks = split(text, CHUNK), base = { normalize: true, latency: "normal" };
+    if (!(S.pro && S.pro.exp > now())) {
+      var allow = Math.max(0, S.quota.limit - S.quota.used) * CPS;
+      if (allow < 20) { msg("studioMsg", "Aaj ke free 5 minute khatam. 24 ghante baad ya plan lo.", "err"); return; }
+      if (text.length > allow + 400) { msg("studioMsg", "Free quota mein ab ~" + Math.floor(allow).toLocaleString() + " characters hi bante hain. Script chhoti karo ya plan lo.", "err"); return; }
+    }
+    var fmt = $("fmtSel").value === "wav" ? "wav" : "mp3", enh = $("enhChk").checked, model = $("modelSel").value;
+    var chunks = split(text, CHUNK), single = chunks.length === 1;
+    var base = { format: fmt, normalize: true, latency: "normal" };
     var ref = $("voiceId").value.trim() || $("savedSel").value; if (ref) base.reference_id = ref;
     var lang = $("langSel").value; if (lang !== "auto" && lang !== "hinglish") base.language = lang;
 
-    S.ctrl = new AbortController(); busy(true); startTimer();
-    $("outBox").classList.remove("show"); setP(0);
+    S.ctrl = new AbortController(); busy(true); startTimer(); $("outBox").classList.remove("show"); setP(0);
     msg("studioMsg", "Generate ho raha hai (" + chunks.length + " part)...", "");
+    var raws = new Array(chunks.length), results = new Array(chunks.length), next = 0, got = 0, failErr = null, used = "", chain = Promise.resolve();
+    var enqueue = function (fn) { var p = chain.then(fn); chain = p.catch(function () {}); return p; };
 
-    var blobs = new Array(chunks.length), next = 0, done = 0, failErr = null;
     async function one(i) {
       for (var at = 0; at < TRIES; at++) {
         if (failErr) return;
         try {
-          var r = await fetch(PROXY + "/v1/tts", { method: "POST", headers: hdr({ "model": "s3-pro-free" }), signal: S.ctrl.signal,
-            body: JSON.stringify(Object.assign({ text: chunks[i] }, base)) });
-          var u = parseInt(r.headers.get("X-Quota-Used") || "", 10); if (!isNaN(u) && !S.pro) S.quota.used = u;
-          if (!r.ok) { var raw = await r.text(), j = null; try { j = JSON.parse(raw); } catch (_) {} throw errOf(r, j, raw); }
-          var b = await r.blob();
-          if (!b.size) throw E("Khali audio mila.", 502);
-          blobs[i] = b; done++; setP(Math.round(done / chunks.length * 50));
-          msg("studioMsg", "Part " + done + " / " + chunks.length + " mila...", "");
+          var r = await call("/v1/tts", { method: "POST", headers: { "Content-Type": "application/json", "model": model }, signal: S.ctrl.signal, body: JSON.stringify(Object.assign({ text: chunks[i] }, base)) });
+          if (!r.ok) throw await errFrom(r);
+          var qu = parseInt(r.headers.get("X-Quota-Used"), 10);
+          if (!isNaN(qu) && r.headers.get("X-Pro") !== "1") { S.quota.used = qu; renderChips(); }
+          if (!used) used = r.headers.get("X-Model-Used") || "";
+          var b = await r.blob(); if (!b.size) throw E("Khali audio mila.", 502);
+          got++; setP(Math.round(got / chunks.length * 70)); msg("studioMsg", "Part " + got + " / " + chunks.length + " mila...", "");
+          results[i] = enqueue(function () { return processPart(b, fmt, enh, single); }); results[i].catch(function () {});
           return;
         } catch (er) {
           if (er.name === "AbortError") throw er;
-          if (er.vpn || er.blocked || er.status === 401 || er.status === 402) { failErr = er; return; }
           var retry = er.status === 0 || er.status === 429 || er.status >= 500;
-          if (!retry || at === TRIES - 1) { failErr = er; return; }
+          if (er.vpn || er.blocked || !retry || at === TRIES - 1) { failErr = er; return; }
           msg("studioMsg", "Server busy, part " + (i + 1) + " dobara try ho raha hai...", "");
-          await sleep((er.ra ? er.ra * 1000 : Math.min(8000, 600 * Math.pow(2, at))) + Math.random() * 500);
+          await sleep((er.ra ? er.ra * 1000 : Math.min(8000, 700 * Math.pow(2, at))) + Math.random() * 500);
         }
       }
     }
@@ -543,313 +598,282 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
     try {
       await Promise.all(Array.from({ length: Math.min(WORKERS, chunks.length) }, worker));
-      if (failErr) throw failErr;
-      msg("studioMsg", "Voice clean ho rahi hai (DSP + MP3 encode)...", "");
-      var out = await cleanAndEncode(blobs);
-      setP(100); stopTimer();
+      if (failErr) { handleErr(failErr); throw failErr; }
+      msg("studioMsg", enh ? "Studio enhance + " + fmt.toUpperCase() + " ban raha hai..." : fmt.toUpperCase() + " ban raha hai...", "");
+      var done = await Promise.all(results); setP(95);
+      var out = assemble(done, fmt); setP(100); stopTimer();
       if (S.urlMain) URL.revokeObjectURL(S.urlMain);
       S.urlMain = URL.createObjectURL(out.blob);
-      var fname = "janusia-" + Date.now() + ".mp3";
-      $("player").src = S.urlMain; $("dlLink").href = S.urlMain; $("dlLink").download = fname;
-      $("outBox").classList.add("show");
-      await histPut({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), email: S.email, t: Date.now(), title: text.slice(0, 60), sec: out.sec, fname: fname, blob: out.blob });
-      msg("studioMsg", "✓ MP3 ready (" + out.sec + "s). History mein save ho gaya (7 din).", "ok");
+      var fname = "janusia-" + Date.now() + "." + fmt;
+      $("player").src = S.urlMain; $("dlLink").href = S.urlMain; $("dlLink").download = fname; $("dlLink").textContent = "⬇ Download " + fmt.toUpperCase(); $("outBox").classList.add("show");
+      await histPut({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), email: S.email, t: Date.now(), title: text.slice(0, 60), fmt: fmt, mb: (out.blob.size / 1048576).toFixed(1), fname: fname, blob: out.blob });
+      var note = (used && used !== model ? " • Model: " + used + " (auto fallback)" : used ? " • Model: " + used : "") + (out.skipped ? " • enhance skip hua (original use hua)" : "");
+      msg("studioMsg", "✓ " + fmt.toUpperCase() + " ready in " + ((performance.now() - S.t0) / 1000).toFixed(1) + "s" + note, "ok");
       $("player").play().catch(function () {});
       loadHistory(); refreshMe();
     } catch (err) {
       stopTimer();
       if (err.name === "AbortError") msg("studioMsg", "Stop kiya gaya.", "");
-      else { msg("studioMsg", "Error: " + (err.message || "Failed"), "err"); handleErr(err); }
-    } finally { busy(false); }
+      else msg("studioMsg", "Error: " + (err.message || "Failed"), "err");
+    } finally { raws = null; busy(false); }
   }
 
-  /* ---------- history (IndexedDB, 7-day auto delete, survives refresh & re-login) ---------- */
-  var DBP = new Promise(function (res, rej) {
-    var r = indexedDB.open("janusia", 1);
-    r.onupgradeneeded = function () { r.result.createObjectStore("h", { keyPath: "id" }); };
-    r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
-  });
-  async function tx(mode, fn) {
-    var db = await DBP;
-    return new Promise(function (res, rej) {
-      var t = db.transaction("h", mode), req = fn(t.objectStore("h"));
-      t.oncomplete = function () { res(req && req.result); }; t.onerror = function () { rej(t.error); };
+  /* ---------- history: IndexedDB (per account), survives refresh + re-login, auto-deletes after 7 days ---------- */
+  function idb() {
+    if (!S.dbp) S.dbp = new Promise(function (res, rej) {
+      if (!window.indexedDB) { rej(new Error("no idb")); return; }
+      var r = indexedDB.open("janusia", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("h", { keyPath: "id" }); };
+      r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
     });
+    return S.dbp;
   }
-  function histPut(rec) { return tx("readwrite", function (s) { return s.put(rec); }); }
-  function histAll() { return tx("readonly", function (s) { return s.getAll(); }); }
-  function histDel(id) { return tx("readwrite", function (s) { return s.delete(id); }); }
-  async function histPurge() {
-    var cut = Date.now() - 7 * DAY, all = (await histAll()) || [];
-    for (var i = 0; i < all.length; i++) if (all[i].t < cut) await histDel(all[i].id);
-  }
+  function tx(mode, fn) { return idb().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction("h", mode), q = fn(t.objectStore("h")); t.oncomplete = function () { res(q && q.result); }; t.onerror = function () { rej(t.error); }; }); }); }
+  async function histPut(rec) { try { await tx("readwrite", function (s) { return s.put(rec); }); } catch (_) { S.mem.unshift(rec); } }
+  async function histDel(id) { S.mem = S.mem.filter(function (x) { return x.id !== id; }); try { await tx("readwrite", function (s) { return s.delete(id); }); } catch (_) {} }
+  async function histAll() { var a = []; try { a = (await tx("readonly", function (s) { return s.getAll(); })) || []; } catch (_) {} return a.concat(S.mem); }
   async function loadHistory() {
     S.urls.forEach(function (u) { URL.revokeObjectURL(u); }); S.urls = [];
     var box = $("histBox");
     if (!S.token) { box.innerHTML = '<div class="msg">History dekhne ke liye login karo.</div>'; return; }
-    try {
-      await histPurge();
-      var list = ((await histAll()) || []).filter(function (x) { return x.email === S.email; }).sort(function (a, b) { return b.t - a.t; });
-      if (!list.length) { box.innerHTML = '<div class="msg">Abhi koi MP3 nahi bana.</div>'; return; }
-      box.innerHTML = list.map(function (h) {
-        var u = URL.createObjectURL(h.blob); S.urls.push(u);
-        var left = Math.max(0, Math.ceil((h.t + 7 * DAY - Date.now()) / DAY));
-        return '<div class="item"><div><strong>' + esc(h.title) + "</strong><small>" + esc(h.sec) + "s • MP3 • " + left + ' din baaki</small><audio controls preload="none" src="' + u + '" style="width:100%;height:34px;margin-top:4px"></audio></div>' +
-          '<div class="row" style="gap:6px"><a class="btn" href="' + u + '" download="' + esc(h.fname) + '">Save</a><button class="btn danger" data-del="' + esc(h.id) + '" type="button">Delete</button></div></div>';
-      }).join("");
-    } catch (e) { box.innerHTML = '<div class="msg err">History load nahi hui: ' + esc(e.message) + "</div>"; }
+    var all = await histAll(), cut = Date.now() - 7 * DAY, list = [];
+    for (var i = 0; i < all.length; i++) { if (all[i].t < cut) await histDel(all[i].id); else if (all[i].email === S.email) list.push(all[i]); }
+    list.sort(function (a, b) { return b.t - a.t; });
+    if (!list.length) { box.innerHTML = '<div class="msg">Abhi koi audio nahi bana.</div>'; return; }
+    box.innerHTML = list.map(function (h) {
+      var u = URL.createObjectURL(h.blob); S.urls.push(u);
+      var left = Math.max(0, Math.ceil((h.t + 7 * DAY - Date.now()) / DAY));
+      return '<div class="item"><div><strong>' + esc(h.title) + "</strong><small>" + esc(new Date(h.t).toLocaleString()) + " • " + esc(String(h.fmt || "mp3").toUpperCase()) + " • " + esc(h.mb) + " MB • " + left + ' din baaki</small><audio controls preload="none" src="' + u + '" style="width:100%;height:34px;margin-top:4px"></audio></div>' +
+        '<div class="row" style="gap:6px"><a class="btn" href="' + u + '" download="' + esc(h.fname) + '">Save</a><button class="btn danger" data-del="' + esc(h.id) + '" type="button">Delete</button></div></div>';
+    }).join("");
   }
-  $("histBox").addEventListener("click", async function (e) {
-    var id = e.target.dataset && e.target.dataset.del; if (!id) return;
-    await histDel(id); loadHistory();
-  });
+  $("histBox").addEventListener("click", async function (e) { var b = e.target.closest("[data-del]"); if (b) { await histDel(b.dataset.del); loadHistory(); } });
+  $("clrHist").addEventListener("click", async function () { if (!S.token) return; var all = await histAll(); for (var i = 0; i < all.length; i++) if (all[i].email === S.email) await histDel(all[i].id); loadHistory(); });
 
-  /* ---------- voices ---------- */
-  function getVoices() { try { return JSON.parse(localStorage.getItem("jn_voices") || "[]"); } catch (_) { return []; } }
-  function putVoices(v) { try { localStorage.setItem("jn_voices", JSON.stringify(v)); } catch (_) {} }
+  /* ---------- saved voices / clone / transcribe ---------- */
+  function getVoices() { try { return JSON.parse(localStorage.getItem("jn_voices:" + (S.email || "guest")) || "[]"); } catch (_) { return []; } }
+  function putVoices(v) { try { localStorage.setItem("jn_voices:" + (S.email || "guest"), JSON.stringify(v)); } catch (_) {} }
   function renderVoices() {
     var v = getVoices();
     $("savedSel").innerHTML = '<option value="">— default voice —</option>' + v.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>"; }).join("");
     $("voiceList").innerHTML = v.length ? v.map(function (x, i) {
-      return '<div class="item"><div><strong>' + esc(x.name) + "</strong><small>" + esc(x.id) + '</small></div><div class="row" style="gap:6px"><button class="btn" data-use="' + i + '" type="button">Use</button><button class="btn danger" data-vdel="' + i + '" type="button">Delete</button></div></div>';
+      return '<div class="item"><div><strong>' + esc(x.name) + "</strong><small>" + esc(x.id) + '</small></div><div class="row" style="gap:6px"><button class="btn" data-use="' + i + '" type="button">Use in Studio</button><button class="btn" data-copy="' + esc(x.id) + '" type="button">Copy ID</button><button class="btn danger" data-vdel="' + i + '" type="button">Delete</button></div></div>';
     }).join("") : '<div class="msg">Koi saved voice nahi.</div>';
   }
   $("savedSel").addEventListener("change", function () { if (this.value) $("voiceId").value = this.value; });
-  $("voiceList").addEventListener("click", function (e) {
-    var t = e.target, v = getVoices();
+  $("voiceList").addEventListener("click", async function (e) {
+    var t = e.target.closest("button"); if (!t) return; var v = getVoices();
     if (t.dataset.use !== undefined && v[t.dataset.use]) { $("voiceId").value = v[t.dataset.use].id; showTab("vStudio"); msg("studioMsg", "Voice selected: " + v[t.dataset.use].name, "ok"); }
+    if (t.dataset.copy !== undefined) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Copied"; } catch (_) { t.textContent = "Copy failed"; } }
     if (t.dataset.vdel !== undefined) { v.splice(+t.dataset.vdel, 1); putVoices(v); renderVoices(); }
   });
   $("vSave").addEventListener("click", function () {
     var name = $("vName").value.trim() || "Voice", id = $("vId").value.trim();
-    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) { msg("studioMsg", "Valid Voice ID daalo.", "err"); showTab("vStudio"); return; }
-    var v = getVoices().filter(function (x) { return x.id !== id; }); v.unshift({ id: id, name: name });
-    putVoices(v); $("vName").value = ""; $("vId").value = ""; renderVoices();
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) { msg("studioMsg", "Valid Voice ID daalo (8-64 letters/numbers).", "err"); showTab("vStudio"); return; }
+    var v = getVoices().filter(function (x) { return x.id !== id; }); v.unshift({ id: id, name: name }); putVoices(v); $("vName").value = ""; $("vId").value = ""; renderVoices();
   });
   $("pickAud").addEventListener("click", function () { $("cAudio").value = ""; $("cAudio").click(); });
   $("cAudio").addEventListener("change", function () { $("cAudioName").textContent = this.files[0] ? this.files[0].name : "Koi audio nahi"; });
   $("cloneBtn").addEventListener("click", async function () {
-    var box = $("cloneMsg"); box.style.display = "block";
     var title = $("cName").value.trim(), file = $("cAudio").files[0];
     if (!S.token) { openAuth("login"); return; }
     if (!title || !file) { msg("cloneMsg", "Naam aur audio dono chahiye.", "err"); return; }
+    if (file.size > FILE_MAX) { msg("cloneMsg", "Audio 15 MB se chhota hona chahiye.", "err"); return; }
     $("cloneBtn").disabled = true; msg("cloneMsg", "Clone ban raha hai...", "");
     try {
-      var fd = new FormData();
-      fd.append("type", "tts"); fd.append("title", title); fd.append("voices", file, file.name || "sample.mp3");
-      fd.append("visibility", "private"); fd.append("train_mode", "fast");
+      var fd = new FormData(); fd.append("type", "tts"); fd.append("title", title); fd.append("voices", file, file.name || "sample.mp3");
+      fd.append("visibility", "private"); fd.append("train_mode", "fast"); fd.append("enhance_audio_quality", $("cEnh").checked ? "true" : "false");
       var tr = $("cTr").value.trim(); if (tr) fd.append("texts", tr);
-      var r = await fetch(PROXY + "/model", { method: "POST", headers: { "Authorization": "Bearer " + S.token, "X-TZ": tz() }, body: fd });
-      var raw = await r.text(), j = null; try { j = JSON.parse(raw); } catch (_) {}
-      if (!r.ok) throw errOf(r, j, raw);
-      var id = (j && (j._id || j.id || (j.data && (j.data._id || j.data.id)))) || "";
-      if (!id) throw E("Response mein Voice ID nahi mila.", 502);
-      var v = getVoices().filter(function (x) { return x.id !== id; }); v.unshift({ id: id, name: title }); putVoices(v); renderVoices();
-      $("voiceId").value = id;
-      msg("cloneMsg", "✓ Voice ban gaya. Saved Voices mein add ho gaya.", "ok");
-    } catch (e) { msg("cloneMsg", "Error: " + e.message, "err"); handleErr(e); }
+      var r = await call("/model", { method: "POST", body: fd });
+      if (!r.ok) { var e = await errFrom(r); handleErr(e); throw e; }
+      var j = null; try { j = await r.json(); } catch (_) {}
+      var id = (j && (j._id || j.id || (j.data && (j.data._id || j.data.id)))) || ""; if (!id) throw E("Response mein Voice ID nahi mila.", 502);
+      var v = getVoices().filter(function (x) { return x.id !== id; }); v.unshift({ id: id, name: title }); putVoices(v); renderVoices(); $("voiceId").value = id;
+      msg("cloneMsg", "✓ Voice ban gaya (ID: " + id + "). Saved Voices mein add ho gaya.", "ok");
+    } catch (e) { msg("cloneMsg", "Error: " + e.message, "err"); }
     finally { $("cloneBtn").disabled = false; }
   });
-
-  /* ---------- QR & plans & payments ---------- */
-  function makeQr(link) {
-    if (typeof qrcode !== "function") return "";
-    var q = qrcode(0, "M");
-    q.addData(link);
-    q.make();
-    return q.createDataURL(8, 0);
-  }
-  async function loadPlans() {
-    try {
-      var j = await api("/plans/info", {}); S.plans = j.plans || []; S.payee = j.payee || "";
-      $("planGrid").innerHTML = S.plans.map(function (p) {
-        return '<div class="plan"><strong>' + esc(p.name) + '</strong><div class="price">₹' + esc(p.price) + '</div><small style="color:var(--muted)">60,000 chars • Voice clone</small><button class="btn" data-buy="' + esc(p.id) + '" type="button">Buy</button></div>';
-      }).join("");
-    } catch (e) { msg("planMsg", e.message, "err"); }
-  }
-  $("planGrid").addEventListener("click", function (e) {
-    var id = e.target.dataset && e.target.dataset.buy; if (!id) return;
+  $("pickAsr").addEventListener("click", function () { $("asrFile").value = ""; $("asrFile").click(); });
+  $("asrFile").addEventListener("change", function () { $("asrName").textContent = this.files[0] ? this.files[0].name : "Koi audio nahi"; });
+  $("asrBtn").addEventListener("click", async function () {
+    var f = $("asrFile").files[0];
     if (!S.token) { openAuth("login"); return; }
-    S.plan = S.plans.filter(function (p) { return p.id === id; })[0];
-    if (!S.plan) return;
-    $("payTitle").textContent = S.plan.name; $("payee").textContent = S.payee || "Mrs Sangita Devi"; $("payAmt").textContent = "₹" + S.plan.price;
-    var src = S.plan.qr || (S.plan.link ? makeQr(S.plan.link) : "");
-    $("payQr").innerHTML = src
-      ? '<img alt="Payment QR" src="' + src + '">'
-      : '<span style="color:#111;padding:10px">QR load nahi hua. Server par UPI_ID set karo.</span>';
-    $("payLink").href = S.plan.link || "#";
-    $("utrInp").value = ""; msg("utrMsg", "Pehle pay karo, phir UTR daalo.", "");
-    $("payModal").classList.add("show");
+    if (!f) { msg("asrMsg", "Pehle audio file chuno.", "err"); return; }
+    if (f.size > FILE_MAX) { msg("asrMsg", "Audio 15 MB se chhota hona chahiye.", "err"); return; }
+    $("asrBtn").disabled = true; msg("asrMsg", "Transcribe ho raha hai...", ""); $("asrOut").value = "";
+    try {
+      var fd = new FormData(); fd.append("audio", f, f.name || "audio.mp3"); fd.append("ignore_timestamps", "true");
+      var r = await call("/v1/asr", { method: "POST", headers: { "model": $("asrSel").value }, body: fd });
+      if (!r.ok) { var e = await errFrom(r); handleErr(e); throw e; }
+      var j = null, raw = await r.text(); try { j = JSON.parse(raw); } catch (_) {}
+      $("asrOut").value = (j && (j.text || (j.data && j.data.text))) || raw;
+      msg("asrMsg", "✓ Ho gaya • Model: " + (r.headers.get("X-Model-Used") || $("asrSel").value), "ok");
+    } catch (e) { msg("asrMsg", "Error: " + e.message, "err"); }
+    finally { $("asrBtn").disabled = false; }
+  });
+  $("asrCopy").addEventListener("click", async function () { if (!$("asrOut").value) return; try { await navigator.clipboard.writeText($("asrOut").value); $("asrCopy").textContent = "Copied"; } catch (_) { $("asrOut").select(); } });
+
+  /* ---------- plans / scanner / UTR / pass ---------- */
+  $("planGrid").innerHTML = PLANS.map(function (p) {
+    return '<div class="plan' + (p.hot ? " hot" : "") + '"><strong>' + esc(p.name) + '</strong><div class="price">₹' + p.price.toLocaleString("en-IN") + '</div><small style="color:var(--muted)">Unlimited generate • 60,000 chars • Voice clone</small><button class="btn good" data-buy="' + p.id + '" type="button">Buy</button></div>';
+  }).join("");
+  $("planGrid").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-buy]"); if (!b) return;
+    if (!S.token) { openAuth("login"); return; }
+    S.plan = PLANS.filter(function (p) { return p.id === b.dataset.buy; })[0]; if (!S.plan) return;
+    $("payTitle").textContent = S.plan.name; $("payAmt").textContent = "₹" + S.plan.price.toLocaleString("en-IN"); $("payQr").src = QR_IMG;
+    $("utrInp").value = ""; msg("utrMsg", "Pehle pay karo, phir UTR daalo.", ""); $("payModal").classList.add("show");
   });
   function closePay() { $("payModal").classList.remove("show"); }
   $("payClose").addEventListener("click", closePay);
+  $("payModal").addEventListener("click", function (e) { if (e.target === $("payModal")) closePay(); });
   $("utrBtn").addEventListener("click", async function () {
     var utr = $("utrInp").value.trim();
     if (!/^\d{12}$/.test(utr)) { msg("utrMsg", "UTR exactly 12 digits ka hona chahiye.", "err"); return; }
     $("utrBtn").disabled = true; msg("utrMsg", "Submit ho raha hai...", "");
-    try {
-      var j = await api("/plans/utr", { plan: S.plan.id, utr: utr });
-      msg("planMsg", j.message || "UTR submit ho gaya.", "ok");
-      closePay(); loadMine();
-    } catch (e) { msg("utrMsg", e.message, "err"); handleErr(e); }
+    try { var j = await api("/plans/utr", { plan: S.plan.id, utr: utr }); msg("planMsg", j.message || "UTR submit ho gaya.", "ok"); closePay(); loadMine(); }
+    catch (e) { msg("utrMsg", e.message, "err"); }
     finally { $("utrBtn").disabled = false; }
   });
-
   async function loadMine() {
-    if (!S.token) { $("mineList").innerHTML = '<div class="msg">Payments dekhne ke liye login karo.</div>'; return; }
+    var box = $("mineList");
+    if (!S.token) { box.innerHTML = '<div class="msg">Payments dekhne ke liye login karo.</div>'; return; }
     try {
-      var j = await api("/plans/mine", {}), items = j.items || [];
-      $("mineList").innerHTML = items.length ? items.map(function (u) {
+      var items = (await api("/plans/mine", {})).items || [];
+      box.innerHTML = items.length ? items.map(function (u) {
         var cls = u.status === "approved" ? "ok" : u.status === "rejected" ? "bad" : u.status === "redeemed" ? "" : "warn";
-        var act = u.status === "approved" && u.code ? '<button class="btn" data-act="' + esc(u.code) + '" type="button">Activate</button>' : "";
-        return '<div class="item"><div><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + '</strong><small>UTR ' + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + "</span></small>" +
-          (u.code ? "<small>Code: " + esc(u.code) + "</small>" : "") + "</div>" + act + "</div>";
+        return '<div class="item"><div><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + "</strong><small>UTR " + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + "</span></small>" + (u.code ? '<div class="otp">' + esc(u.code) + "</div>" : "") + "</div>" + (u.code ? '<button class="btn good" data-act="' + esc(u.code) + '" type="button">Activate</button>' : "") + "</div>";
       }).join("") : '<div class="msg">Abhi koi payment nahi.</div>';
-    } catch (e) { $("mineList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; handleErr(e); }
+    } catch (e) { box.innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
   }
   $("mineRef").addEventListener("click", loadMine);
-  $("mineList").addEventListener("click", function (e) { var c = e.target.dataset && e.target.dataset.act; if (c) redeem(c); });
-
+  $("mineList").addEventListener("click", function (e) { var b = e.target.closest("[data-act]"); if (b) redeem(b.dataset.act); });
   async function redeem(code) {
     if (!S.token) { openAuth("login"); return; }
+    if (!code) { msg("codeMsg", "Pehle code daalo ya .jkey file chuno.", "err"); return; }
     msg("codeMsg", "Activate ho raha hai...", "");
-    try {
-      var j = await api("/key/redeem", { code: code });
-      msg("codeMsg", "✓ Activate ho gaya: " + j.label, "ok");
-      $("codeInp").value = ""; refreshMe(); loadMine();
-    } catch (e) { msg("codeMsg", e.message, "err"); handleErr(e); }
+    try { var j = await api("/key/redeem", { code: code }); msg("codeMsg", "✓ Activate: " + j.label + " — " + new Date(j.exp).toLocaleString() + " tak", "ok"); $("codeInp").value = ""; await refreshMe(); loadMine(); }
+    catch (e) { msg("codeMsg", e.message, "err"); }
   }
   $("codeBtn").addEventListener("click", function () { redeem($("codeInp").value.trim()); });
   $("jkeyPick").addEventListener("click", function () { $("jkeyFile").value = ""; $("jkeyFile").click(); });
   $("jkeyFile").addEventListener("change", async function () {
-    var f = this.files[0]; if (!f) return;
+    var f = this.files[0]; this.value = ""; if (!f) return;
+    if (f.size > 4000) { msg("codeMsg", "Ye Janusia pass file nahi hai.", "err"); return; }
     redeem((await f.text()).replace(/^\uFEFF/, "").trim());
   });
 
   /* ---------- owner ---------- */
+  function omsg(t, c) { msg("ownMsg", t, c); }
+  function ownerErr(e) { if (e.status === 401) { ownerOpen(false); msg("ownLockMsg", "Owner password galat ya expire. Dobara unlock karo.", "err"); return true; } return false; }
+  function oBox(id, e) { if (!ownerErr(e)) $(id).innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+  function oapi(p, b) { return api(p, b, { owner: true }); }
+  function ownerAll() { loadKeys(); loadUtrs(); loadPending(); loadUsers(); }
   function ownerOpen(open) {
-    $("ownLock").style.display = open ? "none" : "flex";
-    $("ownOpen").style.display = open ? "flex" : "none";
+    $("ownLock").style.display = open ? "none" : "flex"; $("ownOpen").style.display = open ? "flex" : "none";
     clearInterval(S.ownTimer); S.ownTimer = null;
-    if (open) { ownerAll(); S.ownTimer = setInterval(function () { if (!document.hidden) ownerAll(); }, 10000); }
-    else S.owner = "";
-  }
-  function ownerAll() { loadPending(); loadUsers(); loadUtrs(); loadKeys(); }
-  function ownerErr(e) {
-    if (e.status === 401) { ownerOpen(false); msg("ownLockMsg", "Owner password galat ya expire. Dobara unlock karo.", "err"); return true; }
-    return false;
+    if (open) { ownerAll(); S.ownTimer = setInterval(function () { if (!document.hidden) { loadUtrs(); loadPending(); } }, 8000); } else S.owner = "";
   }
   $("ownUnlock").addEventListener("click", async function () {
-    var p = $("ownPass").value; if (!p) return;
-    S.owner = p;
-    try { await api("/owner/keys", {}, { owner: true }); $("ownPass").value = ""; ownerOpen(true); msg("ownLockMsg", "Unlocked.", "ok"); }
+    var p = $("ownPass").value; if (!p) return; S.owner = p;
+    try { await oapi("/owner/keys", {}); $("ownPass").value = ""; ownerOpen(true); }
     catch (e) { S.owner = ""; msg("ownLockMsg", e.status === 401 ? "Password galat hai." : e.message, "err"); }
   });
   $("ownLock2").addEventListener("click", function () { ownerOpen(false); msg("ownLockMsg", "Locked.", ""); });
 
+  $("mintDur").addEventListener("change", function () { $("customWrap").style.display = this.value === "custom" ? "block" : "none"; });
+  $("mintBtn").addEventListener("click", async function () {
+    var name = $("mintName").value.trim() || "JAS", sel = $("mintDur").value, minutes;
+    if (sel === "custom") { var v = $("mintCustom").value; minutes = v ? Math.round((Date.parse(v) - Date.now()) / 60000) : NaN; if (!(minutes >= 1)) { msg("mintMsg", "Future ka valid date/time chuno.", "err"); return; } }
+    else minutes = Number(sel);
+    $("mintBtn").disabled = true; msg("mintMsg", "Bana raha hai...", "");
+    try {
+      var j = await oapi("/owner/mintkey", { name: name, minutes: minutes, apiKey: $("mintApi").value.trim() });
+      if (S.ownUrl) URL.revokeObjectURL(S.ownUrl);
+      S.ownUrl = URL.createObjectURL(new Blob([j.file], { type: "application/octet-stream" }));
+      var a = $("mintDl"); a.href = S.ownUrl; a.download = j.filename; a.textContent = "⬇ Download " + j.filename; a.style.display = "inline-flex"; a.click();
+      $("mintApi").value = ""; msg("mintMsg", "✓ " + j.filename + " bana (" + j.label + "). Ek hi baar chalega; time tab shuru hoga jab user activate kare.", "ok"); loadKeys();
+    } catch (e) { if (!ownerErr(e)) msg("mintMsg", e.message, "err"); }
+    finally { $("mintBtn").disabled = false; }
+  });
+
+  async function loadKeys() {
+    try {
+      var keys = (await oapi("/owner/keys", {})).keys || [];
+      $("fkList").innerHTML = keys.length ? keys.map(function (k) {
+        return '<div class="item"><div><strong>' + esc(k.label) + "</strong><small>" + esc(k.masked) + ' • <span class="pill ' + (k.on ? "ok" : "bad") + '">' + (k.on ? "ON" : "OFF") + '</span></small></div><div class="row" style="gap:6px"><button class="btn" data-tg="' + esc(k.id) + '" data-on="' + (k.on ? "0" : "1") + '" type="button">' + (k.on ? "OFF karo" : "ON karo") + '</button><button class="btn danger" data-fdel="' + esc(k.id) + '" type="button">Delete</button></div></div>';
+      }).join("") : '<div class="msg err">Koi engine key nahi. Add karo, warna generate nahi hoga.</div>';
+    } catch (e) { oBox("fkList", e); }
+  }
+  $("keysRef").addEventListener("click", loadKeys);
+  $("fkAdd").addEventListener("click", async function () {
+    try { await oapi("/owner/keys/add", { label: $("fkLabel").value.trim(), key: $("fkKey").value.trim() }); $("fkKey").value = ""; $("fkLabel").value = ""; omsg("Key add ho gayi.", "ok"); loadKeys(); }
+    catch (e) { if (!ownerErr(e)) omsg(e.message, "err"); }
+  });
+  $("fkList").addEventListener("click", async function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    try {
+      if (t.dataset.tg !== undefined) await oapi("/owner/keys/toggle", { id: t.dataset.tg, on: t.dataset.on === "1" });
+      else if (t.dataset.fdel !== undefined) await oapi("/owner/keys/delete", { id: t.dataset.fdel });
+      else return; loadKeys();
+    } catch (er) { if (!ownerErr(er)) omsg(er.message, "err"); }
+  });
+
+  async function loadUtrs() {
+    try {
+      var items = (await oapi("/owner/utrs", {})).items || [];
+      $("utrList").innerHTML = items.length ? items.map(function (u) {
+        var cls = u.status === "approved" ? "ok" : u.status === "pending" ? "warn" : "bad";
+        var acts = u.status === "pending" ? '<button class="btn good" data-ap="' + esc(u.utr) + '" type="button">Confirm &amp; Code Do</button><button class="btn danger" data-rj="' + esc(u.utr) + '" type="button">Reject</button>' : (u.code ? '<button class="btn" data-copy="' + esc(u.code) + '" type="button">Copy code</button>' : "");
+        return '<div class="item"><div><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + "</strong><small>" + esc(u.email) + " • UTR " + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + "</span></small>" + (u.code ? '<div class="otp">' + esc(u.code) + "</div>" : "") + '</div><div class="row" style="gap:6px">' + acts + "</div></div>";
+      }).join("") : '<div class="msg">Koi payment request nahi.</div>';
+    } catch (e) { oBox("utrList", e); }
+  }
+  $("utrRef").addEventListener("click", loadUtrs);
+  $("utrList").addEventListener("click", async function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    try {
+      if (t.dataset.ap) { var r = await oapi("/owner/utr/approve", { utr: t.dataset.ap }); omsg("Confirmed. One-time code: " + r.code, "ok"); }
+      else if (t.dataset.rj) { await oapi("/owner/utr/reject", { utr: t.dataset.rj }); omsg("Rejected.", ""); }
+      else if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Copied"; } catch (_) {} return; }
+      else return; loadUtrs();
+    } catch (er) { if (!ownerErr(er)) omsg(er.message, "err"); }
+  });
+
   async function loadPending() {
     try {
-      var j = await api("/owner/pending", {}, { owner: true }), list = j.pending || [];
+      var list = (await oapi("/owner/pending", {})).pending || [];
       $("pendList").innerHTML = list.length ? list.map(function (u) {
         return '<div class="item"><div><strong>' + esc(u.name) + "</strong><small>" + esc(u.email) + " • " + esc(u.audience) + '</small><div class="otp">' + esc(u.otp) + '</div></div><div class="row" style="gap:6px"><button class="btn" data-copy="' + esc(u.otp) + '" type="button">Copy OTP</button><button class="btn danger" data-rej="' + esc(u.email) + '" type="button">Reject</button></div></div>';
       }).join("") : '<div class="msg">Koi pending signup nahi.</div>';
-    } catch (e) { if (!ownerErr(e)) $("pendList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+    } catch (e) { oBox("pendList", e); }
   }
-  $("pendList").addEventListener("click", async function (e) {
-    var t = e.target;
-    if (t.dataset.copy !== undefined) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Copied"; } catch (_) {} }
-    if (t.dataset.rej !== undefined) { try { await api("/owner/reject", { email: t.dataset.rej }, { owner: true }); loadPending(); } catch (err) { ownerErr(err); } }
-  });
   $("pendRef").addEventListener("click", loadPending);
+  $("pendList").addEventListener("click", async function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.copy !== undefined) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Copied"; } catch (_) {} }
+    if (t.dataset.rej !== undefined) { try { await oapi("/owner/reject", { email: t.dataset.rej }); loadPending(); } catch (er) { ownerErr(er); } }
+  });
 
-  async function loadUsers() {
-    try { var j = await api("/owner/users", {}, { owner: true }); S.usersCache = j.users || []; renderUsers(); }
-    catch (e) { if (!ownerErr(e)) $("userList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
-  }
+  async function loadUsers() { try { S.users = (await oapi("/owner/users", {})).users || []; renderUsers(); } catch (e) { oBox("userList", e); } }
   function renderUsers() {
     var q = $("userSearch").value.trim().toLowerCase();
-    var list = S.usersCache.filter(function (u) { return !q || u.email.indexOf(q) > -1 || String(u.name).toLowerCase().indexOf(q) > -1; });
+    var list = S.users.filter(function (u) { return !q || u.email.indexOf(q) > -1 || String(u.name).toLowerCase().indexOf(q) > -1; });
     $("userList").innerHTML = list.length ? list.map(function (u) {
-      return '<div class="item"><div><strong>' + esc(u.name) + "</strong><small>" + esc(u.email) + ' • <span class="pill ' + (u.blocked ? "bad" : "ok") + '">' + (u.blocked ? "BLOCKED" : "active") + '</span></small></div><button class="btn ' + (u.blocked ? "" : "danger") + '" data-block="' + esc(u.email) + '" data-val="' + (u.blocked ? "0" : "1") + '" type="button">' + (u.blocked ? "Unblock" : "Block") + "</button></div>";
+      return '<div class="item"><div><strong>' + esc(u.email) + '</strong><small>' + esc(u.name) + ' • <span class="pill ' + (u.blocked ? "bad" : "ok") + '">' + (u.blocked ? "BLOCKED" : "active") + '</span></small></div><button class="btn ' + (u.blocked ? "good" : "danger") + '" data-block="' + esc(u.email) + '" data-val="' + (u.blocked ? "0" : "1") + '" type="button">' + (u.blocked ? "Unblock" : "Block") + "</button></div>";
     }).join("") : '<div class="msg">Koi user nahi.</div>';
   }
   $("userSearch").addEventListener("input", renderUsers);
   $("usersRef").addEventListener("click", loadUsers);
   $("userList").addEventListener("click", async function (e) {
-    var t = e.target; if (t.dataset.block === undefined) return;
-    t.disabled = true;
-    try { await api("/owner/block", { email: t.dataset.block, blocked: t.dataset.val === "1" }, { owner: true }); loadUsers(); }
-    catch (err) { t.disabled = false; if (!ownerErr(err)) msg("ownLockMsg", err.message, "err"); }
-  });
-
-  async function loadUtrs() {
-    try {
-      var j = await api("/owner/utrs", {}, { owner: true }), items = j.items || [];
-      $("utrList").innerHTML = items.length ? items.map(function (u) {
-        var acts = u.status === "pending"
-          ? '<button class="btn" data-ap="' + esc(u.utr) + '" type="button">Confirm &amp; code do</button><button class="btn danger" data-rj="' + esc(u.utr) + '" type="button">Reject</button>'
-          : (u.code ? "<small>" + esc(u.code) + "</small>" : "");
-        return '<div class="item"><div><strong>' + esc(u.plan) + " • ₹" + esc(u.amount) + "</strong><small>" + esc(u.email) + " • UTR " + esc(u.utr) + ' • <span class="pill ' + (u.status === "approved" ? "ok" : u.status === "pending" ? "warn" : "bad") + '">' + esc(u.status) + '</span></small></div><div class="row" style="gap:6px">' + acts + "</div></div>";
-      }).join("") : '<div class="msg">Koi payment request nahi.</div>';
-    } catch (e) { if (!ownerErr(e)) $("utrList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
-  }
-  $("utrRef").addEventListener("click", loadUtrs);
-  $("utrList").addEventListener("click", async function (e) {
-    var t = e.target;
-    try {
-      if (t.dataset.ap) { var r = await api("/owner/utr/approve", { utr: t.dataset.ap }, { owner: true }); msg("ownLockMsg", "Confirmed. One-time code: " + r.code, "ok"); }
-      else if (t.dataset.rj) { await api("/owner/utr/reject", { utr: t.dataset.rj }, { owner: true }); msg("ownLockMsg", "Rejected.", ""); }
-      else return;
-      loadUtrs();
-    } catch (err) { if (!ownerErr(err)) msg("ownLockMsg", err.message, "err"); }
-  });
-
-  async function loadKeys() {
-    try {
-      var j = await api("/owner/keys", {}, { owner: true }), keys = j.keys || [];
-      $("fkList").innerHTML = keys.length ? keys.map(function (k) {
-        return '<div class="item"><div><strong>' + esc(k.label) + "</strong><small>" + esc(k.masked) + ' • <span class="pill ' + (k.on ? "ok" : "bad") + '">' + (k.on ? "ON" : "OFF") + '</span></small></div><div class="row" style="gap:6px"><button class="btn" data-tg="' + esc(k.id) + '" data-on="' + (k.on ? "0" : "1") + '" type="button">' + (k.on ? "OFF karo" : "ON karo") + '</button><button class="btn danger" data-fdel="' + esc(k.id) + '" type="button">Delete</button></div></div>';
-      }).join("") : '<div class="msg err">Koi Fish key nahi. Add karo, warna generate nahi hoga.</div>';
-    } catch (e) { if (!ownerErr(e)) $("fkList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
-  }
-  $("fkAdd").addEventListener("click", async function () {
-    try { await api("/owner/keys/add", { label: $("fkLabel").value.trim(), key: $("fkKey").value.trim() }, { owner: true }); $("fkKey").value = ""; $("fkLabel").value = ""; loadKeys(); }
-    catch (e) { if (!ownerErr(e)) msg("ownLockMsg", e.message, "err"); }
-  });
-  $("fkList").addEventListener("click", async function (e) {
-    var t = e.target;
-    try {
-      if (t.dataset.tg !== undefined) await api("/owner/keys/toggle", { id: t.dataset.tg, on: t.dataset.on === "1" }, { owner: true });
-      if (t.dataset.fdel !== undefined) await api("/owner/keys/delete", { id: t.dataset.fdel }, { owner: true });
-      loadKeys();
-    } catch (err) { if (!ownerErr(err)) msg("ownLockMsg", err.message, "err"); }
-  });
-
-  $("mintDur").addEventListener("change", function () { $("customWrap").style.display = this.value === "custom" ? "block" : "none"; });
-  $("mintBtn").addEventListener("click", async function () {
-    var name = $("mintName").value.trim() || "JAS", sel = $("mintDur").value, minutes;
-    if (sel === "custom") {
-      var v = $("mintCustom").value;
-      minutes = v ? Math.round((Date.parse(v) - Date.now()) / 60000) : NaN;
-      if (!(minutes >= 1)) { msg("mintMsg", "Future ka valid date/time chuno.", "err"); return; }
-    } else minutes = Number(sel);
-    $("mintBtn").disabled = true; msg("mintMsg", "Bana raha hai...", "");
-    try {
-      var j = await api("/owner/mintkey", { name: name, minutes: minutes, apiKey: $("mintApi").value.trim() }, { owner: true });
-      var url = URL.createObjectURL(new Blob([j.file], { type: "application/octet-stream" }));
-      var a = document.createElement("a"); a.href = url; a.download = j.filename; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      $("mintApi").value = "";
-      msg("mintMsg", "✓ " + j.filename + " bana. Expiry: " + new Date(j.expiresAt).toLocaleString() + ". Ek hi baar use hoga.", "ok");
-      loadKeys();
-    } catch (e) { if (!ownerErr(e)) msg("mintMsg", e.message, "err"); }
-    finally { $("mintBtn").disabled = false; }
+    var t = e.target.closest("[data-block]"); if (!t) return; t.disabled = true;
+    try { await oapi("/owner/block", { email: t.dataset.block, blocked: t.dataset.val === "1" }); await loadUsers(); }
+    catch (er) { t.disabled = false; if (!ownerErr(er)) omsg(er.message, "err"); }
   });
 
   /* ---------- init ---------- */
   window.addEventListener("beforeunload", function () { if (S.urlMain) URL.revokeObjectURL(S.urlMain); });
-  loadS();
-  authView(); renderVoices(); renderAll(); vpnCheck(); refreshMe();
+  loadS(); authView(); renderVoices(); renderAll(); gateMsg(); vpnCheck().then(gateMsg); refreshMe().then(loadHistory);
 })();
 </script>
 </body>
