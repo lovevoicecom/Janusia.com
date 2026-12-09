@@ -1,129 +1,181 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="midnight">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#080b14" />
 <title>Janu Free TTS — Janusia Studio</title>
 <meta name="robots" content="noindex" />
+<script>try{var t=localStorage.getItem("jn_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
-:root{--bg:#080b14;--bg2:#0d1424;--card:#121c30;--card2:#192640;--line:rgba(148,163,184,.2);--text:#f8fafc;--sub:#cbd5e1;--muted:#94a3b8;--violet:#8b5cf6;--cyan:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#fb7185}
+:root,[data-theme=midnight]{--bg:#080b14;--bg2:#0d1424;--card:#121c30;--card2:#192640;--line:rgba(148,163,184,.2);--text:#f8fafc;--sub:#cbd5e1;--muted:#94a3b8;--violet:#8b5cf6;--cyan:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#fb7185;--okt:#6ee7b7;--badt:#fecdd3;--bad2:#fda4af;--warnt:#fde68a;--link:#67e8f9;--bgl1:rgba(139,92,246,.2);--bgl2:rgba(6,182,212,.16);--glow:rgba(139,92,246,.4);--h1:#c4b5fd;--h2:#67e8f9;--onacc:#fff;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+[data-theme=ocean]{--bg:#06121c;--bg2:#0a1c2b;--card:#0e2a3e;--card2:#133a54;--line:rgba(125,190,230,.22);--text:#f0f9ff;--sub:#c7e3f5;--muted:#8fb4cc;--violet:#0ea5e9;--cyan:#2dd4bf;--okt:#6ee7b7;--link:#7dd3fc;--bgl1:rgba(14,165,233,.22);--bgl2:rgba(45,212,191,.14);--glow:rgba(14,165,233,.4);--h1:#7dd3fc;--h2:#5eead4}
+[data-theme=emerald]{--bg:#06140f;--bg2:#0a1f17;--card:#0f2d22;--card2:#143c2d;--line:rgba(110,231,183,.2);--text:#f0fdf4;--sub:#c9ecd9;--muted:#8db8a2;--violet:#10b981;--cyan:#a3e635;--ok:#34d399;--link:#bef264;--bgl1:rgba(16,185,129,.22);--bgl2:rgba(163,230,53,.12);--glow:rgba(16,185,129,.4);--h1:#6ee7b7;--h2:#d9f99d;--onacc:#04210f}
+[data-theme=solar]{--bg:#fbf6ea;--bg2:#f4ebd6;--card:#ffffff;--card2:#f7efdf;--line:rgba(120,85,20,.24);--text:#1f2430;--sub:#3b4252;--muted:#6b7280;--violet:#d97706;--cyan:#f5b301;--ok:#059669;--warn:#d97706;--bad:#e11d48;--okt:#047857;--badt:#be123c;--bad2:#be123c;--warnt:#92400e;--link:#b45309;--bgl1:rgba(245,179,1,.22);--bgl2:rgba(217,119,6,.12);--glow:rgba(217,119,6,.35);--h1:#b45309;--h2:#d97706;--onacc:#231400;--shadow:0 10px 30px rgba(120,85,20,.15);color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;width:100%;max-width:100%;overflow-x:hidden}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));padding-top:env(safe-area-inset-top,0px)}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 20% 20%,rgba(139,92,246,.2),transparent 70%),radial-gradient(35% 30% at 80% 70%,rgba(6,182,212,.16),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;width:100%;max-width:100%;overflow-x:hidden;line-height:1.45}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));padding-top:env(safe-area-inset-top,0px);transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 20% 20%,var(--bgl1),transparent 70%),radial-gradient(35% 30% at 80% 70%,var(--bgl2),transparent 70%)}
 button,input,select,textarea,a{font-family:inherit;touch-action:manipulation}
-.wrap{max-width:820px;margin:0 auto;padding:10px 12px 24px;display:flex;flex-direction:column;gap:10px}
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.hdr h1{margin:0;font-size:1rem;font-weight:800;background:linear-gradient(90deg,#c4b5fd,#67e8f9,#c4b5fd);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.shell{max-width:1040px;margin:0 auto;padding:10px 12px 0;display:flex;flex-direction:column;gap:10px}
+.wrap{max-width:1040px;margin:0 auto;padding:10px 12px 28px;display:flex;flex-direction:column;gap:12px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.logo{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--onacc);background:linear-gradient(135deg,var(--violet),var(--cyan));flex:none}
+.hdr h1{margin:0;font-size:1.02rem;font-weight:800;color:var(--h1)}
 .hdr small{display:block;font-size:.7rem;color:var(--muted);word-break:break-all}
+.hacts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hacts select{width:auto;padding:7px 9px;font-size:.76rem;font-weight:700}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.chip{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.74rem;min-height:58px;transition:border-color .3s,color .3s}
-.chip strong{display:block;margin-top:3px;font-size:.84rem;word-break:break-word}
-.chip.ok{border-color:rgba(16,185,129,.4);color:#6ee7b7}.chip.warn{border-color:rgba(245,158,11,.4);color:#fde68a}.chip.bad{border-color:rgba(251,113,133,.45);color:#fecdd3}
-.bar2{display:none;padding:12px;border-radius:12px;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.5);color:#fecdd3;font-size:.84rem;font-weight:700;text-align:center;gap:8px;flex-direction:column;align-items:center}
+.chip{padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:.74rem;min-height:60px;color:var(--sub);transition:border-color .3s,color .3s}
+.chip strong{display:block;margin-top:3px;font-size:.86rem;word-break:break-word;color:inherit}
+.chip.ok{border-color:rgba(16,185,129,.5);color:var(--okt)}.chip.warn{border-color:rgba(245,158,11,.5);color:var(--warnt)}.chip.bad{border-color:rgba(251,113,133,.55);color:var(--badt)}
+.bar2{display:none;padding:12px;border-radius:14px;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.5);color:var(--badt);font-size:.84rem;font-weight:700;text-align:center;gap:8px;flex-direction:column;align-items:center}
 .bar2.show{display:flex}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px}
-.view{display:none;flex-direction:column;gap:10px}.view.active{display:flex}
-.view.active>.card{animation:fadeIn .35s ease both}
-label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:4px}
-input[type=text],input[type=password],input[type=email],input[type=datetime-local],input[type=number],select,textarea{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:.88rem;outline:none}
-textarea{min-height:160px;resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
-.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--card2);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow)}
+.card>strong:first-child,.card .row>strong{font-size:.95rem}
+.view{display:none;flex-direction:column;gap:12px}.view.active{display:flex}
+.view.active>.card,.view.active .studio>*{animation:fadeIn .35s ease both}
+label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+input[type=text],input[type=password],input[type=email],input[type=datetime-local],input[type=number],select,textarea{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--bgl2)}
+textarea{min-height:190px;resize:vertical;line-height:1.55}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--card2);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .2s,background .2s;white-space:nowrap}
 .btn:hover:not(:disabled){border-color:var(--cyan)}
-.btn:active:not(:disabled){background:var(--line)}
-.btn.danger{color:#fda4af;border-color:rgba(251,113,133,.35)}
-.btn.good{color:#6ee7b7;border-color:rgba(16,185,129,.4)}
+.btn.danger{color:var(--bad2);border-color:rgba(251,113,133,.4)}
+.btn.good{color:var(--okt);border-color:rgba(16,185,129,.45)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.big{width:100%;border:none;border-radius:12px;padding:14px;background:linear-gradient(90deg,var(--violet),var(--cyan));background-size:200% 100%;color:#fff;font-size:1rem;font-weight:800;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;transition:box-shadow .25s,background-position .5s}
-.big:hover:not(:disabled){background-position:100% 0;box-shadow:0 6px 22px rgba(139,92,246,.4)}
-.big:disabled{opacity:.45;cursor:not-allowed}
-.sw{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:.82rem;font-weight:700;color:var(--sub);cursor:pointer;margin:0}
+.big{width:100%;border:none;border-radius:13px;padding:15px;background:linear-gradient(90deg,var(--violet),var(--cyan));background-size:200% 100%;color:var(--onacc);font-size:1rem;font-weight:800;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:box-shadow .25s,background-position .5s}
+.big:hover:not(:disabled){background-position:100% 0;box-shadow:0 8px 26px var(--glow)}
+.big:disabled,.big[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.sw{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);font-size:.82rem;font-weight:700;color:var(--sub);cursor:pointer;margin:0}
 .sw input{width:20px;height:20px;accent-color:var(--violet);flex:none}
-.sw a{color:#67e8f9}
-.msg{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:.8rem;color:var(--sub);word-break:break-word;min-height:40px}
-.msg.ok{border-color:rgba(16,185,129,.45);color:#a7f3d0}.msg.err{border-color:rgba(251,113,133,.45);color:#fecdd3}
-.bar{height:6px;border-radius:6px;background:var(--bg2);overflow:hidden}
+.msg{padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);font-size:.8rem;color:var(--sub);word-break:break-word;min-height:42px}
+.msg.ok{border-color:rgba(16,185,129,.5);color:var(--okt)}.msg.err{border-color:rgba(251,113,133,.55);color:var(--badt)}
+.bar{height:7px;border-radius:7px;background:var(--bg2);overflow:hidden}
 .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .2s}
-.bar.busy>i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--violet),var(--cyan));background-size:28px 28px,100% 100%;animation:stripes .6s linear infinite}
-/* output card: fixed layout, opacity-only motion (no vertical bounce) */
-.out{display:none;flex-direction:column;gap:10px;padding:13px;border-radius:14px;position:relative;overflow:hidden;border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(90deg,var(--violet),var(--cyan),var(--violet)) border-box;background-size:100% 100%,200% 100%}
+.bar.busy>i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 8px,transparent 8px 16px),linear-gradient(90deg,var(--violet),var(--cyan));background-size:28px 28px,100% 100%;animation:stripes .6s linear infinite}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps3 span{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.76rem;font-weight:700;color:var(--sub)}
+.steps3 b{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--violet),var(--cyan));color:var(--onacc);font-size:.72rem;flex:none}
+.studio{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.span2{grid-column:1/-1}
+.out{display:none;flex-direction:column;gap:10px;padding:14px;border-radius:16px;position:relative;overflow:hidden;border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--violet),var(--cyan),var(--violet)) border-box;background-size:100% 100%,200% 100%;box-shadow:var(--shadow)}
 .out.show{display:flex}
 .out.reveal{animation:fadeIn .6s ease both,borderflow 4s linear infinite}
-.out::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 0%,rgba(139,92,246,.28),transparent 70%);opacity:0;pointer-events:none}
+.out::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 0%,var(--bgl1),transparent 70%);opacity:0;pointer-events:none}
 .out.reveal::before{animation:glow 1.6s ease-out both}
-.ready{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.9rem;color:#6ee7b7;min-height:20px}
+.ready{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.9rem;color:var(--okt);min-height:20px}
 .ring{position:relative;width:14px;height:14px;border-radius:50%;background:var(--ok);flex:none}
 .ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ok);animation:ringp 1.6s ease-out infinite}
 .eq{display:flex;align-items:flex-end;gap:3px;height:44px;overflow:hidden}
 .eq i{flex:1;height:12%;border-radius:3px;background:linear-gradient(var(--cyan),var(--violet));opacity:.5}
 .out.playing .eq i{opacity:1;animation:eq var(--d,.7s) ease-in-out infinite alternate}
 audio{display:block;width:100%;height:40px}
-.dl{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:10px;background:var(--ok);color:#042f1e;font-weight:800;font-size:.85rem;text-decoration:none;position:relative;overflow:hidden}
+.dl{display:inline-flex;align-items:center;justify-content:center;padding:12px 14px;border-radius:11px;background:var(--ok);color:#04210f;font-weight:800;font-size:.86rem;text-decoration:none;position:relative;overflow:hidden}
 .dl::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 2.8s ease-in-out infinite}
-.list{display:flex;flex-direction:column;gap:7px;max-height:420px;overflow-y:auto;overflow-anchor:none}
-.item{padding:9px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;overflow:hidden}
-.item>div:first-child{flex:1;min-width:150px}
-.item small{display:block;color:var(--muted);word-break:break-all;margin-top:2px}
-.item audio{height:36px;margin-top:6px}
-.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.pill.ok{color:#6ee7b7;border-color:rgba(16,185,129,.45)}.pill.bad{color:#fecdd3;border-color:rgba(251,113,133,.45)}.pill.warn{color:#fde68a;border-color:rgba(245,158,11,.45)}
-.otp{font-size:1.05rem;font-weight:800;letter-spacing:.12em;color:#67e8f9;word-break:break-all}
-.mono{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.plan{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s,box-shadow .25s}
-.plan:hover{box-shadow:0 8px 26px rgba(139,92,246,.22);border-color:var(--violet)}
-.plan.hot{border-color:var(--violet)}
-.plan .price{font-size:1.5rem;font-weight:800}
-.plan .perk{font-size:.78rem;color:var(--sub);line-height:1.4}
+.list{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-x:hidden;overflow-y:auto;overflow-anchor:none}
+.item{padding:11px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;gap:9px}
+.item>div:first-child{min-width:0}
+.item>.row{justify-content:flex-start;gap:6px}
+.item .btn{flex:0 1 auto;white-space:normal;text-align:center}
+.item small{display:block;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
+.item strong{overflow-wrap:anywhere}
+.item audio{height:38px;margin-top:8px}
+.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;display:inline-block}
+.pill.ok{color:var(--okt);border-color:rgba(16,185,129,.5)}.pill.bad{color:var(--badt);border-color:rgba(251,113,133,.5)}.pill.warn{color:var(--warnt);border-color:rgba(245,158,11,.5)}
+.otp{font-size:1rem;font-weight:800;letter-spacing:.08em;color:var(--link);overflow-wrap:anywhere;word-break:break-all;margin-top:4px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.muted{color:var(--muted);font-size:.78rem}
+/* plans */
+.hero{background:linear-gradient(135deg,var(--card),var(--card2));border-color:rgba(139,92,246,.45)}
+.hero .big-n{font-size:1.5rem;font-weight:900;color:var(--link)}
+.use{display:flex;flex-wrap:wrap;gap:8px}
+.use button{border:1px solid var(--line);background:var(--bg2);color:var(--sub);border-radius:99px;padding:9px 13px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s}
+.use button.on{background:linear-gradient(90deg,var(--violet),var(--cyan));color:var(--onacc);border-color:transparent}
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,box-shadow .25s;box-shadow:var(--shadow);overflow:hidden}
+.plan::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--line)}
+.plan:hover{border-color:var(--cyan)}
+.plan.rec{border:2px solid var(--violet);padding:19px 15px 15px;box-shadow:0 0 0 4px var(--bgl1),var(--shadow)}
+.plan.rec::before{background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.plan .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.plan h3{margin:0;font-size:1.02rem;line-height:1.25}
+.plan .tag{flex:none;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.plan.rec .tag{background:linear-gradient(90deg,var(--violet),var(--cyan));border-color:transparent;color:var(--onacc)}
+.plan .pp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.plan .price{font-size:2.1rem;font-weight:900;line-height:1}
+.plan .pdur{font-size:.84rem;color:var(--muted);font-weight:700}
+.plan .per{align-self:flex-start;font-size:.76rem;color:var(--okt);font-weight:800;padding:5px 10px;border-radius:9px;background:rgba(16,185,129,.12)}
+.plan ul,.gets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.82rem;color:var(--sub)}
+.plan ul{flex:1;padding-top:10px;border-top:1px dashed var(--line)}
+.plan li,.gets li{display:flex;gap:8px;align-items:flex-start}
+.plan li::before,.gets li::before{content:"✓";color:var(--ok);font-weight:900;flex:none}
+.plan .cta{width:100%;margin-top:auto}
+.plan .cta.btn{padding:13px;font-size:.88rem}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.flow span{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:9px 4px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.7rem;font-weight:700;color:var(--sub)}
+.flow b{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--violet),var(--cyan));color:var(--onacc);font-size:.72rem}
+@media (min-width:641px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.plan.rec{order:-1}}
+.stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stepper span{text-align:center;padding:7px 4px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:.72rem;font-weight:800;color:var(--muted)}
+.stepper span.on{background:linear-gradient(90deg,var(--violet),var(--cyan));color:var(--onacc);border-color:transparent}
+.stepper span.done{color:var(--okt);border-color:rgba(16,185,129,.5)}
+.payamt{font-size:2rem;font-weight:900;text-align:center;line-height:1.1}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.74rem}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.trust{font-size:.74rem;color:var(--muted);line-height:1.5;padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px dashed var(--line)}
+.qrimg{width:100%;max-width:240px;aspect-ratio:1/1;margin:0 auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff;object-fit:contain}
+/* misc */
 .stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stat>div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.78rem;color:var(--sub);line-height:1.5}
+.stat>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:.78rem;color:var(--sub);line-height:1.5}
 .stat b{display:block;color:var(--text);font-size:.8rem;margin-bottom:2px}
 .vcard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.vcard>div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.vcard small{color:var(--muted);word-break:break-all;font-size:.68rem}
+.vcard>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:6px}
+.vcard small{color:var(--muted);overflow-wrap:anywhere;font-size:.68rem}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid var(--line)}
-.tab{border:none;border-radius:10px;padding:11px 2px;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
-.tab.active{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff}
-.modal,.lock{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.8);backdrop-filter:blur(4px)}
+.tab{border:none;border-radius:11px;padding:11px 2px;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+.tab.active{background:linear-gradient(135deg,var(--violet),var(--cyan));color:var(--onacc)}
+.modal,.lock{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.78);backdrop-filter:blur(4px)}
 .modal.show,.lock.show{display:flex}
-#legalModal{z-index:70}
-.lock{z-index:100;background:#05070d}
-.sheet{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;animation:pop .25s ease both}
-.legal{font-size:.82rem;color:var(--sub);line-height:1.55}.legal li{margin-bottom:6px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:var(--bg2)}
-.seg button{border:none;border-radius:8px;padding:8px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
-.seg button.active{background:var(--card2);color:var(--text)}
-.qrimg{width:100%;max-width:260px;aspect-ratio:1/1;margin:0 auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff;object-fit:contain}
+#legalModal,#guideModal{z-index:70}
+.lock{z-index:100;background:var(--bg)}
+.sheet{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:11px;animation:fadeIn .25s ease both;color:var(--text)}
+.sheet.wide{max-width:760px}
+.legal{font-size:.82rem;color:var(--sub);line-height:1.6}.legal li{margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg2)}
+.seg button{border:none;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font-weight:800;cursor:pointer}
+.seg button.active{background:var(--card2);color:var(--text);box-shadow:0 1px 0 var(--line)}
 .pre{white-space:pre-wrap;word-break:break-word;min-height:90px;resize:vertical}
-.linkbtn{background:none;border:none;color:#67e8f9;font-size:.8rem;font-weight:700;cursor:pointer;padding:2px 0;text-align:left}
+.linkbtn{background:none;border:none;color:var(--link);font-size:.8rem;font-weight:700;cursor:pointer;padding:2px 0;text-align:left}
 .cd{display:none;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
 .cd.show{display:flex}
-.cd .num{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;border:3px solid rgba(139,92,246,.25);border-top-color:var(--cyan);animation:spin 1s linear infinite;flex:none}
+.cd .num{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;border:3px solid var(--line);border-top-color:var(--cyan);animation:spin 1s linear infinite;flex:none}
 .cd .num b{animation:spin 1s linear infinite reverse}
 .cd.done .num{animation:none;border-color:var(--ok)}.cd.done .num b{animation:none}
 #welcome{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,15,.86);backdrop-filter:blur(6px)}
 #welcome.show{display:flex;animation:fadeIn .35s ease both}
-.wbox{max-width:340px;text-align:center;padding:26px 22px;border-radius:20px;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(139,92,246,.5);box-shadow:0 20px 60px rgba(139,92,246,.35)}
+.wbox{max-width:340px;text-align:center;padding:26px 22px;border-radius:20px;background:var(--card);border:1px solid var(--violet);box-shadow:0 20px 60px var(--glow);color:var(--text)}
 .wbox .em{font-size:2.8rem;display:inline-block;animation:bounce 1.2s ease-in-out infinite}
-.wbox h2{margin:8px 0 4px;font-size:1.3rem;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wbox h2{margin:8px 0 4px;font-size:1.3rem;color:var(--h1)}
 .wbox p{margin:0;color:var(--sub);font-size:.88rem}
-/* turbo ball */
-#turbo,#turboMini{position:fixed;left:0;top:0;z-index:40;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;display:none;will-change:transform}
-#turbo{width:58px;height:58px;cursor:grab;background:radial-gradient(circle at 30% 28%,#fff8,transparent 38%),radial-gradient(circle at 50% 50%,var(--cyan),var(--violet));box-shadow:0 6px 22px rgba(139,92,246,.55),inset 0 -6px 12px rgba(0,0,0,.25);align-items:center;justify-content:center;font-size:1.5rem}
-#turbo.hot{box-shadow:0 0 0 4px rgba(6,182,212,.35),0 0 34px rgba(6,182,212,.9),inset 0 -6px 12px rgba(0,0,0,.25)}
-#turbo.drag{cursor:grabbing}
-#turboMini{width:28px;height:28px;z-index:39;pointer-events:none;background:radial-gradient(circle at 32% 28%,#fff9,transparent 40%),radial-gradient(circle,#f9a8d4,#a78bfa);box-shadow:0 4px 12px rgba(167,139,250,.5);align-items:center;justify-content:center;font-size:.8rem}
-#turboMini.hop{animation:hop .45s ease-out}
-.rip{position:fixed;z-index:38;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #67e8f9;pointer-events:none;animation:rip .6s ease-out forwards}
-.rip.big{border-color:#f9a8d4;border-width:3px;animation-duration:.85s}
-.spark{position:fixed;z-index:38;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fde68a;pointer-events:none;animation:spark .6s ease-out forwards}
-@keyframes drift{to{transform:translate3d(6%,4%,0) scale(1.12)}}
+/* guide */
+.gcard{border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--bg2);display:flex;flex-direction:column;gap:10px}
+.gcard h4{margin:0;font-size:.98rem}.gcard h4 small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.gstep{display:flex;gap:10px;align-items:flex-start}
+.gstep i{font-style:normal;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));color:var(--onacc);font-weight:800;font-size:.74rem;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.gstep p{margin:0;font-size:.82rem;color:var(--text)}.gstep p span{display:block;color:var(--muted);font-size:.76rem;margin-top:1px}
+.mock{border:1px dashed var(--line);border-radius:12px;padding:10px;background:var(--card);display:flex;flex-direction:column;gap:7px;font-size:.72rem;color:var(--sub)}
+.mk{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg2)}
+.mk.hl{border-color:var(--cyan);box-shadow:0 0 0 2px var(--bgl2)}
+.mk.btnm{background:linear-gradient(90deg,var(--violet),var(--cyan));color:var(--onacc);font-weight:800;text-align:center;border:none}
+.mkrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pop{from{opacity:0}to{opacity:1}}
 @keyframes shine{to{background-position:200% 0}}
 @keyframes stripes{to{background-position:28px 0,0 0}}
 @keyframes borderflow{to{background-position:0 0,200% 0}}
@@ -133,53 +185,69 @@ audio{display:block;width:100%;height:40px}
 @keyframes sweep{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
-@keyframes hop{0%{scale:1}40%{scale:1.7}100%{scale:1}}
-@keyframes rip{from{transform:scale(.5);opacity:.95}to{transform:scale(5);opacity:0}}
-@keyframes spark{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
-@media (max-width:600px){.chips,.g2,.g3,.plans,.stat,.vcard{grid-template-columns:minmax(0,1fr)}.vcard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ownOpen{display:none;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:640px){.chips,.g2,.g3,.stat{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.steps3{grid-template-columns:minmax(0,1fr)}.steps3 span{padding:7px 10px}.vcard{grid-template-columns:repeat(2,minmax(0,1fr))}.g2.keep{grid-template-columns:repeat(2,minmax(0,1fr))}.plan .price{font-size:1.6rem}}
+@media (min-width:900px){.studio{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.view.active.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#ownOpen{grid-template-columns:repeat(2,minmax(0,1fr))}.full{grid-column:1/-1}.plans{grid-template-columns:repeat(4,minmax(0,1fr))}.vcard{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){body{padding-bottom:30px}.nav{position:sticky;top:8px;max-width:1016px;margin:0 auto;border:1px solid var(--line);border-radius:16px;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px;box-shadow:var(--shadow)}.tab{padding:12px 4px;font-size:.84rem}.shell{padding-top:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
   <header class="hdr">
-    <div style="flex:1"><h1>Janu Free TTS — Janusia Studio</h1><small id="subInfo">Login karo to start karo</small></div>
-    <div class="row"><button id="acctBtn" class="btn" type="button">Login</button><a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+    <div class="brand"><div class="logo">J</div><div style="min-width:0"><h1>Janu Free TTS</h1><small id="subInfo">Login karo to start karo</small></div></div>
+    <div class="hacts">
+      <select id="themeSel" aria-label="Theme"></select>
+      <button id="guideBtn" class="btn" type="button">📖 Guide</button>
+      <a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <button id="acctBtn" class="btn good" type="button">Login</button>
+    </div>
   </header>
+  <nav class="nav" aria-label="Main">
+    <button class="tab active" data-t="vStudio" type="button">🎙 Studio</button>
+    <button class="tab" data-t="vTools" type="button">🧰 Tools</button>
+    <button class="tab" data-t="vHistory" type="button">🕘 History</button>
+    <button class="tab" data-t="vPlans" type="button">💎 Plans</button>
+    <button class="tab" data-t="vOwner" type="button">🔐 Owner</button>
+  </nav>
+</div>
 
+<main class="wrap">
   <div class="chips">
     <div id="planChip" class="chip bad"><div>Plan</div><strong id="planVal">Login required</strong></div>
     <div id="freeChip" class="chip"><div>Limit left</div><strong id="freeVal">--</strong></div>
   </div>
   <div id="limitBar" class="bar2" role="alert"></div>
-  <div id="ipBar" class="bar2" role="alert"><span id="ipTxt">Is network / device se kai accounts bane hain, isliye free tier band hai.</span><a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Contact Telegram Manager</a></div>
+  <div id="ipBar" class="bar2" role="alert"><span>Is network / device se kai accounts bane hain, isliye free tier band hai.</span><a class="btn" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">Contact Telegram Manager</a></div>
 
   <!-- STUDIO -->
   <section id="vStudio" class="view active">
-    <div class="card">
-      <div class="row"><strong id="scriptLbl">Your Script (60,000 chars)</strong><div class="row"><button id="pasteBtn" class="btn" type="button">Paste</button><button id="clearBtn" class="btn danger" type="button">Clear</button></div></div>
-      <textarea id="script" placeholder="Yahan script likho ya paste karo..."></textarea>
-      <div class="row" style="font-size:.75rem;color:var(--muted)"><span id="charStat">0 / 60,000 chars</span><span id="estStat">Est: --</span></div>
-      <div class="row" style="font-size:.75rem;color:var(--muted)"><span id="timeStat">0.0s</span><span id="pctStat">0%</span></div>
-      <div class="bar"><i id="barFill"></i></div>
-
-      <div><label for="modelSel">Janusia Voice Engine — Model</label><select id="modelSel"></select></div>
-      <div class="g2">
-        <div><label for="fmtSel">Output Format</label>
-          <select id="fmtSel"><option value="mp3" selected>MP3 (192 kbps)</option><option value="wav">WAV (Lossless PCM)</option></select></div>
-        <div><label for="langSel">Language</label>
-          <select id="langSel"><option value="auto" selected>Auto Detect</option><option value="en">English</option><option value="hi">Hindi</option><option value="hinglish">Hinglish</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select></div>
+    <div class="steps3"><span><b>1</b> Script likho</span><span><b>2</b> Model &amp; format chuno</span><span><b>3</b> Generate dabao</span></div>
+    <div class="studio">
+      <div class="card">
+        <div class="row"><strong id="scriptLbl">Your Script (60,000 chars)</strong><div class="row"><button id="pasteBtn" class="btn" type="button">📋 Paste</button><button id="clearBtn" class="btn danger" type="button">Clear</button></div></div>
+        <textarea id="script" placeholder="Yahan script likho ya paste karo..."></textarea>
+        <div class="row muted"><span id="charStat">0 / 60,000 chars</span><span id="estStat">Est: --</span></div>
+        <div class="row muted"><span id="timeStat">0.0s</span><span id="pctStat">0%</span></div>
+        <div class="bar"><i id="barFill"></i></div>
       </div>
-      <label class="sw" for="enhChk"><input id="enhChk" type="checkbox" checked /> Studio Voice Enhance (Anti-Clipping + Clarity DSP)</label>
-      <label class="sw" for="turboChk"><input id="turboChk" type="checkbox" checked /> Turbo Ball dikhao (tap = zyada parallel workers)</label>
-      <div class="g2">
+      <div class="card">
+        <strong>Settings</strong>
+        <div><label for="modelSel">Janusia Voice Engine — Model</label><select id="modelSel"></select></div>
+        <div class="g2 keep">
+          <div><label for="fmtSel">Output Format</label>
+            <select id="fmtSel"><option value="mp3" selected>MP3 (192 kbps)</option><option value="wav">WAV (Lossless)</option></select></div>
+          <div><label for="langSel">Language</label>
+            <select id="langSel"><option value="auto" selected>Auto Detect</option><option value="en">English</option><option value="hi">Hindi</option><option value="hinglish">Hinglish</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select></div>
+        </div>
+        <label class="sw" for="fbChk"><input id="fbChk" type="checkbox" /> Model na mile to doosre model se bana do (OFF = sirf chuna hua model)</label>
+        <label class="sw" for="enhChk"><input id="enhChk" type="checkbox" checked /> Studio Voice Enhance (Anti-Clipping + Clarity)</label>
         <div><label for="savedSel">Voice</label><select id="savedSel"><option value="">— default voice —</option></select></div>
         <div><label for="voiceId">Voice ID (optional)</label><input id="voiceId" type="text" placeholder="Voice ID paste karo" autocomplete="off" /></div>
+        <div class="g2 keep"><button id="genBtn" class="big" type="button">⚡ Generate</button><button id="stopBtn" class="btn danger" type="button" disabled style="padding:14px">⏹ Stop</button></div>
+        <div id="studioMsg" class="msg">Ready.</div>
       </div>
-
-      <div class="g2"><button id="genBtn" class="big" type="button">⚡ Generate Speech</button><button id="stopBtn" class="btn danger" type="button" disabled>⏹ Stop</button></div>
-      <div id="studioMsg" class="msg">Ready.</div>
-      <div id="outBox" class="out">
+      <div id="outBox" class="out span2">
         <div class="ready"><span class="ring"></span><span id="readyTxt">Voice ready</span></div>
         <div id="eq" class="eq" aria-hidden="true"></div>
         <audio id="player" controls preload="auto"></audio>
@@ -189,8 +257,15 @@ audio{display:block;width:100%;height:40px}
   </section>
 
   <!-- TOOLS -->
-  <section id="vTools" class="view">
-    <div class="card">
+  <section id="vTools" class="view two">
+    <div class="card full" id="directCard">
+      <div class="row"><strong>⚡ Direct Key Connect</strong><span id="dPill" class="pill">Off</span></div>
+      <div class="muted">Apni key file upload karo ya engine key paste karo — Connect dabate hi voice seedha Janusia Engine se banegi. Key sirf is tab ki memory mein rehti hai aur reload par hat jati hai.</div>
+      <div class="row" style="justify-content:flex-start"><button id="dPick" class="btn" type="button">📄 Key / Pass file chuno</button><input id="dFile" type="file" accept=".jkey,.txt,.key,application/octet-stream,text/plain" style="display:none" /><span id="dFileName" class="muted">Koi file nahi</span></div>
+      <div class="g2"><input id="dKey" type="password" placeholder="Ya engine key paste karo (sk-...)" autocomplete="off" /><div class="g2 keep"><button id="dConnect" class="btn good" type="button">Connect</button><button id="dDisc" class="btn danger" type="button" disabled>Disconnect</button></div></div>
+      <div id="dMsg" class="msg">Direct Key abhi connected nahi hai.</div>
+    </div>
+    <div class="card full">
       <div class="row"><strong>Voice ID Library</strong><button id="libRef" class="btn" type="button">Refresh</button></div>
       <div id="libList" class="vcard"></div>
     </div>
@@ -206,16 +281,18 @@ audio{display:block;width:100%;height:40px}
     <div class="card">
       <strong>Instant Voice Clone <span class="pill warn">Active plan</span></strong>
       <div><label for="cName">Voice Name</label><input id="cName" type="text" autocomplete="off" /></div>
-      <div class="row"><button id="pickAud" class="btn" type="button">Audio chuno</button><input id="cAudio" type="file" accept="audio/*" style="display:none" /><span id="cAudioName" style="font-size:.78rem;color:var(--muted)">Koi audio nahi</span></div>
+      <div class="row"><button id="pickAud" class="btn" type="button">🎵 Audio chuno</button><input id="cAudio" type="file" accept="audio/*" style="display:none" /><span id="cAudioName" class="muted">Koi audio nahi</span></div>
       <div><label for="cTr">Transcript (optional)</label><input id="cTr" type="text" autocomplete="off" /></div>
       <label class="sw" for="cEnh"><input id="cEnh" type="checkbox" checked /> Studio Voice Enhance (clean clone audio)</label>
       <button id="cloneBtn" class="big" type="button">Voice Clone Banao</button>
       <div id="cloneMsg" class="msg" style="display:none"></div>
     </div>
-    <div class="card">
+    <div class="card full">
       <strong>Transcribe (Speech → Text)</strong>
-      <div><label for="asrSel">Transcribe Model</label><select id="asrSel"></select></div>
-      <div class="row"><button id="pickAsr" class="btn" type="button">Audio chuno</button><input id="asrFile" type="file" accept="audio/*,video/*" style="display:none" /><span id="asrName" style="font-size:.78rem;color:var(--muted)">Koi audio nahi</span></div>
+      <div class="g2">
+        <div><label for="asrSel">Transcribe Model</label><select id="asrSel"></select></div>
+        <div class="row" style="justify-content:flex-start;align-self:end"><button id="pickAsr" class="btn" type="button">🎵 Audio chuno</button><input id="asrFile" type="file" accept="audio/*,video/*" style="display:none" /><span id="asrName" class="muted">Koi audio nahi</span></div>
+      </div>
       <button id="asrBtn" class="big" type="button">Transcribe Karo</button>
       <div id="asrMsg" class="msg">Free: 3 transcribe/din. Active plan: unlimited. Max 15 MB.</div>
       <textarea id="asrOut" class="pre" readonly placeholder="Text yahan aayega..."></textarea>
@@ -227,30 +304,31 @@ audio{display:block;width:100%;height:40px}
   <section id="vHistory" class="view">
     <div class="card">
       <div class="row"><strong>History</strong><button id="clrHist" class="btn danger" type="button">Clear All</button></div>
-      <div style="font-size:.76rem;color:var(--muted)">Is device par aapke account ke saath save. Refresh aur logout/login ke baad bhi rehta hai. 7 din baad auto delete.</div>
+      <div class="muted">Is device par aapke account ke saath save. Refresh aur logout/login ke baad bhi rehta hai. 7 din baad auto delete.</div>
       <div id="histBox" class="list"></div>
     </div>
   </section>
 
   <!-- PLANS -->
   <section id="vPlans" class="view">
-    <div class="card">
-      <strong>Plans</strong>
-      <div id="planGrid" class="plans"></div>
-      <div id="planMsg" class="msg">Plan chuno → UPI app mein pay karo → 12-digit UTR submit karo → owner confirm kare to one-time code milega.</div>
+    <div class="card hero">
+      <strong>Aapka abhi ka plan vs Pro</strong>
+      <div id="valueGap" class="legal">Login karke apna limit dekho.</div>
     </div>
     <div class="card">
+      <strong>Aapko kya banana hai? <span class="muted">— hum sahi plan suggest karenge</span></strong>
+      <div id="useChips" class="use"></div>
+      <div id="recWhy" class="msg">Apna use-case chuno.</div>
+    </div>
+    <div class="flow"><span><b>1</b>Plan chuno</span><span><b>2</b>UPI se pay karo</span><span><b>3</b>UTR daalo</span><span><b>4</b>Code activate</span></div>
+    <div id="planGrid" class="plans"></div>
+    <div id="planMsg" class="msg">Plan chuno → UPI se pay karo → 12-digit UTR daalo → owner confirm karte hi aapka one-time code My Payments mein aa jayega.</div>
+    <div class="card">
       <strong>Earn Credit — 60,000 Chars Unlock</strong>
-      <div class="legal">
-        <ol style="margin:0;padding-left:18px">
-          <li>Telegram channel <b>@Janusia10</b> join karo.</li>
-          <li>Telegram par apna <b>Gmail</b> + task ka screenshot bhejo.</li>
-          <li>Manager verify karke aapke account mein <b>60,000 characters</b> credit activate karega.</li>
-        </ol>
-      </div>
+      <div class="legal"><ol style="margin:0;padding-left:18px"><li>Telegram channel <b>@Janusia10</b> join karo.</li><li>Telegram par apna <b>Gmail</b> + task ka screenshot bhejo.</li><li>Manager verify karke aapke account mein <b>60,000 characters</b> credit activate karega.</li></ol></div>
       <div id="taskStat" class="msg">Task credit abhi active nahi hai.</div>
       <a class="big" href="https://t.me/Janusia10" target="_blank" rel="noopener noreferrer">✈ Telegram kholo &amp; task submit karo</a>
-      <div style="font-size:.74rem;color:var(--muted)">⚠ Task credit ke saath chhedchhad, channel unfollow/delete ya fake proof par account permanently close ho jata hai.</div>
+      <div class="muted">⚠ Task credit ke saath chhedchhad, channel unfollow/delete ya fake proof par account permanently close ho jata hai.</div>
     </div>
     <div class="card">
       <div class="row"><strong>My Payments</strong><button id="mineRef" class="btn" type="button">Refresh</button></div>
@@ -259,10 +337,10 @@ audio{display:block;width:100%;height:40px}
     <div class="card">
       <strong>Pass Activate karo</strong>
       <div><label for="codeInp">Pass code (JN-XXXX-XXXX-XXXX)</label><input id="codeInp" type="text" autocomplete="off" /></div>
-      <div class="row"><button id="codeBtn" class="btn good" type="button">Activate Code</button><button id="jkeyPick" class="btn" type="button">.jkey file chuno</button><input id="jkeyFile" type="file" accept=".jkey,.bin,.dat,.txt,text/plain,application/octet-stream" style="display:none" /></div>
+      <div class="row" style="justify-content:flex-start"><button id="codeBtn" class="btn good" type="button">Activate Code</button><button id="jkeyPick" class="btn" type="button">📄 .jkey file chuno</button><input id="jkeyFile" type="file" accept=".jkey,.bin,.dat,.txt,text/plain,application/octet-stream" style="display:none" /></div>
       <div id="codeMsg" class="msg">Code ya .jkey file se pass activate karo. Ek pass sirf ek baar chalega.</div>
     </div>
-    <div class="row" style="justify-content:center;gap:16px"><button class="linkbtn" data-legal="terms" type="button">Terms of Service</button><button class="linkbtn" data-legal="privacy" type="button">Privacy Policy</button></div>
+    <div class="row" style="justify-content:center;gap:18px"><button class="linkbtn" data-legal="terms" type="button">Terms of Service</button><button class="linkbtn" data-legal="privacy" type="button">Privacy Policy</button></div>
   </section>
 
   <!-- OWNER -->
@@ -273,8 +351,8 @@ audio{display:block;width:100%;height:40px}
       <button id="ownUnlock" class="big" type="button">Unlock</button>
       <div id="ownLockMsg" class="msg">Locked.</div>
     </div>
-    <div id="ownOpen" style="display:none;flex-direction:column;gap:10px">
-      <div class="card">
+    <div id="ownOpen">
+      <div class="card full">
         <div class="row"><strong>Monthly Usage &amp; Revenue</strong><div class="row"><button id="statRef" class="btn" type="button">Refresh</button><button id="ownLock2" class="btn" type="button">Lock</button></div></div>
         <div id="statBox" class="stat"><div>Load ho raha hai…</div></div>
       </div>
@@ -286,7 +364,7 @@ audio{display:block;width:100%;height:40px}
         <div class="row"><strong>Pending requests (OTP / Password reset)</strong><button id="pendRef" class="btn" type="button">Refresh</button></div>
         <div id="pendList" class="list"></div>
       </div>
-      <div class="card">
+      <div class="card full">
         <div class="row"><strong>Users &amp; Usage</strong><button id="usersRef" class="btn" type="button">Refresh</button></div>
         <input id="userSearch" type="text" placeholder="Gmail ya naam search..." autocomplete="off" />
         <div id="userList" class="list"></div>
@@ -312,18 +390,21 @@ audio{display:block;width:100%;height:40px}
         <div id="taskMsg" class="msg">Telegram par task verify hone ke baad Activate dabao. Violation = account permanently close.</div>
       </div>
       <div class="card">
-        <strong>Voice ID Manager (live)</strong>
+        <strong>Add Voice ID</strong>
         <div class="g2">
           <div><label for="mvName">Voice name</label><input id="mvName" type="text" autocomplete="off" /></div>
           <div><label for="mvId">Voice ID</label><input id="mvId" type="text" autocomplete="off" /></div>
         </div>
-        <div class="g2"><button id="mvSave" class="btn good" type="button">Add / Save</button><button id="mvCancel" class="btn" type="button">Cancel edit</button></div>
-        <div id="mvList" class="list"></div>
+        <button id="mvSave" class="btn good" type="button">Add Voice ID</button>
+        <div id="mvMsg" class="msg">Add karte hi sab users ki Voice Library mein dikhegi.</div>
       </div>
-      <div class="card">
-        <strong>Generate JAS Key (.jkey)</strong>
+      <div class="card full">
+        <strong>Create Direct Key / JAS Key File</strong>
         <div class="g2">
+          <div><label for="mintType">File type</label><select id="mintType"><option value="sl" selected>Direct Key file (Tools mein upload)</option><option value="pass">Account Pass (Plans → Pass Activate)</option></select></div>
           <div><label for="mintName">File name / label</label><input id="mintName" type="text" value="JAS-PRO" autocomplete="off" /></div>
+        </div>
+        <div class="g2">
           <div><label for="mintDur">Validity</label>
             <select id="mintDur">
               <option value="10" selected>10 minutes (default)</option><option value="20">20 minutes</option><option value="30">30 minutes</option>
@@ -331,12 +412,13 @@ audio{display:block;width:100%;height:40px}
               <option value="10080">7 days</option><option value="40320">28 days</option><option value="43200">30 days</option>
               <option value="custom">Custom date/time</option>
             </select></div>
+          <div id="customWrap" style="display:none"><label for="mintCustom">Expiry date/time</label><input id="mintCustom" type="datetime-local" /></div>
         </div>
-        <div id="customWrap" style="display:none"><label for="mintCustom">Expiry date/time</label><input id="mintCustom" type="datetime-local" /></div>
-        <div><label for="mintApi">Engine key (optional — Engine Keys mein add hogi)</label><input id="mintApi" type="password" placeholder="Engine key paste karo" autocomplete="off" /></div>
-        <button id="mintBtn" class="big" type="button">Create &amp; Download JAS Key</button>
-        <div id="mintMsg" class="msg">Ready. Time tab shuru hota hai jab user file activate kare. File sirf ek baar chalti hai.</div>
-        <a id="mintDl" class="dl" href="#" style="display:none">⬇ Download</a>
+        <div><label for="mintApi" id="mintApiLbl">Engine key (paste karo) — ya neeche pool se chuno</label><input id="mintApi" type="password" placeholder="Engine key paste karo" autocomplete="off" /></div>
+        <div id="mintPoolWrap"><label for="mintPool">Pool key</label><select id="mintPool"><option value="">— ya pool se key chuno —</option></select></div>
+        <button id="mintBtn" class="big" type="button">Create &amp; Download File</button>
+        <div id="mintMsg" class="msg">Direct Key file: user Tools tab mein upload karke seedha generate karega. ⚠ File mein engine key hoti hai.</div>
+        <a id="mintDl" class="dl" href="#" style="display:none">⬇ Download File</a>
       </div>
       <div class="card">
         <div class="row"><strong>Engine Keys</strong><button id="keysRef" class="btn" type="button">Refresh</button></div>
@@ -345,27 +427,16 @@ audio{display:block;width:100%;height:40px}
           <div><label for="fkKey">Engine key</label><input id="fkKey" type="password" placeholder="Engine key paste karo" autocomplete="off" /></div>
         </div>
         <button id="fkAdd" class="btn" type="button">Key add karo</button>
-        <div style="font-size:.74rem;color:var(--muted)">Saari ON keys use hoti hain (20 tak parallel). Part alag-alag keys par jaate hain; ek key fail ho to agli par chala jata hai.</div>
+        <div class="muted">Saari ON keys use hoti hain. Part alag-alag keys par jaate hain; ek key fail ho to agli par chala jata hai.</div>
         <div id="fkList" class="list"></div>
         <button id="keysMore" class="btn" type="button" style="display:none">Show More</button>
       </div>
-      <div id="ownMsg" class="msg" style="display:none"></div>
+      <div id="ownMsg" class="msg full" style="display:none"></div>
     </div>
   </section>
-</div>
+</main>
 
-<nav class="nav" aria-label="Main">
-  <button class="tab active" data-t="vStudio" type="button">Studio</button>
-  <button class="tab" data-t="vTools" type="button">Tools</button>
-  <button class="tab" data-t="vHistory" type="button">History</button>
-  <button class="tab" data-t="vPlans" type="button">Plans</button>
-  <button class="tab" data-t="vOwner" type="button">Owner</button>
-</nav>
-
-<div id="turbo" role="button" aria-label="Turbo Ball" title="Drag / flick karo. Tap = Turbo">⚡</div>
-<div id="turboMini" aria-hidden="true">•ᴗ•</div>
-
-<div id="vpnLock" class="lock" role="alert"><div class="sheet"><div style="font-size:2.2rem;text-align:center">🛡️</div><strong style="color:#fecdd3;text-align:center">VPN / Proxy blocked</strong><div id="vpnMsg" class="msg err"></div><button class="big" type="button" id="vpnRetry">Dobara check karo</button></div></div>
+<div id="vpnLock" class="lock" role="alert"><div class="sheet"><div style="font-size:2.2rem;text-align:center">🛡️</div><strong style="color:var(--badt);text-align:center">VPN / Proxy blocked</strong><div id="vpnMsg" class="msg err"></div><button class="big" type="button" id="vpnRetry">Dobara check karo</button></div></div>
 
 <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome"><div class="wbox"><div class="em">🎉</div><h2 id="wName">Welcome</h2><p>Aapka account ban gaya. Janusia Studio mein swagat hai!</p><button id="wClose" class="big" type="button" style="margin-top:16px">Shuru karo</button></div></div>
 
@@ -374,9 +445,14 @@ audio{display:block;width:100%;height:40px}
   <div id="legalBody" class="legal"></div>
 </div></div>
 
-<div id="authModal" class="modal" role="dialog" aria-modal="true" aria-label="Login ya Sign up"><div class="sheet">
+<div id="guideModal" class="modal" role="dialog" aria-modal="true" aria-label="User Guide"><div class="sheet wide">
+  <div class="row"><strong>📖 User Guide — हिंदी + English</strong><button id="guideClose" class="btn" type="button">✕</button></div>
+  <div id="guideBody" style="display:flex;flex-direction:column;gap:12px"></div>
+</div></div>
+
+<div id="authModal" class="modal" role="dialog" aria-modal="true" aria-label="Sign up ya Login"><div class="sheet">
   <div class="row"><strong id="authTitle">Login</strong><button id="authClose" class="btn" type="button">✕</button></div>
-  <div id="segWrap" class="seg"><button id="segLogin" class="active" type="button">Login</button><button id="segSignup" type="button">Sign up</button></div>
+  <div id="segWrap" class="seg"><button id="segSignup" type="button">Sign up</button><button id="segLogin" class="active" type="button">Login</button></div>
   <div id="fName" style="display:none"><label for="aName">Naam</label><input id="aName" type="text" autocomplete="name" /></div>
   <div id="fMail"><label for="aMail">Gmail</label><input id="aMail" type="email" placeholder="you@gmail.com" autocomplete="email" /></div>
   <div id="fAud" style="display:none"><label for="aAud">Aap kaun ho?</label><select id="aAud"><option value="creator">Content creator</option><option value="student">Student</option><option value="business">Business</option><option value="other">Other</option></select></div>
@@ -393,13 +469,17 @@ audio{display:block;width:100%;height:40px}
 
 <div id="payModal" class="modal" role="dialog" aria-modal="true" aria-label="Payment"><div class="sheet">
   <div class="row"><strong id="payTitle">Payment</strong><button id="payClose" class="btn" type="button">✕</button></div>
-  <div style="text-align:center;font-size:.95rem;color:var(--sub)">Amount: <strong id="payAmt"></strong> • Payee: <strong>Mrs Sangita Devi</strong></div>
-  <a id="payUpi" class="big" href="#" style="display:none">📲 Pay in UPI App</a>
-  <div style="text-align:center;font-size:.76rem;color:var(--muted)">Ya is scanner ko scan karo (amount pehle se bhara hai)</div>
+  <div><div id="payAmt" class="payamt">₹0</div><div id="payPer" class="muted" style="text-align:center"></div></div>
+  <ul id="payGets" class="gets"></ul>
+  <div id="payStep" class="stepper"><span class="on">1 Pay</span><span>2 UTR</span><span>3 Code</span></div>
+  <a id="payUpi" class="big" href="#">⚡ Pay Without Scan</a>
+  <div class="or">ya scanner scan karo</div>
   <img id="payQr" class="qrimg" alt="Payment QR scanner" />
-  <div><label for="utrInp">UTR / Transaction ID (12 digits)</label><input id="utrInp" type="text" inputmode="numeric" maxlength="12" autocomplete="off" /></div>
+  <div style="text-align:center;font-size:.86rem;color:var(--sub)">Payee: <b>Mrs Sangita Devi</b> • Amount pehle se bhara hai</div>
+  <div><label for="utrInp">Pay karne ke baad UTR daalo (12 digits)</label><input id="utrInp" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="123456789012" /><div class="muted" style="margin-top:5px">UTR kahan milega: UPI app → payment details → <b>UTR / Ref. No.</b></div></div>
   <button id="utrBtn" class="big" type="button">Submit UTR</button>
   <div id="utrMsg" class="msg">Pehle pay karo, phir UTR daalo.</div>
+  <div class="trust">🔒 Aapka code sirf aapke account ke liye banta hai aur ek hi baar chalta hai. Owner payment verify karke confirm karta hai — code <b>Plans → My Payments</b> mein aa jata hai.</div>
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
@@ -407,12 +487,12 @@ audio{display:block;width:100%;height:40px}
 (function () {
   "use strict";
   var PROXY = "https://jaudio-proxy.polished-haze-db97.workers.dev";
-  var CHUNK = 4500, MAX = 60000, TRIES = 3, DAY = 86400000, CPS = 14, FILE_MAX = 15 * 1024 * 1024, OTP_WAIT = 30, TG = "https://t.me/Janusia10";
+  var CHUNK = 4500, MAX = 60000, WORKERS = 4, TRIES = 3, DAY = 86400000, CPS = 14, FILE_MAX = 15 * 1024 * 1024, OTP_WAIT = 30, TG = "https://t.me/Janusia10";
   var PLANS = [
-    { id: "p7", name: "Starter Creator Pass", price: 300, days: "7 Days", perk: "120,000 characters credit", qr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFAAgMAAACw/k05AAAADFBMVEX////f4eRXV1cAAABGxTfRAAALf0lEQVR42u2dz28c2XHHP2+sHiWrw/KgRyCjg3z2Hja5ZgGzHcD3ATJvuNASsK8eLMB17oGV/4AB1kyAXAxEWIhdk2B2rwEyTQHrQ3xRLrrkQgNaBuDbBDzIBjlNTeXwXvf0/JDseJsLE+x3kFrzozAzVV31/X6r3hO065suA0DSb8CUzwE6AKYJe9wH4E74Q8ff2J4zaV5dN/IJbX/96htaTMsP2JCDk0FwiikaMlhEL985byoGj4PBrcaC+jyFDuzkTRm82oIOXDX2CfUOdDDnzd3Ix/HWa3YlzdrqNOhkuEqb/8oddhq0plvX8QmbNmiumjR35yZ85Rtg8BzgO1pbBx1VfclUVfUCoKOqqo/DOx6o6uO7egmm/iYFIG+d8sdo8E55cfpJvOgdMB9CVw8Py1o7HwKM9O//5vWvvwtDRn87VADdLUHc0QLPpSFsTsoH9vUA4GEZJtWa6vOOnvBAU6ZXAEbnJfjoxLC533q5SS9HR832SldLDt0ngP7DcfRh7wjwUn9/9wnA4TPWvRwywEXw8kN9CXBXVXWedhYpIATDwsv3qnTSevlWxmGdAA4SKZzPAR3bHTuQpA8+xwwSB+DfQrw2xWFHz0O2uasX7KvOQ2Uqq1VZr9o4/Da9DInrYR1djPtAHKiYAdi/WsQB8v8y+E4GoxHQzQ5zB166A3h0UGWtbCZ/6Ff+YJxDIePWy7fN4NbvE9gqALOoR0zApmIG0DvywvanZqFHOXr/LGSnPwUKAZhsSl81sNTRc2A6T2MZjcCa/VBGp6pXdPWkBUvXnb6SFQXMpn5s/1qSfjGxTkDH1hXjASR9L9Vrbbwy615eZlLnPNTHZnrJPX1upnMe6MUKJO7qyQYm1Xr5VsWh1mtYXpZRP6GQwvmx2y6f+1O3DciZ66686W0Gz2MZ/cmuUkjv6a7Jque2MwD5n/DXm9HXyu8QQjUkp/3AAmJgq6qmgR6cbLDWBnYTOCs+2nl6+gnwzi9me4/68SlhNArcL2Av8adl02T0A3RMthADzBHDTUXq3YCpI5A2U9UL9kORiopQ5Hqql7xfpbu2SF1LcpgPCzBHCZ2sGAZGD1B8pHz236Of7J4NkwxOfzoMvZfDf3wKp0Og+2S257IXfzfcdC+bafQZPAxevgwPzyO5f1699K5ehot7pQbQ3su3MA7NADB+0i8m1oEUkvStw7iqaapiU+ugbKOaQO1/BRSyCRKr6tz9SC/dvuqcxMWkc1HGoXHT8MhCclKdp/f0AuvSRRwuGUzfLSWBENp1gxANvloz2Bap68LYofrQyRC7Q+8goWJWfpzN9kB80sfnZIf56AfxHSOEjJr+vFakVA/42Tykrxo0eRVJVomxozZpphc8UA1x0Xr5JlAzwSUCiUuhEJuCAx3bVEI+8jmQuC6AjpM+OPwEFUcxcSWcrQzagRhXSKRvXnopxsFs7FL/DEjcYSB3SUhm3WBwipek/0/HlcFFtpljpq9CsIVsswBLHX3F3cDoAySeLjH6/VaQvC4mpeAnUYlxRb3suO1QpAKjB2f9v7hEioFA0tfxEnGqMymVAhCPyX5dM2hGI6CQ0eizYHA0OnyWzfa2j3bJ72ZfjZdJ1WYmdV4Lm7IyVUwqNlvf1xZ93bT0hTni8D9+Uf2zkDxUQYsA2WxPPEeRs+WL98gM6B3trodNR+fpuyXbOl+AeF1QsyrbEMPGTC8W+akNm+YhsalP5f3GFZNlQdGsTti57ZD1kz6x875k0GEwLgFOPxnt7Fo3m9g0rbq5Z8PEga1hosQVu3D4cxJnOczfIkhGsFQf7ahA8Ov6v6Ju86Dkh23YNF6kgvcnYN17QiEzxDsdqys+HyCg4vBTIOn73HWIQnXJqwYr2Eal148Vzzqf46XAi/1LSdzp5w4J8KkQwLpD7A+BP3PAvCJqspJt3i9r0aLk1HTswKSehzBJS1KlqgFjt9jmj9ugMTs50HkKlecPc3oHcHj87ztjM/jPvzjS3e1PK61w+1OwaQxAF7thEPTD+18vqFlZpOrKkpZy0mqTS/WyLGMXbZG6PiY1iEXqh87n9Vd86eqS/6IXVpaxrwF03aB1sUhZd5rz22GUJGd7zvmcs2GYJcI6eHFI90niTieOdLanQZl8c5GqAqcuO7PMpEKRMvUi1obNbTJYhc1XQ53//Eeq+lVQA61LcR/Vuxeq+trt66WjCpu5+0hfsr/QjO7zhvRVYaIVg7y/0A9PTNQPW2p2XWDptCTlj3oLgKsyw0ulCGGysItglIoZvHOEGSEzCullrDS54np3kW2WCXloZVYq8fSKbqUix7LVevl2MvoBcrUolcUEnI7BpvVJkPjsa2dKTldMbHq+lr4io4d7esDPYpcjtOHiQOMFsP86dlhbIejbYvSC25qoWPfeeFBMZkQ9EcAlMgeKMVBMXEBVXhz+l6KukHM2MHoEN5gUYp0/HhRSgIqWz4ZLOQvKZOq2gUIchyqJ8+I3gaWF7BwHyeKq9MPI4F5VGNtEjeigBUvXVKQgK2Xn3tNYiYDZnhdw3Wy2F+U9Mi+hl7ooa+tNrio5xJJzXhKmi0WRAjr6kgel3MdCt/kdTCp/yze6ar18k9NX8QXY/gRs+udwXtchQ9dshQJGrlf28NebXCedNSGo2v3BYur+pIzDGjXbbwcarwuKADIj6RcSoYiDLuBz60jEDKwrvpDfomIdHXRcDATUheIiGw36fyNxXpwDZhMX9uUWYwcq3YGzp59LgRcHhkKsk4B0vNgdWStSJ2vYJmLq52aq+qo+YhSLVMQ2qgdMWyHoFnO90Y9/XEgvs6GlD0AxOQUdz1CxadzgVpbRcj3q1Te01bherUdfb3/UdOzOStcsxGHb/rg+JnVEWmSA2J0sYTvzQpgIEp/B/MOqNwoUQpZE8ERw/3AdLFVNrvr+rzpYWuiH0FVd9EbbbsXt5XolCPoyDWkmx4W0IyqgJViqqD44k87cyjkx9e5tWHE80QvG6Thx4I8FEvcij5kux34/GiRxs/FmhXN1vSzbcLoijC9LVdUuyTawr4XrLePnM8B/niF2ZzTi7GOVHC8k/W4G/l8zE0YgzaCTWXpPf/dEUMTYF2uMPgpBsUd/L86vtkWqeS93ntYe++wL4ty9gUiWsvmH8KhPEsB3IWYAGYe/ophQ75ptupfj1rDyTl0Z4HnFVB9Tjgu2w8m3GyxVI4w2BSlcD5CkbxxYJyoaJkNsCl6so9oaZlw1e71ksILJvRSVxFnA/7KfOGsc4iWMGEkvBcE5EkDI75E4eJGvB/bJQoA8iDP3cWdrSE53612zqS6nrxZjXxPG7rwGuPwToPP6dAijHWbD7pMXj6vtf6f7vBgWwDDFHD0MOWu21zvYBEVWj1+AaWD4zzdtGmIFirRevjnK0mIFKGL7k6gZm0EH+LIcFBEzMHWFsaYfbjSocgqIdzopJEfOsM4g1X5q/DOHJP2gVTpkYt4gSC5HVdy8BrURo6Xx6UX7o4XE30LYhEjwYYhIqoHHUKSCP10PcPfHKonzz+T3MGhTHwLP53jp9gGkl4LPPSTOgrGDsRfrXhzLW9NX1B1rxy9EJhWarWm1NaxUDtr0dVPicOnUjqVCNhoBhu9lSTkrEg/rcNDJzj5emrpfNRgntcMUbj3hhTNU3dKLHSTuNx+D0w0G33QCDpszZkk6Vm+NNmwaDJteCYls2GoNohX0juOuVY9s9P0PQ2gJkFkgW9tHv3qgopZnVVFuUZwupu6nV4Hclw21tmt2yww2dJR1uQatU5owqHeaNHd1I37D4yaD+vxGHBZ9lTZncOtanKJbzVnbCceqN+fkK+jAcWM/YjzxPWnMoA13ytVWgz8hHdCkyYjuAHlDVWDr62jQN/JfLmA/yIHvAPzXe9978Y3tue/+70mJvq7Wt0j+AUvzKh/qpImv/DXtamb9H0OPUx1tRmSkAAAAAElFTkSuQmCC" },
-    { id: "p28", name: "Pro Studio Pass", price: 999, days: "28 Days", perk: "150,000 characters / day", hot: true, qr: "data:image/png;base64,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" },
-    { id: "p30", name: "Creator Plus Pass", price: 1049, days: "30 Days", perk: "150,000 characters / day", qr: "data:image/png;base64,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" },
-    { id: "pu", name: "Unlimited Studio Pass", price: 1499, days: "28 Days", perk: "Unlimited voice generation", qr: "data:image/png;base64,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" }
+    { id: "p7", name: "Starter Creator Pass", price: 300, dn: 7, days: "7 din", badge: "Sabse sasta start", gets: ["120,000 characters ka credit (≈ 2.4 ghante audio)", "7 din valid", "Voice clone + MP3/WAV", "60,000 chars/script"], qr: "data:image/png;base64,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" },
+    { id: "p28", name: "Pro Studio Pass", price: 999, dn: 28, days: "28 din", badge: "Roz ka daily plan", gets: ["150,000 characters roz (≈ 3 ghante audio/din)", "28 din valid", "Voice clone + MP3/WAV", "Roz limit apne aap reset"], qr: "data:image/png;base64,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" },
+    { id: "p30", name: "Creator Plus Pass", price: 1049, dn: 30, days: "30 din", badge: "Sabse kam ₹/din", gets: ["150,000 characters roz (≈ 3 ghante audio/din)", "30 din valid", "Voice clone + MP3/WAV", "Sabse kam ₹ per din"], qr: "data:image/png;base64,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" },
+    { id: "pu", name: "Unlimited Studio Pass", price: 1499, dn: 28, days: "28 din", badge: "Koi limit nahi", gets: ["Unlimited voice generation", "28 din valid", "Koi character cap nahi", "Voice clone + MP3/WAV"], qr: "data:image/png;base64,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" }
   ];
   var TTS_GROUPS = [
     ["TTS Models", [["s3-pro", "S3 Pro (Ultra Studio)"], ["s3-pro-free", "S3 Pro Free (Default / Fast)"], ["drama-3", "Drama 3 (Expressive / Storytelling)"], ["s2.1-pro", "S2.1 Pro"], ["s2.1-pro-free", "S2.1 Pro Free"], ["s2-pro", "S2 Pro"], ["s1", "S1 (Classic Fast)"]]],
@@ -429,7 +509,7 @@ audio{display:block;width:100%;height:40px}
   var S = { token: "", email: "", name: "", pro: null, usage: null, off: 0, owner: "", running: false, ctrl: null, t0: 0, th: null, credit: 0, ipBlock: false,
     pendMail: "", pk: "", pw: "", mode: "login", stage: "form", otpT0: 0, otpLoop: null, otpUi: null, otpBusy: false, kind: "signup",
     plan: null, links: {}, urls: [], urlMain: "", ownTimer: null, users: [], keys: [], voices: DEF_VOICES, mem: [], dbp: null, ownUrl: "", reFetch: false,
-    slots: 8, turbo: false, addW: null, show: { users: 4, keys: 4 }, editKey: "" };
+    slots: 4, direct: null, rec: "p28", useK: "", show: { users: 4, keys: 4 } };
 
   var $ = function (id) { return document.getElementById(id); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -510,6 +590,7 @@ audio{display:block;width:100%;height:40px}
   function loadS() { try { var o = JSON.parse(sessionStorage.getItem("jn_s") || "null"); if (o && o.token) { S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; } } catch (_) {} }
   function limitHit() { var u = S.usage; return !!(S.token && u && u.left !== null && u.left < 20); }
   function renderChips() {
+    if (S.direct) { $("planVal").textContent = "Direct Key • " + S.direct.name + (S.direct.exp ? " • " + hms(S.direct.exp - Date.now()) + " left" : ""); $("planChip").className = "chip ok"; $("freeVal").textContent = "Direct Key (seedha engine)"; $("freeChip").className = "chip ok"; return; }
     var t = now(), u = S.usage, pro = S.pro && S.pro.exp > t;
     if (!pro) S.pro = null;
     if (!S.token) { $("planVal").textContent = "Login required"; $("planChip").className = "chip bad"; $("freeVal").textContent = "--"; $("freeChip").className = "chip"; return; }
@@ -534,13 +615,14 @@ audio{display:block;width:100%;height:40px}
   function renderAll() {
     $("acctBtn").textContent = S.token ? "Logout" : "Login";
     $("subInfo").textContent = S.token ? S.email + " • up to " + nf(MAX) + " chars" : "Login karo to start karo";
-    $("genBtn").disabled = S.running || $("vpnLock").classList.contains("show") || limitHit() || (S.ipBlock && !S.pro);
+    $("genBtn").disabled = S.running || (!S.direct && ($("vpnLock").classList.contains("show") || limitHit() || (S.ipBlock && !S.pro)));
     $("ipBar").classList.toggle("show", !!(S.token && S.ipBlock && !S.pro));
-    renderChips(); renderLimitBar();
+    renderChips(); renderLimitBar(); renderGap();
     var tc = S.credit; $("taskStat").textContent = !S.token ? "Login karke apna task credit dekho." : tc > 0 ? "✓ Task credit active: " + nf(tc) + " characters baaki." : "Task credit abhi active nahi hai."; $("taskStat").className = "msg" + (tc > 0 ? " ok" : "");
   }
   function gateMsg() {
     if (S.running) return;
+    if (S.direct) { msg("studioMsg", "Direct Key connected — script likho aur Generate dabao.", "ok"); return; }
     if ($("vpnLock").classList.contains("show")) msg("studioMsg", "VPN band karo, tab generate hoga.", "err");
     else if (!S.token) msg("studioMsg", "Generate ke liye login zaroori hai.", "");
     else if (S.ipBlock && !S.pro) msg("studioMsg", "Free tier band hai (multi-account guard). Telegram manager se contact karo.", "err");
@@ -561,7 +643,7 @@ audio{display:block;width:100%;height:40px}
     msg("studioMsg", m || "Logout ho gaya.", m ? "err" : "");
   }
   $("acctBtn").addEventListener("click", function () { if (S.token) logout(); else openAuth("login"); });
-  setInterval(function () { renderChips(); renderLimitBar(); }, 1000);
+  setInterval(function () { checkDirectExpiry(); renderChips(); renderLimitBar(); }, 1000);
   setInterval(function () { if (!document.hidden) vpnCheck(); }, 60000);
 
   /* ---------- auth modal: login / signup (+terms, 30s auto OTP, welcome) / password recovery (auto) ---------- */
@@ -767,6 +849,7 @@ audio{display:block;width:100%;height:40px}
   /* ---------- generate: charge once -> up to 20 parallel parts across all keys -> refund unused ---------- */
   async function generate() {
     if (S.running) return;
+    if (S.direct) return generateDirect();
     if (!S.token) { openAuth("login"); msg("studioMsg", "Generate ke liye login zaroori hai.", "err"); return; }
     var text = $("script").value.trim().slice(0, MAX);
     if (!text) { msg("studioMsg", "Pehle script likho.", "err"); return; }
@@ -780,18 +863,18 @@ audio{display:block;width:100%;height:40px}
     var lang = $("langSel").value; if (lang !== "auto" && lang !== "hinglish") base.language = lang;
 
     S.ctrl = new AbortController(); busy(true); startTimer(); $("outBox").classList.remove("show", "reveal", "playing"); setP(0);
-    var job = "", results = new Array(chunks.length), next = 0, got = 0, failErr = null, used = "", chain = Promise.resolve(), pool = [], wcount = 0;
+    var job = "", results = new Array(chunks.length), next = 0, got = 0, failErr = null, used = "", chain = Promise.resolve(), pool = [];
     var enqueue = function (fn) { var p = chain.then(fn); chain = p.catch(function () {}); return p; };
 
     async function one(i) {
       for (var at = 0; at < TRIES; at++) {
         if (failErr) return;
         try {
-          var r = await call("/v1/tts", { method: "POST", headers: { "Content-Type": "application/json", "model": model, "X-Job": job }, signal: S.ctrl.signal, body: JSON.stringify(Object.assign({ idx: i, text: chunks[i] }, base)) });
+          var r = await call("/v1/tts", { method: "POST", headers: { "Content-Type": "application/json", "model": model, "X-Job": job, "X-Fallback": $("fbChk").checked ? "1" : "0" }, signal: S.ctrl.signal, body: JSON.stringify(Object.assign({ idx: i, text: chunks[i] }, base)) });
           if (!r.ok) throw await errFrom(r);
           if (!used) used = r.headers.get("X-Model-Used") || "";
           var b = await r.blob(); if (!b.size) throw E("Khali audio mila.", 502);
-          got++; setP(Math.round(got / chunks.length * 70)); msg("studioMsg", "Part " + got + " / " + chunks.length + " mila" + (S.turbo ? " • ⚡ Turbo" : "") + "...", "");
+          got++; setP(Math.round(got / chunks.length * 70)); msg("studioMsg", "Part " + got + " / " + chunks.length + " mila...", "");
           results[i] = enqueue(function () { return processPart(b, fmt, enh, single); }); results[i].catch(function () {});
           await sleep(0); return;
         } catch (er) {
@@ -804,16 +887,14 @@ audio{display:block;width:100%;height:40px}
       }
     }
     var worker = async function () { while (!failErr && next < chunks.length) { await one(next++); } };
-    S.addW = function (n) { for (var k = 0; k < n && wcount < Math.min(20, chunks.length); k++) { wcount++; pool.push(worker()); } };
 
     try {
       msg("studioMsg", "Limit check ho rahi hai...", "");
       var st = await api("/v1/tts/start", { lens: lens }, { signal: S.ctrl.signal });
       job = st.job; S.usage = st.usage; S.credit = (st.usage && st.usage.credit) || 0; S.slots = st.slots || 8; renderAll();
-      var wn = S.turbo ? 20 : S.slots;
+      var wn = Math.max(1, Math.min(20, chunks.length, Math.max(WORKERS, S.slots)));
       msg("studioMsg", "Generate ho raha hai (" + chunks.length + " part, " + Math.min(wn, chunks.length) + " parallel, " + (st.keys || 1) + " key)...", "");
-      S.addW(wn);
-      while (pool.length) { var cur = pool.slice(); await Promise.all(cur); if (pool.length === cur.length) break; }
+      await Promise.all(Array.from({ length: wn }, worker));
       if (failErr) { handleErr(failErr); throw failErr; }
       msg("studioMsg", enh ? "Studio enhance + " + fmt.toUpperCase() + " ban raha hai..." : fmt.toUpperCase() + " ban raha hai...", "");
       var done = await Promise.all(results); setP(95);
@@ -836,7 +917,7 @@ audio{display:block;width:100%;height:40px}
       else if (err.ipblock) { msg("studioMsg", err.message, "err"); }
       else msg("studioMsg", "Error: " + (err.message || "Failed"), "err");
     } finally {
-      S.addW = null; S.turbo = false; $("turbo").classList.remove("hot"); busy(false);
+      busy(false);
       if (job) { api("/v1/tts/done", { job: job }).catch(function () {}).then(refreshMe); }
     }
   }
@@ -864,9 +945,9 @@ audio{display:block;width:100%;height:40px}
   async function loadHistory() {
     S.urls.forEach(function (u) { URL.revokeObjectURL(u); }); S.urls = [];
     var box = $("histBox");
-    if (!S.token) { box.innerHTML = '<div class="msg">History dekhne ke liye login karo.</div>'; return; }
+    if (!S.token && !S.direct) { box.innerHTML = '<div class="msg">History dekhne ke liye login karo.</div>'; return; }
     var all = await histAll(), cut = Date.now() - 7 * DAY, list = [];
-    for (var i = 0; i < all.length; i++) { if (all[i].t < cut) await histDel(all[i].id); else if (all[i].email === S.email) list.push(all[i]); }
+    for (var i = 0; i < all.length; i++) { if (all[i].t < cut) await histDel(all[i].id); else if (all[i].email === hid()) list.push(all[i]); }
     list.sort(function (a, b) { return b.t - a.t; });
     if (!list.length) { box.innerHTML = '<div class="msg">Abhi koi audio nahi bana.</div>'; return; }
     box.innerHTML = list.map(function (h) {
@@ -877,7 +958,7 @@ audio{display:block;width:100%;height:40px}
     }).join("");
   }
   $("histBox").addEventListener("click", async function (e) { var b = e.target.closest("[data-del]"); if (b) { await histDel(b.dataset.del); loadHistory(); } });
-  $("clrHist").addEventListener("click", async function () { if (!S.token) return; var all = await histAll(); for (var i = 0; i < all.length; i++) if (all[i].email === S.email) await histDel(all[i].id); loadHistory(); });
+  $("clrHist").addEventListener("click", async function () { if (!S.token && !S.direct) return; var all = await histAll(); for (var i = 0; i < all.length; i++) if (all[i].email === hid()) await histDel(all[i].id); loadHistory(); });
 
   /* ---------- voices: live library + my voices / clone / transcribe ---------- */
   function getVoices() { try { return JSON.parse(localStorage.getItem("jn_voices:" + (S.email || "guest")) || "[]"); } catch (_) { return []; } }
@@ -919,7 +1000,7 @@ audio{display:block;width:100%;height:40px}
   $("cAudio").addEventListener("change", function () { $("cAudioName").textContent = this.files[0] ? this.files[0].name : "Koi audio nahi"; });
   $("cloneBtn").addEventListener("click", async function () {
     var title = $("cName").value.trim(), file = $("cAudio").files[0];
-    if (!S.token) { openAuth("login"); return; }
+    if (!S.token && !S.direct) { openAuth("login"); return; }
     if (!title || !file) { msg("cloneMsg", "Naam aur audio dono chahiye.", "err"); return; }
     if (file.size > FILE_MAX) { msg("cloneMsg", "Audio 15 MB se chhota hona chahiye.", "err"); return; }
     $("cloneBtn").disabled = true; msg("cloneMsg", "Clone ban raha hai...", "");
@@ -927,7 +1008,7 @@ audio{display:block;width:100%;height:40px}
       var fd = new FormData(); fd.append("type", "tts"); fd.append("title", title); fd.append("voices", file, file.name || "sample.mp3");
       fd.append("visibility", "private"); fd.append("train_mode", "fast"); fd.append("enhance_audio_quality", $("cEnh").checked ? "true" : "false");
       var tr = $("cTr").value.trim(); if (tr) fd.append("texts", tr);
-      var r = await call("/model", { method: "POST", headers: { "model": $("modelSel").value }, body: fd });
+      var r = S.direct ? await directFetch("/model", { method: "POST", headers: { "model": $("modelSel").value }, body: fd }) : await call("/model", { method: "POST", headers: { "model": $("modelSel").value }, body: fd });
       if (!r.ok) { var e = await errFrom(r); handleErr(e); throw e; }
       var j = null; try { j = await r.json(); } catch (_) {}
       var id = (j && (j._id || j.id || (j.data && (j.data._id || j.data.id)))) || ""; if (!id) throw E("Response mein Voice ID nahi mila.", 502);
@@ -957,21 +1038,9 @@ audio{display:block;width:100%;height:40px}
   $("asrCopy").addEventListener("click", async function () { if (!$("asrOut").value) return; try { await navigator.clipboard.writeText($("asrOut").value); $("asrCopy").textContent = "Copied"; } catch (_) { $("asrOut").select(); } });
 
   /* ---------- plans / UPI / UTR / pass ---------- */
-  $("planGrid").innerHTML = PLANS.map(function (p) {
-    return '<div class="plan' + (p.hot ? " hot" : "") + '"><strong>' + esc(p.name) + '</strong><div class="price">₹' + nf(p.price) + '</div><div class="perk"><b>' + esc(p.days) + "</b><br>" + esc(p.perk) + '<br>Voice clone • 60,000 chars/script</div><button class="btn good" data-buy="' + p.id + '" type="button">Buy ₹' + nf(p.price) + "</button></div>";
-  }).join("");
   async function loadPlanInfo() {
     try { var r = await call("/plans/info", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }); var j = await r.json(); (j.plans || []).forEach(function (p) { S.links[p.id] = p.link || ""; }); } catch (_) {}
   }
-  $("planGrid").addEventListener("click", async function (e) {
-    var b = e.target.closest("[data-buy]"); if (!b) return;
-    if (!S.token) { openAuth("login"); return; }
-    S.plan = PLANS.filter(function (p) { return p.id === b.dataset.buy; })[0]; if (!S.plan) return;
-    if (!(S.plan.id in S.links)) await loadPlanInfo();
-    $("payTitle").textContent = S.plan.name; $("payAmt").textContent = "₹" + nf(S.plan.price); $("payQr").src = S.plan.qr;
-    var link = S.links[S.plan.id] || "", a = $("payUpi"); a.style.display = link ? "flex" : "none"; if (link) a.href = link;
-    $("utrInp").value = ""; msg("utrMsg", link ? "UPI app mein amount pehle se bhara hoga. Pay karke UTR daalo." : "Scanner scan karke pay karo, phir UTR daalo.", ""); $("payModal").classList.add("show");
-  });
   function closePay() { $("payModal").classList.remove("show"); }
   $("payClose").addEventListener("click", closePay);
   $("payModal").addEventListener("click", function (e) { if (e.target === $("payModal")) closePay(); });
@@ -997,6 +1066,7 @@ audio{display:block;width:100%;height:40px}
   $("mineRef").addEventListener("click", loadMine);
   $("mineList").addEventListener("click", function (e) { var b = e.target.closest("[data-act]"); if (b) redeem(b.dataset.act); });
   async function redeem(code) {
+    if (/^JNS1\|/.test(code)) { msg("codeMsg", "Ye Direct Key file hai — isse Tools tab → Direct Key Connect mein upload karo.", "err"); return; }
     if (!S.token) { openAuth("login"); return; }
     if (!code) { msg("codeMsg", "Pehle code daalo ya .jkey file chuno.", "err"); return; }
     msg("codeMsg", "Activate ho raha hai...", "");
@@ -1017,9 +1087,9 @@ audio{display:block;width:100%;height:40px}
   function oBox(id, e) { if (!ownerErr(e)) $(id).innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
   function oapi(p, b) { return api(p, b, { owner: true }); }
   async function copyTo(btn, txt) { try { await navigator.clipboard.writeText(txt); btn.textContent = "Copied"; } catch (_) { btn.textContent = txt; } }
-  function ownerAll() { loadStats(); loadUtrs(); loadPending(); loadUsers(); loadKeys(); loadOwnVoices(); }
+  function ownerAll() { loadStats(); loadUtrs(); loadPending(); loadUsers(); loadKeys(); }
   function ownerOpen(open) {
-    $("ownLock").style.display = open ? "none" : "flex"; $("ownOpen").style.display = open ? "flex" : "none";
+    $("ownLock").style.display = open ? "none" : "flex"; $("ownOpen").style.display = open ? "grid" : "none";
     clearInterval(S.ownTimer); S.ownTimer = null;
     if (open) { ownerAll(); S.ownTimer = setInterval(function () { if (!document.hidden) { loadUtrs(); loadPending(); } }, 6000); } else S.owner = "";
   }
@@ -1124,43 +1194,9 @@ audio{display:block;width:100%;height:40px}
   $("taskBan").addEventListener("click", function () { if (!window.confirm("Account PERMANENTLY close ho jayega. Pakka?")) return; taskCall("/owner/close", { closed: true, reason: "Task violation" }, function () { return "account permanently close kar diya."; }); });
   $("taskOpen").addEventListener("click", function () { taskCall("/owner/close", { closed: false }, function () { return "account dobara khol diya."; }); });
 
-  async function loadOwnVoices() { try { var j = await oapi("/owner/voices", {}); S.voices = j.voices || S.voices; renderOwnVoices(); renderVoices(); } catch (e) { oBox("mvList", e); } }
-  function renderOwnVoices() {
-    $("mvList").innerHTML = S.voices.length ? S.voices.map(function (v) {
-      return '<div class="item"><div><strong>' + esc(v.name) + "</strong><small>" + esc(v.id) + '</small></div><div class="row" style="gap:6px"><button class="btn" data-ved="' + esc(v.k) + '" type="button">Edit</button><button class="btn danger" data-vdl="' + esc(v.k) + '" type="button">Delete</button></div></div>';
-    }).join("") : '<div class="msg">Library khali hai.</div>';
-  }
-  $("mvList").addEventListener("click", async function (e) {
-    var ed = e.target.closest("[data-ved]"), dl = e.target.closest("[data-vdl]");
-    try {
-      if (ed) { var v = S.voices.filter(function (x) { return x.k === ed.dataset.ved; })[0]; if (v) { S.editKey = v.k; $("mvName").value = v.name; $("mvId").value = v.id; $("mvSave").textContent = "Update Voice"; } }
-      if (dl) { if (!window.confirm("Ye voice library se hat jayegi. Pakka?")) return; var j = await oapi("/owner/voices/delete", { k: dl.dataset.vdl }); S.voices = j.voices; renderOwnVoices(); renderVoices(); }
-    } catch (er) { if (!ownerErr(er)) omsg(er.message, "err"); }
-  });
-  $("mvCancel").addEventListener("click", function () { S.editKey = ""; $("mvName").value = ""; $("mvId").value = ""; $("mvSave").textContent = "Add / Save"; });
-  $("mvSave").addEventListener("click", async function () {
-    try { var j = await oapi("/owner/voices/save", { k: S.editKey, name: $("mvName").value.trim(), id: $("mvId").value.trim() }); S.voices = j.voices; S.editKey = ""; $("mvName").value = ""; $("mvId").value = ""; $("mvSave").textContent = "Add / Save"; renderOwnVoices(); renderVoices(); omsg("Voice library update ho gayi — sab users ko turant dikhegi.", "ok"); }
-    catch (e) { if (!ownerErr(e)) omsg(e.message, "err"); }
-  });
-
   $("mintDur").addEventListener("change", function () { $("customWrap").style.display = this.value === "custom" ? "block" : "none"; });
-  $("mintBtn").addEventListener("click", async function () {
-    var name = $("mintName").value.trim() || "JAS", sel = $("mintDur").value, minutes;
-    if (sel === "custom") { var v = $("mintCustom").value; minutes = v ? Math.round((Date.parse(v) - Date.now()) / 60000) : NaN; if (!(minutes >= 1)) { msg("mintMsg", "Future ka valid date/time chuno.", "err"); return; } }
-    else minutes = Number(sel);
-    $("mintBtn").disabled = true; msg("mintMsg", "Bana raha hai...", "");
-    try {
-      var j = await oapi("/owner/mintkey", { name: name, minutes: minutes, apiKey: $("mintApi").value.trim() });
-      if (S.ownUrl) URL.revokeObjectURL(S.ownUrl);
-      S.ownUrl = URL.createObjectURL(new Blob([j.file], { type: "application/octet-stream" }));
-      var a = $("mintDl"); a.href = S.ownUrl; a.download = j.filename; a.textContent = "⬇ Download " + j.filename; a.style.display = "inline-flex"; a.click();
-      $("mintApi").value = ""; msg("mintMsg", "✓ " + j.filename + " bana (" + j.label + "). Ek hi baar chalega; time tab shuru hoga jab user activate kare.", "ok"); loadKeys();
-    } catch (e) { if (!ownerErr(e)) msg("mintMsg", e.message, "err"); }
-    finally { $("mintBtn").disabled = false; }
-  });
-
   async function loadKeys() { try { S.keys = (await oapi("/owner/keys", {})).keys || []; renderKeys(); } catch (e) { oBox("fkList", e); } }
-  function renderKeys() {
+  function renderKeys() { fillPool();
     var list = pager($("keysMore"), S.keys, "keys");
     $("fkList").innerHTML = S.keys.length ? list.map(function (k) {
       return '<div class="item"><div><strong>' + esc(k.label) + "</strong><small>" + esc(k.masked) + ' • <span class="pill ' + (k.on ? "ok" : "bad") + '">' + (k.on ? "ON" : "OFF") + '</span></small></div><div class="row" style="gap:6px"><button class="btn" data-tg="' + esc(k.id) + '" data-on="' + (k.on ? "0" : "1") + '" type="button">' + (k.on ? "OFF karo" : "ON karo") + '</button><button class="btn danger" data-fdel="' + esc(k.id) + '" type="button">Delete</button></div></div>';
@@ -1181,64 +1217,297 @@ audio{display:block;width:100%;height:40px}
     } catch (er) { if (!ownerErr(er)) omsg(er.message, "err"); }
   });
 
-  /* ---------- Turbo Ball + mini companion: drag, flick, wall/corner collisions, ON/OFF ---------- */
+  /* ---------- themes (persisted) ---------- */
+  var THEMES = [["midnight", "Midnight Violet"], ["ocean", "Ocean Cyan"], ["emerald", "Emerald Studio"], ["solar", "Solar Gold (Light)"]];
   (function () {
-    var ball = $("turbo"), mini = $("turboMini"), reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var B = 58, M = 28, P = { x: 0, y: 0, vx: 0, vy: 0 }, Q = { x: 0, y: 0, vx: 0, vy: 0 }, drag = false, raf = 0, pts = [], down = null, hopT = 0;
-    function area() { return { w: Math.max(100, innerWidth), h: Math.max(100, innerHeight - 76) }; }
-    function put(el, o, s) { el.style.transform = "translate3d(" + o.x + "px," + o.y + "px,0)"; }
-    function paint() { put(ball, P); put(mini, Q); }
-    function ripple(x, y, big) {
-      if (reduce) return; var r = document.createElement("div"); r.className = "rip" + (big ? " big" : ""); r.style.left = x + "px"; r.style.top = y + "px"; document.body.appendChild(r); setTimeout(function () { r.remove(); }, 900);
-      if (big) for (var i = 0; i < 10; i++) { var s = document.createElement("div"), a = i / 10 * Math.PI * 2; s.className = "spark"; s.style.left = x + "px"; s.style.top = y + "px"; s.style.setProperty("--dx", Math.cos(a) * 46 + "px"); s.style.setProperty("--dy", Math.sin(a) * 46 + "px"); document.body.appendChild(s); (function (n) { setTimeout(function () { n.remove(); }, 700); })(s); }
+    var sel = $("themeSel");
+    THEMES.forEach(function (t) { var o = document.createElement("option"); o.value = t[0]; o.textContent = "🎨 " + t[1]; sel.appendChild(o); });
+    function apply(t) {
+      if (!THEMES.some(function (x) { return x[0] === t; })) t = "midnight";
+      document.documentElement.setAttribute("data-theme", t); sel.value = t;
+      try { localStorage.setItem("jn_theme", t); } catch (_) {}
+      try { var bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(), m = document.querySelector('meta[name="theme-color"]'); if (m && bg) m.setAttribute("content", bg); } catch (_) {}
     }
-    function wall(o, size, bounce) {
-      var a = area(), hx = 0, hy = 0;
-      if (o.x < 0) { o.x = 0; o.vx = Math.abs(o.vx) * bounce; hx = -1; } else if (o.x > a.w - size) { o.x = a.w - size; o.vx = -Math.abs(o.vx) * bounce; hx = 1; }
-      if (o.y < 0) { o.y = 0; o.vy = Math.abs(o.vy) * bounce; hy = -1; } else if (o.y > a.h - size) { o.y = a.h - size; o.vy = -Math.abs(o.vy) * bounce; hy = 1; }
-      return { hx: hx, hy: hy };
-    }
-    function frame() {
-      raf = 0;
-      if (!drag) {
-        P.x += P.vx; P.y += P.vy; P.vx *= 0.992; P.vy *= 0.992;
-        var h = wall(P, B, 0.86), sp = Math.hypot(P.vx, P.vy);
-        if ((h.hx || h.hy) && sp > 1.5) { var cx = P.x + B / 2 + h.hx * B / 2, cy = P.y + B / 2 + h.hy * B / 2; ripple(cx, cy, !!(h.hx && h.hy)); if (h.hx && h.hy) { Q.vx += (Math.random() - .5) * 14; Q.vy -= 8; } }
-        if (sp < 0.2) { P.vx = 0; P.vy = 0; }
-      }
-      var tx = P.x - 26, ty = P.y + B - 8, ax = (tx - Q.x) * 0.07, ay = (ty - Q.y) * 0.07;
-      Q.vx = (Q.vx + ax) * 0.8; Q.vy = (Q.vy + ay) * 0.8; Q.x += Q.vx; Q.y += Q.vy; wall(Q, M, 0.6);
-      paint();
-      if (drag || Math.hypot(P.vx, P.vy) > 0.2 || Math.hypot(Q.vx, Q.vy) > 0.15 || Math.hypot(tx - Q.x, ty - Q.y) > 1.5) raf = requestAnimationFrame(frame);
-    }
-    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-    function tap() {
-      S.turbo = true; ball.classList.add("hot"); mini.classList.remove("hop"); void mini.offsetWidth; mini.classList.add("hop"); Q.vy -= 9; kick();
-      if (S.running && S.addW) { S.addW(20); msg("studioMsg", "⚡ Turbo ON — extra parallel workers add ho gaye.", ""); }
-      else if (!S.running) msg("studioMsg", "⚡ Turbo ON — agla Generate zyada parallel workers (20 tak) se chalega.", "");
-      clearTimeout(hopT); hopT = setTimeout(function () { if (!S.running && !S.turbo) ball.classList.remove("hot"); }, 2500);
-    }
-    ball.addEventListener("pointerdown", function (e) { drag = true; down = { x: e.clientX, y: e.clientY, t: Date.now(), ox: P.x, oy: P.y }; pts = [{ x: e.clientX, y: e.clientY, t: performance.now() }]; P.vx = 0; P.vy = 0; ball.setPointerCapture(e.pointerId); ball.classList.add("drag"); kick(); e.preventDefault(); });
-    ball.addEventListener("pointermove", function (e) { if (!drag) return; P.x = down.ox + e.clientX - down.x; P.y = down.oy + e.clientY - down.y; var a = area(); P.x = Math.max(0, Math.min(a.w - B, P.x)); P.y = Math.max(0, Math.min(a.h - B, P.y)); pts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (pts.length > 6) pts.shift(); });
-    function release(e) {
-      if (!drag) return; drag = false; ball.classList.remove("drag");
-      var moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
-      if (moved < 8 && Date.now() - down.t < 350) { tap(); return; }
-      var a = pts[0], b = pts[pts.length - 1], dt = Math.max(1, b.t - a.t);
-      if (!reduce && performance.now() - b.t < 120) { P.vx = Math.max(-45, Math.min(45, (b.x - a.x) / dt * 16)); P.vy = Math.max(-45, Math.min(45, (b.y - a.y) / dt * 16)); Q.vx -= P.vx * 0.4; Q.vy -= P.vy * 0.4; }
-      kick();
-    }
-    ball.addEventListener("pointerup", release); ball.addEventListener("pointercancel", release);
-    function setOn(on) {
-      ball.style.display = on ? "flex" : "none"; mini.style.display = on ? "flex" : "none";
-      if (on) { var a = area(); P.x = Math.min(P.x || a.w - B - 14, a.w - B); P.y = Math.min(P.y || a.h - B - 70, a.h - B); Q.x = P.x - 26; Q.y = P.y + B - 8; paint(); kick(); }
-      try { localStorage.setItem("jn_turbo", on ? "1" : "0"); } catch (_) {}
-    }
-    $("turboChk").addEventListener("change", function () { setOn(this.checked); });
-    window.addEventListener("resize", function () { var a = area(); P.x = Math.min(P.x, a.w - B); P.y = Math.min(P.y, a.h - B); paint(); });
-    var on = true; try { on = localStorage.getItem("jn_turbo") !== "0"; } catch (_) {}
-    $("turboChk").checked = on; setOn(on);
+    var cur = "midnight"; try { cur = localStorage.getItem("jn_theme") || "midnight"; } catch (_) {}
+    apply(cur); sel.addEventListener("change", function () { apply(sel.value); });
   })();
+
+  /* ---------- plans: honest value framing (per-day price, audio hours, use-case match) ---------- */
+  var USE = [
+    { k: "reels", t: "🎬 Roz chhote videos / Reels", rec: "p28", why: "Roz 150,000 chars (≈ 3 ghante audio) — roz ke kaam ke liye kaafi, aur 28 din tak har din fresh limit." },
+    { k: "book", t: "📚 Lambi audiobook / series", rec: "pu", why: "Koi character cap nahi — jitni lambi script, bina limit ki chinta ke 28 din tak." },
+    { k: "try", t: "🧪 Pehle try karna hai", rec: "p7", why: "Sabse kam kharch (₹300) mein 120,000 chars ka credit — bina roz ki limit ke apni speed se use karo." },
+    { k: "biz", t: "💼 Regular business use", rec: "p30", why: "Sabse kam ₹/din (≈ ₹35) aur 30 din — rozmarra kaam ke liye sabse value-for-money daily plan." }
+  ];
+  function perDay(p) { return (p.price / p.dn); }
+  function renderPlans() {
+    $("planGrid").innerHTML = PLANS.map(function (p) {
+      var rec = S.rec === p.id, tag = rec ? "⭐ Aapke liye best" : (p.badge || "");
+      return '<div class="plan' + (rec ? " rec" : "") + '"><div class="ph"><h3>' + esc(p.name) + "</h3>" + (tag ? '<span class="tag">' + esc(tag) + "</span>" : "") + '</div><div class="pp"><span class="price">₹' + nf(p.price) + '</span><span class="pdur">/ ' + esc(p.days) + '</span></div><div class="per">≈ ₹' + perDay(p).toFixed(1) + " per din</div><ul>" + p.gets.map(function (g) { return "<li><span>" + esc(g) + "</span></li>"; }).join("") + '</ul><button class="cta ' + (rec ? "big" : "btn good") + '" data-buy="' + p.id + '" type="button">' + (rec ? "Is plan ko lo →" : "Choose karo") + "</button></div>";
+    }).join("");
+  }
+  function renderUse() {
+    $("useChips").innerHTML = USE.map(function (u) { return '<button type="button" data-use="' + u.k + '" class="' + (S.useK === u.k ? "on" : "") + '">' + esc(u.t) + "</button>"; }).join("");
+    var u = USE.filter(function (x) { return x.k === S.useK; })[0], p = u && PLANS.filter(function (x) { return x.id === u.rec; })[0];
+    $("recWhy").textContent = u ? "👉 " + p.name + " (₹" + nf(p.price) + "): " + u.why : "Apna use-case chuno — hum sahi plan highlight kar denge.";
+  }
+  $("useChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-use]"); if (!b) return;
+    S.useK = b.dataset.use; S.rec = USE.filter(function (x) { return x.k === S.useK; })[0].rec; renderUse(); renderPlans();
+  });
+  function renderGap() {
+    var el = $("valueGap"); if (!el) return;
+    var free = 4200, html;
+    if (S.pro && S.pro.exp > now()) html = "✅ Aapka <b>" + esc(S.pro.label) + "</b> active hai. Limit: " + (S.usage && S.usage.left === null ? "unlimited" : nf(S.usage ? S.usage.left : 0) + " chars baaki") + ". Time khatam hone se pehle naya pass le sakte ho — time jud jata hai.";
+    else if (S.token && S.usage) html = 'Abhi aap <b>Free</b> par ho: aaj <span class="big-n">' + nf(S.usage.left || 0) + "</span> chars (≈ " + mmss((S.usage.left || 0) / CPS) + ") baaki. <b>Pro Studio</b> mein roz 150,000 chars — free se <b>" + Math.round(150000 / free) + "× zyada</b>, roz ≈ 3 ghante audio.";
+    else html = "Free mein roz sirf <b>5 minute</b> (≈ 4,200 chars). <b>Pro Studio</b> mein roz 150,000 chars — <b>" + Math.round(150000 / free) + "× zyada</b>. Login karke apni limit dekho.";
+    if (el.innerHTML !== html) el.innerHTML = html;
+  }
+  S.rec = "p28"; S.useK = ""; renderPlans(); renderUse(); renderGap();
+
+  /* ---------- payment sheet: Pay Without Scan + QR + UTR ---------- */
+  function setStep(n) { var s = $("payStep").children; for (var i = 0; i < s.length; i++) { s[i].className = i + 1 < n ? "done" : i + 1 === n ? "on" : ""; } }
+  async function openPay(id) {
+    if (!S.token) { openAuth("login"); msg("authMsg", "Plan lene ke liye pehle login karo.", ""); return; }
+    S.plan = PLANS.filter(function (p) { return p.id === id; })[0]; if (!S.plan) return;
+    if (!(S.plan.id in S.links)) await loadPlanInfo();
+    var p = S.plan, link = S.links[p.id] || "", a = $("payUpi");
+    $("payTitle").textContent = p.name; $("payAmt").textContent = "₹" + nf(p.price); $("payPer").textContent = "≈ ₹" + perDay(p).toFixed(1) + " per din • " + p.days;
+    $("payGets").innerHTML = p.gets.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join(""); $("payQr").src = p.qr;
+    if (link) { a.href = link; a.removeAttribute("aria-disabled"); a.textContent = "⚡ Pay Without Scan — ₹" + nf(p.price); }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "⚡ Pay Without Scan (abhi available nahi — scanner use karo)"; }
+    setStep(1); $("utrInp").value = ""; msg("utrMsg", link ? "Button dabao — UPI app mein ₹" + nf(p.price) + " pehle se bhara hoga. Pay karke wapas aao aur UTR daalo." : "Scanner scan karke pay karo, phir UTR daalo.", ""); $("payModal").classList.add("show");
+  }
+  $("planGrid").addEventListener("click", function (e) { var b = e.target.closest("[data-buy]"); if (b) openPay(b.dataset.buy); });
+  $("payUpi").addEventListener("click", function (e) {
+    if ($("payUpi").getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+    setStep(2); setTimeout(function () { try { $("utrInp").focus(); } catch (_) {} }, 1200);
+  });
+  $("utrInp").addEventListener("input", function () { if (/^\d{12}$/.test(this.value.trim())) setStep(3); else setStep(2); });
+
+  /* ---------- bilingual user guide (no owner section) ---------- */
+  function mk(k) {
+    var m = {
+      acct: '<div class="mock"><div class="mkrow"><div class="mk hl" style="text-align:center"><b>Sign up</b></div><div class="mk" style="text-align:center">Login</div></div><div class="mk">Naam / Name</div><div class="mk">you@gmail.com</div><div class="mk">☑ Terms &amp; Privacy</div><div class="mk hl">⏱ 30s — OTP auto-fill ✓</div><div class="mk btnm">🎉 Welcome!</div></div>',
+      tts: '<div class="mock"><div class="mk" style="min-height:44px">Script (60,000 chars tak)…</div><div class="mkrow"><div class="mk">Model</div><div class="mk">MP3 / WAV</div><div class="mk">Language</div></div><div class="mk">☑ Studio Voice Enhance</div><div class="mkrow"><div class="mk btnm hl">⚡ Generate</div><div class="mk">⏹ Stop</div></div><div class="mk" style="padding:3px"><div style="height:6px;border-radius:6px;width:62%;background:linear-gradient(90deg,var(--violet),var(--cyan))"></div></div></div>',
+      dl: '<div class="mock"><div class="mk">▶ ───────●────── 0:42</div><div class="mk btnm hl">⬇ Download MP3 / WAV</div><div class="mk">History → <b>Save</b> • <b>Delete</b> • 7 din baad auto delete</div></div>',
+      clone: '<div class="mock"><div class="mk">🧰 Tools → Instant Voice Clone</div><div class="mk">Voice Name</div><div class="mk hl">🎵 Audio sample chuno</div><div class="mk">Transcript (optional)</div><div class="mk btnm">Voice Clone Banao</div><div class="mk">Studio → Voice dropdown → apni voice ✓</div></div>',
+      sl: '<div class="mock"><div class="mk">🧰 Tools → ⚡ Direct Key Connect</div><div class="mk hl">📄 Key file upload  /  sk-… paste</div><div class="mkrow"><div class="mk btnm">Connect</div><div class="mk">Disconnect</div></div><div class="mk">Studio → Generate (seedha engine se)</div></div>',
+      pay: '<div class="mock"><div class="mk">💎 Plans → <b>Choose</b></div><div class="mkrow"><div class="mk btnm hl">⚡ Pay Without Scan</div><div class="mk" style="text-align:center">▦ QR scan</div></div><div class="mk">UTR (12 digits)</div><div class="mk">Plans → My Payments → <b>Activate</b> code</div><div class="mk">ya 📄 .jkey file / code → Pass Activate</div></div>'
+    };
+    return m[k];
+  }
+  var GUIDE = [
+    { k: "acct", t: "Account Kaise Banayein", e: "How to Create an Account", s: [
+      ["Upar Login dabao. Sheet mein pehle Sign up, uske saath Login hai.", "Tap Login. In the sheet, Sign up comes first with Login beside it."],
+      ["Naam, Gmail aur password (kam se kam 8) bharo.", "Enter your name, Gmail and a password (min 8 characters)."],
+      ["Terms of Service aur Privacy Policy tick karo.", "Tick the Terms of Service and Privacy Policy box."],
+      ["30 second ka countdown chalega — owner approve karte hi OTP apne aap bhar jayega, koi extra click nahi.", "A 30-second countdown runs — as soon as it is approved the OTP fills and verifies itself. No extra clicks."],
+      ["Welcome screen aayegi — account ready! Password bhool jao to Login → ‘Password bhool gaye?’.", "A Welcome screen appears — you're in! Forgot your password? Login → ‘Password bhool gaye?’."]] },
+    { k: "tts", t: "Text to Speech Kaise Generate Karein", e: "How to Generate Text to Speech", s: [
+      ["Studio mein script likho ya paste karo (60,000 characters tak).", "In Studio, type or paste your script (up to 60,000 characters)."],
+      ["Model, Language aur Voice chuno.", "Choose the model, language and voice."],
+      ["Format chuno: MP3 ya WAV. ‘Studio Voice Enhance’ ON rakho for clean awaaz.", "Pick MP3 or WAV. Keep ‘Studio Voice Enhance’ ON for clean sound."],
+      ["Generate dabao. Progress bar chalega; zarurat ho to Stop dabao.", "Press Generate. A progress bar runs; press Stop if you need to cancel."],
+      ["Limit poori ho to upar ka counter dikhega — reset ya plan upgrade karo.", "If you hit your limit the counter at the top shows it — wait for reset or upgrade."]] },
+    { k: "dl", t: "Audio Download Kaise Karein", e: "How to Download Audio", s: [
+      ["Generate hone ke baad player mein audio sun lo.", "After generation, play the audio in the player."],
+      ["‘Download MP3/WAV’ dabao — file seedha phone/computer mein save.", "Press ‘Download MP3/WAV’ — the file saves to your device."],
+      ["History tab mein purane audio Save ya Delete karo. 7 din baad apne aap delete.", "In History you can Save or Delete older audio. Items auto-delete after 7 days."]] },
+    { k: "clone", t: "Voice Clone Kaise Banayein", e: "How to Clone a Voice", s: [
+      ["Tools tab kholo → Instant Voice Clone (active plan chahiye).", "Open the Tools tab → Instant Voice Clone (needs an active plan)."],
+      ["Voice ka naam likho aur saaf audio sample chuno; transcript optional hai.", "Enter a voice name and pick a clear audio sample; transcript is optional."],
+      ["‘Voice Clone Banao’ dabao. Ban jaye to Voice ID save ho jati hai.", "Press ‘Voice Clone Banao’. The Voice ID is saved automatically."],
+      ["Studio mein Voice dropdown se apni voice chuno aur generate karo.", "In Studio pick your voice from the Voice dropdown and generate."]] },
+    { k: "pay", t: "Plans, Pay (Scan ya Without Scan), UTR aur Downloads", e: "Plans, Pay With/Without Scan, UTR & Passes", s: [
+      ["Plans tab mein apna use-case chuno, phir plan par Choose dabao.", "In Plans pick your use-case, then press Choose on a plan."],
+      ["‘Pay Without Scan’ dabao — UPI app mein amount pehle se bhara khulega. Ya QR scan karo.", "Press ‘Pay Without Scan’ — your UPI app opens with the amount filled. Or scan the QR."],
+      ["Pay karne ke baad UPI app se 12-digit UTR copy karke Submit UTR dabao.", "After paying, copy the 12-digit UTR from your UPI app and press Submit UTR."],
+      ["Owner confirm karega to Plans → My Payments mein code aayega → Activate dabao. (Code ek hi baar chalta hai.)", "Once the owner confirms, your code appears in Plans → My Payments → press Activate. (A code works only once.)"],
+      ["Plans ka ‘JN-…’ code Pass Activate mein daalo. Owner ki Direct Key .jkey file Tools tab mein upload hoti hai.", "Enter the plan's ‘JN-…’ code under Pass Activate. The owner's Direct Key .jkey file is uploaded in the Tools tab."]] },
+    { k: "sl", t: "Tools mein Direct Key Kaise Use Karein", e: "How to Use Direct Key Connect in Tools", s: [
+      ["Tools tab kholo → ‘Direct Key Connect’ card.", "Open the Tools tab → the ‘Direct Key Connect’ card."],
+      ["Owner se mili key file upload karo, ya apni engine key (sk-…) paste karo, phir Connect dabao.", "Upload the key file you got from the owner, or paste your own engine key (sk-…), then press Connect."],
+      ["Studio mein normal Generate dabao — ab awaaz seedha engine se banegi, aur wahi model use hoga jo aapne chuna hai.", "Press Generate in Studio as usual — the voice is made straight by the engine, using exactly the model you picked."],
+      ["Kaam ho jaye to Disconnect dabao. Key sirf is tab ki memory mein rehti hai; file expire hote hi apne aap disconnect.", "Press Disconnect when done. The key lives only in this tab's memory; an expired file disconnects automatically."]] }
+  ];
+  function renderGuide() {
+    $("guideBody").innerHTML = '<div class="muted">Har step Hindi + English mein. Owner section is guide mein nahi hai.</div>' + GUIDE.map(function (g, i) {
+      return '<div class="gcard"><h4>' + (i + 1) + ". " + esc(g.t) + "<small>" + esc(g.e) + "</small></h4>" + mk(g.k) + g.s.map(function (s, j) { return '<div class="gstep"><i>' + (j + 1) + "</i><p>" + esc(s[0]) + "<span>" + esc(s[1]) + "</span></p></div>"; }).join("") + "</div>";
+    }).join("");
+  }
+  renderGuide();
+  $("guideBtn").addEventListener("click", function () { $("guideModal").classList.add("show"); });
+  $("guideClose").addEventListener("click", function () { $("guideModal").classList.remove("show"); });
+  $("guideModal").addEventListener("click", function (e) { if (e.target === $("guideModal")) $("guideModal").classList.remove("show"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("guideModal").classList.remove("show"); });
+
+  /* ---------- owner: add Voice ID only (no list shown in Owner) ---------- */
+  $("mvSave").addEventListener("click", async function () {
+    var name = $("mvName").value.trim(), id = $("mvId").value.trim();
+    if (!name || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) { msg("mvMsg", "Voice ka naam aur valid Voice ID (8-64 letters/numbers) daalo.", "err"); return; }
+    $("mvSave").disabled = true;
+    try { var j = await oapi("/owner/voices/save", { name: name, id: id }); S.voices = j.voices || S.voices; renderVoices(); $("mvName").value = ""; $("mvId").value = ""; msg("mvMsg", "✓ " + name + " add ho gayi — sab users ki Voice Library mein turant dikhegi.", "ok"); }
+    catch (e) { if (!ownerErr(e)) msg("mvMsg", e.message, "err"); }
+    finally { $("mvSave").disabled = false; }
+  });
+
+
+    /* ---------- Direct Key mode: /v1/tts and /model go straight to the engine ---------- */
+  var UP = atob("aHR0cHM6Ly9hcGkuZmlzaC5hdWRpbw=="), SLX = "JanuSL#v1", DIRECT_FALLBACK = ["s3-pro-free", "s2.1-pro-free", "s1"];
+  function cleanTxt(s) { return String(s || "").replace(/fish[\s._-]*audio|fish\.audio|sk-fish-[\w-]*|fish/gi, "Janusia").slice(0, 160); }
+  function slDecode(file) {
+    var m = /^JNS1\|([A-Za-z0-9_-]+)\.([0-9a-f]{64})$/.exec(file); if (!m) throw E("Ye valid Direct Key file nahi hai.", 0);
+    var bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), k = new TextEncoder().encode(SLX), b = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i) ^ k[i % k.length] ^ ((i * 13 + 5) & 255);
+    var p = JSON.parse(new TextDecoder().decode(b)); if (!p.k || !p.e) throw E("Key file padhi nahi ja saki.", 0); return p;
+  }
+  function dmsg(t, c) { msg("dMsg", t, c); }
+  function renderDirect() {
+    var d = S.direct;
+    $("dPill").textContent = d ? "ON" : "Off"; $("dPill").className = "pill " + (d ? "ok" : "");
+    $("dDisc").disabled = !d; $("dConnect").disabled = !!d;
+    if (d) dmsg("✓ Connected: " + d.name + (d.exp ? " • valid till " + new Date(d.exp).toLocaleString() + (d.verified ? " (server se verify)" : " (offline — expiry verify nahi hua)") : " • apni key") + ". Ab Studio mein Generate seedha engine se banega.", "ok");
+    else dmsg("Direct Key abhi connected nahi hai. Key file chuno ya key paste karo.", "");
+  }
+  function disconnectDirect(why) {
+    if (!S.direct) return; S.direct = null; renderDirect(); renderAll();
+    msg("studioMsg", why || "Direct key disconnect ho gayi. Ab normal mode.", why ? "err" : "");
+  }
+  function checkDirectExpiry() { if (S.direct && S.direct.exp && Date.now() > S.direct.exp) disconnectDirect("Direct key file expire ho gayi, isliye disconnect ho gayi."); }
+  async function connectDirect(raw) {
+    raw = String(raw || "").replace(/^\uFEFF/, "").trim();
+    if (!raw) { dmsg("Pehle key file chuno ya engine key paste karo.", "err"); return; }
+    if (/^JNK3\|/.test(raw) || /^JN-/i.test(raw)) { dmsg("Ye Account Pass hai. Isse Plans → Pass Activate mein daalo.", "err"); return; }
+    var d;
+    try {
+      if (/^JNS1\|/.test(raw)) {
+        var p = slDecode(raw); d = { key: p.k, exp: p.e, name: p.n || "JAS", verified: false };
+        var ac = new AbortController(), to = setTimeout(function () { ac.abort(); }, 4000);
+        try {
+          var r = await call("/key/slverify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: raw }), signal: ac.signal }); clearTimeout(to);
+          if (r.ok) { var j = await r.json(); d.exp = j.exp; d.verified = true; } else throw await errFrom(r);
+        } catch (er) { clearTimeout(to); if (er.status === 400 || er.status === 410) throw er; }       // verify service unreachable -> accept the embedded expiry
+      } else if (/^[A-Za-z0-9_\-.]{20,}$/.test(raw)) d = { key: raw, exp: 0, name: "Direct Key", verified: false };
+      else throw E("Key format sahi nahi hai. sk-... key paste karo ya .jkey file chuno.", 0);
+    } catch (e) { dmsg(e.message || "Connect nahi hua.", "err"); return; }
+    if (d.exp && d.exp <= Date.now()) { dmsg("Ye key file expire ho chuki hai.", "err"); return; }
+    S.direct = d; $("dKey").value = ""; $("dFileName").textContent = "Koi file nahi"; renderDirect(); renderAll(); gateMsg();
+  }
+  $("dPick").addEventListener("click", function () { $("dFile").value = ""; $("dFile").click(); });
+  $("dFile").addEventListener("change", async function () {
+    var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+    $("dFileName").textContent = f.name;
+    if (f.size > 8000) { dmsg("Ye key file nahi lagti (bahut badi).", "err"); return; }
+    connectDirect(await f.text());
+  });
+  $("dConnect").addEventListener("click", function () { connectDirect($("dKey").value); });
+  $("dKey").addEventListener("keydown", function (e) { if (e.key === "Enter") connectDirect($("dKey").value); });
+  $("dDisc").addEventListener("click", function () { disconnectDirect(); });
+  async function directFetch(path, init) {
+    init = init || {}; var h = new Headers(init.headers || {}); h.set("Authorization", "Bearer " + S.direct.key); init.headers = h;
+    try { return await fetch(UP + path, init); }
+    catch (e) { if (e && e.name === "AbortError") throw e; throw E("Direct connection nahi ban paya. Internet check karo, ya Disconnect karke normal mode use karo.", 0); }
+  }
+  function directErr(st, txt, model) {
+    if (st === 401 || st === 403) return "Key reject hui (invalid / expire / disabled).";
+    if (st === 402) return "Chuna hua model (" + model + ") ke liye is key mein credit / access nahi hai.";
+    if (st === 404) return "Chuna hua model (" + model + ") is key par available nahi hai. Doosra model chuno ya ‘Model na mile to doosre model se bana do’ ON karo.";
+    if (st === 429) return "Engine abhi busy hai, thodi der mein dobara try hoga.";
+    return "Engine ne request reject ki (" + model + ")" + (txt ? ": " + cleanTxt(txt) : "") + ".";
+  }
+  async function generateDirect() {
+    if (S.running) return;
+    checkDirectExpiry(); if (!S.direct) { msg("studioMsg", "Direct key disconnect ho chuki hai.", "err"); return; }
+    var text = $("script").value.trim().slice(0, MAX);
+    if (!text) { msg("studioMsg", "Pehle script likho.", "err"); return; }
+    var chunks = split(text, CHUNK), fmt = $("fmtSel").value === "wav" ? "wav" : "mp3", enh = $("enhChk").checked, model = $("modelSel").value, single = chunks.length === 1;
+    var base = { format: fmt, normalize: true, latency: "normal" }; if (fmt === "mp3") base.mp3_bitrate = 192;
+    var ref = $("voiceId").value.trim() || $("savedSel").value; if (ref) base.reference_id = ref;
+    var lang = $("langSel").value; if (lang !== "auto" && lang !== "hinglish") base.language = lang;
+    S.ctrl = new AbortController(); busy(true); startTimer(); $("outBox").classList.remove("show", "reveal", "playing"); setP(0);
+    var results = new Array(chunks.length), next = 0, got = 0, failErr = null, used = "", chain = Promise.resolve();
+    var enqueue = function (fn) { var p = chain.then(fn); chain = p.catch(function () {}); return p; };
+    var order = $("fbChk").checked ? [model].concat(DIRECT_FALLBACK.filter(function (m) { return m !== model; })) : [model];
+    async function one(i) {
+      for (var at = 0; at < TRIES; at++) {
+        if (failErr) return;
+        try {
+          var r = null, um = model;
+          for (var mi = 0; mi < order.length; mi++) {
+            r = await directFetch("/v1/tts", { method: "POST", headers: { "Content-Type": "application/json", "model": order[mi] }, signal: S.ctrl.signal, body: JSON.stringify(Object.assign({ text: chunks[i] }, base)) });
+            um = order[mi]; if (r.ok || [400, 402, 404, 422].indexOf(r.status) < 0) break;
+          }
+          if (!r.ok) { var tx = ""; try { tx = await r.text(); } catch (_) {} var e = E(directErr(r.status, tx, model), r.status); e.ra = parseFloat(r.headers.get("Retry-After")) || 0; throw e; }
+          if (!used) used = um;
+          var b = await r.blob(); if (!b.size) throw E("Khali audio mila.", 502);
+          got++; setP(Math.round(got / chunks.length * 70)); msg("studioMsg", "Direct: part " + got + " / " + chunks.length + " mila...", "");
+          results[i] = enqueue(function () { return processPart(b, fmt, enh, single); }); results[i].catch(function () {});
+          await sleep(0); return;
+        } catch (er) {
+          if (er.name === "AbortError") throw er;
+          var retry = er.status === 0 || er.status === 429 || er.status >= 500;
+          if (!retry || at === TRIES - 1) { failErr = er; return; }
+          msg("studioMsg", "Engine busy, part " + (i + 1) + " dobara try ho raha hai...", "");
+          await sleep((er.ra ? er.ra * 1000 : Math.min(8000, 700 * Math.pow(2, at))) + Math.random() * 500);
+        }
+      }
+    }
+    var worker = async function () { while (!failErr && next < chunks.length) { await one(next++); } };
+    try {
+      await Promise.all(Array.from({ length: Math.max(1, Math.min(WORKERS, chunks.length)) }, worker));
+      if (failErr) { if (failErr.status === 401 || failErr.status === 403) disconnectDirect(failErr.message); throw failErr; }
+      msg("studioMsg", enh ? "Studio enhance + " + fmt.toUpperCase() + " ban raha hai..." : fmt.toUpperCase() + " ban raha hai...", "");
+      var done = await Promise.all(results); setP(95);
+      var out = assemble(done, fmt); setP(100); stopTimer();
+      if (S.urlMain) URL.revokeObjectURL(S.urlMain);
+      S.urlMain = URL.createObjectURL(out.blob);
+      var fname = "janusia-" + Date.now() + "." + fmt, secs = ((performance.now() - S.t0) / 1000).toFixed(1);
+      $("player").src = S.urlMain; $("dlLink").href = S.urlMain; $("dlLink").download = fname; $("dlLink").textContent = "⬇ Download " + fmt.toUpperCase();
+      $("readyTxt").textContent = "Voice ready • " + fmt.toUpperCase() + " • " + (out.blob.size / 1048576).toFixed(1) + " MB";
+      var ob = $("outBox"); ob.classList.add("show"); void ob.offsetWidth; ob.classList.add("reveal");
+      await histPut({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), email: hid(), t: Date.now(), title: text.slice(0, 60), fmt: fmt, mb: (out.blob.size / 1048576).toFixed(1), fname: fname, blob: out.blob });
+      msg("studioMsg", "✓ " + fmt.toUpperCase() + " ready in " + secs + "s • Direct mode" + (used && used !== model ? " • Model: " + used + " (auto fallback)" : used ? " • Model: " + used : "") + (out.skipped ? " • enhance skip hua" : ""), "ok");
+      $("player").play().catch(function () {});
+      loadHistory();
+    } catch (err) {
+      stopTimer();
+      if (err.name === "AbortError") msg("studioMsg", "Stop kiya gaya.", ""); else msg("studioMsg", "Error: " + (err.message || "Failed"), "err");
+    } finally { busy(false); }
+  }
+
+  /* ---------- owner: direct key file / account pass creator ---------- */
+  function fillPool() {
+    var sel = $("mintPool"); if (!sel) return; var cur = sel.value;
+    sel.innerHTML = '<option value="">— ya pool se key chuno —</option>' + S.keys.map(function (k) { return '<option value="' + esc(k.id) + '">' + esc(k.label) + " (" + esc(k.masked) + ")" + (k.on ? "" : " • OFF") + "</option>"; }).join("");
+    if (cur) sel.value = cur;
+  }
+  $("mintType").addEventListener("change", function () {
+    var sl = this.value === "sl";
+    $("mintApiLbl").textContent = sl ? "Engine key (paste karo) — ya neeche pool se chuno" : "Engine key (optional — Engine Keys mein add hogi)";
+    $("mintPoolWrap").style.display = sl ? "block" : "none";
+    msg("mintMsg", sl ? "Direct Key file: user Tools tab mein upload karke seedha generate karega. ⚠ File mein engine key hoti hai." : "Account pass: user Plans → Pass Activate mein daalega. Time tab shuru hota hai jab user activate kare; file sirf ek baar chalti hai.", "");
+  });
+  $("mintBtn").addEventListener("click", async function () {
+    var type = $("mintType").value, name = $("mintName").value.trim() || "JAS", sel = $("mintDur").value, minutes;
+    if (sel === "custom") { var v = $("mintCustom").value; minutes = v ? Math.round((Date.parse(v) - Date.now()) / 60000) : NaN; if (!(minutes >= 1)) { msg("mintMsg", "Future ka valid date/time chuno.", "err"); return; } }
+    else minutes = Number(sel);
+    var key = $("mintApi").value.trim(), pool = $("mintPool").value;
+    if (type === "sl" && !key && !pool) { msg("mintMsg", "Engine key paste karo ya pool se ek key chuno.", "err"); return; }
+    $("mintBtn").disabled = true; msg("mintMsg", "Bana raha hai...", "");
+    try {
+      var j = await oapi(type === "sl" ? "/owner/mintsl" : "/owner/mintkey", type === "sl" ? { name: name, minutes: minutes, apiKey: key, poolId: pool } : { name: name, minutes: minutes, apiKey: key });
+      if (S.ownUrl) URL.revokeObjectURL(S.ownUrl);
+      S.ownUrl = URL.createObjectURL(new Blob([j.file], { type: "application/octet-stream" }));
+      var a = $("mintDl"); a.href = S.ownUrl; a.download = j.filename; a.textContent = "⬇ Download File — " + j.filename; a.style.display = "inline-flex"; a.click();
+      $("mintApi").value = "";
+      msg("mintMsg", "✓ " + j.filename + " bana (" + j.label + "). " + (type === "sl" ? "User ko do → Tools → Direct Key Connect. ⚠ File mein engine key hoti hai — sirf bharosemand user ko do." : "Ek hi baar chalega; time tab shuru hoga jab user activate kare."), "ok"); loadKeys();
+    } catch (e) { if (!ownerErr(e)) msg("mintMsg", e.message, "err"); }
+    finally { $("mintBtn").disabled = false; }
+  });
+  function hid() { return S.email || "direct"; }
+
+  renderDirect();
 
   /* ---------- init ---------- */
   window.addEventListener("beforeunload", function () { if (S.urlMain) URL.revokeObjectURL(S.urlMain); });
