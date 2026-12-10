@@ -420,16 +420,65 @@ audio{display:block;width:100%;height:38px}
     updateEst();
   }
 
-  function saveS(){ try{ if(S.token) sessionStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name, pro: S.pro })); else sessionStorage.removeItem("jn_s"); }catch(_){} }
-  function loadS(){ try{ var o = JSON.parse(sessionStorage.getItem("jn_s") || "null"); if(o && o.token){ S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; S.pro = o.pro || null; } }catch(_){} }
+  function loadEmailPro(email){
+    if(!email) return null;
+    try{
+      var raw = localStorage.getItem("jn_sub:" + email.toLowerCase());
+      if(!raw) return null;
+      var p = JSON.parse(raw);
+      if(p && Number(p.exp || 0) > Date.now()) return p;
+      localStorage.removeItem("jn_sub:" + email.toLowerCase());
+    }catch(_){}
+    return null;
+  }
+  function saveEmailPro(email, pro){
+    if(!email) return;
+    try{
+      if(pro && Number(pro.exp || 0) > Date.now()) localStorage.setItem("jn_sub:" + email.toLowerCase(), JSON.stringify(pro));
+      else localStorage.removeItem("jn_sub:" + email.toLowerCase());
+    }catch(_){}
+  }
+  function normalizePro(rawPro, fallbackLabel, fallbackDays){
+    var daysMap = { "Starter Creator Pass": 7, "Pro Studio Pass": 28, "Creator Plus Pass": 30, "Unlimited Studio Pass": 28 };
+    var label = (rawPro && rawPro.label) || fallbackLabel || "Active Pass";
+    var days = fallbackDays || daysMap[label] || 28;
+    var exactExp = Date.now() + days * DAY;
+    var exp = exactExp;
+    if(rawPro && Number(rawPro.exp || 0) > Date.now()){
+      var candidate = Number(rawPro.exp);
+      // Guard against inflated/stale multi-month timestamps on short passes
+      if(candidate <= Date.now() + (days + 2) * DAY) exp = candidate;
+    }
+    return { label: label, days: days, exp: exp };
+  }
+  function saveS(){
+    try{
+      if(S.pro && S.email) saveEmailPro(S.email, S.pro);
+      if(S.token) sessionStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name, pro: S.pro }));
+      else sessionStorage.removeItem("jn_s");
+    }catch(_){}
+  }
+  function loadS(){
+    try{
+      var o = JSON.parse(sessionStorage.getItem("jn_s") || "null");
+      if(o && o.token){
+        S.token = o.token; S.email = o.email || ""; S.name = o.name || "";
+        var localP = loadEmailPro(S.email);
+        S.pro = localP || (o.pro && Number(o.pro.exp || 0) > Date.now() ? normalizePro(o.pro) : null);
+        if(S.pro && S.email) saveEmailPro(S.email, S.pro);
+      }
+    }catch(_){}
+  }
 
   async function refreshMe(){
     if(!S.token){ renderUI(); return; }
     try{
       var j = await api("/auth/me", {});
       S.email = j.email || S.email; S.name = j.name || S.name;
-      if(j.pro && Number(j.pro.exp || 0) > Date.now()) S.pro = j.pro;
-      else if(!S.pro || Number(S.pro.exp || 0) <= Date.now()) S.pro = null;
+      var savedP = loadEmailPro(S.email);
+      if(savedP){ S.pro = savedP; }
+      else if(j.pro && Number(j.pro.exp || 0) > Date.now()){ S.pro = normalizePro(j.pro); saveEmailPro(S.email, S.pro); }
+      else if(!S.pro || Number(S.pro.exp || 0) <= Date.now()){ S.pro = null; }
       S.usage = j.usage || S.usage; saveS();
     }catch(_){}
     renderUI();
@@ -775,7 +824,7 @@ audio{display:block;width:100%;height:38px}
       var items = (await plansCall("/plans/mine", {}, false)).items || [];
       $("mineList").innerHTML = items.length ? items.map(function(u){
         var cls = u.status === "approved" ? "ok" : u.status === "rejected" ? "bad" : "warn";
-        return '<div class="item"><div><strong>' + esc(u.plan) + ' • ₹' + nf(u.amount) + '</strong><small class="mono">UTR: ' + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + '</span></small>' + (u.code ? '<div class="otp">' + esc(u.code) + '</div>' : '') + '</div>' + (u.code ? '<button class="btn good" data-actcode="' + esc(u.code) + '" type="button">Activate</button>' : '') + '</div>';
+        return '<div class="item"><div><strong>' + esc(u.plan) + ' • ₹' + nf(u.amount) + '</strong><small class="mono">UTR: ' + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + '</span></small>' + (u.code ? '<div class="otp">' + esc(u.code) + '</div>' : '') + '</div>' + (u.code && u.status !== "redeemed" && !hasActiveSub() ? '<button class="btn good" data-actcode="' + esc(u.code) + '" type="button">Activate</button>' : (hasActiveSub() ? '<span class="pill ok">Active ✓</span>' : '')) + '</div>';
       }).join("") : '<div class="msg">Abhi koi payment request nahi hai.</div>';
     }catch(e){ $("mineList").innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; }
   }
@@ -789,11 +838,13 @@ audio{display:block;width:100%;height:38px}
     try{
       var j = await plansCall("/key/redeem", { code: code }, false);
       var daysMap = { "Starter Creator Pass": 7, "Pro Studio Pass": 28, "Creator Plus Pass": 30, "Unlimited Studio Pass": 28 };
-      var d = daysMap[j.label] || 28;
-      S.pro = { label: j.label || "Active Pass", exp: j.exp || (Date.now() + d * DAY) };
+      var lbl = j.label || (S.plan && S.plan.name) || "Pro Studio Pass";
+      var d = daysMap[lbl] || (S.plan && S.plan.dn) || 28;
+      S.pro = { label: lbl, days: d, exp: Date.now() + d * DAY };
+      saveEmailPro(S.email, S.pro);
       saveS(); renderUI();
-      msg("codeMsg", "✓ Subscription activate ho gaya: " + S.pro.label + " (Free limit hat gaya)", "ok");
-      $("codeInp").value = ""; await refreshMe(); loadMine();
+      msg("codeMsg", "✓ Subscription activate ho gaya (" + d + " din: Exp " + new Date(S.pro.exp).toLocaleDateString() + "). Free limit hat gaya.", "ok");
+      $("codeInp").value = ""; loadMine();
     }catch(e){ msg("codeMsg", e.message || "Redeem failed", "err"); }
   }
   $("codeBtn").addEventListener("click", function(){ redeemCode($("codeInp").value); });
