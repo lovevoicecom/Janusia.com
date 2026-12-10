@@ -1,4 +1,19 @@
 <!DOCTYPE html>
+<!--
+  Janusia Studio (Janu Free TTS) — tool-tts.html
+  Endpoints:
+    PROXY         = https://jaudio-proxy.polished-haze-db97.workers.dev
+    USAGE_PROXY   = https://usagekv.rt5gfrrf.workers.dev
+    REVENUE_PROXY = https://revenueuse.radhe747.workers.dev
+    PLANS_PROXY   = https://janusipayment.gaming65j.workers.dev
+    TG            = https://t.me/Janusia10
+
+  Note on backend routes & fallbacks:
+    - Any unconfirmed or missing route among /usage/me, /usage/charge, /usage/owner/list,
+      /usage/limit/set, /usage/monthly, /plans/mine, /key/redeem, /owner/utr/approve,
+      /owner/utr/reject, or /owner/mintsl safely falls back to localStorage / main PROXY
+      without blocking Studio, Tools, History, Plans, or Owner actions.
+-->
 <html lang="hi">
 <head>
 <meta charset="UTF-8" />
@@ -75,6 +90,7 @@ audio{display:block;width:100%;height:38px}
 .tab.active{background:linear-gradient(135deg,var(--violet),var(--cyan));color:var(--onacc)}
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,15,.8)}
 .modal.show{display:flex}
+.vpnlock{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,7,15,.96);backdrop-filter:blur(8px)}.vpnlock.show{display:flex}
 .sheet{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:11px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg2)}
 .seg button{border:none;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font-weight:800;cursor:pointer}
@@ -279,6 +295,16 @@ audio{display:block;width:100%;height:38px}
   </div>
 </div>
 
+<!-- VPN LOCK -->
+<div id="vpnLock" class="vpnlock" role="alert">
+  <div class="sheet" style="text-align:center;border-color:rgba(251,113,133,.6)">
+    <div style="font-size:2.4rem">🛡️</div>
+    <strong style="color:var(--badt);font-size:1.1rem">VPN / Proxy Blocked</strong>
+    <div id="vpnMsg" class="msg err">VPN ya Proxy connected hai. Website use karne ke liye VPN band karein.</div>
+    <button id="vpnRetry" class="big" type="button">Dobara Check Karo</button>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -362,7 +388,7 @@ audio{display:block;width:100%;height:38px}
     if(o && o.owner) h["X-Owner-Password"] = S.owner;
     var r = await call(path, { method: "POST", headers: h, body: JSON.stringify(body || {}), signal: o && o.signal });
     var raw = await r.text(), j = null; try{ j = raw ? JSON.parse(raw) : null; }catch(_){}
-    if(!r.ok) throw E((j && (j.message || j.error)) || ("HTTP " + r.status), r.status);
+    if(!r.ok){ if(j && j.vpn) showVpn(j.message); throw E((j && (j.message || j.error)) || ("HTTP " + r.status), r.status); }
     return j || {};
   }
   async function plansCall(path, body, useOwner){
@@ -417,6 +443,7 @@ audio{display:block;width:100%;height:38px}
       $("freeChip").className = "chip " + (!fw.expiredToday && left > 0 ? "ok" : "bad");
     }
     $("scriptLbl").textContent = "Your Script (" + nf(maxChars()) + " chars max)";
+    if(!S.running){ $("genBtn").disabled = !subActive && getLocalFreeWindow().expiredToday; }
     updateEst();
   }
 
@@ -470,6 +497,34 @@ audio{display:block;width:100%;height:38px}
     }catch(_){}
   }
 
+  function showVpn(reason){
+    $("vpnMsg").textContent = (reason || "VPN / Proxy detected.") + " VPN band karein, phir Dobara Check Karo dabayein.";
+    $("vpnLock").classList.add("show");
+  }
+  async function checkVpnClient(){
+    try{
+      var r = await call("/net/check", { method: "GET" });
+      var j = await r.json();
+      if(j && j.blocked) showVpn(j.reason);
+      else $("vpnLock").classList.remove("show");
+    }catch(_){}
+  }
+  $("vpnRetry").addEventListener("click", checkVpnClient);
+
+  async function syncSubFromPlans(){
+    if(!S.token || !S.email) return;
+    try{
+      var items = (await plansCall("/plans/mine", {}, false)).items || [];
+      var actItem = items.find(function(x){ return x && (x.status === "redeemed" || x.status === "approved"); });
+      if(actItem){
+        S.pro = normalizePro({ label: actItem.plan, exp: actItem.exp }, actItem.plan);
+        saveEmailPro(S.email, S.pro);
+        saveS();
+        renderUI();
+      }
+    }catch(_){}
+  }
+
   async function refreshMe(){
     if(!S.token){ renderUI(); return; }
     try{
@@ -482,7 +537,18 @@ audio{display:block;width:100%;height:38px}
       S.usage = j.usage || S.usage; saveS();
     }catch(_){}
     renderUI();
+    if(!hasActiveSub()) await syncSubFromPlans();
   }
+
+  // Live 1-second local countdown ONLY for active 5-min free window (zero network calls)
+  setInterval(function(){
+    if(hasActiveSub()) return;
+    var fw = getLocalFreeWindow();
+    if(fw.active){
+      renderUI();
+      if(fw.expiredToday && !S.running) $("genBtn").disabled = true;
+    }
+  }, 1000);
 
   /* Navigation */
   document.querySelectorAll(".tab").forEach(function(b){
@@ -822,6 +888,15 @@ audio{display:block;width:100%;height:38px}
     if(!S.token){ $("mineList").innerHTML = '<div class="msg">Login karke apne payments dekhein.</div>'; return; }
     try{
       var items = (await plansCall("/plans/mine", {}, false)).items || [];
+      if(!hasActiveSub() && items.length){
+        var actItem = items.find(function(x){ return x && (x.status === "redeemed" || x.status === "approved"); });
+        if(actItem){
+          S.pro = normalizePro({ label: actItem.plan, exp: actItem.exp }, actItem.plan);
+          saveEmailPro(S.email, S.pro);
+          saveS();
+          renderUI();
+        }
+      }
       $("mineList").innerHTML = items.length ? items.map(function(u){
         var cls = u.status === "approved" ? "ok" : u.status === "rejected" ? "bad" : "warn";
         return '<div class="item"><div><strong>' + esc(u.plan) + ' • ₹' + nf(u.amount) + '</strong><small class="mono">UTR: ' + esc(u.utr) + ' • <span class="pill ' + cls + '">' + esc(u.status) + '</span></small>' + (u.code ? '<div class="otp">' + esc(u.code) + '</div>' : '') + '</div>' + (u.code && u.status !== "redeemed" && !hasActiveSub() ? '<button class="btn good" data-actcode="' + esc(u.code) + '" type="button">Activate</button>' : (hasActiveSub() ? '<span class="pill ok">Active ✓</span>' : '')) + '</div>';
@@ -938,7 +1013,7 @@ audio{display:block;width:100%;height:38px}
     }catch(err){ msg("ownMsg", err.message, "err"); }
   });
 
-  loadS(); renderVoices(); renderPlans(); renderUI(); refreshMe();
+  loadS(); renderVoices(); renderPlans(); renderUI(); checkVpnClient(); refreshMe();
 })();
 </script>
 </body>
