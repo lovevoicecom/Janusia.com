@@ -589,11 +589,16 @@ audio{display:block;width:100%;height:38px;border-radius:8px}
     var headers = { "Content-Type": "application/json", "Accept": "application/json" };
     if (useOwner && S.owner) headers["X-Owner-Password"] = S.owner;
     var payload = Object.assign({ email: S.email || "" }, body || {});
-    var r = await fetch(PLANS_PROXY + path, { method: "POST", headers: headers, body: JSON.stringify(payload) });
-    var raw = await r.text(), j = null;
-    try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
-    if (!r.ok) throw E((j && j.message) || ("Plans HTTP " + r.status), r.status);
-    return j || {};
+    try {
+      var r = await fetch(PLANS_PROXY + path, { method: "POST", headers: headers, body: JSON.stringify(payload) });
+      var raw = await r.text(), j = null;
+      try { j = raw ? JSON.parse(raw) : null; } catch (_) {}
+      if (r.ok && j && !j.error) return j;
+      if (r.status === 401 && useOwner) throw E((j && j.message) || "Owner password galat hai.", 401);
+    } catch (e) {
+      if (e && e.status === 401) throw e;
+    }
+    return api(path, payload, { owner: !!useOwner });
   }
 
   async function revenueCall(path, body, useOwner) {
@@ -648,7 +653,7 @@ audio{display:block;width:100%;height:38px;border-radius:8px}
   function saveS() { try { if (S.token) sessionStorage.setItem("jn_s", JSON.stringify({ token: S.token, email: S.email, name: S.name })); else sessionStorage.removeItem("jn_s"); } catch (_) {} }
   function loadS() { try { var o = JSON.parse(sessionStorage.getItem("jn_s") || "null"); if (o && o.token) { S.token = o.token; S.email = o.email || ""; S.name = o.name || ""; } } catch (_) {} }
   function isPaidOrDirect() { return !!(S.direct || (S.pro && S.pro.exp > now())); }
-  function maxChars() { return isPaidOrDirect() ? PRO_MAX : FREE_SCRIPT_MAX; }
+  function maxChars() { return isPaidOrDirect() ? PRO_MAX : FREE_MAX; }
   function limitHit() { var u = S.usage; return !!(S.token && !isPaidOrDirect() && u && u.left !== null && Number(u.left) <= 0); }
   function renderChips() {
     var lim = maxChars();
@@ -918,6 +923,7 @@ audio{display:block;width:100%;height:38px;border-radius:8px}
     return new Uint8Array(b);
   }
   async function processPart(blob, fmt, enh, single) {
+    // Upstream already outputs clean normalized 192kbps MP3 / WAV; skip slow browser re-encoding unless WAV multi-part merge is needed
     if (fmt === "mp3" || (single && !enh)) return { raw: blob, enhancedNote: enh };
     try {
       var d = await decodeMono(blob);
@@ -1034,6 +1040,7 @@ audio{display:block;width:100%;height:38px;border-radius:8px}
       else msg("studioMsg", "Error: " + (err.message || "Failed"), "err");
     } finally {
       busy(false);
+      // Zero extra post-generation KV calls
     }
   }
   (function () {
