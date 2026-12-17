@@ -1002,6 +1002,26 @@ html[data-bg=cosmos] body .mtop{border-radius:14px;padding:8px 10px}
 .refStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.refStats div{padding:10px;border:1px solid var(--line);border-radius:12px;text-align:center}.refStats b{display:block;font-size:20px;color:var(--gold)}
 </style>
 
+<style id="jn-themes">
+/* THEMES */
+#bfBox{display:none!important}
+#refBox{border-radius:14px}
+#refBox .refLink{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#refBox .refLink input{flex:1;min-width:180px;font:500 13px var(--font);color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+#refBox .refStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#refBox .refStats>div{display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);text-align:center}
+#refBox .refStats b{font-size:22px;font-weight:700;color:var(--ink)}
+#refBox .btn.gold{background:var(--btnbg);color:var(--btnink);border-color:transparent}
+body.th-graphite{--bg:#18181b;--bg2:#18181b;--glass:#202024;--glass2:#27272c;--glass3:#33333a;--line:#33333a;--line2:#45454e;--muted:#a1a1aa;--field:#18181b;--btnbg:#e4e4e7;--btnink:#0b0b0c;--pink:#e4e4e7;--pink2:#e4e4e7;--violet:#e4e4e7;--cyan:#e4e4e7}
+body.th-midnight{--bg:#0b1220;--bg2:#0b1220;--glass:#111b30;--glass2:#17243f;--glass3:#1e2d4d;--line:#1e2d4d;--line2:#2c4068;--muted:#93a4c4;--field:#0b1220;--btnbg:#60a5fa;--btnink:#0b0b0c;--pink:#60a5fa;--pink2:#60a5fa;--violet:#60a5fa;--cyan:#60a5fa}
+body.th-ocean{--bg:#06161c;--bg2:#06161c;--glass:#0c2229;--glass2:#112c35;--glass3:#17414d;--line:#17414d;--line2:#235a69;--muted:#8bb5bd;--field:#06161c;--btnbg:#2dd4bf;--btnink:#0b0b0c;--pink:#2dd4bf;--pink2:#2dd4bf;--violet:#2dd4bf;--cyan:#2dd4bf}
+body.th-forest{--bg:#0b1510;--bg2:#0b1510;--glass:#12211a;--glass2:#182c22;--glass3:#1f3b2d;--line:#1f3b2d;--line2:#2e5642;--muted:#93b7a2;--field:#0b1510;--btnbg:#4ade80;--btnink:#0b0b0c;--pink:#4ade80;--pink2:#4ade80;--violet:#4ade80;--cyan:#4ade80}
+body.th-violet{--bg:#120e1f;--bg2:#120e1f;--glass:#1b1530;--glass2:#241c40;--glass3:#30265a;--line:#30265a;--line2:#43377a;--muted:#a79fc7;--field:#120e1f;--btnbg:#a78bfa;--btnink:#0b0b0c;--pink:#a78bfa;--pink2:#a78bfa;--violet:#a78bfa;--cyan:#a78bfa}
+body.th-sunset{--bg:#1a100c;--bg2:#1a100c;--glass:#271811;--glass2:#33201a;--glass3:#47291f;--line:#47291f;--line2:#654034;--muted:#c4a495;--field:#1a100c;--btnbg:#fb923c;--btnink:#0b0b0c;--pink:#fb923c;--pink2:#fb923c;--violet:#fb923c;--cyan:#fb923c}
+body.th-rose{--bg:#1a0e13;--bg2:#1a0e13;--glass:#27141c;--glass2:#341b26;--glass3:#472434;--line:#472434;--line2:#653248;--muted:#c79aa8;--field:#1a0e13;--btnbg:#fb7185;--btnink:#0b0b0c;--pink:#fb7185;--pink2:#fb7185;--violet:#fb7185;--cyan:#fb7185}
+body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#fffdf8;--glass2:#f3ecdf;--glass3:#eadfcc;--line:#e6dcc8;--line2:#d6c8ae;--field:#fffdf8;--btnbg:#92400e;--btnink:#fff;--pink:#92400e;--pink2:#7c350b;--violet:#92400e;--cyan:#92400e;--deep:#eadfcc}
+.thGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.thGrid button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:8px;border:1px solid var(--line2);border-radius:10px;background:var(--glass);color:var(--ink);cursor:pointer;font:600 12px var(--font)}.thGrid button[aria-checked=true]{outline:2px solid var(--ink)}.thGrid i{display:block;width:100%;height:34px;border-radius:6px;border:1px solid rgba(128,128,128,.3)}
+</style>
 <style id="jn-pro2">
 /* ===== Janusia pro polish v7.1 ===== */
 .tab[data-tab=studio]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z'/%3E%3Cpath d='M19 11a7 7 0 0 1-14 0M12 18v3'/%3E%3C/svg%3E")}
@@ -1041,15 +1061,14 @@ html[data-bg=cosmos] body .mtop{border-radius:14px;padding:8px 10px}
 <div class="jbg" aria-hidden="true"><span class="ring"></span><span class="ring r2"></span><div class="wm" lang="en"><span style="animation-delay:0.00s,0s,0.00s,0.00s">J</span><span style="animation-delay:0.15s,0s,0.18s,0.30s">A</span><span style="animation-delay:0.30s,0s,0.36s,0.60s">N</span><span style="animation-delay:0.45s,0s,0.54s,0.90s">U</span><span style="animation-delay:0.60s,0s,0.72s,1.20s">S</span><span style="animation-delay:0.75s,0s,0.90s,1.50s">I</span><span style="animation-delay:0.90s,0s,1.08s,1.80s">A</span></div><div class="url">janusia.in</div><div class="dots"><i style="left:7%;animation-delay:0.0s;animation-duration:11s"></i><i style="left:20%;animation-delay:1.7s;animation-duration:14s"></i><i style="left:33%;animation-delay:3.4s;animation-duration:17s"></i><i style="left:46%;animation-delay:5.1s;animation-duration:11s"></i><i style="left:59%;animation-delay:6.8s;animation-duration:14s"></i><i style="left:72%;animation-delay:8.5s;animation-duration:17s"></i><i style="left:85%;animation-delay:10.2s;animation-duration:11s"></i><i style="left:2%;animation-delay:11.9s;animation-duration:14s"></i><i style="left:15%;animation-delay:1.6s;animation-duration:17s"></i><i style="left:28%;animation-delay:3.3s;animation-duration:11s"></i><i style="left:41%;animation-delay:5.0s;animation-duration:14s"></i><i style="left:54%;animation-delay:6.7s;animation-duration:17s"></i></div><div class="eq"><i style="--h:0.25;animation-delay:0.00s;animation-duration:1.10s"></i><i style="--h:0.62;animation-delay:0.13s;animation-duration:1.27s"></i><i style="--h:0.29;animation-delay:0.26s;animation-duration:1.44s"></i><i style="--h:0.66;animation-delay:0.39s;animation-duration:1.61s"></i><i style="--h:0.33;animation-delay:0.52s;animation-duration:1.78s"></i><i style="--h:0.70;animation-delay:0.65s;animation-duration:1.95s"></i><i style="--h:0.37;animation-delay:0.78s;animation-duration:2.12s"></i><i style="--h:0.74;animation-delay:0.91s;animation-duration:2.29s"></i><i style="--h:0.41;animation-delay:1.04s;animation-duration:1.26s"></i><i style="--h:0.78;animation-delay:1.17s;animation-duration:1.43s"></i><i style="--h:0.45;animation-delay:1.30s;animation-duration:1.60s"></i><i style="--h:0.82;animation-delay:1.43s;animation-duration:1.77s"></i><i style="--h:0.49;animation-delay:1.56s;animation-duration:1.94s"></i><i style="--h:0.86;animation-delay:0.09s;animation-duration:2.11s"></i><i style="--h:0.53;animation-delay:0.22s;animation-duration:2.28s"></i><i style="--h:0.90;animation-delay:0.35s;animation-duration:1.25s"></i><i style="--h:0.57;animation-delay:0.48s;animation-duration:1.42s"></i><i style="--h:0.94;animation-delay:0.61s;animation-duration:1.59s"></i><i style="--h:0.61;animation-delay:0.74s;animation-duration:1.76s"></i><i style="--h:0.28;animation-delay:0.87s;animation-duration:1.93s"></i><i style="--h:0.65;animation-delay:1.00s;animation-duration:2.10s"></i><i style="--h:0.32;animation-delay:1.13s;animation-duration:2.27s"></i><i style="--h:0.69;animation-delay:1.26s;animation-duration:1.24s"></i><i style="--h:0.36;animation-delay:1.39s;animation-duration:1.41s"></i><i style="--h:0.73;animation-delay:1.52s;animation-duration:1.58s"></i><i style="--h:0.40;animation-delay:0.05s;animation-duration:1.75s"></i><i style="--h:0.77;animation-delay:0.18s;animation-duration:1.92s"></i><i style="--h:0.44;animation-delay:0.31s;animation-duration:2.09s"></i><i style="--h:0.81;animation-delay:0.44s;animation-duration:2.26s"></i><i style="--h:0.48;animation-delay:0.57s;animation-duration:1.23s"></i><i style="--h:0.85;animation-delay:0.70s;animation-duration:1.40s"></i><i style="--h:0.52;animation-delay:0.83s;animation-duration:1.57s"></i><i style="--h:0.89;animation-delay:0.96s;animation-duration:1.74s"></i><i style="--h:0.56;animation-delay:1.09s;animation-duration:1.91s"></i><i style="--h:0.93;animation-delay:1.22s;animation-duration:2.08s"></i><i style="--h:0.60;animation-delay:1.35s;animation-duration:2.25s"></i><i style="--h:0.27;animation-delay:1.48s;animation-duration:1.22s"></i><i style="--h:0.64;animation-delay:0.01s;animation-duration:1.39s"></i><i style="--h:0.31;animation-delay:0.14s;animation-duration:1.56s"></i><i style="--h:0.68;animation-delay:0.27s;animation-duration:1.73s"></i></div></div>
 <div class="bgpop" id="bgpop" hidden role="dialog" aria-modal="true" aria-labelledby="bgTtl">
   <div class="bgpanel">
-    <div class="row sb"><h3 id="bgTtl" style="margin:0">🖼️ Background</h3><button class="btn sm" id="bgClose" type="button" aria-label="Band karo">✕</button></div>
+    <div class="row sb"><h3 id="bgTtl" style="margin:0">🎨 Theme &amp; Background</h3><button class="btn sm" id="bgClose" type="button" aria-label="Band karo">✕</button></div>
+    <div class="thGrid" id="thGrid" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-th="dark" data-l="0"><i style="background:linear-gradient(90deg,#0f0f10 60%,#f4f4f5 60%)"></i>Dark</button><button type="button" role="radio" data-th="graphite" data-l="0"><i style="background:linear-gradient(90deg,#18181b 60%,#e4e4e7 60%)"></i>Graphite</button><button type="button" role="radio" data-th="midnight" data-l="0"><i style="background:linear-gradient(90deg,#0b1220 60%,#60a5fa 60%)"></i>Midnight Blue</button><button type="button" role="radio" data-th="ocean" data-l="0"><i style="background:linear-gradient(90deg,#06161c 60%,#2dd4bf 60%)"></i>Ocean</button><button type="button" role="radio" data-th="forest" data-l="0"><i style="background:linear-gradient(90deg,#0b1510 60%,#4ade80 60%)"></i>Forest</button><button type="button" role="radio" data-th="violet" data-l="0"><i style="background:linear-gradient(90deg,#120e1f 60%,#a78bfa 60%)"></i>Royal Violet</button><button type="button" role="radio" data-th="sunset" data-l="0"><i style="background:linear-gradient(90deg,#1a100c 60%,#fb923c 60%)"></i>Sunset</button><button type="button" role="radio" data-th="rose" data-l="0"><i style="background:linear-gradient(90deg,#1a0e13 60%,#fb7185 60%)"></i>Rose</button><button type="button" role="radio" data-th="light" data-l="1"><i style="background:linear-gradient(90deg,#ffffff 60%,#111113 60%)"></i>Light</button><button type="button" role="radio" data-th="sand" data-l="1"><i style="background:linear-gradient(90deg,#faf6ee 60%,#92400e 60%)"></i>Sand</button></div>
     <div class="bgmodes" role="radiogroup" aria-label="Background type">
-      <button type="button" class="bgm" data-bgm="cosmos" role="radio"><i>🌌</i><b>Galaxy</b><span>Solar system + Big Bang</span></button>
       <button type="button" class="bgm" data-bgm="plain" role="radio"><i>⬛</i><b>Saada</b><span>Sirf clean rang</span></button>
       <button type="button" class="bgm" data-bgm="image" role="radio"><i>🖼️</i><b>Meri image</b><span id="bgImgState">Upload karo</span></button>
     </div>
     <div class="row"><label class="btn primary sm" style="cursor:pointer">📤 Apni image chuno<input id="bgFile" type="file" accept="image/*" hidden></label><button class="btn sm danger" id="bgRemove" type="button">🗑️ Image hatao</button></div>
     <label class="f"><b>Image ka andhera (padhne mein aasani) <span class="rxv" id="bgDimV">45%</span></b><input id="bgDim" type="range" min="0" max="85" step="5" value="45"></label>
-    <label class="check"><input id="bgBang" type="checkbox" checked><span>Galaxy mein har 10 second par Big Bang dikhao</span></label>
     <p class="small muted" id="bgMsg" role="status" style="margin:0">Image sirf aapke phone/browser mein save hoti hai, kisi server par nahi jaati.</p>
   </div>
 </div>
@@ -1085,7 +1104,7 @@ html[data-bg=cosmos] body .mtop{border-radius:14px;padding:8px 10px}
       <button class="btn sm bgOpen" type="button" style="width:100%;margin-top:6px">🖼️ Background badlo</button>
       <button class="btn sm liteBtn" type="button" style="width:100%;margin-top:6px"></button>
       <select style="width:100%;margin-top:6px" class="langSel" aria-label="Language"><option value="hing">🌐 Hinglish</option><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option><option value="bn">🌐 বাংলা</option></select>
-      <span class="verTag">⚡ v7.1 · Updated 17 Dec 2026</span>
+      <span class="verTag">⚡ v7.2 · Updated 17 Dec 2026</span>
     </div>
   </aside>
 
@@ -1967,7 +1986,7 @@ html[data-bg=cosmos] body .mtop{border-radius:14px;padding:8px 10px}
   <footer class="lvfoot">
     <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
-    <span class="lvver">⚡ v7.1 · Updated 17 Dec 2026</span>
+    <span class="lvver">⚡ v7.2 · Updated 17 Dec 2026</span>
     <span class="lvby" id="lvBy" hidden>Crafted by <b class="nm">J Ashish Gupta</b></span>
     <span class="lvlinks"><a href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><path d="M20 18l12 6-12 6z" fill="#fff"/></svg></span>YouTube</a> <a href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><radialGradient id="gIg" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#gIg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></span>Instagram</a> <a href="https://t.me/Janusia10" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#gTg)"/><g transform="translate(9 9) scale(1.250)"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></g></svg></span>Telegram</a></span>
   </footer>
@@ -2162,8 +2181,8 @@ const JanusiaConfig = {
   DEFAULT_API_KEY: "sk_car_x5S6WdwjShAgGXh45hDrRm",
   REMOTE_KEY_FILES: ["./api-key.txt", "./janusia-key.jnkey", "./key.json"],
   MASTER_PASS_SHA256: "121fa2aef94dbce52432fe74be6d7fa4f97b09fb03e29f88c4a73e84d66ea4ee",
-  VERSION: "7.1",
-  VERSION_LABEL: "v7.1 · Updated 17 Dec 2026",
+  VERSION: "7.2",
+  VERSION_LABEL: "v7.2 · Updated 17 Dec 2026",
   // Dono Worker chalte hain: pehla URL pehle try hota hai, wo na chale to agla apne-aap use hota hai. Koi bhi hata/badal sakte ho.
   BACKEND_URLS: ["https://janusia-6.th6tfjh.workers.dev", "https://janusia-v6.th6tfjh.workers.dev", "https://janusia-v5.polished-haze-db97.workers.dev", "https://janusia-shield.th6tfjh.workers.dev"],
   BACKEND_URL: "https://janusia-6.th6tfjh.workers.dev",
@@ -4145,7 +4164,7 @@ const Auth = (() => {
       Store.set("jn_terms", "1"); msg("Code bheja ja raha hai…");
       const kind = mode === "forgot" ? "reset" : "signup";
       const { data } = await JanusiaShield.acall(kind === "reset" ? "/api/auth/forgot" : "/api/auth/signup", { email, pk, terms: !!el("aTerms").checked, ref: Store.get("jn_ref", ""), name: (el("aName").value || "").trim().slice(0, 40) });
-      if (!data.ok) { msg(data.message || "Code nahi bhej paaye", "bad"); return; }
+      if (!data.ok || data.sent === false) { msg(data.error || data.message || "Code nahi bhej paaye", "bad"); return; }
       pend = { email, pk, kind, name: (el("aName").value || "").trim().slice(0, 40) }; setMode("verify"); msg("📧 Code bhej diya — inbox / spam check karo", "ok");
     } catch (err) { msg("⏳ Server check ho raha hai…"); let d = ""; try { d = await JanusiaShield.diag(); } catch (_) {} msg("❌ " + (d || "Server se connect nahi ho paaya.") + " [" + ((err && err.name) || "err") + "]", "bad"); }
     finally { busy = false; el("aGo").disabled = false; }
@@ -4985,10 +5004,19 @@ el("keyShow").addEventListener("click", () => { const i = el("keyInp"); i.type =
 el("spdTest").addEventListener("click", speedTest);
 el("logClear").addEventListener("click", () => { logs.length = 0; el("log").textContent = "Abhi kuch nahi."; });
 
-function toggleTheme() {
-  document.body.classList.toggle("light");
-  toast(document.body.classList.contains("light") ? "Light Rose theme active" : "3D Cosmic Dark theme active");
+const THEMES = ["dark","graphite","midnight","ocean","forest","violet","sunset","rose","light","sand"], THL = { light: 1, sand: 1 };
+function setTheme(k, quiet) {
+  if (!THEMES.includes(k)) k = "dark";
+  THEMES.forEach(t => document.body.classList.remove("th-" + t)); document.body.classList.add("th-" + k);
+  document.body.classList.toggle("light", !!THL[k]);
+  try { localStorage.setItem("jn_theme", k); } catch (_) {}
+  $$("#thGrid button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.th === k)));
+  try { if (window.BG && BG.apply) BG.apply(); } catch (_) {}
+  if (!quiet) toast("Theme: " + k);
 }
+function toggleTheme() { const p = el("bgpop"); if (p) { p.hidden = false; } }
+$$("#thGrid button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.th)));
+(function () { let k = "dark"; try { k = localStorage.getItem("jn_theme") || (localStorage.getItem("jn_light") === "1" ? "light" : "dark"); } catch (_) {} setTheme(k, true); })();
 el("themeBtn").addEventListener("click", toggleTheme);
 el("themeBtn2").addEventListener("click", toggleTheme);
 
@@ -5741,19 +5769,19 @@ const Cosmos = (() => {   // galaxy + solar system + har 10 sec Big Bang (apna 2
 
 const BG = (() => {   // background chunne ka settings box (Galaxy / Saada / Meri image)
   const K = "jn_bgset", KI = "jn_bgimg", pop = el("bgpop"), bi = el("bgImg"); if (!pop) return {};
-  let cfg = { mode: "cosmos", dim: 45, bang: true }, img = "";
-  try { const r = JSON.parse(localStorage.getItem(K) || "null"); if (r && typeof r === "object") cfg = { mode: ["cosmos", "plain", "image"].includes(r.mode) ? r.mode : "cosmos", dim: Math.max(0, Math.min(85, +r.dim || 0)), bang: r.bang !== false }; } catch (_) {}
+  let cfg = { mode: "plain", dim: 45, bang: false }, img = "";
+  try { const r = JSON.parse(localStorage.getItem(K) || "null"); if (r && typeof r === "object") cfg = { mode: ["plain", "image"].includes(r.mode) ? r.mode : "plain", dim: Math.max(0, Math.min(85, +r.dim || 0)), bang: r.bang !== false }; } catch (_) {}
   try { img = localStorage.getItem(KI) || ""; } catch (_) {}
   const save = () => { try { localStorage.setItem(K, JSON.stringify(cfg)); } catch (_) {} };
   const msg = (t, bad) => { const m = el("bgMsg"); m.textContent = t; m.style.color = bad ? "var(--bad)" : ""; };
   function apply() {
     const light = document.body.classList.contains("light"); let eff = cfg.mode;
-    if (eff === "image" && !img) eff = "cosmos"; if (eff === "cosmos" && light) eff = "plain";
+    if (eff === "image" && !img) eff = "plain";
     const h = document.documentElement; h.dataset.bg = eff; h.style.setProperty("--dim", (cfg.dim / 100).toFixed(2));
     bi.style.backgroundImage = eff === "image" && img ? 'url("' + img + '")' : "";
-    Cosmos.apply(eff === "cosmos", cfg.bang);
+    Cosmos.apply(false, false);
     $$(".bgm").forEach(b => b.setAttribute("aria-checked", String(b.dataset.bgm === cfg.mode)));
-    el("bgDim").value = cfg.dim; el("bgDimV").textContent = cfg.dim + "%"; el("bgBang").checked = cfg.bang;
+    el("bgDim").value = cfg.dim; el("bgDimV").textContent = cfg.dim + "%"; 
     el("bgImgState").textContent = img ? "Save hai ✓" : "Upload karo";
     el("bgRemove").disabled = !img;
   }
@@ -5765,8 +5793,8 @@ const BG = (() => {   // background chunne ka settings box (Galaxy / Saada / Mer
   $$(".bgm").forEach(b => b.addEventListener("click", () => { const m = b.dataset.bgm; if (m === "image" && !img) { msg("Pehle apni image chuno 👇"); el("bgFile").click(); return; } cfg.mode = m; save(); apply(); msg(m === "cosmos" ? "🌌 Galaxy chalu" : m === "plain" ? "⬛ Saada background" : "🖼️ Aapki image lagi"); }));
   el("bgDim").addEventListener("input", () => { cfg.dim = +el("bgDim").value; el("bgDimV").textContent = cfg.dim + "%"; document.documentElement.style.setProperty("--dim", (cfg.dim / 100).toFixed(2)); });
   el("bgDim").addEventListener("change", save);
-  el("bgBang").addEventListener("change", () => { cfg.bang = el("bgBang").checked; save(); apply(); });
-  el("bgRemove").addEventListener("click", () => { img = ""; try { localStorage.removeItem(KI); } catch (_) {} if (cfg.mode === "image") cfg.mode = "cosmos"; save(); apply(); msg("Image hata di ✓"); });
+  
+  el("bgRemove").addEventListener("click", () => { img = ""; try { localStorage.removeItem(KI); } catch (_) {} if (cfg.mode === "image") cfg.mode = "plain"; save(); apply(); msg("Image hata di ✓"); });
   el("bgFile").addEventListener("change", async () => {
     const f = el("bgFile").files && el("bgFile").files[0]; el("bgFile").value = ""; if (!f) return;
     if (!/^image\//.test(f.type)) { msg("Sirf image file chuno (JPG / PNG / WEBP)", true); return; }
