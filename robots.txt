@@ -2,6 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://janusia.in/sitemap.xml
-
-User-agent: *
-Disallow: /admin.html

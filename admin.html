@@ -58,7 +58,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--panel2)}.wrap{overflow:a
 
 <script>
 (()=>{"use strict";
-const API="https://janusia-6.th6tfjh.workers.dev",$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const API="https://janusia-6.th6tfjh.workers.dev",AUTHW="https://janusia6.rani65t.workers.dev",$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Number(n||0).toLocaleString("en-IN"),dt=t=>t?new Date(t).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"—";
 let TOK="";try{TOK=sessionStorage.getItem("jn_adm")||""}catch(_){}
@@ -70,6 +70,7 @@ async function api(path,body){
   if(r.status===401&&TOK&&path.startsWith("/api/admin/")){logout("Session khatam — dobara login karo");throw new Error("session")}
   return d;
 }
+async function authApi(path,body){try{const r=await fetch(AUTHW+path,{method:"POST",headers:{"content-type":"application/json","x-admin-token":TOK},body:JSON.stringify(body||{})});return await r.json()}catch(_){return{ok:false,error:"Auth worker se connect nahi ho paaya"}}}
 function logout(m){TOK="";try{sessionStorage.removeItem("jn_adm")}catch(_){}$("#app").style.display="none";$("#login").style.display="grid";$("#s1").hidden=false;$("#s2").hidden=true;$("#lpass").value="";$("#lotp").value="";$("#lsub").textContent="Owner login — private area";msg("#lmsg",m||"","bad")}
 function msg(sel,t,k){const m=$(sel);if(m){m.textContent=t||"";m.className="msg "+(k||"")}}
 let tid="";
@@ -102,13 +103,17 @@ const isPaid=a=>a.spent>0,isAct=a=>a.credits>0&&a.expiresAt>Date.now();
 
 /* ---------- DASHBOARD ---------- */
 loaders.dash=async()=>{const s=$("#t-dash");
-  s.innerHTML=head("Dashboard",'<button class="btn" id="dR">↻ Refresh</button>')+'<div class="grid" id="dg"></div><div class="two"><div class="box"><h3>Live studio</h3><div id="dl" class="mut">Loading…</div></div><div class="box"><h3>Recent alerts & events</h3><div class="log" id="de">Loading…</div></div></div><div class="box"><h3>Newest accounts</h3><div class="wrap" id="dn"></div></div>';
+  s.innerHTML=head("Dashboard",'<button class="btn" id="dR">↻ Refresh</button>')+'<div class="grid" id="dg"></div><div class="box"><h3>Signups (auth worker)</h3><div class="grid" id="sg">Loading…</div><div class="two" style="margin-top:10px"><div><div class="mut" style="margin-bottom:6px">Last 14 days</div><div id="sbars"></div></div><div><div class="mut" style="margin-bottom:6px">Latest signups</div><div class="log" id="srec">—</div></div></div></div><div class="two"><div class="box"><h3>Live studio</h3><div id="dl" class="mut">Loading…</div></div><div class="box"><h3>Recent alerts & events</h3><div class="log" id="de">Loading…</div></div></div><div class="box"><h3>Newest accounts</h3><div class="wrap" id="dn"></div></div>';
   $("#dR").onclick=loaders.dash;
   const card=(k,v)=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   const draw=(n,done)=>{const now=Date.now(),w=now-7*864e5,m=now-30*864e5,rev=ALL.reduce((a,x)=>a+x.spent,0);
     $("#dg").innerHTML=card("Total accounts",fmt(ALL.length)+(done?"":"…"))+card("Paid users",fmt(ALL.filter(isPaid).length))+card("Active plans",fmt(ALL.filter(isAct).length))+card("Revenue (₹)",fmt(rev))+card("New · 7 days",fmt(ALL.filter(x=>x.created>w).length))+card("New · 30 days",fmt(ALL.filter(x=>x.created>m).length))+card("Flagged",fmt(ALL.filter(x=>x.sus).length))+card("Blocked",fmt(ALL.filter(x=>x.blocked).length));
     $("#dn").innerHTML=tbl(["Email","Joined","Credits","Spent"],[...ALL].sort((a,b)=>b.created-a.created).slice(0,8).map(a=>[esc(a.email),dt(a.created),fmt(a.credits),"₹"+fmt(a.spent)]))};
   draw(0,false);scanAll(draw).catch(e=>{$("#dg").insertAdjacentHTML("afterend",`<div class="msg bad">${esc(e.message)}</div>`)});
+  authApi("/api/gw/stats").then(d=>{if(!d.ok){$("#sg").innerHTML=`<div class="msg bad">${esc(d.error||"Stats nahi mile")} — auth worker deploy / link check karo</div>`;return}
+    $("#sg").innerHTML=card("Aaj signup",fmt(d.today))+card("Kal",fmt(d.yesterday))+card("Last 7 days",fmt(d.last7))+card("Last 30 days",fmt(d.last30))+card("Total new signups",fmt(d.total))+card("Purane (migrate hue)",fmt(d.migrated));
+    const mx=Math.max(1,...d.daily.map(x=>x.n));$("#sbars").innerHTML=d.daily.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><span class="mut" style="width:74px;font-size:12px">${x.d.slice(5)}</span><div class="bar" style="flex:1"><i style="width:${Math.round(x.n/mx*100)}%"></i></div><b style="width:28px;text-align:right">${x.n}</b></div>`).join("");
+    $("#srec").innerHTML=(d.recent||[]).slice(0,25).map(r=>`<div style="padding:3px 0;border-bottom:1px solid var(--line)">${esc(r.email)} <span class="mut">· ${dt(r.t)}</span></div>`).join("")||"Abhi koi naya signup nahi"});
   try{const o=await api("/api/admin/overview");
     $("#dl").innerHTML=`<div class="row"><span class="tag ok">Online now: ${o.totals.onlineIps}</span><span class="tag">Studio visitors: ${fmt(o.totals.users)}</span><span class="tag ${o.totals.blocked?"warn":""}">Blocked: ${o.totals.blocked}</span><span class="tag">VPN seen: ${o.totals.vpn}</span></div><p class="mut">Pause: ${o.cfg.pause&&o.cfg.pause.until>Date.now()?"ON till "+dt(o.cfg.pause.until):"off"}</p>`;
     $("#de").innerHTML=(o.events||[]).slice(0,40).map(e=>`<div style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="mut">${dt(e.t)}</span> <b>${esc(e.type||e.kind||"")}</b> ${esc(e.msg||e.email||e.name||"")} ${e.paid?"· ₹"+fmt(e.paid):""}</div>`).join("")||"No events";
