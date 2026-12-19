@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Janusia Admin</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--bg:#0e0e10;--panel:#17171a;--panel2:#1e1e22;--line:#2a2a30;--ink:#f2f2f4;--mut:#9a9aa5;--acc:#fff;--accink:#0e0e10;--ok:#34d399;--bad:#f87171;--warn:#fbbf24;--r:12px;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+@media(prefers-color-scheme:light){:root{--bg:#f6f6f8;--panel:#fff;--panel2:#f0f0f3;--line:#e2e2e8;--ink:#141417;--mut:#6b6b76;--acc:#141417;--accink:#fff}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--mut)}.btn.pri{background:var(--acc);color:var(--accink);border-color:transparent}.btn.bad{color:var(--bad)}.btn.sm{padding:5px 9px;font-size:12.5px}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+textarea{min-height:120px;resize:vertical}label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.login{min-height:100vh;display:grid;place-items:center;padding:16px}.lbox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.lbox h1{margin:0 0 4px;font-size:20px}.lbox p{margin:0 0 14px;color:var(--mut)}
+#app{display:none;min-height:100vh}.side{position:fixed;inset:0 auto 0 0;width:210px;background:var(--panel);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.side h2{font-size:16px;margin:2px 8px 12px}.side a{display:block;padding:9px 10px;border-radius:9px;color:var(--mut);cursor:pointer;font-weight:600}.side a.on,.side a:hover{background:var(--panel2);color:var(--ink)}
+.main{margin-left:210px;padding:22px;max-width:1250px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}.top h1{margin:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card .k{color:var(--mut);font-size:12px;font-weight:600}.card .v{font-size:24px;font-weight:700;margin-top:4px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}.box h3{margin:0 0 10px;font-size:15px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{color:var(--mut);font-weight:600;font-size:12px}
+tr.click{cursor:pointer}tr.click:hover{background:var(--panel2)}.wrap{overflow:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;border:1px solid var(--line);color:var(--mut)}.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.bad{color:var(--bad);border-color:var(--bad)}.tag.warn{color:var(--warn);border-color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}.row>.btn{flex:0 0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.msg{margin-top:10px;font-size:13px;min-height:18px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:50}.modal.show{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;width:100%;max-width:640px}
+.bar{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+.mut{color:var(--mut)}.log{max-height:230px;overflow:auto;font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px}
+@media(max-width:760px){.side{position:static;width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.side h2{width:100%}.main{margin-left:0;padding:14px}.side a{padding:7px 9px}}
+</style>
+</head>
+<body>
+<div class="login" id="login"><form class="lbox" id="lf" autocomplete="off">
+  <h1>Janusia Admin</h1><p id="lsub">Owner login — private area</p>
+  <div id="s1"><label>Owner password</label><input id="lpass" type="password" autocomplete="current-password" required></div>
+  <div id="s2" hidden><label id="lotpL">6-digit OTP (owner email)</label><input id="lotp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+  <button class="btn pri" id="lgo" style="width:100%;margin-top:14px">Login</button><div class="msg" id="lmsg"></div>
+</form></div>
+
+<div id="app">
+ <nav class="side"><h2>Janusia Admin</h2>
+  <a data-t="dash" class="on">📊 Dashboard</a><a data-t="users">👥 Users</a><a data-t="pay">💳 Payments</a><a data-t="mail">✉️ Email</a><a data-t="rev">⭐ Reviews</a><a data-t="el">🎙️ ElevenLabs</a><a data-t="ctl">🛡️ Controls</a><a data-t="health">🩺 Health</a>
+  <div style="flex:1"></div><a id="lo">↩ Logout</a></nav>
+ <main class="main">
+  <section id="t-dash"></section><section id="t-users" hidden></section><section id="t-pay" hidden></section><section id="t-mail" hidden></section>
+  <section id="t-rev" hidden></section><section id="t-el" hidden></section><section id="t-ctl" hidden></section><section id="t-health" hidden></section>
+ </main>
+</div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script>
+(()=>{"use strict";
+const API="https://janusia-6.th6tfjh.workers.dev",$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("en-IN"),dt=t=>t?new Date(t).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"—";
+let TOK="";try{TOK=sessionStorage.getItem("jn_adm")||""}catch(_){}
+let idle=Date.now();["click","keydown","mousemove","touchstart"].forEach(e=>addEventListener(e,()=>idle=Date.now(),{passive:true}));
+setInterval(()=>{if(TOK&&Date.now()-idle>15*60000)logout("Idle ke kaaran auto-logout ho gaya")},20000);
+async function api(path,body){
+  const r=await fetch(API+path,{method:"POST",headers:{"content-type":"application/json",...(TOK?{"x-admin-token":TOK}:{})},body:JSON.stringify(body||{})});
+  let d;try{d=await r.json()}catch(_){d={ok:false,error:"Server jawab samajh nahi aaya ("+r.status+")"}}
+  if(r.status===401&&TOK&&path.startsWith("/api/admin/")){logout("Session khatam — dobara login karo");throw new Error("session")}
+  return d;
+}
+function logout(m){TOK="";try{sessionStorage.removeItem("jn_adm")}catch(_){}$("#app").style.display="none";$("#login").style.display="grid";$("#s1").hidden=false;$("#s2").hidden=true;$("#lpass").value="";$("#lotp").value="";$("#lsub").textContent="Owner login — private area";msg("#lmsg",m||"","bad")}
+function msg(sel,t,k){const m=$(sel);if(m){m.textContent=t||"";m.className="msg "+(k||"")}}
+let tid="";
+$("#lf").addEventListener("submit",async e=>{e.preventDefault();const b=$("#lgo");b.disabled=true;msg("#lmsg","");
+  try{
+    if(!tid){const d=await api("/api/adm/login",{pass:$("#lpass").value});
+      if(!d.ok)return msg("#lmsg",d.error||"Login fail","bad");
+      if(d.step==="otp"){tid=d.tid;$("#s1").hidden=true;$("#s2").hidden=false;$("#lsub").textContent="OTP "+d.to+" par bheja gaya";$("#lotp").focus();return}
+      return start(d)}
+    const d=await api("/api/adm/verify",{tid,otp:$("#lotp").value});if(!d.ok){if(/expire|dobara login/i.test(d.error||"")){tid="";$("#s1").hidden=false;$("#s2").hidden=true}return msg("#lmsg",d.error||"OTP galat","bad")}
+    start(d)
+  }catch(x){msg("#lmsg","Server se connect nahi ho paaya","bad")}finally{b.disabled=false}});
+function start(d){tid="";TOK=d.token;try{sessionStorage.setItem("jn_adm",TOK)}catch(_){}$("#lpass").value="";$("#login").style.display="none";$("#app").style.display="block";idle=Date.now();if(d.warn)setTimeout(()=>alert(d.warn),200);show("dash")}
+$("#lo").onclick=()=>logout("");
+const loaders={};
+function show(t){$$(".side a[data-t]").forEach(a=>a.classList.toggle("on",a.dataset.t===t));$$("main section").forEach(s=>s.hidden=s.id!=="t-"+t);loaders[t]&&loaders[t]()}
+$$(".side a[data-t]").forEach(a=>a.onclick=()=>show(a.dataset.t));
+const modal=h=>{$("#mbox").innerHTML=h;$("#modal").classList.add("show")},closeM=()=>$("#modal").classList.remove("show");
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+const head=(t,x)=>`<div class="top"><h1>${t}</h1><div class="row" style="flex:0">${x||""}</div></div>`;
+
+/* ---------- accounts scan (progressive, free-plan safe) ---------- */
+let ALL=[],scanning=false,scanDone=false;
+async function scanAll(cb){
+  if(scanning)return;scanning=true;ALL=[];scanDone=false;let cur="";
+  try{do{const d=await api("/api/admin/scan",{cursor:cur});if(!d.ok)throw new Error(d.error||"scan fail");ALL.push(...d.rows);cur=d.next;cb&&cb(ALL.length,!cur)}while(cur);scanDone=true}
+  finally{scanning=false;cb&&cb(ALL.length,scanDone)}
+}
+const isPaid=a=>a.spent>0,isAct=a=>a.credits>0&&a.expiresAt>Date.now();
+
+/* ---------- DASHBOARD ---------- */
+loaders.dash=async()=>{const s=$("#t-dash");
+  s.innerHTML=head("Dashboard",'<button class="btn" id="dR">↻ Refresh</button>')+'<div class="grid" id="dg"></div><div class="two"><div class="box"><h3>Live studio</h3><div id="dl" class="mut">Loading…</div></div><div class="box"><h3>Recent alerts & events</h3><div class="log" id="de">Loading…</div></div></div><div class="box"><h3>Newest accounts</h3><div class="wrap" id="dn"></div></div>';
+  $("#dR").onclick=loaders.dash;
+  const card=(k,v)=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const draw=(n,done)=>{const now=Date.now(),w=now-7*864e5,m=now-30*864e5,rev=ALL.reduce((a,x)=>a+x.spent,0);
+    $("#dg").innerHTML=card("Total accounts",fmt(ALL.length)+(done?"":"…"))+card("Paid users",fmt(ALL.filter(isPaid).length))+card("Active plans",fmt(ALL.filter(isAct).length))+card("Revenue (₹)",fmt(rev))+card("New · 7 days",fmt(ALL.filter(x=>x.created>w).length))+card("New · 30 days",fmt(ALL.filter(x=>x.created>m).length))+card("Flagged",fmt(ALL.filter(x=>x.sus).length))+card("Blocked",fmt(ALL.filter(x=>x.blocked).length));
+    $("#dn").innerHTML=tbl(["Email","Joined","Credits","Spent"],[...ALL].sort((a,b)=>b.created-a.created).slice(0,8).map(a=>[esc(a.email),dt(a.created),fmt(a.credits),"₹"+fmt(a.spent)]))};
+  draw(0,false);scanAll(draw).catch(e=>{$("#dg").insertAdjacentHTML("afterend",`<div class="msg bad">${esc(e.message)}</div>`)});
+  try{const o=await api("/api/admin/overview");
+    $("#dl").innerHTML=`<div class="row"><span class="tag ok">Online now: ${o.totals.onlineIps}</span><span class="tag">Studio visitors: ${fmt(o.totals.users)}</span><span class="tag ${o.totals.blocked?"warn":""}">Blocked: ${o.totals.blocked}</span><span class="tag">VPN seen: ${o.totals.vpn}</span></div><p class="mut">Pause: ${o.cfg.pause&&o.cfg.pause.until>Date.now()?"ON till "+dt(o.cfg.pause.until):"off"}</p>`;
+    $("#de").innerHTML=(o.events||[]).slice(0,40).map(e=>`<div style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="mut">${dt(e.t)}</span> <b>${esc(e.type||e.kind||"")}</b> ${esc(e.msg||e.email||e.name||"")} ${e.paid?"· ₹"+fmt(e.paid):""}</div>`).join("")||"No events";
+  }catch(e){}
+};
+const tbl=(h,rows,click)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${click?"click":""}" data-i="${i}">${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${h.length}" class="mut">Kuch nahi mila</td></tr>`}</tbody></table>`;
+
+/* ---------- USERS ---------- */
+let UQ="",UF="all",UPG=0;
+loaders.users=()=>{const s=$("#t-users");
+  s.innerHTML=head("Users",'<button class="btn" id="uR">↻ Reload all</button>')+`<div class="box"><div class="row"><input id="uq" placeholder="Search email…" value="${esc(UQ)}"><select id="uf"><option value="all">All</option><option value="paid">Paid</option><option value="free">Free / never paid</option><option value="act">Active plan</option><option value="flag">Flagged</option><option value="blk">Blocked</option></select><button class="btn pri" id="ug">Open exact email</button></div><div class="msg" id="um"></div><div class="wrap" id="ut"></div><div class="row" style="margin-top:8px"><button class="btn sm" id="up">‹ Prev</button><span class="mut" id="ui"></span><button class="btn sm" id="un">Next ›</button></div></div>`;
+  $("#uf").value=UF;
+  const draw=()=>{let r=ALL.filter(a=>(!UQ||a.email.includes(UQ))&&(UF==="all"||(UF==="paid"&&isPaid(a))||(UF==="free"&&!isPaid(a))||(UF==="act"&&isAct(a))||(UF==="flag"&&a.sus)||(UF==="blk"&&a.blocked)));
+    r.sort((a,b)=>b.created-a.created);const per=25,pages=Math.max(1,Math.ceil(r.length/per));UPG=Math.min(UPG,pages-1);const pg=r.slice(UPG*per,UPG*per+per);
+    $("#ut").innerHTML=tbl(["Email","Joined","Credits","Expiry","Spent","Gens","Flags"],pg.map(a=>[esc(a.email),dt(a.created),fmt(a.credits),a.expiresAt?dt(a.expiresAt):"—","₹"+fmt(a.spent),fmt(a.gens),(a.blocked?'<span class="tag bad">blocked</span> ':"")+(a.sus?'<span class="tag warn">flag</span> ':"")+(a.nopass?'<span class="tag">no-pass</span>':"")]),true);
+    $$("#ut tr.click").forEach(tr=>tr.onclick=()=>openUser(pg[+tr.dataset.i].email));$("#ui").textContent=`Page ${UPG+1}/${pages} · ${fmt(r.length)} users`+(scanning?" · loading…":"")};
+  $("#uq").oninput=e=>{UQ=e.target.value.trim().toLowerCase();UPG=0;draw()};$("#uf").onchange=e=>{UF=e.target.value;UPG=0;draw()};$("#up").onclick=()=>{UPG=Math.max(0,UPG-1);draw()};$("#un").onclick=()=>{UPG++;draw()};
+  $("#ug").onclick=()=>openUser($("#uq").value.trim());$("#uR").onclick=()=>{scanAll(draw).catch(e=>msg("#um",e.message,"bad"))};
+  draw();if(!scanDone&&!scanning)scanAll(()=>{if(!$("#t-users").hidden)draw()}).catch(e=>msg("#um",e.message,"bad"));
+};
+async function openUser(email){
+  const d=await api("/api/admin/user",{email});if(!d.ok)return alert(d.error||"Nahi mila");
+  const a=d.account,v=a.view;
+  modal(`<div class="top"><h1 style="font-size:17px">${esc(a.email)}</h1><button class="btn sm" id="xm">✕</button></div>
+  <div class="row"><span class="tag ${v.active?"ok":""}">${v.active?"Active plan":"No active plan"}</span><span class="tag">Credits ${fmt(v.credits)}</span><span class="tag">Spent ₹${fmt(v.spent)}</span><span class="tag">Gens ${fmt(v.gens)}</span>${a.blocked?'<span class="tag bad">blocked</span>':""}${a.sus?'<span class="tag warn">flagged</span>':""}</div>
+  <p class="mut">Joined ${dt(v.created)} · Plan expires ${v.expiresAt?dt(v.expiresAt):"—"} · Chars used ${fmt(v.charsUsed)}</p>
+  <div class="two"><div><label>Credits add karo (characters)</label><input id="mG" type="number" min="1" placeholder="e.g. 50000"><label>Validity (days)</label><input id="mD" type="number" value="30"><button class="btn pri" id="bG" style="margin-top:8px">Add credits</button></div>
+  <div><label>Credits wapas lo</label><input id="mR" type="number" placeholder="characters"><button class="btn" id="bR" style="margin-top:8px">Refund / deduct</button><label>Credits exact set karo</label><input id="mS" type="number" placeholder="characters"><button class="btn" id="bS" style="margin-top:8px">Set credits</button></div></div>
+  <div class="row" style="margin-top:10px"><input id="mE" type="number" placeholder="Validity din (0 = hatao)"><button class="btn" id="bE">Set expiry</button></div>
+  <div class="row" style="margin-top:10px">${a.blocked?'<button class="btn" id="bU">Unblock</button>':'<button class="btn bad" id="bB">Block account</button>'}${a.sus?'<button class="btn" id="bF">Flag hatao</button>':""}<button class="btn" id="bM">✉️ Email bhejo</button><button class="btn bad" id="bD">Delete account</button></div>
+  <div class="msg" id="mm"></div>
+  <h3 style="margin-top:14px;font-size:14px">Payments</h3>${tbl(["Plan","₹","Status","UTR"],(d.pays||[]).map(p=>[esc(p.plan),fmt(p.amount),`<span class="tag ${p.status==="confirmed"?"ok":p.status==="rejected"?"bad":"warn"}">${esc(p.status)}</span>`,esc(p.utr)]))}
+  <h3 style="margin-top:14px;font-size:14px">Credit log</h3><div class="log">${(a.log||[]).map(l=>`<div>${dt(l.t)} · <b>${l.d>0?"+":""}${fmt(l.d)}</b> · ${esc(l.why)} · bal ${fmt(l.bal)}</div>`).join("")||"—"}</div>`);
+  $("#xm").onclick=closeM;const m=(t,k)=>msg("#mm",t,k),done=async(p,b,ok)=>{const r=await api(p,b);if(!r.ok)return m(r.error||"Fail","bad");m(ok||"Ho gaya ✓","ok");scanDone=false;ALL=[];setTimeout(()=>openUser(email),500)};
+  $("#bG").onclick=()=>done("/api/admin/grant",{email,characters:+$("#mG").value,days:+$("#mD").value||30});
+  $("#bR").onclick=()=>done("/api/admin/refund",{email,characters:+$("#mR").value});
+  $("#bS").onclick=()=>done("/api/admin/user-act",{email,act:"setcredits",credits:+$("#mS").value});
+  $("#bE").onclick=()=>done("/api/admin/user-act",{email,act:"setexp",days:+$("#mE").value});
+  if($("#bB"))$("#bB").onclick=()=>confirm("Is account ko block karein?")&&done("/api/admin/block",{target:email,block:true});
+  if($("#bU"))$("#bU").onclick=()=>done("/api/admin/block",{target:email,block:false});
+  if($("#bF"))$("#bF").onclick=()=>done("/api/admin/user-act",{email,act:"unflag"});
+  $("#bD").onclick=async()=>{if(prompt('Permanent delete. Confirm ke liye "DELETE" likho')!=="DELETE")return;const r=await api("/api/admin/user-act",{email,act:"delete"});if(r.ok){closeM();ALL=[];scanDone=false;loaders.users&&show("users")}else m(r.error,"bad")};
+  $("#bM").onclick=()=>{const subj=prompt("Subject:");if(!subj)return;const body=prompt("Message:");if(!body)return;api("/api/admin/bc-send",{emails:[email],subject:subj,title:subj,message:body}).then(r=>m(r.ok&&r.results[0].ok?"Email bhej di ✓":(r.error||r.results[0].error||"Fail"),r.ok&&r.results[0].ok?"ok":"bad"))};
+}
+
+/* ---------- PAYMENTS ---------- */
+loaders.pay=async()=>{const s=$("#t-pay");s.innerHTML=head("Payments (UTR)",'<button class="btn" id="pR">↻</button>')+'<div class="box"><div class="wrap" id="pt">Loading…</div><div class="msg" id="pm"></div></div>';$("#pR").onclick=loaders.pay;
+  const d=await api("/api/admin/utr-list");if(!d.ok)return $("#pt").textContent=d.error;
+  $("#pt").innerHTML=tbl(["When","Email","Plan","₹","UTR","Status",""],d.items.map(r=>[dt(r.t),esc(r.email),esc(r.plan),fmt(r.amount)+(r.discount?` <span class="mut">(−${fmt(r.discount)})</span>`:""),esc(r.utr),`<span class="tag ${r.status==="confirmed"?"ok":r.status==="rejected"?"bad":"warn"}">${esc(r.status)}</span>`,r.status==="pending"?`<button class="btn sm pri" data-a="confirm" data-id="${esc(r.id)}">Approve</button> <button class="btn sm bad" data-a="reject" data-id="${esc(r.id)}">Reject</button>`:""]));
+  $$("#pt button[data-id]").forEach(b=>b.onclick=async()=>{if(!confirm((b.dataset.a==="confirm"?"Approve":"Reject")+" karein?"))return;b.disabled=true;const r=await api("/api/admin/utr-decide",{id:b.dataset.id,action:b.dataset.a});if(r.ok)loaders.pay();else{msg("#pm",r.error||"Fail","bad");b.disabled=false}});
+};
+
+/* ---------- EMAIL ---------- */
+const TPL={
+ feat:["New features on Janusia ✨","New on Janusia","We just shipped an update:\n**• Faster voice generation**\n**• New themes** — pick the look you like\n**• Better referral rewards**\nOpen Janusia and try it now."],
+ offer:["Special offer on Janusia 🎁","Limited-time offer","For a short time, get **extra discount** on all plans.\nOpen Plans and the offer is applied automatically at checkout."],
+ maint:["Scheduled maintenance","Short maintenance","We will be doing a short maintenance. The studio may be unavailable for a few minutes.\nThank you for your patience."],
+ thanks:["Thank you for being with Janusia ❤️","Thank you!","Thank you for using Janusia. If you like it, please leave a review inside the app — it helps us a lot."]};
+let stop=false;
+loaders.mail=()=>{const s=$("#t-mail");
+  s.innerHTML=head("Email to users")+`<div class="two"><div class="box"><h3>Compose</h3><label>Audience</label><select id="eA"><option value="all">All users</option><option value="paid">Paid users</option><option value="free">Never paid</option><option value="act">Active plan</option><option value="exp">Plan expired / no credits</option></select><label>Template</label><select id="eT"><option value="">— Custom —</option><option value="feat">New features</option><option value="offer">Offer</option><option value="maint">Maintenance</option><option value="thanks">Thank you</option></select><label>Subject</label><input id="eS" maxlength="120"><label>Heading</label><input id="eH" maxlength="100"><label>Message (**bold** supported, new line = new paragraph)</label><textarea id="eM"></textarea><div class="row"><div><label>Button text</label><input id="eB" value="Open Janusia"></div><div><label>Button link (https)</label><input id="eU" value="https://janusia.in"></div></div></div>
+  <div class="box"><h3>Send</h3><p class="mut">Gmail Apps Script ki daily limit ~100 mail hoti hai. Zyada users ho to Brevo (BREVO_KEY) lagao.</p><div class="row"><input id="eTo" placeholder="Test email (apna)"><button class="btn" id="eTb">Send test</button></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div id="eC" class="mut">Audience count: —</div><div class="bar" style="margin:10px 0"><i id="eP"></i></div><div class="row"><button class="btn pri" id="eSend">Send to audience</button><button class="btn bad" id="eStop" disabled>Stop</button></div><div class="msg" id="eMsg"></div><div class="log" id="eL" style="margin-top:8px">Log…</div></div></div>`;
+  const aud=()=>{const v=$("#eA").value;return ALL.filter(a=>!a.blocked&&(v==="all"||(v==="paid"&&isPaid(a))||(v==="free"&&!isPaid(a))||(v==="act"&&isAct(a))||(v==="exp"&&!isAct(a))))};
+  const cnt=()=>{$("#eC").textContent=scanDone?"Audience: "+fmt(aud().length)+" users (blocked excluded)":"Users load ho rahe hain… ("+fmt(ALL.length)+")"};
+  $("#eA").onchange=cnt;if(!scanDone&&!scanning)scanAll(cnt).catch(()=>{});else cnt();const iv=setInterval(()=>{if($("#t-mail").hidden||!$("#eC"))return clearInterval(iv);cnt()},1000);
+  $("#eT").onchange=e=>{const t=TPL[e.target.value];if(t){$("#eS").value=t[0];$("#eH").value=t[1];$("#eM").value=t[2]}};
+  const pl=()=>({subject:$("#eS").value.trim(),title:$("#eH").value.trim(),message:$("#eM").value.trim(),ctaText:$("#eB").value.trim(),ctaUrl:$("#eU").value.trim()});
+  const log=t=>{const l=$("#eL");l.insertAdjacentHTML("afterbegin",`<div>${esc(t)}</div>`)};
+  $("#eTb").onclick=async()=>{const p=pl();if(!p.subject||!p.message)return msg("#eMsg","Subject aur message likho","bad");const r=await api("/api/admin/bc-send",{...p,emails:[$("#eTo").value.trim()]});msg("#eMsg",r.ok&&r.results[0]&&r.results[0].ok?"Test mail gayi ✓":(r.error||(r.results[0]&&r.results[0].error)||"Fail"),r.ok&&r.results[0]&&r.results[0].ok?"ok":"bad")};
+  $("#eSend").onclick=async()=>{const p=pl();if(!p.subject||!p.message)return msg("#eMsg","Subject aur message likho","bad");if(!scanDone)return msg("#eMsg","Users abhi load ho rahe hain, ruko","bad");
+    const list=aud().map(a=>a.email);if(!list.length)return msg("#eMsg","Audience khaali hai","bad");if(!confirm(list.length+" users ko email bhejni hai. Pakka?"))return;
+    stop=false;$("#eSend").disabled=true;$("#eStop").disabled=false;let ok=0,fail=0,i=0;
+    while(i<list.length&&!stop){const batch=list.slice(i,i+5);let r;try{r=await api("/api/admin/bc-send",{...p,emails:batch})}catch(e){log("Stopped: "+e.message);break}
+      if(!r.ok){log("Error: "+r.error);break}r.results.forEach(x=>{if(x.ok)ok++;else{fail++;log("✗ "+x.email+" — "+x.error)}});i+=batch.length;
+      if(r.results.length<batch.length){log("Mail service band ho gayi — ruk gaye");break}
+      $("#eP").style.width=Math.round(i/list.length*100)+"%";msg("#eMsg",`Sent ${ok} · Failed ${fail} · ${i}/${list.length}`)}
+    log(`Done: ${ok} sent, ${fail} failed`);$("#eSend").disabled=false;$("#eStop").disabled=true};
+  $("#eStop").onclick=()=>{stop=true};
+};
+
+/* ---------- REVIEWS ---------- */
+loaders.rev=async()=>{const s=$("#t-rev");s.innerHTML=head("Reviews")+'<div class="box"><div class="wrap" id="rt">Loading…</div></div>';
+  const d=await api("/api/admin/rev-list");if(!d.ok)return $("#rt").textContent=d.error;
+  $("#rt").innerHTML=tbl(["When","User","★","Review",""],d.items.map(r=>[dt(r.t),esc(r.name||r.email),"★".repeat(r.rating||0),esc((r.text||"").slice(0,200))+(r.ni?` <span class="tag">${r.ni} img</span>`:""),`<button class="btn sm bad" data-id="${esc(r.id)}">Delete</button>`]));
+  $$("#rt button[data-id]").forEach(b=>b.onclick=async()=>{if(!confirm("Review delete karein?"))return;const r=await api("/api/admin/rev-del",{id:b.dataset.id});r.ok?loaders.rev():alert(r.error)})};
+
+/* ---------- ELEVENLABS ---------- */
+loaders.el=async()=>{const s=$("#t-el");s.innerHTML=head("ElevenLabs orders",'<button class="btn" id="lR">↻</button>')+'<div class="box"><div class="wrap" id="lt">Loading…</div></div>';$("#lR").onclick=loaders.el;
+  const d=await api("/api/admin/el/list");if(!d.ok)return $("#lt").textContent=d.error;
+  $("#lt").innerHTML=tbl(["ID","Email","Status","Paid","Chars","Created","Actions"],(d.orders||[]).map(o=>[esc(String(o.id).slice(0,8)),esc(o.email||o.em||""),`<span class="tag">${esc(o.status)}</span>`,o.paid?'<span class="tag ok">paid</span>':'<span class="tag warn">unpaid</span>',fmt(o.chars||o.len||0),dt(o.created||o.t),`<button class="btn sm" data-a="working" data-id="${esc(o.id)}">Working</button> <button class="btn sm" data-a="paid" data-id="${esc(o.id)}">Mark paid</button> <button class="btn sm bad" data-a="cancelled" data-id="${esc(o.id)}">Cancel</button> <button class="btn sm bad" data-a="del" data-id="${esc(o.id)}">Delete</button>`]));
+  $$("#lt button[data-id]").forEach(b=>b.onclick=async()=>{const a=b.dataset.a,id=b.dataset.id;if(a==="del"){if(!confirm("Order delete?"))return;await api("/api/admin/el/delete",{id})}else if(a==="paid")await api("/api/admin/el/update",{id,paid:true});else await api("/api/admin/el/update",{id,status:a});loaders.el()})};
+
+/* ---------- CONTROLS ---------- */
+loaders.ctl=async()=>{const s=$("#t-ctl");s.innerHTML=head("Controls & security")+'<div id="cc">Loading…</div>';
+  const o=await api("/api/admin/overview"),c=o.cfg||{},e=await api("/api/admin/engine",{action:"list"});
+  $("#cc").innerHTML=`<div class="two"><div class="box"><h3>Studio limits</h3><div class="row"><div><label>Free chars</label><input id="cF" type="number" value="${c.freeChars}"></div><div><label>Min gap (sec)</label><input id="cG" type="number" value="${c.minGapSec}"></div></div><div class="row"><div><label>Max / min</label><input id="cM" type="number" value="${c.maxPerMin}"></div><div><label>Max / day</label><input id="cD" type="number" value="${c.maxPerDay}"></div></div><label><input type="checkbox" id="cV" style="width:auto" ${c.vpnBlock?"checked":""}> Block VPN users</label><button class="btn pri" id="cS" style="margin-top:10px">Save limits</button><div class="msg" id="cm"></div></div>
+  <div class="box"><h3>Maintenance pause</h3><p class="mut">${c.pause&&c.pause.until>Date.now()?"ON till "+dt(c.pause.until):"Off"}</p><div class="row"><div><label>Days</label><input id="pD" type="number" value="0"></div><div><label>Hours</label><input id="pH" type="number" value="1"></div></div><label>Message</label><input id="pMsg" value="Studio maintenance ke liye API temporary band hai."><div class="row" style="margin-top:10px"><button class="btn bad" id="pOn">Pause ON</button><button class="btn" id="pOff">Pause OFF</button></div></div></div>
+  <div class="two"><div class="box"><h3>Block / unblock (email or IP)</h3><input id="bT" placeholder="user@gmail.com or IP"><div class="row" style="margin-top:8px"><button class="btn bad" id="bB">Block</button><button class="btn" id="bU">Unblock</button><button class="btn" id="b24">24h unblock</button></div><div class="msg" id="bm"></div><p class="mut">Blocked list: ${(c.blocked||[]).length}</p></div>
+  <div class="box"><h3>Voice engine keys</h3><div id="ek">${(e.keys||[]).map(k=>`<div class="row" style="margin-bottom:6px"><code>${esc(k.mask)}</code><span class="tag ${k.dead?"bad":"ok"}">${k.dead?"dead":"ok"}</span><span class="mut">used ${fmt(k.used)}</span><button class="btn sm bad" data-id="${esc(k.id)}">Remove</button></div>`).join("")||'<span class="mut">No keys</span>'}</div><div class="row" style="margin-top:8px"><input id="kN" placeholder="sk_car_…" type="password"><button class="btn" id="kA">Add</button></div><div class="msg" id="km"></div></div></div>
+  <div class="box"><h3>Danger zone</h3><button class="btn bad" id="zU">Reset usage counters</button> <button class="btn bad" id="zW">Wipe studio visitor data</button></div>`;
+  const cm=(id,t,k)=>msg(id,t,k);
+  $("#cS").onclick=async()=>{const r=await api("/api/admin/config",{freeChars:+$("#cF").value,minGapSec:+$("#cG").value,maxPerMin:+$("#cM").value,maxPerDay:+$("#cD").value,vpnBlock:$("#cV").checked});cm("#cm",r.ok?"Saved ✓":r.error,r.ok?"ok":"bad")};
+  $("#pOn").onclick=async()=>{const r=await api("/api/admin/config",{pause:{days:+$("#pD").value,hours:+$("#pH").value,msg:$("#pMsg").value}});r.ok?loaders.ctl():alert(r.error)};
+  $("#pOff").onclick=async()=>{await api("/api/admin/config",{pause:{days:0,hours:0}});loaders.ctl()};
+  const blk=async b=>{const r=await api("/api/admin/block",{target:$("#bT").value.trim(),block:b});cm("#bm",r.ok?"Done ✓":(r.error||"Fail"),r.ok?"ok":"bad")};
+  $("#bB").onclick=()=>blk(true);$("#bU").onclick=()=>blk(false);$("#b24").onclick=async()=>{const r=await api("/api/admin/unblock-24h",{target:$("#bT").value.trim()});cm("#bm",r.ok?"24h unblock ✓":(r.error||"Fail"),r.ok?"ok":"bad")};
+  $$("#ek button[data-id]").forEach(b=>b.onclick=async()=>{await api("/api/admin/engine",{action:"remove",id:b.dataset.id});loaders.ctl()});
+  $("#kA").onclick=async()=>{const r=await api("/api/admin/engine",{action:"add",key:$("#kN").value.trim()});r.ok?loaders.ctl():cm("#km",r.error||"Fail","bad")};
+  $("#zU").onclick=async()=>{if(confirm("Usage counters reset?")){await api("/api/admin/reset-usage");alert("Done")}};
+  $("#zW").onclick=async()=>{if(prompt('Studio visitor data delete hoga. "WIPE" likho')==="WIPE"){const r=await api("/api/admin/wipe");alert(r.ok?"Deleted "+r.deleted:r.error)}};
+};
+
+/* ---------- HEALTH ---------- */
+loaders.health=async()=>{const s=$("#t-health");s.innerHTML=head("System health",'<button class="btn" id="hR">↻</button>')+'<div class="grid" id="hg"></div><div class="box"><h3>Mail test</h3><div class="row"><input id="hT" placeholder="your@gmail.com"><button class="btn pri" id="hB">Send test mail</button></div><div class="msg" id="hm"></div></div>';$("#hR").onclick=loaders.health;
+  const d=await api("/api/admin/health"),c=(k,v,ok)=>`<div class="card"><div class="k">${k}</div><div class="v" style="font-size:18px;color:${ok===undefined?"inherit":ok?"var(--ok)":"var(--bad)"}">${v}</div></div>`;
+  $("#hg").innerHTML=c("Worker version",esc(d.version))+c("KV storage",d.kv?"OK · "+d.kvMs+"ms":"FAIL",d.kv)+c("Mail configured",d.mail?"Yes":"No",d.mail)+c("Mail secret",d.mailSecretSet?"Set":"Missing",d.mailSecretSet)+c("Brevo fallback",d.brevo?"On":"Off")+c("Admin 2FA",esc(d.twofa))+c("Owner email",esc(d.ownerEmail))+c("Engine keys",d.engineKeys,d.engineKeys>0);
+  $("#hB").onclick=async()=>{msg("#hm","Bhej raha hai…");const r=await api("/api/admin/mail-test",{to:$("#hT").value.trim()});msg("#hm",r.ok?r.message:(r.error||"Fail"),r.ok?"ok":"bad")}};
+
+if(TOK){api("/api/admin/health").then(d=>{if(d&&d.ok)start({token:TOK});else logout("")}).catch(()=>logout(""))}
+})();
+</script>
+</body>
+</html>

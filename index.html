@@ -1104,7 +1104,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
       <button class="btn sm bgOpen" type="button" style="width:100%;margin-top:6px">🖼️ Background badlo</button>
       <button class="btn sm liteBtn" type="button" style="width:100%;margin-top:6px"></button>
       <select style="width:100%;margin-top:6px" class="langSel" aria-label="Language"><option value="hing">🌐 Hinglish</option><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option><option value="bn">🌐 বাংলা</option></select>
-      <span class="verTag">⚡ v7.2 · Updated 17 Dec 2026</span>
+      <span class="verTag">⚡ v7.5 · Updated 19 Dec 2026</span>
     </div>
   </aside>
 
@@ -1986,7 +1986,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <footer class="lvfoot">
     <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
-    <span class="lvver">⚡ v7.2 · Updated 17 Dec 2026</span>
+    <span class="lvver">⚡ v7.5 · Updated 19 Dec 2026</span>
     <span class="lvby" id="lvBy" hidden>Crafted by <b class="nm">J Ashish Gupta</b></span>
     <span class="lvlinks"><a href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><path d="M20 18l12 6-12 6z" fill="#fff"/></svg></span>YouTube</a> <a href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><radialGradient id="gIg" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#gIg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></span>Instagram</a> <a href="https://t.me/Janusia10" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#gTg)"/><g transform="translate(9 9) scale(1.250)"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></g></svg></span>Telegram</a></span>
   </footer>
@@ -2145,6 +2145,8 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
       <label class="f" id="fName" hidden><b>🙋 Aapka Naam</b><input id="aName" type="text" maxlength="40" autocomplete="name" placeholder="Jaise: Ashish"></label>
       <label class="f" id="fPass"><b id="aPassL">🔒 Password</b><input id="aPass" type="password" autocomplete="current-password" placeholder="Kam se kam 8 character"></label>
       <label class="f" id="fCode" hidden><b>🔢 Email par aaya 6-digit code</b><input id="aCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label>
+      <input id="aHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label class="f" id="fCap" hidden><b id="capQ">🛡️ Verification</b><input id="aCap" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Jawab likho"></label>
       <label class="check" id="fTerms" style="align-items:flex-start;gap:9px"><input type="checkbox" id="aTerms" style="margin-top:3px"><span class="small">Main <a href="#terms" data-legal="terms" style="color:var(--gold)">Terms</a>, <a href="#privacy" data-legal="privacy" style="color:var(--gold)">Privacy Policy</a> aur <a href="#refund" data-legal="refund" style="color:var(--gold)">Refund Policy</a> padh kar accept karta/karti hoon.</span></label>
       <div class="amsg" id="aMsg" role="alert"></div>
       <button class="btn primary" id="aGo" type="submit">Login</button>
@@ -2173,16 +2175,15 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
 "use strict";
 /* =====================================================================
    JANUSIA CONFIGURATION & PLUGIN REGISTRY
-   - MASTER_PASS_SHA256: owner/connect password ka SHA-256 hash
+   - Owner password yahan NAHI hai — wo sirf server (worker) par check hota hai
    - BACKEND_URL: Cloudflare Worker URL (worker.js) — isse sab users ka data shared hota hai
    - REMOTE_KEY_FILES: GitHub auto-sync files (api-key.txt, janusia-key.jnkey, key.json)
    ===================================================================== */
 const JanusiaConfig = {
   DEFAULT_API_KEY: "sk_car_x5S6WdwjShAgGXh45hDrRm",
   REMOTE_KEY_FILES: ["./api-key.txt", "./janusia-key.jnkey", "./key.json"],
-  MASTER_PASS_SHA256: "121fa2aef94dbce52432fe74be6d7fa4f97b09fb03e29f88c4a73e84d66ea4ee",
-  VERSION: "7.2",
-  VERSION_LABEL: "v7.2 · Updated 17 Dec 2026",
+  VERSION: "7.5",
+  VERSION_LABEL: "v7.5 · Updated 19 Dec 2026",
   // Dono Worker chalte hain: pehla URL pehle try hota hai, wo na chale to agla apne-aap use hota hai. Koi bhi hata/badal sakte ho.
   BACKEND_URLS: ["https://janusia-6.th6tfjh.workers.dev", "https://janusia-v6.th6tfjh.workers.dev", "https://janusia-v5.polished-haze-db97.workers.dev", "https://janusia-shield.th6tfjh.workers.dev"],
   BACKEND_URL: "https://janusia-6.th6tfjh.workers.dev",
@@ -2252,7 +2253,16 @@ function sha256(msg) {
   return h.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
 }
 const safeEq = (a, b) => { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
-const verifyMasterPass = input => safeEq(sha256(String(input || "").trim()), JanusiaConfig.MASTER_PASS_SHA256);
+// Owner password browser mein kahin stored nahi — har baar server (worker) par check hota hai (8 galat try = 3 min lock)
+async function verifyMasterPass(input) {
+  const pw = String(input || "").trim(); if (!pw) return { ok: false, msg: "Password daalo" };
+  try {
+    const r = await fetch(JanusiaConfig.BACKEND_URL + "/api/admin/health", { method: "POST", headers: { "content-type": "application/json", "x-admin-pass": pw }, body: "{}" });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) return { ok: true };
+    return { ok: false, msg: d.error || "Password galat hai" };
+  } catch (_) { return { ok: false, msg: "Server se connect nahi ho paaya" }; }
+}
 const b64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); };
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
@@ -3294,8 +3304,9 @@ async function connect(fromFileOrAuto, isSilentDefault = false, playFemaleGreeti
     const pw = el("connPw").value;
     if (!k) { toast("Pehle API key daalo"); return; }
     if (!pw) { toast("Connect password daalo"); el("connPw").focus(); return; }
-    if (!verifyMasterPass(pw)) {
-      toast("❌ Password galat hai! Sahi password daalo.");
+    const vp = await verifyMasterPass(pw);
+    if (!vp.ok) {
+      toast("❌ " + (vp.msg || "Password galat hai! Sahi password daalo."));
       el("connPw").value = ""; el("connPw").focus();
       return;
     }
@@ -4076,6 +4087,20 @@ const Auth = (() => {
     (function step(t) { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); n.textContent = Math.round(from + (to - from) * e).toLocaleString("en-IN"); if (k < 1) requestAnimationFrame(step); })(t0);
   }
   const msg = (t, k) => { const m = el("aMsg"); m.textContent = t || ""; m.className = "amsg " + (k || ""); };
+  let cap = null;
+  async function loadCap() {   // bot verification: math sawal + browser proof-of-work (user ko sirf jawab likhna hai)
+    cap = null; el("aCap").value = ""; el("capQ").textContent = "🛡️ Verification load ho raha hai…";
+    try {
+      const { data } = await JanusiaShield.acall("/api/captcha", {}); if (!data.ok) throw 0;
+      const c = { id: data.id, q: data.q, pow: null }; cap = c; el("capQ").textContent = "🛡️ Verification: " + data.q + " = ?";
+      c.pow = (async () => { const enc = new TextEncoder(); for (let n = 0; n < 5e6; n++) { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(data.pre + n))); if (h[0] === 0 && (h[1] >> 4) === 0) return String(n); } return "0"; })();
+    } catch (_) { el("capQ").textContent = "🛡️ Verification load nahi hui — dobara try karo (tap)"; }
+  }
+  async function capPayload() {
+    if (!cap) { await loadCap(); if (!cap) return null; }
+    const ans = el("aCap").value.replace(/\D/g, ""); if (!ans) return { need: true };
+    return { id: cap.id, ans, nonce: await cap.pow };
+  }
   const canUseCredits = () => !!(S.acct && S.acct.active && S.acct.credits > 0 && S.useCr);
   const daysLeft = a => Math.max(0, Math.ceil((a.expiresAt - Date.now()) / 864e5));
 
@@ -4101,12 +4126,13 @@ const Auth = (() => {
     el("avOrders").innerHTML = (a.orders || []).slice(-3).reverse().map(o => `<div class="ordr"><span>${esc(o.name)}</span><span>+${(o.credits || 0).toLocaleString("en-IN")} · ${fmtD(o.t)}</span></div>`).join("");
   }
   function setMode(m) {
-    mode = m; clearInterval(cdT);
+    const prevM = mode; mode = m; clearInterval(cdT);
     const acc = m === "account", ver = m === "verify";
     el("authForm").hidden = acc; el("acctView").hidden = !acc;
     el("authSeg").hidden = acc || ver || m === "forgot";
     el("fEmail").hidden = false; el("aEmail").readOnly = ver; el("fName").hidden = m !== "signup";
     el("fPass").hidden = ver; el("fCode").hidden = !ver;
+    el("fCap").hidden = !(m === "signup" || m === "forgot"); if ((m === "signup" || m === "forgot") && (!cap || prevM !== m)) loadCap();
     el("fTerms").hidden = !(m === "login" || m === "signup"); el("aTerms").checked = m === "login" && Store.get("jn_terms", "") === "1";
     el("aForgot").hidden = m !== "login"; el("aResend").hidden = !ver;
     $$("#authSeg button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
@@ -4163,8 +4189,10 @@ const Auth = (() => {
       }
       Store.set("jn_terms", "1"); msg("Code bheja ja raha hai…");
       const kind = mode === "forgot" ? "reset" : "signup";
-      const { data } = await JanusiaShield.acall(kind === "reset" ? "/api/auth/forgot" : "/api/auth/signup", { email, pk, terms: !!el("aTerms").checked, ref: Store.get("jn_ref", ""), name: (el("aName").value || "").trim().slice(0, 40) });
-      if (!data.ok || data.sent === false) { msg(data.error || data.message || "Code nahi bhej paaye", "bad"); return; }
+      const cp = await capPayload(); if (!cp) { msg("Verification load nahi hui — dobara try karo", "bad"); return; }
+      if (cp.need) { msg("Pehle verification ka jawab likho (🛡️)", "bad"); return; }
+      const { data } = await JanusiaShield.acall(kind === "reset" ? "/api/auth/forgot" : "/api/auth/signup", { email, pk, terms: !!el("aTerms").checked, ref: Store.get("jn_ref", ""), name: (el("aName").value || "").trim().slice(0, 40), cap: cp, hp: el("aHp").value });
+      if (!data.ok || data.sent === false) { msg(data.error || data.message || "Code nahi bhej paaye", "bad"); loadCap(); return; }
       pend = { email, pk, kind, name: (el("aName").value || "").trim().slice(0, 40) }; setMode("verify"); msg("📧 Code bhej diya — inbox / spam check karo", "ok");
     } catch (err) { msg("⏳ Server check ho raha hai…"); let d = ""; try { d = await JanusiaShield.diag(); } catch (_) {} msg("❌ " + (d || "Server se connect nahi ho paaya.") + " [" + ((err && err.name) || "err") + "]", "bad"); }
     finally { busy = false; el("aGo").disabled = false; }
@@ -4172,7 +4200,7 @@ const Auth = (() => {
   async function resend() {
     if (!pend || busy) return; busy = true;
     try {
-      const { data } = await JanusiaShield.acall(pend.kind === "reset" ? "/api/auth/forgot" : "/api/auth/signup", { email: pend.email, pk: pend.pk, name: pend.name || "" });
+      const { data } = await JanusiaShield.acall(pend.kind === "reset" ? "/api/auth/forgot" : "/api/auth/signup", { email: pend.email, pk: pend.pk, name: pend.name || "", resend: true });
       if (data.ok) { msg("📧 Naya code bheja gaya", "ok"); cooldown(45); } else msg(data.message || "Abhi nahi bhej sakte", "bad");
     } catch (_) { msg("Network dikkat", "bad"); } finally { busy = false; }
   }
@@ -4186,6 +4214,7 @@ const Auth = (() => {
   el("authForm").addEventListener("submit", submit);
   el("authSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
   el("aForgot").addEventListener("click", () => setMode("forgot"));
+  el("capQ").addEventListener("click", () => { if (!cap) loadCap(); });
   el("aResend").addEventListener("click", resend);
   el("avOut").addEventListener("click", logout);
   el("avHist").addEventListener("click", async () => {
@@ -5027,9 +5056,11 @@ addEventListener("unhandledrejection", e => { log("error", "Promise error: " + (
 
 /* ============================ OWNER PANEL LOGIC ============================ */
 const OW = { fails: 0, until: 0, pass: "", srvPass: "" };
-function ownerGo() {
+async function ownerGo() {
   if (Date.now() < OW.until) { el("ownErr").textContent = Math.ceil((OW.until - Date.now()) / 1000) + " sec ruko."; return; }
-  if (verifyMasterPass(el("ownPw").value)) {
+  el("ownErr").textContent = "Check ho raha hai…";
+  const vp = await verifyMasterPass(el("ownPw").value);
+  if (vp.ok) {
     OW.fails = 0; S.owner = true; OW.pass = el("ownPw").value.trim(); el("ownPw").value = ""; el("ownGate").hidden = true; el("ownBody").hidden = false; el("ownErr").textContent = "";
     renderPatches();
     JanusiaShield.renderAdminPanel();
@@ -5039,7 +5070,7 @@ function ownerGo() {
   }
   el("ownPw").value = ""; OW.fails++;
   if (OW.fails >= 5) { OW.fails = 0; OW.until = Date.now() + 60000; el("ownErr").textContent = "Bahut galat try. 1 minute ruko."; }
-  else el("ownErr").textContent = "Password galat hai. " + (5 - OW.fails) + " try bache.";
+  else el("ownErr").textContent = (vp.msg || "Password galat hai.") + " (" + (5 - OW.fails) + " try bache)";
 }
 el("ownGo").addEventListener("click", ownerGo);
 el("ownPw").addEventListener("keydown", e => { if (e.key === "Enter") ownerGo(); });
