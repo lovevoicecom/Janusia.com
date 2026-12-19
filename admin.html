@@ -47,10 +47,10 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--panel2)}.wrap{overflow:a
 
 <div id="app">
  <nav class="side"><h2>Janusia Admin</h2>
-  <a data-t="dash" class="on">📊 Dashboard</a><a data-t="users">👥 Users</a><a data-t="pay">💳 Payments</a><a data-t="mail">✉️ Email</a><a data-t="rev">⭐ Reviews</a><a data-t="el">🎙️ ElevenLabs</a><a data-t="ctl">🛡️ Controls</a><a data-t="health">🩺 Health</a>
+  <a data-t="dash" class="on">📊 Dashboard</a><a data-t="users">👥 Users</a><a data-t="pay">💳 Payments</a><a data-t="otp">🔑 OTP Inbox</a><a data-t="mail">✉️ Email</a><a data-t="rev">⭐ Reviews</a><a data-t="el">🎙️ ElevenLabs</a><a data-t="ctl">🛡️ Controls</a><a data-t="health">🩺 Health</a>
   <div style="flex:1"></div><a id="lo">↩ Logout</a></nav>
  <main class="main">
-  <section id="t-dash"></section><section id="t-users" hidden></section><section id="t-pay" hidden></section><section id="t-mail" hidden></section>
+  <section id="t-dash"></section><section id="t-users" hidden></section><section id="t-pay" hidden></section><section id="t-otp" hidden></section><section id="t-mail" hidden></section>
   <section id="t-rev" hidden></section><section id="t-el" hidden></section><section id="t-ctl" hidden></section><section id="t-health" hidden></section>
  </main>
 </div>
@@ -65,12 +65,12 @@ let TOK="";try{TOK=sessionStorage.getItem("jn_adm")||""}catch(_){}
 let idle=Date.now();["click","keydown","mousemove","touchstart"].forEach(e=>addEventListener(e,()=>idle=Date.now(),{passive:true}));
 setInterval(()=>{if(TOK&&Date.now()-idle>15*60000)logout("Idle ke kaaran auto-logout ho gaya")},20000);
 async function api(path,body){
-  const r=await fetch(API+path,{method:"POST",headers:{"content-type":"application/json",...(TOK?{"x-admin-token":TOK}:{})},body:JSON.stringify(body||{})});
+  const r=await fetch(API+path,{method:"POST",headers:{"content-type":"application/json",...(TOK?{"x-admin-token":TOK}:{})},body:JSON.stringify({...(body||{}),...(TOK?{adminToken:TOK}:{})})});
   let d;try{d=await r.json()}catch(_){d={ok:false,error:"Server jawab samajh nahi aaya ("+r.status+")"}}
   if(r.status===401&&TOK&&path.startsWith("/api/admin/")){logout("Session khatam — dobara login karo");throw new Error("session")}
   return d;
 }
-async function authApi(path,body){try{const r=await fetch(AUTHW+path,{method:"POST",headers:{"content-type":"application/json","x-admin-token":TOK},body:JSON.stringify(body||{})});return await r.json()}catch(_){return{ok:false,error:"Auth worker se connect nahi ho paaya"}}}
+async function authApi(path,body){try{const r=await fetch(AUTHW+path,{method:"POST",headers:{"content-type":"application/json","x-admin-token":TOK},body:JSON.stringify({...(body||{}),adminToken:TOK})});return await r.json()}catch(_){return{ok:false,error:"Auth worker se connect nahi ho paaya"}}}
 function logout(m){TOK="";try{sessionStorage.removeItem("jn_adm")}catch(_){}$("#app").style.display="none";$("#login").style.display="grid";$("#s1").hidden=false;$("#s2").hidden=true;$("#lpass").value="";$("#lotp").value="";$("#lsub").textContent="Owner login — private area";msg("#lmsg",m||"","bad")}
 function msg(sel,t,k){const m=$(sel);if(m){m.textContent=t||"";m.className="msg "+(k||"")}}
 let tid="";
@@ -194,6 +194,16 @@ loaders.mail=()=>{const s=$("#t-mail");
   $("#eStop").onclick=()=>{stop=true};
 };
 
+/* ---------- OTP INBOX ---------- */
+let otpIv=0;
+loaders.otp=async()=>{const s=$("#t-otp");clearInterval(otpIv);
+  s.innerHTML=head("OTP Inbox",'<button class="btn" id="oR">↻</button>')+'<div class="box"><p class="mut">Signup / password-reset ke pending codes (10 min). Agar user ko email nahi mila to <b>Complete</b> dabao: account ban jata hai (ya password reset ho jata hai) aur user ki screen khud login kar leti hai. Ye sirf aapko dikhta hai.</p><div class="wrap" id="ot">Loading…</div><div class="msg" id="om"></div></div>';
+  const draw=async()=>{if($("#t-otp").hidden){clearInterval(otpIv);return}const d=await authApi("/api/gw/otps");if(!d.ok){$("#ot").innerHTML=`<div class="msg bad">${esc(d.error||"Nahi mila")}</div>`;return}
+    $("#ot").innerHTML=tbl(["When","Email","Type","Code",""],d.rows.map(r=>[dt(r.t),esc(r.email),`<span class="tag ${r.kind==="reset"?"warn":"ok"}">${r.kind==="reset"?"password reset":"signup"}</span>`,`<b style="font-size:17px;letter-spacing:3px">${esc(r.code)}</b>`,`<button class="btn sm" data-c="${esc(r.code)}">Copy</button> <button class="btn sm pri" data-e="${esc(r.email)}">Complete ✓</button>`]));
+    $$("#ot button[data-c]").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c);b.textContent="Copied"});
+    $$("#ot button[data-e]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await authApi("/api/gw/force-verify",{email:b.dataset.e});msg("#om",r.ok?r.message:(r.error||"Fail"),r.ok?"ok":"bad");draw()})};
+  $("#oR").onclick=draw;draw();otpIv=setInterval(draw,5000)};
+
 /* ---------- REVIEWS ---------- */
 loaders.rev=async()=>{const s=$("#t-rev");s.innerHTML=head("Reviews")+'<div class="box"><div class="wrap" id="rt">Loading…</div></div>';
   const d=await api("/api/admin/rev-list");if(!d.ok)return $("#rt").textContent=d.error;
@@ -227,10 +237,10 @@ loaders.ctl=async()=>{const s=$("#t-ctl");s.innerHTML=head("Controls & security"
 };
 
 /* ---------- HEALTH ---------- */
-loaders.health=async()=>{const s=$("#t-health");s.innerHTML=head("System health",'<button class="btn" id="hR">↻</button>')+'<div class="grid" id="hg"></div><div class="box"><h3>Mail test</h3><div class="row"><input id="hT" placeholder="your@gmail.com"><button class="btn pri" id="hB">Send test mail</button></div><div class="msg" id="hm"></div></div>';$("#hR").onclick=loaders.health;
+loaders.health=async()=>{const s=$("#t-health");s.innerHTML=head("System health",'<button class="btn" id="hR">↻</button>')+'<div class="grid" id="hg"></div><div class="box"><h3>Mail test (OTP mail yahin se test karo)</h3><div class="row"><input id="hT" placeholder="your@gmail.com"><button class="btn pri" id="hB">Send test mail</button></div><div class="msg" id="hm"></div></div>';$("#hR").onclick=loaders.health;
   const d=await api("/api/admin/health"),c=(k,v,ok)=>`<div class="card"><div class="k">${k}</div><div class="v" style="font-size:18px;color:${ok===undefined?"inherit":ok?"var(--ok)":"var(--bad)"}">${v}</div></div>`;
   $("#hg").innerHTML=c("Worker version",esc(d.version))+c("KV storage",d.kv?"OK · "+d.kvMs+"ms":"FAIL",d.kv)+c("Mail configured",d.mail?"Yes":"No",d.mail)+c("Mail secret",d.mailSecretSet?"Set":"Missing",d.mailSecretSet)+c("Brevo fallback",d.brevo?"On":"Off")+c("Admin 2FA",esc(d.twofa))+c("Owner email",esc(d.ownerEmail))+c("Engine keys",d.engineKeys,d.engineKeys>0);
-  $("#hB").onclick=async()=>{msg("#hm","Bhej raha hai…");const r=await api("/api/admin/mail-test",{to:$("#hT").value.trim()});msg("#hm",r.ok?r.message:(r.error||"Fail"),r.ok?"ok":"bad")}};
+  $("#hB").onclick=async()=>{msg("#hm","Bhej raha hai…");const to=$("#hT").value.trim(),r1=await api("/api/admin/mail-test",{to}),r2=await authApi("/api/gw/mail-test",{to});msg("#hm","Main worker: "+(r1.ok?"✓ "+(r1.message||"ok"):"✗ "+(r1.error||"fail"))+"  |  Auth worker: "+(r2.ok?"✓ "+(r2.message||"ok"):"✗ "+(r2.error||"fail")),r1.ok&&r2.ok?"ok":"bad")}};
 
 if(TOK){api("/api/admin/health").then(d=>{if(d&&d.ok)start({token:TOK});else logout("")}).catch(()=>logout(""))}
 })();

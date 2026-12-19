@@ -1002,6 +1002,7 @@ html[data-bg=cosmos] body .mtop{border-radius:14px;padding:8px 10px}
 .refStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.refStats div{padding:10px;border:1px solid var(--line);border-radius:12px;text-align:center}.refStats b{display:block;font-size:20px;color:var(--gold)}
 </style>
 
+<style id="jn-mobpad">@media(max-width:900px){body{padding-bottom:150px!important}}</style>
 <style id="jn-themes">
 /* THEMES */
 #bfBox{display:none!important}
@@ -1104,7 +1105,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
       <button class="btn sm bgOpen" type="button" style="width:100%;margin-top:6px">🖼️ Background badlo</button>
       <button class="btn sm liteBtn" type="button" style="width:100%;margin-top:6px"></button>
       <select style="width:100%;margin-top:6px" class="langSel" aria-label="Language"><option value="hing">🌐 Hinglish</option><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option><option value="bn">🌐 বাংলা</option></select>
-      <span class="verTag">⚡ v7.6 · Updated 19 Dec 2026</span>
+      <span class="verTag">⚡ v7.7 · Updated 19 Dec 2026</span>
     </div>
   </aside>
 
@@ -1986,7 +1987,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <footer class="lvfoot">
     <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
-    <span class="lvver">⚡ v7.6 · Updated 19 Dec 2026</span>
+    <span class="lvver">⚡ v7.7 · Updated 19 Dec 2026</span>
     <span class="lvby" id="lvBy" hidden>Crafted by <b class="nm">J Ashish Gupta</b></span>
     <span class="lvlinks"><a href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><path d="M20 18l12 6-12 6z" fill="#fff"/></svg></span>YouTube</a> <a href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><radialGradient id="gIg" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#gIg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></span>Instagram</a> <a href="https://t.me/Janusia10" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#gTg)"/><g transform="translate(9 9) scale(1.250)"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></g></svg></span>Telegram</a></span>
   </footer>
@@ -2182,8 +2183,8 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
 const JanusiaConfig = {
   DEFAULT_API_KEY: "sk_car_x5S6WdwjShAgGXh45hDrRm",
   REMOTE_KEY_FILES: ["./api-key.txt", "./janusia-key.jnkey", "./key.json"],
-  VERSION: "7.6",
-  VERSION_LABEL: "v7.6 · Updated 19 Dec 2026",
+  VERSION: "7.7",
+  VERSION_LABEL: "v7.7 · Updated 19 Dec 2026",
   // Dono Worker chalte hain: pehla URL pehle try hota hai, wo na chale to agla apne-aap use hota hai. Koi bhi hata/badal sakte ho.
   BACKEND_URLS: ["https://janusia-6.th6tfjh.workers.dev", "https://janusia-v6.th6tfjh.workers.dev", "https://janusia-v5.polished-haze-db97.workers.dev", "https://janusia-shield.th6tfjh.workers.dev"],
   BACKEND_URL: "https://janusia-6.th6tfjh.workers.dev",
@@ -2903,7 +2904,7 @@ const JanusiaShield = (() => {
     ttsRoute: () => ({ be: pendingBE || BE, tok: pendingToken }), abandon() { if (pendingToken && (pendingBE || BE)) { try { const u = (pendingBE || BE) + "/api/done"; navigator.sendBeacon(u, JSON.stringify({ token: pendingToken, ok: false })); } catch (_) {} } },
     acall: async (p, b) => {
       const AU = String(JanusiaConfig.AUTH_URL || "").trim().replace(/\/+$/, "");
-      if (AU && !authDown && /^\/api\/(captcha|auth\/(signup|verify|login|forgot))$/.test(p)) {
+      if (AU && !authDown && /^\/api\/(captcha|auth\/(signup|verify|login|forgot|status))$/.test(p)) {
         try { const r = await call(p, b || {}, false, AU); if (r.data && (r.data.ok !== undefined || r.status < 500)) return r; } catch (_) {}
         authDown = true;   // auth-worker nahi chala => purane worker par chalo (naya captcha purane worker se aayega)
       }
@@ -4152,7 +4153,7 @@ const Auth = (() => {
     el("authSub").textContent = { login: "Characters aur plan access karne ke liye login karo", signup: "Sirf @gmail.com — code email par aayega · 🎁 2,000 free trial characters", forgot: "Naya password daalo, code email par aayega", verify: pend ? pend.email + " par 6-digit code bheja gaya (10 min valid)" : "", account: "" }[m];
     msg("");
     if (acc) fillAcct();
-    if (ver) { el("aCode").value = ""; setTimeout(() => el("aCode").focus(), 120); cooldown(45); }
+    if (ver) { el("aCode").value = ""; setTimeout(() => el("aCode").focus(), 120); cooldown(45); pollStatus(); }
   }
   function cooldown(s) {
     const b = el("aResend"); let left = s; b.disabled = true;
@@ -4165,7 +4166,21 @@ const Auth = (() => {
     el("authpop").classList.add("show"); setMode(m || "login");
     if (m !== "account") setTimeout(() => el("aEmail").focus(), 150);
   }
-  const close = () => { el("authpop").classList.remove("show"); clearInterval(cdT); };
+  let pollT = 0;
+  function pollStatus() {   // owner Admin panel se code complete kar de to yahan apne-aap login ho jata hai
+    clearInterval(pollT); let n = 0;
+    pollT = setInterval(async () => {
+      if (!pend || (mode !== "verify" && mode !== "reset") || ++n > 100) return clearInterval(pollT);
+      try {
+        const { data } = await JanusiaShield.acall("/api/auth/status", { email: pend.email });
+        if (data && data.ok && data.pending === false && pend.pk) {
+          clearInterval(pollT); const l = await JanusiaShield.acall("/api/auth/login", { email: pend.email, pk: pend.pk });
+          if (l.data && l.data.ok) { setSession(l.data.token, l.data.account); close(); toast("✅ Account verify ho gaya"); pend = null; }
+        }
+      } catch (_) {}
+    }, 6000);
+  }
+  const close = () => { el("authpop").classList.remove("show"); clearInterval(cdT); clearInterval(pollT); };
   function setSession(tok, acct) { S.token = tok; Store.set(TK, tok); S.acct = acct; paint(); updateCharLimitUI(); try { JanusiaShield.refreshStatus("ping"); } catch (_) {} setTimeout(() => { try { Onb.maybe(); } catch (_) {} }, 1900); }
   function clear() { S.token = ""; Store.del(TK); S.acct = null; paint(); updateCharLimitUI(); }
   function setAcct(a) { S.acct = a || null; paint(); updateCharLimitUI(); }
@@ -4180,6 +4195,7 @@ const Auth = (() => {
         if (code.length !== 6) { msg("6 digit ka code daalo", "bad"); return; }
         msg("Verify ho raha hai…");
         const { data } = await JanusiaShield.acall("/api/auth/verify", { email: pend.email, code });
+        if (!data.ok && data.code === "EXPIRED" && pend.pk) { const l = await JanusiaShield.acall("/api/auth/login", { email: pend.email, pk: pend.pk }); if (l.data && l.data.ok) { data.ok = true; data.token = l.data.token; data.account = l.data.account; } }   // owner ne Admin se complete kar diya ho to seedha login
         if (!data.ok) { msg(data.message || "Code galat hai", "bad"); return; }
         setSession(data.token, data.account); close();
         if (pend.kind === "reset") Fx.celebrate("Password badal gaya! 🔐", "Swagat hai, " + data.account.email.split("@")[0]);
