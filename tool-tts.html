@@ -566,6 +566,7 @@ details.fq p{margin-top:10px;color:var(--mu);font-weight:600}
             <details class="fq"><summary>How do I activate a plan?</summary><p>Pay by UPI from the Plans page, submit your 12-digit UTR number, and your pass is activated once payment is verified. You can then press Activate under My Payments.</p></details>
             <details class="fq"><summary>How long are my generations saved?</summary><p>Generated audio is saved on your device for 7 days and can be downloaded again from Generation History.</p></details>
           </div>
+          <div class="card" style="grid-column:1/-1"><div class="ch"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><h3>Connection Check</h3><button class="btn p sm" id="diagBtn" data-act="diag">Run Check</button><button class="btn sm hide" id="diagCopy" data-act="diag-copy">Copy Report</button></div><p style="color:var(--mu);font-weight:600;margin-bottom:12px">Tests every server route this page uses. A red row means that route is missing or misnamed on the server.</p><div id="diagOut"></div></div>
           <div class="card help" style="flex-direction:column;align-items:flex-start;gap:14px"><h3>Talk to our team</h3><p style="margin:0">Message us on Telegram for payment, activation or account help.</p><a class="btn p" href="https://t.me/Janusia10" target="_blank" rel="noopener">Open Telegram →</a></div>
         </div>
       </section>
@@ -1231,8 +1232,33 @@ async function authResend(){
   catch(e){const x=$("#aerr");if(x)x.textContent=e.message||"Could not resend OTP";r.disabled=false}
 }
 
+/* ========================= CONNECTION CHECK ========================= */
+const DIAG=[
+ ["Auth: session","AUTH_API","/auth/me","GET"],["Auth: send OTP","AUTH_API","/auth/send-otp","POST"],["Auth: signup","AUTH_API","/auth/signup","POST"],["Auth: login","AUTH_API","/auth/login","POST"],["Auth: reset password","AUTH_API","/auth/reset-password","POST"],
+ ["Captcha: new","AUTH_API","/captcha/new","GET"],["Captcha: verify","AUTH_API","/captcha/verify","POST"],
+ ["Credits: consume","AUTH_API","/credits/consume","POST"],["Voice: generate","PROXY",CFG.TTS_PATH,"POST"],["Voice: resolve","PROXY","/voices/resolve","POST"],
+ ["Clone: create","PROXY","/clones/create","POST"],["Clone: save","AUTH_API","/clones/save","POST"],["Clone: list","AUTH_API","/clones/mine","GET"],["Clone: rename","AUTH_API","/clones/rename","POST"],["Clone: visibility","AUTH_API","/clones/visibility","POST"],["Clone: delete","AUTH_API","/clones/delete","POST"],
+ ["Plans: submit UTR","PLANS_PROXY","/plans/utr","POST"],["Plans: my payments","PLANS_PROXY","/plans/mine","GET"],["Plans: activate","PLANS_PROXY","/plans/activate","POST"],["Pass code redeem","AUTH_API","/key/redeem","POST"],
+ ["Voices: official","VOICE_LIB_API","/voices/official","GET"],["Leaderboard: weekly","LEADERBOARD_API","/leaderboard/weekly","GET"],
+ ["Profile: update","AUTH_API","/profile/update","POST"],["Reviews: list","AUTH_API","/reviews/list","GET"],["Reviews: submit","AUTH_API","/reviews/submit","POST"],["Notifications","AUTH_API","/notifications/mine","GET"]
+];
+let diagText="";
+async function runDiag(){
+  const out=$("#diagOut"),btn=$("#diagBtn");btn.disabled=true;btn.textContent="Checking...";out.innerHTML="";diagText="Janusia route check "+new Date().toISOString()+"\n";
+  const rows=await Promise.all(DIAG.map(async d=>{
+    let st=0,body="";
+    try{const r=await fetch(CFG[d[1]]+d[2],{method:d[3],headers:d[3]==="POST"?{"Content-Type":"application/json"}:{},body:d[3]==="POST"?"{}":undefined});st=r.status;body=(await r.text()).replace(/\s+/g," ").slice(0,90)}
+    catch(e){st=0;body="Blocked or unreachable (network/CORS)"}
+    return{d,st,body,ok:st!==404&&st!==0&&st!==405||(st===405&&d[3]==="GET")};
+  }));
+  out.innerHTML=rows.map(r=>`<div class="pm"><div><b>${esc(r.d[0])}</b><br><small style="color:var(--mu);font-weight:600">${r.d[3]} ${esc(r.d[1])}${esc(r.d[2])}${r.body?" — "+esc(r.body):""}</small></div><span class="chip ${r.ok?"g":"r"}">${r.ok?"Found":"Missing"} · ${r.st||"no response"}</span></div>`).join("");
+  rows.forEach(r=>{diagText+=(r.ok?"OK      ":"MISSING ")+r.d[3]+" "+r.d[1]+r.d[2]+" -> "+(r.st||"no response")+" "+r.body+"\n"});
+  btn.disabled=false;btn.textContent="Run Check Again";$("#diagCopy").classList.remove("hide");
+}
+
 /* ========================= EVENTS ========================= */
 const ACT={
+  diag:runDiag,"diag-copy":()=>copyText(diagText),
   go:el=>go(el.dataset.v),menu:()=>openMenu(),theme:el=>setTheme(el.dataset.t),
   auth:(el,e)=>{e.preventDefault();openAuth(el.dataset.m)},"auth-close":closeAuth,"auth-go":authGo,"auth-resend":authResend,
   "auth-back":()=>{A.step=1;renderAuth()},"cap-new":()=>loadCaptcha("auth"),"gcap-new":()=>loadCaptcha("gen"),logout:logout,
