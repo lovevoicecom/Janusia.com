@@ -612,6 +612,24 @@ const SAMPLES={
   "Marathi":"Janusia Voice मध्ये आपले स्वागत आहे. कोणताही मजकूर काही सेकंदात नैसर्गिक आवाजात बदला."
 };
 
+/* ========================= ROUTE DISCOVERY ========================= */
+const ROUTES={
+  tts:{base:"PROXY",list:["/tts","/generate","/api/tts","/api/generate","/tts/generate","/v1/tts","/v1/generate","/synthesize","/speak","/audio","/voice","/voice/generate","/generate-voice","/text-to-speech","/convert","/voice/tts"]},
+  clone:{base:"PROXY",list:["/clones/create","/clone","/clone/create","/clones","/voice/clone","/api/clone","/clone-voice","/instant-clone","/voices/clone","/voices/add"]}
+};
+async function probe(base,path){try{const r=await fetch(base+path,{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});return r.status}catch(_){return 0}}
+async function route(kind,force){
+  const R=ROUTES[kind],key="jv_route_"+kind;
+  if(!force){const c=localStorage.getItem(key);if(c)return c}
+  const base=CFG[R.base];
+  const bogus=await probe(base,"/__janusia_nope__");
+  const res=await Promise.all(R.list.map(async p=>({p,st:await probe(base,p)})));
+  const hit=res.find(x=>x.st!==404&&x.st!==0&&x.st!==bogus);
+  if(hit){try{localStorage.setItem(key,hit.p)}catch(_){}return hit.p}
+  return null;
+}
+const forgetRoute=k=>{try{localStorage.removeItem("jv_route_"+k)}catch(_){}};
+
 /* ========================= UTILS ========================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -898,7 +916,7 @@ async function createClone(){
   const b=$("#btnClone");b.disabled=true;b.textContent="Creating clone...";
   try{
     const fd=new FormData();fd.append("name",name);fd.append("language",lang);fd.append("sample",S.cloneSample.blob,S.cloneSample.name);
-    const c=await api(CFG.PROXY,"/clones/create",{form:fd,timeout:120000});
+    const cp=await route("clone");if(!cp)throw{message:"The cloning service is not reachable on the server yet (no matching route found)."};const c=await api(CFG.PROXY,cp,{form:fd,timeout:120000});
     if(!c.voiceId)throw{message:"Clone creation failed. Please try again."};
     await api(CFG.AUTH_API,"/clones/save",{json:{name,voiceId:c.voiceId,language:lang,isPro:isPaid()}});
     toast("Voice clone created","ok");S.cloneSample=null;$("#cloneName").value="";$("#cloneInfo").textContent="";$("#cloneOk").checked=false;await loadClones();
@@ -944,8 +962,8 @@ function initControls(){
   $("#cloneFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(f.size>25e6)return toast("Audio file is too large (max 25 MB).","err");S.cloneSample={blob:f,name:f.name};$("#cloneInfo").textContent="Selected: "+f.name});
 }
 function setProgress(p,txt){$("#pfill").style.width=p+"%";$("#ptxt").textContent=(txt||"Generating...")+" "+Math.floor(p)+"%"}
-async function ttsCall(model,body){
-  const r=await api(CFG.PROXY,CFG.TTS_PATH,{json:{...body,model},raw:true,timeout:180000});
+async function ttsCall(model,body,path){
+  const r=await api(CFG.PROXY,path,{json:{...body,model},raw:true,timeout:180000});
   const ct=(r.headers.get("content-type")||"").toLowerCase();
   if(ct.includes("application/json")){
     const d=await r.json();
@@ -972,6 +990,8 @@ async function generate(){
   const iv=setInterval(()=>{p+=(93-p)*.035;setProgress(p);$("#ptime").textContent=((performance.now()-t0)/1000).toFixed(1)+"s"},100);
   try{
     const pt=await capPass("gen");
+    const ttsPath=await route("tts");
+    if(!ttsPath)throw{status:-1,message:"The voice engine is not reachable on the server yet (no matching route found). Your characters were not used."};
     let c;
     try{c=await api(CFG.AUTH_API,"/credits/consume",{json:{chars:text.length,passToken:pt}})}
     catch(e){
@@ -982,14 +1002,14 @@ async function generate(){
     if(c.credits)S.credits=c.credits;else if(c.totalLeft!=null)S.credits={...(S.credits||{}),totalLeft:c.totalLeft,nextReset:c.nextReset||(S.credits&&S.credits.nextReset)};
     renderTop();renderStats();renderAcc();
     let blob;
-    try{blob=await ttsCall(model,body)}
-    catch(e){if($("#ckBackup").checked&&model!=="classic"&&(!e.status||e.status>=500)){toast("Switched to the backup model","");blob=await ttsCall("classic",body)}else throw e}
+    try{blob=await ttsCall(model,body,ttsPath)}
+    catch(e){if($("#ckBackup").checked&&model!=="classic"&&(!e.status||e.status>=500)){toast("Switched to the backup model","");blob=await ttsCall("classic",body,ttsPath)}else throw e}
     clearInterval(iv);setProgress(100,"Done");const secs=(performance.now()-t0)/1000;$("#ptime").textContent=secs.toFixed(1)+"s";
     await showResult(blob,{text,vName,lang,fmt:fmtv,secs});
     if(!$("#genCap").classList.contains("hide"))loadCaptcha("gen");
     loadMe().then(()=>{renderTop();renderStats();renderAcc();renderTrio();updCount()});
   }catch(e){
-    console.error("Generate failed",e);
+    console.error("Generate failed",e);if(e&&e.status===404)forgetRoute("tts");
     clearInterval(iv);$("#prog").classList.remove("on");
     if(e.status===401){S.token="";localStorage.removeItem("jv_token");S.user=null;renderAll();openAuth("login");toast("Your session expired. Please sign in again.","err")}
     else if(e.status===402||e.status===403)toast(e.message||"Not enough characters left. Upgrade or wait for your monthly reset.","err");
@@ -1236,8 +1256,8 @@ async function authResend(){
 const DIAG=[
  ["Auth: session","AUTH_API","/auth/me","GET"],["Auth: send OTP","AUTH_API","/auth/send-otp","POST"],["Auth: signup","AUTH_API","/auth/signup","POST"],["Auth: login","AUTH_API","/auth/login","POST"],["Auth: reset password","AUTH_API","/auth/reset-password","POST"],
  ["Captcha: new","AUTH_API","/captcha/new","GET"],["Captcha: verify","AUTH_API","/captcha/verify","POST"],
- ["Credits: consume","AUTH_API","/credits/consume","POST"],["Voice: generate","PROXY",CFG.TTS_PATH,"POST"],["Voice: resolve","PROXY","/voices/resolve","POST"],
- ["Clone: create","PROXY","/clones/create","POST"],["Clone: save","AUTH_API","/clones/save","POST"],["Clone: list","AUTH_API","/clones/mine","GET"],["Clone: rename","AUTH_API","/clones/rename","POST"],["Clone: visibility","AUTH_API","/clones/visibility","POST"],["Clone: delete","AUTH_API","/clones/delete","POST"],
+ ["Credits: consume","AUTH_API","/credits/consume","POST"],["Voice: generate (auto-detected)","PROXY","@tts","POST"],["Voice: resolve","PROXY","/voices/resolve","POST"],
+ ["Clone: create (auto-detected)","PROXY","@clone","POST"],["Clone: save","AUTH_API","/clones/save","POST"],["Clone: list","AUTH_API","/clones/mine","GET"],["Clone: rename","AUTH_API","/clones/rename","POST"],["Clone: visibility","AUTH_API","/clones/visibility","POST"],["Clone: delete","AUTH_API","/clones/delete","POST"],
  ["Plans: submit UTR","PLANS_PROXY","/plans/utr","POST"],["Plans: my payments","PLANS_PROXY","/plans/mine","GET"],["Plans: activate","PLANS_PROXY","/plans/activate","POST"],["Pass code redeem","AUTH_API","/key/redeem","POST"],
  ["Voices: official","VOICE_LIB_API","/voices/official","GET"],["Leaderboard: weekly","LEADERBOARD_API","/leaderboard/weekly","GET"],
  ["Profile: update","AUTH_API","/profile/update","POST"],["Reviews: list","AUTH_API","/reviews/list","GET"],["Reviews: submit","AUTH_API","/reviews/submit","POST"],["Notifications","AUTH_API","/notifications/mine","GET"]
@@ -1245,8 +1265,11 @@ const DIAG=[
 let diagText="";
 async function runDiag(){
   const out=$("#diagOut"),btn=$("#diagBtn");btn.disabled=true;btn.textContent="Checking...";out.innerHTML="";diagText="Janusia route check "+new Date().toISOString()+"\n";
+  forgetRoute("tts");forgetRoute("clone");
+  const tp=await route("tts"),cpp=await route("clone");
   const rows=await Promise.all(DIAG.map(async d=>{
     let st=0,body="";
+    if(d[2]==="@tts"||d[2]==="@clone"){const f=d[2]==="@tts"?tp:cpp;d=[d[0],d[1],f||"(no matching route found)",d[3]];if(!f)return{d,st:404,body:"Tried "+ROUTES.tts.list.length+" common names",ok:false};}
     try{const r=await fetch(CFG[d[1]]+d[2],{method:d[3],headers:d[3]==="POST"?{"Content-Type":"application/json"}:{},body:d[3]==="POST"?"{}":undefined});st=r.status;body=(await r.text()).replace(/\s+/g," ").slice(0,90)}
     catch(e){st=0;body="Blocked or unreachable (network/CORS)"}
     return{d,st,body,ok:st!==404&&st!==0&&st!==405||(st===405&&d[3]==="GET")};
