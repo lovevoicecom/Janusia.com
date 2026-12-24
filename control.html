@@ -1,359 +1,254 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Janusia Voice Admin</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Janusia Voice — Admin</title>
 <style>
-:root{
-  --bg:#050712;--bg2:#0a0f24;--card:rgba(15,21,46,.88);--line:rgba(139,92,246,.28);
-  --text:#f8fafc;--sub:#cbd5e1;--muted:#94a3b8;
-  --violet:#8b5cf6;--cyan:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#fb7185;
-  color-scheme:dark;
-}
-*{box-sizing:border-box;min-width:0}
-body{
-  margin:0;color:var(--text);min-height:100vh;
-  background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 40%),
-             radial-gradient(circle at 85% 90%,rgba(6,182,212,.14),transparent 40%),var(--bg);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;
-}
-.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:14px}
-.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(12px);box-shadow:0 12px 36px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px}
-.gate .card{width:100%;max-width:420px;text-align:center}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.stat{padding:14px;border-radius:14px;background:var(--bg2);border:1px solid rgba(148,163,184,.2)}
-.stat small{color:var(--muted);display:block;font-size:.75rem}
-.stat strong{font-size:1.3rem;display:block;margin-top:4px;color:#e9d5ff}
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:var(--bg2);color:var(--sub);padding:9px 14px;border-radius:11px;font-weight:700;cursor:pointer;font-size:.82rem}
-.tab.active{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border-color:transparent}
-input,select{width:100%;background:var(--bg2);color:#fff;border:1px solid rgba(148,163,184,.25);border-radius:11px;padding:11px 12px;font-size:.9rem;outline:none}
-input:focus,select:focus{border-color:var(--cyan)}
-.btn{border:1px solid rgba(148,163,184,.26);border-radius:10px;padding:9px 13px;background:#151d3d;color:#fff;font-size:.78rem;font-weight:700;cursor:pointer}
-.btn.ok{border-color:rgba(16,185,129,.5);color:#6ee7b7;background:rgba(16,185,129,.12)}
-.btn.warn{border-color:rgba(245,158,11,.5);color:#fde68a;background:rgba(245,158,11,.12)}
-.btn.bad{border-color:rgba(251,113,133,.5);color:#fda4af;background:rgba(251,113,133,.12)}
-.big{width:100%;border:none;border-radius:12px;padding:13px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer}
-.big:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
-.otp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.otp-box{height:52px;text-align:center;font-size:1.3rem;font-weight:900;background:#070a1c;border:1.5px solid rgba(139,92,246,.55);border-radius:11px;color:#fff;padding:0}
-.list{display:flex;flex-direction:column;gap:9px;max-height:600px;overflow-y:auto}
-.item{padding:12px;border-radius:13px;background:var(--bg2);border:1px solid rgba(148,163,184,.2);display:flex;flex-direction:column;gap:8px}
-.item small{color:var(--muted);display:block;overflow-wrap:anywhere}
-.pill{font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:99px;border:1px solid rgba(148,163,184,.3);text-transform:uppercase}
-.pill.ok,.pill.active,.pill.approved{color:#6ee7b7;border-color:#10b981}
-.pill.warn,.pill.suspended,.pill.pending{color:#fde68a;border-color:#f59e0b}
-.pill.bad,.pill.blocked,.pill.rejected{color:#fda4af;border-color:#fb7185}
-.view{display:none}.view.active{display:flex;flex-direction:column;gap:12px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;border:1px solid var(--cyan);color:#e0f2fe;padding:10px 18px;border-radius:99px;font-size:.82rem;font-weight:700;display:none;z-index:99;box-shadow:0 8px 28px rgba(0,0,0,.5)}
-.toast.show{display:block}
-.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
-</style>
-</head>
-<body>
-
-<!-- STRICT 2FA LOGIN GATE (NO localStorage/sessionStorage/HTML SECRETS) -->
-<div id="gate" class="gate">
-  <div class="card">
-    <div style="font-size:2rem">🔐</div>
-    <h2 style="margin:0;color:#e9d5ff">Janusia Voice Admin</h2>
-    <div style="font-size:.8rem;color:var(--muted)">2FA Protected Owner Panel</div>
-
-    <div id="step1" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
-      <input id="ownerPassInp" type="password" placeholder="Enter Owner Password" autocomplete="off" />
-      <button id="step1Btn" class="big" type="button">Send 2FA OTP →</button>
-    </div>
-
-    <div id="step2" style="display:none;flex-direction:column;gap:10px;margin-top:6px">
-      <div style="font-size:.8rem;color:#6ee7b7">Enter 6-digit code sent to <b>ashishkr88as@gmail.com</b></div>
-      <div id="admOtpBoxes" class="otp-grid">
-        <input class="otp-box" type="text" inputmode="numeric" maxlength="1" />
-        <input class="otp-box" type="text" inputmode="numeric" maxlength="1" />
-        <input class="otp-box" type="text" inputmode="numeric" maxlength="1" />
-        <input class="otp-box" type="text" inputmode="numeric" maxlength="1" />
-        <input class="otp-box" type="text" inputmode="numeric" maxlength="1" />
-        <input class="otp-box" type="text" inputmode="numeric" maxlength="1" />
-      </div>
-      <button id="step2Btn" class="big" type="button">Verify &amp; Unlock Dashboard</button>
-    </div>
-
-    <div id="gateMsg" style="font-size:.8rem;color:#fda4af"></div>
-  </div>
-</div>
-
-<!-- DASHBOARD -->
-<div id="dash" class="wrap" style="display:none">
-  <header class="hdr">
-    <div>
-      <strong style="font-size:1.1rem;color:#e9d5ff">Janusia Voice Admin</strong>
-      <div style="font-size:.74rem;color:var(--muted)">Live 2FA Session (Memory Only)</div>
-    </div>
-    <div class="row">
-      <button id="refAllBtn" class="btn ok" type="button">↻ Refresh All</button>
-      <button id="lockBtn" class="btn bad" type="button">🔒 Lock / Logout</button>
-    </div>
-  </header>
-
-  <nav class="tabs">
-    <button class="tab active" data-v="vOverview" type="button">📊 Overview &amp; Revenue</button>
-    <button class="tab" data-v="vUtrs" type="button">💳 UTR Payments</button>
-    <button class="tab" data-v="vUsers" type="button">👥 Users</button>
-    <button class="tab" data-v="vKeys" type="button">🔑 Engine Keys</button>
-  </nav>
-
-  <!-- OVERVIEW -->
-  <section id="vOverview" class="view active">
-    <div class="card">
-      <div class="row"><strong>Monthly Usage &amp; Total Revenue</strong><button id="promoBtn" class="btn warn" type="button">📣 Send Promo Email Now</button></div>
-      <div id="statGrid" class="stats"><div class="stat"><small>Loading...</small><strong>--</strong></div></div>
-    </div>
-  </section>
-
-  <!-- UTR PAYMENTS -->
-  <section id="vUtrs" class="view">
-    <div class="card">
-      <div class="row"><strong>Payment Confirmations (UTR)</strong><button id="utrRefBtn" class="btn" type="button">Refresh</button></div>
-      <div id="utrList" class="list"></div>
-    </div>
-  </section>
-
-  <!-- USERS -->
-  <section id="vUsers" class="view">
-    <div class="card">
-      <div class="row"><strong>User Management</strong><span id="userCountPill" class="pill ok">0 Users</span></div>
-      <div class="g2">
-        <input id="userSearch" type="text" placeholder="Search email or name..." />
-        <select id="userFilter">
-          <option value="all">All Status</option>
-          <option value="active">Active</option>
-          <option value="blocked">Blocked</option>
-          <option value="suspended">Suspended</option>
-        </select>
-      </div>
-      <div id="userList" class="list"></div>
-    </div>
-  </section>
-
-  <!-- ENGINE KEYS -->
-  <section id="vKeys" class="view">
-    <div class="card">
-      <strong>Add Engine Key</strong>
-      <div class="g2">
-        <input id="fkLabel" type="text" placeholder="Key Label" />
-        <input id="fkKey" type="password" placeholder="API Key (sk-...)" autocomplete="off" />
-      </div>
-      <button id="fkAddBtn" class="btn ok" type="button">Add Key</button>
-    </div>
-    <div class="card">
-      <div class="row"><strong>Active Engine Keys</strong><button id="keysRefBtn" class="btn" type="button">Refresh</button></div>
-      <div id="fkList" class="list"></div>
-    </div>
-  </section>
-</div>
-
-<div id="toast" class="toast"></div>
-
+:root{--bg:#050514;--card:rgba(20,17,58,.85);--in:rgba(9,8,32,.95);--line:rgba(139,92,246,.35);--tx:#f4f5ff;--mu:#a3a9d6;--p:#8b5cf6;--c:#22d3ee;--g:#22c55e;--r:#ef4444;--o:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1b1450 0,transparent 60%),var(--bg);color:var(--tx);font:500 14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--c)}
+.hide{display:none!important}
+.btn{background:rgba(139,92,246,.18);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700}.btn:hover{background:rgba(139,92,246,.32)}
+.btn.p{background:linear-gradient(135deg,#7c3aed,#22d3ee);border:0}.btn.g{background:rgba(34,197,94,.22);border-color:rgba(34,197,94,.6)}.btn.r{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.6)}.btn.sm{padding:5px 10px;font-size:12.5px}.btn:disabled{opacity:.5;cursor:default}
+.i{width:100%;background:var(--in);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none}.i:focus{border-color:var(--c)}
+textarea.i{min-height:90px;resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;backdrop-filter:blur(10px)}
+h1,h2,h3,h4{margin:0 0 10px}h2{font-size:22px}h3{font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.i{flex:1;min-width:140px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:24px}.stat small{color:var(--mu);font-weight:700}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(139,92,246,.25)}.chip.g{background:rgba(34,197,94,.25);color:#86efac}.chip.r{background:rgba(239,68,68,.25);color:#fca5a5}.chip.o{background:rgba(245,158,11,.25);color:#fcd34d}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(139,92,246,.2);vertical-align:top}th{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto}
+.layout{display:flex;min-height:100vh}.side{width:230px;flex:none;border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto;background:rgba(6,6,24,.7)}
+.side .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;padding:6px 8px 16px}.side .brand img{width:32px;height:32px;border-radius:8px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--mu)}.side button.on,.side button:hover{background:rgba(139,92,246,.25);color:#fff}
+.main{flex:1;min-width:0;padding:22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.login{max-width:420px;margin:12vh auto;padding:0 16px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;gap:8px}.toast{background:#17143f;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-weight:700;max-width:340px}.toast.ok{border-color:var(--g)}.toast.err{border-color:var(--r)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:120px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.bars i{display:block;background:linear-gradient(#22d3ee,#8b5cf6);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:4px}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}.mo .box{background:#100d33;border:1px solid var(--line);border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+label.l{display:block;color:var(--mu);font-weight:700;font-size:12.5px;margin:10px 0 4px}
+.menu{display:none}
+@media(max-width:860px){.side{position:fixed;left:-250px;z-index:40;transition:left .2s;height:100vh}.side.open{left:0}.menu{display:inline-block}}
+</style></head><body>
+<div id="app"></div><div id="toasts"></div><div id="modal"></div>
 <script>
-(function(){
-  "use strict";
-  var AUTH_API      = "https://janusiastart.janusiastart.workers.dev";
-  var PROXY         = "https://jaudio-proxy.polished-haze-db97.workers.dev";
-  var PLANS_PROXY   = "https://janusipayment.gaming65j.workers.dev";
-  var REVENUE_PROXY = "https://revenueuse.radhe747.workers.dev";
+"use strict";
+/* ===== worker URLs (yours) ===== */
+const W={
+  AUTH:"https://auth.auth1ja.workers.dev",FREE:"https://voiceengine.voiceengine.workers.dev",PAID:"https://provoicee.provoiceengine.workers.dev",
+  PLANS:"https://plans.plansjanusia.workers.dev",LIB:"https://voicelibrary.rapid-forest-17eb.workers.dev",REV:"https://review.reviewersworker.workers.dev",
+  RW:"https://rewards.rewardsworker.workers.dev",MAIL:"https://mail.mailworkerj.workers.dev",SITE:"https://site.siteconfigure.workers.dev",
+  EARN:"https://earner.earnigsw.workers.dev",OPS:"https://ops.opsworkerj.workers.dev"
+};
+/* credentials live ONLY in these variables (never in storage / HTML) */
+let OWNER="",ATOK="";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("en-IN");
+const dt=t=>{if(!t)return"—";const d=new Date(t);return isNaN(d)?String(t):d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+function toast(m,t){const e=document.createElement("div");e.className="toast "+(t||"");e.textContent=m;$("#toasts").appendChild(e);setTimeout(()=>e.remove(),4500)}
+async function call(base,path,o={}){
+  const h={"X-Owner-Password":OWNER};if(ATOK&&base===W.AUTH)h["Authorization"]="Bearer "+ATOK;
+  if(o.json!==undefined)h["Content-Type"]="application/json";
+  let r;try{r=await fetch(base+path,{method:o.method||(o.json!==undefined?"POST":"GET"),headers:h,body:o.json!==undefined?JSON.stringify(o.json):undefined})}catch(e){throw new Error("Network error. Check your connection.")}
+  let d=null;try{d=await r.json()}catch(_){}
+  if(!r.ok)throw new Error((d&&(d.error||d.message))||("Request failed ("+r.status+")"));
+  return d||{};
+}
+const act=async(fn,ok)=>{try{const r=await fn();if(ok)toast(ok,"ok");return r}catch(e){toast(e.message,"err");return null}};
+function modal(html,onMount){const m=$("#modal");m.innerHTML=`<div class="mo"><div class="box">${html}</div></div>`;m.firstChild.addEventListener("click",e=>{if(e.target===m.firstChild)closeModal()});onMount&&onMount(m)}
+function closeModal(){$("#modal").innerHTML=""}
+const tbl=(cols,rows,empty)=>rows&&rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:`<p style="color:var(--mu)">${empty||"Nothing here yet."}</p>`;
+const J=o=>esc(JSON.stringify(o));
+const btn=(a,p,l,c)=>`<button class="btn sm ${c||""}" data-a="${a}" data-p="${J(p)}">${l}</button>`;
+const val=id=>($("#"+id)||{}).value;
 
-  // Strictly JS memory only — zero localStorage/sessionStorage
-  var MEM = { adminToken: "", ownerPass: "", users: [], totalUsers: 0 };
-  var $ = function(id){ return document.getElementById(id); };
-  var nf = function(n){ return Number(n || 0).toLocaleString("en-IN"); };
-  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-  function toast(t){ var el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove("show"); }, 3200); }
-
-  async function req(url, method, body, headers){
-    var r = await fetch(url, { method: method || "POST", headers: Object.assign({ "Content-Type": "application/json" }, headers || {}), body: method === "GET" ? undefined : JSON.stringify(body || {}) });
-    var raw = await r.text(), j = null; try{ j = raw ? JSON.parse(raw) : null; }catch(_){}
-    if(!r.ok) throw new Error((j && (j.error || j.message)) || ("HTTP " + r.status));
-    return j || {};
-  }
-  function admReq(path, method, body){ return req(AUTH_API + path, method, body, { "X-Admin-Token": MEM.adminToken }); }
-  function ownerReq(base, path, body){ return req(base + path, "POST", body || {}, { "X-Owner-Password": MEM.ownerPass }); }
-
-  /* 6-Box OTP */
-  var boxes = Array.from(document.querySelectorAll("#admOtpBoxes .otp-box"));
-  boxes.forEach(function(b, i){
-    b.addEventListener("input", function(){ b.value = b.value.replace(/\D/g, "").slice(0,1); if(b.value && i < 5) boxes[i+1].focus(); });
-    b.addEventListener("keydown", function(e){ if(e.key === "Backspace" && !b.value && i > 0) boxes[i-1].focus(); });
-  });
-  function getOtp(){ return boxes.map(function(b){ return b.value; }).join(""); }
-
-  /* 2FA Gate */
-  $("step1Btn").addEventListener("click", async function(){
-    var pw = $("ownerPassInp").value; if(!pw){ $("gateMsg").textContent = "Password daalein."; return; }
-    $("step1Btn").disabled = true; $("gateMsg").textContent = "";
+/* ===== LOGIN (owner password + e-mail code) ===== */
+let LOGIN_ID="";
+function renderLogin(step,msg){
+  $("#app").innerHTML=`<div class="login"><div class="card"><h2>Janusia Voice Admin</h2><p style="color:var(--mu)">${step===1?"Enter the owner password. A code will be sent to the admin e-mail.":"Enter the 6-digit code sent to "+esc(msg||"the admin e-mail")+"."}</p>
+  ${step===1?'<input class="i" id="lp" type="password" placeholder="Owner password" autocomplete="off">':'<input class="i" id="lc" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="off">'}
+  <div id="le" style="color:#fca5a5;margin:10px 0;min-height:20px"></div><button class="btn p" id="lg" style="width:100%">${step===1?"Send code":"Verify & enter"}</button></div></div>`;
+  const go=async()=>{
+    const b=$("#lg"),E=m=>$("#le").textContent=m;b.disabled=true;E("");
     try{
-      await req(AUTH_API + "/admin/auth/step1", "POST", { password: pw });
-      MEM.ownerPass = pw; $("ownerPassInp").value = "";
-      $("step1").style.display = "none"; $("step2").style.display = "flex"; boxes[0].focus();
-      toast("OTP sent to ashishkr88as@gmail.com");
-    }catch(e){ $("gateMsg").textContent = e.message; }finally{ $("step1Btn").disabled = false; }
-  });
+      if(step===1){const p=val("lp");if(!p)throw new Error("Enter the owner password");
+        const r=await fetch(W.AUTH+"/admin/auth/step1",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ownerPassword:p})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Failed");
+        OWNER=p;LOGIN_ID=d.id;renderLogin(2,d.sentTo);return}
+      const r=await fetch(W.AUTH+"/admin/auth/step2",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:LOGIN_ID,code:val("lc")})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Wrong code");
+      ATOK=d.adminToken;renderApp();
+    }catch(e){E(e.message);b.disabled=false}
+  };
+  $("#lg").onclick=go;$$("input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")go()}));(step===1?$("#lp"):$("#lc")).focus();
+}
+function logout(){OWNER="";ATOK="";renderLogin(1)}
 
-  $("step2Btn").addEventListener("click", async function(){
-    var otp = getOtp(); if(otp.length !== 6){ $("gateMsg").textContent = "Enter 6-digit OTP."; return; }
-    $("step2Btn").disabled = true; $("gateMsg").textContent = "";
-    try{
-      var j = await req(AUTH_API + "/admin/auth/step2", "POST", { otp: otp });
-      MEM.adminToken = j.adminToken; boxes.forEach(function(b){ b.value = ""; });
-      $("gate").style.display = "none"; $("dash").style.display = "flex";
-      refreshAll(); toast("Dashboard unlocked");
-    }catch(e){ $("gateMsg").textContent = e.message; }finally{ $("step2Btn").disabled = false; }
-  });
+/* ===== APP SHELL ===== */
+const SECTIONS=[["dash","Dashboard"],["users","Users"],["pay","Payments & Plans"],["prices","Prices & Discount codes"],["keys","API Keys"],["voices","Voice Library"],["reviews","Reviews"],["rewards","Leaderboard & Rewards"],["earn","Earnings & Withdrawals"],["mail","E-mail"],["site","Site Control"],["reports","Reports & Online"]];
+let CUR="dash";
+function renderApp(){
+  $("#app").innerHTML=`<div class="layout"><aside class="side" id="side"><div class="brand"><img src="data:image/png;base64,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" alt=""><span>Janusia Admin</span></div>${SECTIONS.map(s=>`<button data-s="${s[0]}">${s[1]}</button>`).join("")}<button id="lo" style="color:#fca5a5;margin-top:16px">Log out</button></aside><main class="main"><div class="top"><div class="row"><button class="btn menu" id="mn">☰</button><h2 id="ttl"></h2></div><button class="btn sm" id="rf">Refresh</button></div><div id="view"></div></main></div>`;
+  $$("[data-s]").forEach(b=>b.onclick=()=>{CUR=b.dataset.s;$("#side").classList.remove("open");show()});
+  $("#lo").onclick=logout;$("#rf").onclick=show;$("#mn").onclick=()=>$("#side").classList.toggle("open");show();
+}
+async function show(){
+  $$("[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===CUR));$("#ttl").textContent=(SECTIONS.find(s=>s[0]===CUR)||[])[1];
+  const v=$("#view");v.innerHTML='<p style="color:var(--mu)">Loading...</p>';
+  try{v.innerHTML=await VIEWS[CUR]()}catch(e){v.innerHTML=`<div class="card"><b style="color:#fca5a5">${esc(e.message)}</b></div>`}
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const p=b.dataset.p?JSON.parse(b.dataset.p):{};
+  if(b.dataset.a==="close")return closeModal();
+  const f=ACTIONS[b.dataset.a];if(!f)return;b.disabled=true;try{await f(p,b)}finally{b.disabled=false}
+});
+const rel=async()=>{await show()};
+const rows=(a)=>Array.isArray(a)?a:[];
 
-  $("lockBtn").addEventListener("click", async function(){
-    try{ if(MEM.adminToken) await admReq("/admin/auth/logout", "POST", {}); }catch(_){}
-    MEM.adminToken = ""; MEM.ownerPass = "";
-    $("dash").style.display = "none"; $("gate").style.display = "flex";
-    $("step2").style.display = "none"; $("step1").style.display = "flex";
-    toast("Admin Panel locked");
-  });
+/* ===== VIEWS ===== */
+const VIEWS={
+async dash(){
+  const [eng,rev,utr,wd,ml,ops,au]=await Promise.all([call(W.FREE,"/admin/overview").catch(()=>null),call(W.PLANS,"/admin/revenue").catch(()=>null),call(W.PLANS,"/admin/utrs?status=pending").catch(()=>null),call(W.EARN,"/admin/earn/withdrawals?status=pending").catch(()=>null),call(W.MAIL,"/admin/status").catch(()=>null),call(W.OPS,"/admin/ops/stats?days=7").catch(()=>null),call(W.AUTH,"/admin/stats").catch(()=>null)]);
+  const days=(eng&&eng.days)||[],mx=Math.max(1,...days.map(d=>d.chars));
+  const st=(a,b,c)=>`<div class="stat"><small>${a}</small><b>${b}</b>${c?`<small>${c}</small>`:""}</div>`;
+  return `<div class="grid">${st("Total users",fmt(au&&au.users),"")}${st("Online now",ops?fmt(ops.online):"—","")}${st("Characters today",fmt(eng&&eng.today&&eng.today.chars),fmt(eng&&eng.today&&eng.today.count)+" generations")}${st("Revenue this month","₹"+fmt(rev&&rev.month&&rev.month.total),"Today ₹"+fmt(rev&&rev.today&&rev.today.total))}${st("Payments to approve",fmt(utr&&utr.payments&&utr.payments.length),"")}${st("Withdrawals waiting",fmt(wd&&wd.withdrawals&&wd.withdrawals.length),"")}${st("Active API keys",eng?eng.keys.enabled+" / "+eng.keys.total:"—","")}${st("E-mails sent today",ml&&ml.today?fmt((ml.today.tx||0)+(ml.today.camp||0)):"—",ml?(ml.paused?"PAUSED":"Cap "+ml.hardCap):"")}${st("Suspended users",fmt(eng&&eng.suspended),"")}</div>
+  <div class="card" style="margin-top:16px"><h3>Characters generated (last 7 days)</h3><div class="bars">${days.map(d=>`<div><i style="height:${Math.round(d.chars/mx*100)}px"></i>${esc(d.day.slice(5))}<br>${fmt(d.chars)}</div>`).join("")}</div></div>
+  <div class="card"><h3>Recent generations</h3>${tbl([["Time",r=>dt(r.t)],["User",r=>esc(r.email)],["Chars",r=>fmt(r.chars)],["Voice",r=>esc(r.voice||"")],["Model",r=>esc(r.model||"")],["Plan",r=>r.paid?'<span class="chip o">Paid</span>':'<span class="chip">Free</span>'],["Status",r=>r.ok?'<span class="chip g">OK</span>':'<span class="chip r">'+esc(r.err||"Failed")+"</span>"]],rows(eng&&eng.recent).slice(0,15))}</div>`;
+},
+async users(){
+  return `<div class="card"><div class="row"><input class="i" id="uq" placeholder="Search by e-mail (type the start of the address) — leave empty to list" onkeydown="if(event.key==='Enter')ACTIONS.usearch()"><button class="btn p" data-a="usearch">Search</button></div></div><div id="ures"></div>`;
+},
+async pay(){
+  const [u,act,rev]=await Promise.all([call(W.PLANS,"/admin/utrs?status=pending"),call(W.PLANS,"/admin/plans/active"),call(W.PLANS,"/admin/revenue")]);
+  return `<div class="card"><h3>Pending payments (UTR)</h3>${tbl([["Time",r=>dt(r.createdAt)],["User",r=>esc(r.email)],["Plan",r=>esc(r.plan)],["Amount",r=>"₹"+fmt(r.amount)+(r.coupon?` <span class="chip o">${r.coupon}% off</span>`:"")],["UTR",r=>"<b>"+esc(r.utr)+"</b>"],["",r=>btn("utr-ok",{utr:r.utr},"Approve","g")+" "+btn("utr-no",{utr:r.utr},"Reject","r")]],rows(u.payments),"No pending payments.")}</div>
+  <div class="card"><h3>Grant a plan</h3><div class="row"><input class="i" id="gE" placeholder="User e-mail"><select class="i" id="gP"><option>starter</option><option>pro</option><option>plus</option><option>unlimited</option><option>reward</option></select><input class="i" id="gD" type="number" placeholder="Days (optional)"><button class="btn p" data-a="grant">Grant</button></div></div>
+  <div class="card"><h3>Active plans (${fmt(act.count)})</h3>${tbl([["User",r=>esc(r.email)],["Plan",r=>esc(r.name||r.planId)],["Expires",r=>dt(r.expiresAt)],["",r=>btn("revoke",{email:r.email},"Revoke","r")]],rows(act.plans).slice(0,100))}</div>
+  <div class="card"><h3>Pass codes</h3><div class="row"><select class="i" id="mP"><option>starter</option><option>pro</option><option>plus</option><option>unlimited</option></select><input class="i" id="mN" type="number" value="1" min="1" max="50"><button class="btn p" data-a="mint">Create codes</button></div><div id="mOut"></div></div>
+  <div class="card"><h3>Revenue</h3><pre style="white-space:pre-wrap;color:var(--mu)">This month ₹${fmt(rev.month&&rev.month.total)} (${fmt(rev.month&&rev.month.count)} sales) · Today ₹${fmt(rev.today&&rev.today.total)}</pre>${tbl([["Time",r=>dt(r.t||r.at)],["User",r=>esc(r.email||"")],["Plan",r=>esc(r.plan||"")],["Amount",r=>"₹"+fmt(r.amount)]],rows(rev.log).slice(0,30))}</div>`;
+},
+async prices(){
+  const [pr,cd]=await Promise.all([call(W.PLANS,"/admin/plans/prices"),call(W.PLANS,"/admin/codes")]);
+  const pl=Object.entries(pr.plans||{});
+  return `<div class="card"><h3>Plan prices</h3>${tbl([["Plan",r=>esc(r[1].name||r[0])+` <small style="color:var(--mu)">(${esc(r[0])})</small>`],["Price ₹",r=>`<input class="i" style="width:110px" id="pp_${r[0]}" type="number" value="${r[1].price}">`],["Days",r=>`<input class="i" style="width:80px" id="pd_${r[0]}" type="number" value="${r[1].days}">`],["Monthly chars",r=>`<input class="i" style="width:130px" id="pm_${r[0]}" type="number" value="${r[1].monthlyChars==null?"":r[1].monthlyChars}" placeholder="unlimited">`],["",r=>btn("price-save",{id:r[0]},"Save","g")]],pl)}</div>
+  <div class="card"><h3>Create discount code</h3><div class="row"><input class="i" id="cC" placeholder="Code (empty = auto)"><input class="i" id="cP" type="number" placeholder="Discount %"><input class="i" id="cM" type="number" placeholder="Max uses (0 = unlimited)"></div>
+  <div class="row" style="margin-top:8px"><input class="i" id="cD" type="number" placeholder="Days"><input class="i" id="cH" type="number" placeholder="Hours"><input class="i" id="cN" type="number" placeholder="Minutes"><input class="i" id="cE" placeholder="Only for e-mail (optional)"><button class="btn p" data-a="code-new">Create</button></div><small style="color:var(--mu)">Validity = days + hours + minutes. Leave all empty for no expiry.</small></div>
+  <div class="card"><h3>Codes</h3>${tbl([["Code",r=>"<b>"+esc(r.code)+"</b>"],["Off",r=>r.pct+"%"],["Used",r=>fmt(r.used)+(r.max?" / "+r.max:"")],["Valid until",r=>r.until?dt(r.until):"No expiry"],["Only for",r=>esc(r.email||"Everyone")],["",r=>btn("code-del",{code:r.code},"Delete","r")]],rows(cd.codes))}</div>`;
+},
+async keys(){
+  const d=await call(W.FREE,"/admin/keys");
+  return `<div class="card"><h3>Add API key</h3><div class="row"><input class="i" id="kL" placeholder="Label"><input class="i" id="kK" placeholder="Paste API key" autocomplete="off"><select class="i" id="kP"><option value="free">Free users pool</option><option value="paid">Paid users pool</option><option value="both">Both pools</option></select><button class="btn p" data-a="key-add">Add</button></div><small style="color:var(--mu)">Add as many keys as you want. When a key hits its limit, the next one in the same pool takes over automatically.</small></div>
+  <div class="card"><h3>Keys</h3>${tbl([["Label",r=>esc(r.label)+(r.env?' <span class="chip">env</span>':"")],["Key",r=>"<code>"+esc(r.masked)+"</code>"],["Pool",r=>r.env?esc(r.pool):`<select class="i" style="width:110px" onchange="ACTIONS['key-pool']({id:'${esc(r.id)}',pool:this.value})">${["free","paid","both"].map(x=>`<option ${r.pool===x?"selected":""}>${x}</option>`).join("")}</select>`],["Status",r=>r.enabled?'<span class="chip g">ON</span>':'<span class="chip r">OFF</span>'+(r.disabledReason?"<br><small>"+esc(r.disabledReason)+"</small>":"")],["Uses / fails",r=>fmt(r.uses)+" / "+fmt(r.fails)],["Last error",r=>esc(r.lastError||"")],["",r=>r.env?"":btn("key-tog",{id:r.id,enabled:!r.enabled},r.enabled?"Turn OFF":"Turn ON")+" "+btn("key-test",{id:r.id},"Test")+" "+btn("key-del",{id:r.id},"Delete","r")]],rows(d.keys),"No keys yet. Add your first key above.")}</div>`;
+},
+async voices(){
+  const d=await call(W.LIB,"/admin/voices");
+  return `<div class="card"><h3>Add / update voice</h3><div class="row"><input class="i" id="vN" placeholder="Voice name"><input class="i" id="vR" placeholder="Voice ID (provider reference id)"></div><div class="row" style="margin-top:8px"><select class="i" id="vL">${["Hindi","English","Hinglish","Bengali","Marathi","Multi-Language"].map(x=>`<option>${x}</option>`).join("")}</select><input class="i" id="vS" placeholder="Style (e.g. Warm, Deep)"><select class="i" id="vT"><option>Free</option><option>Pro</option></select><input class="i" id="vI" placeholder="Image URL (https://...)"></div><button class="btn p" style="margin-top:10px" data-a="voice-save">Save voice</button><small style="display:block;color:var(--mu);margin-top:6px">The voice ID is private. Visitors never see it.</small></div>
+  <div class="card"><h3>Voices</h3>${tbl([["Name",r=>esc(r.name)],["Language",r=>esc(r.language)],["Tier",r=>esc(r.tier)],["Voice ID",r=>r.referenceId?'<span class="chip g">set</span>':'<span class="chip o">missing</span>'],["Shown",r=>r.enabled!==false?'<span class="chip g">Yes</span>':'<span class="chip r">Hidden</span>'],["",r=>btn("voice-vis",{v:r},r.enabled!==false?"Hide":"Show")+" "+btn("voice-del",{voiceKey:r.voiceKey},"Delete","r")]],rows(d.voices))}</div>`;
+},
+async reviews(){
+  const d=await call(W.REV,"/admin/reviews");
+  return `<div class="card"><h3>Reviews (${fmt(d.stats&&d.stats.count)}) · average ${d.stats&&d.stats.avg||"—"}</h3>${tbl([["Time",r=>dt(r.createdAt)],["User",r=>esc(r.name)+"<br><small style='color:var(--mu)'>"+esc(r.email||"")+"</small>"],["Rating",r=>"★".repeat(r.rating||0)],["Text",r=>esc(r.text)+(r.images&&r.images.length?" 🖼 "+r.images.length:"")],["Status",r=>r.hidden?'<span class="chip r">Hidden</span>':'<span class="chip g">Public</span>'],["",r=>btn("rev-hide",{id:r.id,hidden:!r.hidden},r.hidden?"Show":"Hide")+" "+btn("rev-del",{id:r.id},"Delete","r")]],rows(d.reviews))}</div>`;
+},
+async rewards(){
+  const [ov,pm,wn]=await Promise.all([call(W.RW,"/admin/overview"),call(W.RW,"/admin/promo?status=pending"),call(W.RW,"/admin/winners").catch(()=>null)]);
+  return `<div class="card"><h3>This week</h3><div class="grid"><div class="stat"><small>Week</small><b style="font-size:18px">${esc(ov.week)}</b></div><div class="stat"><small>Free participants</small><b>${fmt(ov.freeParticipants)}</b></div><div class="stat"><small>Paid participants</small><b>${fmt(ov.paidParticipants)}</b></div><div class="stat"><small>Ends</small><b style="font-size:16px">${dt(ov.endsAt)}</b></div></div>
+  <div class="row" style="margin-top:12px">${btn("finalize",{},"Close week now & pay rewards","p")} ${btn("monthly",{},"Send monthly offer e-mails")}</div></div>
+  <div class="card"><h3>Promo videos waiting for approval</h3>${tbl([["User",r=>esc(r.name||"")+"<br><small>"+esc(r.email)+"</small>"],["Links",r=>["youtube","instagram","facebook"].map(k=>`<a href="${esc(r[k])}" target="_blank" rel="noopener noreferrer">${k}</a>`).join(" · ")],["",r=>btn("promo-ok",{email:r.email,ok:true},"Approve","g")+" "+btn("promo-no",{email:r.email,ok:false},"Reject","r")]],rows(pm.promos),"No promo videos waiting.")}</div>
+  <div class="card"><h3>Manual rewards</h3><div class="row"><input class="i" id="rE" placeholder="User e-mail"><input class="i" id="rP" type="number" placeholder="Coupon %"><input class="i" id="rD" type="number" placeholder="Days valid"><button class="btn p" data-a="coupon">Give coupon</button></div>
+  <div class="row" style="margin-top:8px"><input class="i" id="tE" placeholder="User e-mail"><input class="i" id="tD" type="number" placeholder="Blue tick days"><button class="btn p" data-a="tick">Give blue tick</button></div></div>
+  <div class="card"><h3>Last week's winners</h3><pre style="white-space:pre-wrap;color:var(--mu);max-height:300px;overflow:auto">${esc(JSON.stringify(wn,null,1))}</pre></div>`;
+},
+async earn(){
+  const [wd,st]=await Promise.all([call(W.EARN,"/admin/earn/withdrawals?status=pending"),call(W.EARN,"/admin/earn/settings")]);
+  return `<div class="card"><h3>Withdrawal requests</h3>${tbl([["Time",r=>dt(r.t)],["User",r=>esc(r.name)+"<br><small>"+esc(r.email)+"</small>"],["Amount",r=>"₹"+fmt(r.amount)+"<br><small>Pay ₹"+fmt(r.net)+" (fee ₹"+r.fee+" + GST ₹"+r.gst+")</small>"],["Pay to",r=>r.payout.type==="upi"?"UPI <b>"+esc(r.payout.upi)+"</b>":"Bank <b>"+esc(r.payout.name)+"</b><br>A/C "+esc(r.payout.account)+"<br>IFSC "+esc(r.payout.ifsc)],["",r=>btn("wd-pay",{id:r.id},"Mark paid","g")+" "+btn("wd-no",{id:r.id},"Reject","r")]],rows(wd.withdrawals),"No withdrawals waiting.")}</div>
+  <div class="card"><h3>Commission & withdrawal settings</h3><div class="row"><div style="flex:1;min-width:120px"><label class="l">Min withdraw ₹</label><input class="i" id="sMin" type="number" value="${st.min}"></div><div style="flex:1;min-width:120px"><label class="l">Max withdraw ₹</label><input class="i" id="sMax" type="number" value="${st.max}"></div><div style="flex:1;min-width:120px"><label class="l">Service charge %</label><input class="i" id="sFee" type="number" value="${st.feePct}"></div><div style="flex:1;min-width:120px"><label class="l">GST %</label><input class="i" id="sGst" type="number" value="${st.gstPct}"></div></div>
+  <label class="l">Commission tiers (sales:percent, comma separated)</label><input class="i" id="sTiers" value="${esc(st.tiers.map(t=>t[0]+":"+t[1]).join(", "))}"><button class="btn p" style="margin-top:10px" data-a="earn-save">Save settings</button></div>
+  <div class="card"><h3>Adjust a wallet</h3><div class="row"><input class="i" id="aE" placeholder="User e-mail"><input class="i" id="aA" type="number" placeholder="Amount ₹ (negative to deduct)"><input class="i" id="aN" placeholder="Note"><button class="btn p" data-a="earn-adj">Apply</button></div></div>`;
+},
+async mail(){
+  const [s,p]=await Promise.all([call(W.MAIL,"/admin/status"),call(W.MAIL,"/admin/providers")]);
+  const types="otp,welcome,password_reset,voice_generated,voice_clone,credits_update,payment_success,payment_failed,plan_activated,plan_expired,referral_reward,commission_earned,withdraw_requested,withdraw_paid,withdraw_rejected,review_received,security_alert,suspended,support_reply,admin_announcement,discount_code,admin_report".split(",");
+  return `<div class="card"><h3>Sending status</h3><div class="row"><span class="chip ${s.paused?"r":"g"}">${s.paused?"PAUSED":"ON"}</span><span>Today: ${fmt((s.today&&s.today.tx)||0)} important + ${fmt((s.today&&s.today.camp)||0)} campaign · cap ${s.hardCap} (campaign cap ${s.campaignCap}) · queue ${fmt(s.queuedChunks)}</span>${btn("mail-pause",{paused:!s.paused},s.paused?"Turn e-mails ON":"Pause all e-mails",s.paused?"g":"r")} ${btn("mail-clear",{},"Clear queue")}</div></div>
+  <div class="card"><h3>Brevo accounts</h3><p style="color:var(--mu)">Even if many are ON, only ONE account sends each e-mail (the least used one).</p><div class="row"><input class="i" id="bL" placeholder="Label"><input class="i" id="bK" placeholder="Brevo API key" autocomplete="off"><button class="btn p" data-a="prov-add">Add</button></div>${tbl([["Label",r=>esc(r.label)],["Key",r=>"<code>"+esc(r.masked)+"</code>"],["Sent today / total",r=>fmt(r.sentToday)+" / "+fmt(r.sent)],["Last error",r=>esc(r.lastError||"")],["Status",r=>r.enabled?'<span class="chip g">ON</span>':'<span class="chip r">OFF</span>'],["",r=>btn("prov-tog",{id:r.id,enabled:!r.enabled},r.enabled?"Turn OFF":"Turn ON")+" "+btn("prov-del",{id:r.id},"Delete","r")]],rows(p.providers),"No Brevo account yet.")}</div>
+  <div class="card"><h3>Preview / send a test e-mail</h3><div class="row"><select class="i" id="tT">${types.map(t=>`<option>${t}</option>`).join("")}</select><input class="i" id="tTo" placeholder="Send test to (e-mail)"><button class="btn" data-a="mail-prev">Preview</button><button class="btn p" data-a="mail-test">Send test</button></div></div>`;
+},
+async site(){
+  const c=await call(W.SITE,"/admin/config"),sw=c.switches||{},a=c.announcement;
+  const row=(k,l)=>`<tr><td>${l}</td><td>${sw[k]===false?'<span class="chip r">OFF</span>':'<span class="chip g">ON</span>'}${c.timers&&c.timers[k]>Date.now()?` <small>(auto back ON at ${dt(c.timers[k])})</small>`:""}</td><td>${btn("sw",{k,v:sw[k]===false},sw[k]===false?"Turn ON":"Turn OFF",sw[k]===false?"g":"r")} <input class="i" style="width:70px;display:inline-block" id="tm_${k}d" type="number" placeholder="days"><input class="i" style="width:70px;display:inline-block" id="tm_${k}h" type="number" placeholder="hours"><input class="i" style="width:80px;display:inline-block" id="tm_${k}m" type="number" placeholder="minutes">${btn("sw-pause",{k},"Pause for this time")}</td></tr>`;
+  return `<div class="card"><h3>Pinned announcement</h3>${a&&a.text?`<p>Showing now: <b>${esc(a.text)}</b></p>`:"<p style='color:var(--mu)'>No announcement is showing.</p>"}<textarea class="i" id="aT" maxlength="400" placeholder="Message shown at the top of the website for everybody"></textarea><div class="row" style="margin-top:8px"><button class="btn p" data-a="ann-save">Publish</button><button class="btn r" data-a="ann-clear">Remove</button></div></div>
+  <div class="card"><h3>Switches</h3><div class="tw"><table><tbody>${row("signup","New signups")}${row("login","Login")}${row("generate","Voice generation")}${row("clone","Voice cloning")}${row("email","E-mails")}${row("maintenance","Maintenance mode")}</tbody></table></div><label class="l">Message shown to visitors when something is paused</label><div class="row"><input class="i" id="swMsg" value="${esc(sw.message||"")}"><button class="btn" data-a="sw-msg">Save message</button></div></div>`;
+},
+async reports(){
+  const [o,s]=await Promise.all([call(W.OPS,"/admin/ops/stats?days=14"),call(W.OPS,"/admin/ops/settings")]);
+  return `<div class="card"><h3>Online now: <b>${fmt(o.online)}</b></h3>${tbl([["Day",r=>esc(r.day)],["Signups",r=>fmt(r.signup)],["Referral purchases",r=>fmt(r.referralBuy)]],o.days.slice().reverse())}</div>
+  <div class="card"><h3>Report e-mails</h3><p style="color:var(--mu)">Daily every night (11 PM IST), weekly on Sunday, monthly on the 1st.</p><div class="row"><label><input type="checkbox" id="rD" ${s.daily!==false?"checked":""}> Daily</label><label><input type="checkbox" id="rW" ${s.weekly!==false?"checked":""}> Weekly</label><label><input type="checkbox" id="rM" ${s.monthly!==false?"checked":""}> Monthly</label></div><div class="row" style="margin-top:8px"><input class="i" id="rEm" value="${esc(s.email||"ashishkr88as@gmail.com")}"><button class="btn p" data-a="rep-save">Save</button></div>
+  <div class="row" style="margin-top:12px">${btn("rep-now",{kind:"daily"},"Send daily now")} ${btn("rep-now",{kind:"weekly"},"Send weekly now")} ${btn("rep-now",{kind:"monthly"},"Send monthly now")}</div></div>`;
+}
+};
 
-  /* Tabs */
-  document.querySelectorAll(".tab").forEach(function(b){
-    b.addEventListener("click", function(){
-      document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("active", t === b); });
-      document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === b.dataset.v); });
-    });
-  });
-
-  /* Loaders */
-  async function loadOverview(){
-    try{
-      var res = await ownerReq(REVENUE_PROXY, "/usage/monthly", {}), st = res.stats || {};
-      var f = st.free || { chars:0, minutes:0 }, p = st.paid || { chars:0, minutes:0 };
-      $("statGrid").innerHTML =
-        '<div class="stat"><small>Total Users</small><strong>' + nf(MEM.totalUsers) + '</strong></div>' +
-        '<div class="stat"><small>Total Revenue</small><strong style="color:#6ee7b7">₹' + nf(st.totalRevenue || st.revenue || 0) + '</strong></div>' +
-        '<div class="stat"><small>Paid Activations</small><strong>' + nf(st.paidCount || 0) + '</strong></div>' +
-        '<div class="stat"><small>Free Usage</small><strong>' + nf(f.chars) + ' chars (' + nf(f.minutes) + 'm)</strong></div>' +
-        '<div class="stat"><small>Paid Usage</small><strong>' + nf(p.chars) + ' chars (' + nf(p.minutes) + 'm)</strong></div>';
-    }catch(e){ $("statGrid").innerHTML = '<div class="stat"><small>Error</small><strong>' + esc(e.message) + '</strong></div>'; }
-  }
-
-  $("promoBtn").addEventListener("click", async function(){
-    if(!confirm("Send promotional email to all registered users now?")) return;
-    try{ var j = await admReq("/admin/send-promo", "POST", {}); toast("Promo sent to " + (j.sent || 0) + " users"); }
-    catch(e){ toast("Promo error: " + e.message); }
-  });
-
-  async function loadUtrs(){
-    try{
-      var items = (await ownerReq(PLANS_PROXY, "/owner/utrs", {})).items || [];
-      $("utrList").innerHTML = items.length ? items.map(function(u){
-        return '<div class="item"><div class="row"><strong>' + esc(u.plan) + ' • ₹' + nf(u.amount) + '</strong><span class="pill ' + esc(u.status) + '">' + esc(u.status) + '</span></div>' +
-          '<small>' + esc(u.email) + ' • UTR: <span class="mono">' + esc(u.utr) + '</span></small>' +
-          (u.code ? '<div class="mono" style="color:#67e8f9;font-weight:800">' + esc(u.code) + '</div>' : '') +
-          (u.status === "pending" ? '<div class="row"><button class="btn ok" data-aputr="' + esc(u.utr) + '" data-email="' + esc(u.email) + '" data-plan="' + esc(u.planId || "p28") + '" type="button">Confirm &amp; Activate</button><button class="btn bad" data-rjutr="' + esc(u.utr) + '" type="button">Reject</button></div>' : '') +
-          '</div>';
-      }).join("") : '<div class="item"><small>No UTR requests.</small></div>';
-    }catch(e){ $("utrList").innerHTML = '<div class="item"><small>' + esc(e.message) + '</small></div>'; }
-  }
-  $("utrRefBtn").addEventListener("click", loadUtrs);
-  $("utrList").addEventListener("click", async function(e){
-    var b = e.target.closest("button"); if(!b) return;
-    try{
-      if(b.dataset.aputr){
-        b.disabled = true;
-        var r = await ownerReq(PLANS_PROXY, "/owner/utr/approve", { utr: b.dataset.aputr });
-        if(r.amount) ownerReq(REVENUE_PROXY, "/usage/revenue", { amount: Number(r.amount), paidCount: 1, email: r.email || b.dataset.email, plan: r.plan || "" }).catch(function(){});
-        try{ await admReq("/admin/referral/sub-bonus", "POST", { buyerEmail: r.email || b.dataset.email, planId: b.dataset.plan || "p28" }); }catch(_){}
-        toast("Approved! Code: " + (r.code || "")); loadUtrs(); loadOverview(); loadUsers();
-      }
-      if(b.dataset.rjutr){ b.disabled = true; await ownerReq(PLANS_PROXY, "/owner/utr/reject", { utr: b.dataset.rjutr }); toast("UTR rejected"); loadUtrs(); }
-    }catch(err){ toast(err.message); }
-  });
-
-  async function loadUsers(){
-    try{
-      var j = await admReq("/admin/users", "GET");
-      MEM.users = j.users || []; MEM.totalUsers = j.total || MEM.users.length;
-      $("userCountPill").textContent = nf(MEM.totalUsers) + " Users";
-      renderUsers();
-    }catch(e){ $("userList").innerHTML = '<div class="item"><small>' + esc(e.message) + '</small></div>'; }
-  }
-  function renderUsers(){
-    var q = $("userSearch").value.trim().toLowerCase(), f = $("userFilter").value;
-    var list = MEM.users.filter(function(u){
-      if(f !== "all" && (u.status || "active") !== f) return false;
-      if(q && !(u.email || "").toLowerCase().includes(q) && !(u.name || "").toLowerCase().includes(q)) return false;
-      return true;
-    });
-    $("userList").innerHTML = list.length ? list.map(function(u){
-      var c = u.credits || { totalLeft: 0, nextReset: "-" };
-      return '<div class="item">' +
-        '<div class="row"><strong>' + esc(u.name || "User") + '</strong><span class="pill ' + esc(u.status || "active") + '">' + esc(u.status || "active") + '</span></div>' +
-        '<small>' + esc(u.email) + ' • Ref: <span class="mono">' + esc(u.refCode || "-") + '</span> (' + (u.refCount || 0) + ')</small>' +
-        '<small>Credits Left: <b>' + nf(c.totalLeft) + '</b> (Bonus: ' + nf(c.bonusChars || 0) + ') • Reset: ' + esc(c.nextReset) + '</small>' +
-        '<div class="row">' +
-          '<button class="btn ok" data-st="active" data-em="' + esc(u.email) + '" type="button">Activate</button>' +
-          '<button class="btn warn" data-st="suspended" data-em="' + esc(u.email) + '" type="button">Suspend</button>' +
-          '<button class="btn bad" data-st="blocked" data-em="' + esc(u.email) + '" type="button">Block</button>' +
-          '<button class="btn" data-bonus="' + esc(u.email) + '" type="button">+Bonus</button>' +
-          '<button class="btn" data-lim="' + esc(u.email) + '" type="button">Monthly Limit</button>' +
-        '</div></div>';
-    }).join("") : '<div class="item"><small>No matching users.</small></div>';
-  }
-  $("userSearch").addEventListener("input", renderUsers);
-  $("userFilter").addEventListener("change", renderUsers);
-  $("userList").addEventListener("click", async function(e){
-    var b = e.target.closest("button"); if(!b) return;
-    try{
-      if(b.dataset.st){
-        var reason = b.dataset.st === "suspended" ? (prompt("Suspension reason (optional):", "") || "") : "";
-        await admReq("/admin/user/status", "POST", { email: b.dataset.em, status: b.dataset.st, reason: reason });
-        toast(b.dataset.em + " -> " + b.dataset.st); loadUsers();
-      }
-      if(b.dataset.bonus){
-        var add = Number(prompt("Bonus characters to add:", "5000") || "0");
-        if(add > 0){ await admReq("/admin/user/credits", "POST", { email: b.dataset.bonus, addBonus: add }); toast("Added +" + add + " bonus"); loadUsers(); }
-      }
-      if(b.dataset.lim){
-        var lim = Number(prompt("Custom monthly limit (0 = default 20,000):", "60000"));
-        if(!isNaN(lim)){ await admReq("/admin/user/credits", "POST", { email: b.dataset.lim, customMonthly: lim }); toast("Monthly limit updated"); loadUsers(); }
-      }
-    }catch(err){ toast(err.message); }
-  });
-
-  async function loadKeys(){
-    try{
-      var keys = (await ownerReq(PROXY, "/owner/keys", {})).keys || [];
-      $("fkList").innerHTML = keys.length ? keys.map(function(k){
-        return '<div class="item"><div class="row"><strong>' + esc(k.label) + '</strong><span class="pill ' + (k.on ? 'ok' : 'bad') + '">' + (k.on ? 'ON' : 'OFF') + '</span></div>' +
-          '<small class="mono">' + esc(k.masked) + '</small>' +
-          '<div class="row"><button class="btn" data-tgk="' + esc(k.id) + '" data-on="' + (k.on ? '0' : '1') + '" type="button">' + (k.on ? 'Turn OFF' : 'Turn ON') + '</button><button class="btn bad" data-dlk="' + esc(k.id) + '" type="button">Delete</button></div></div>';
-      }).join("") : '<div class="item"><small>No engine keys added.</small></div>';
-    }catch(e){ $("fkList").innerHTML = '<div class="item"><small>' + esc(e.message) + '</small></div>'; }
-  }
-  $("keysRefBtn").addEventListener("click", loadKeys);
-  $("fkAddBtn").addEventListener("click", async function(){
-    try{ await ownerReq(PROXY, "/owner/keys/add", { label: $("fkLabel").value.trim() || "JAS Key", key: $("fkKey").value.trim() }); $("fkLabel").value = ""; $("fkKey").value = ""; toast("Key added"); loadKeys(); }
-    catch(e){ toast(e.message); }
-  });
-  $("fkList").addEventListener("click", async function(e){
-    var b = e.target.closest("button"); if(!b) return;
-    try{
-      if(b.dataset.tgk){ await ownerReq(PROXY, "/owner/keys/toggle", { id: b.dataset.tgk, on: b.dataset.on === "1" }); loadKeys(); }
-      if(b.dataset.dlk && confirm("Delete this key?")){ await ownerReq(PROXY, "/owner/keys/delete", { id: b.dataset.dlk }); loadKeys(); }
-    }catch(err){ toast(err.message); }
-  });
-
-  async function refreshAll(){ await loadUsers(); loadOverview(); loadUtrs(); loadKeys(); }
-  $("refAllBtn").addEventListener("click", function(){ refreshAll(); toast("Refreshing all..."); });
-})();
-</script>
-</body>
-</html>
+/* ===== ACTIONS ===== */
+const ACTIONS={
+async usearch(){
+  const q=val("uq").trim().toLowerCase(),d=await act(()=>call(W.AUTH,"/admin/users?q="+encodeURIComponent(q)));if(!d)return;
+  $("#ures").innerHTML=`<div class="card">${tbl([["User",r=>esc(r.displayName)+"<br><small style='color:var(--mu)'>"+esc(r.email)+"</small>"],["Joined",r=>dt(r.createdAt)],["Status",r=>r.banned?'<span class="chip r">Banned</span>':'<span class="chip g">Active</span>'],["",r=>btn("u-manage",{email:r.email},"Manage","p")+" "+btn("u-ban",{email:r.email,banned:!r.banned},r.banned?"Unban":"Ban")]],d.users,"No users found.")}${d.cursor?"<small style='color:var(--mu)'>More users exist. Narrow your search.</small>":""}</div>`;
+},
+async "u-ban"(p){if(!confirm((p.banned?"Ban ":"Unban ")+p.email+"?"))return;await act(()=>call(W.AUTH,"/admin/user/ban",{json:p}),"Done");ACTIONS.usearch()},
+async "u-manage"(p){
+  const [eu,pl]=await Promise.all([call(W.FREE,"/admin/users?q="+encodeURIComponent(p.email)).catch(()=>({users:[]})),call(W.EARN,"/admin/earn/user?email="+encodeURIComponent(p.email)).catch(()=>null)]);
+  const e=(eu.users||[]).find(x=>x.email===p.email)||{};
+  modal(`<h3>${esc(p.email)}</h3><p style="color:var(--mu)">Used this month: <b>${fmt(e.used)}</b> chars · ${fmt(e.count)} generations · VPN warnings ${fmt(e.warnings)}${e.suspendedUntil?` · <span class="chip r">Suspended until ${dt(e.suspendedUntil)}</span>`:""}${pl?` · Wallet ₹${fmt(pl.balance)}`:""}</p>
+  <label class="l">Add / remove characters (use minus to remove)</label><div class="row"><input class="i" id="mB" type="number" placeholder="e.g. 5000"><button class="btn g" data-a="m-bonus" data-p='${J(p)}'>Apply</button></div>
+  <label class="l">Custom monthly limit (empty = default)</label><div class="row"><input class="i" id="mC" type="number"><button class="btn" data-a="m-custom" data-p='${J(p)}'>Save</button></div>
+  <label class="l">Suspend (days) and reason</label><div class="row"><input class="i" id="mSd" type="number" value="30"><input class="i" id="mSr" placeholder="Reason"><button class="btn r" data-a="m-susp" data-p='${J(p)}'>Suspend</button><button class="btn g" data-a="m-unsusp" data-p='${J(p)}'>Unsuspend</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-a="m-warn" data-p='${J(p)}'>Reset VPN warnings</button><button class="btn r" data-a="u-del" data-p='${J(p)}'>Delete account</button><button class="btn" data-a="close">Close</button></div>`);
+},
+async "m-bonus"(p){await act(()=>call(W.FREE,"/admin/user/bonus",{json:{email:p.email,chars:Number(val("mB"))}}),"Characters updated")},
+async "m-custom"(p){const v=val("mC");await act(()=>call(W.FREE,"/admin/user/custom-monthly",{json:{email:p.email,chars:v===""?null:Number(v)}}),"Saved")},
+async "m-susp"(p){await act(()=>call(W.FREE,"/admin/user/suspend",{json:{email:p.email,days:Number(val("mSd"))||30,reason:val("mSr")}}),"User suspended")},
+async "m-unsusp"(p){await act(()=>call(W.FREE,"/admin/user/unsuspend",{json:{email:p.email}}),"User unsuspended")},
+async "m-warn"(p){await act(()=>call(W.FREE,"/admin/user/reset-warnings",{json:{email:p.email}}),"Warnings reset")},
+async "u-del"(p){if(!confirm("Delete "+p.email+" permanently?"))return;await act(()=>call(W.AUTH,"/admin/user/delete",{json:{email:p.email}}),"Deleted");closeModal();ACTIONS.usearch()},
+async "utr-ok"(p){if(await act(()=>call(W.PLANS,"/admin/utr/approve",{json:{utr:p.utr,activate:true}}),"Approved and plan activated"))rel()},
+async "utr-no"(p){const n=prompt("Reason (shown internally)")||"";if(await act(()=>call(W.PLANS,"/admin/utr/reject",{json:{utr:p.utr,note:n}}),"Rejected"))rel()},
+async grant(){if(await act(()=>call(W.PLANS,"/admin/plan/grant",{json:{email:val("gE").trim().toLowerCase(),planId:val("gP"),days:Number(val("gD"))||undefined}}),"Plan granted"))rel()},
+async revoke(p){if(!confirm("Revoke plan for "+p.email+"?"))return;if(await act(()=>call(W.PLANS,"/admin/plan/revoke",{json:p}),"Revoked"))rel()},
+async mint(){const d=await act(()=>call(W.PLANS,"/admin/keys/mint",{json:{planId:val("mP"),count:Number(val("mN"))||1}}));if(d)$("#mOut").innerHTML="<pre style='color:#86efac'>"+esc((d.codes||d.keys||[]).join("\n"))+"</pre>"},
+async "price-save"(p){const id=p.id,m=val("pm_"+id);if(await act(()=>call(W.PLANS,"/admin/plans/prices",{json:{planId:id,price:Number(val("pp_"+id)),days:Number(val("pd_"+id)),monthlyChars:m===""?null:Number(m)}}),"Price saved"))rel()},
+async "code-new"(){if(await act(()=>call(W.PLANS,"/admin/codes/create",{json:{code:val("cC"),pct:Number(val("cP")),max:Number(val("cM"))||0,days:Number(val("cD"))||0,hours:Number(val("cH"))||0,minutes:Number(val("cN"))||0,email:val("cE")}}),"Code created"))rel()},
+async "code-del"(p){if(await act(()=>call(W.PLANS,"/admin/codes/delete",{json:p}),"Deleted"))rel()},
+async "key-add"(){if(await act(()=>call(W.FREE,"/admin/keys/add",{json:{label:val("kL"),key:val("kK"),pool:val("kP")}}),"Key added"))rel()},
+async "key-tog"(p){if(await act(()=>call(W.FREE,"/admin/keys/toggle",{json:p}),"Updated"))rel()},
+async "key-pool"(p){await act(()=>call(W.FREE,"/admin/keys/pool",{json:p}),"Pool changed")},
+async "key-del"(p){if(!confirm("Delete this key?"))return;if(await act(()=>call(W.FREE,"/admin/keys/delete",{json:p}),"Deleted"))rel()},
+async "key-test"(p){const d=await act(()=>call(W.FREE,"/admin/keys/test",{json:p}));if(d)toast(d.ok?"Key works"+(d.balance?" · "+JSON.stringify(d.balance).slice(0,80):""):"Key failed ("+d.status+")",d.ok?"ok":"err")},
+async "voice-save"(){if(await act(()=>call(W.LIB,"/admin/voices/save",{json:{name:val("vN"),referenceId:val("vR"),language:val("vL"),style:val("vS"),tier:val("vT"),imageUrl:val("vI")}}),"Voice saved"))rel()},
+async "voice-vis"(p){if(await act(()=>call(W.LIB,"/admin/voices/save",{json:{...p.v,enabled:p.v.enabled===false}}),"Updated"))rel()},
+async "voice-del"(p){if(!confirm("Delete this voice?"))return;if(await act(()=>call(W.LIB,"/admin/voices/delete",{json:p}),"Deleted"))rel()},
+async "rev-hide"(p){if(await act(()=>call(W.REV,"/admin/reviews/hide",{json:p}),"Updated"))rel()},
+async "rev-del"(p){if(!confirm("Delete this review?"))return;if(await act(()=>call(W.REV,"/admin/reviews/delete",{json:p}),"Deleted"))rel()},
+async finalize(){if(!confirm("Close this week now and give all rewards?"))return;const d=await act(()=>call(W.RW,"/admin/finalize",{json:{}}),"Week closed");if(d)rel()},
+async monthly(){if(!confirm("Send the monthly offer e-mails to free users now?"))return;await act(()=>call(W.RW,"/admin/monthly/run",{json:{}}),"Offer e-mails queued")},
+async "promo-ok"(p){if(await act(()=>call(W.RW,"/admin/promo/approve",{json:p}),"Done"))rel()},
+async "promo-no"(p){if(await act(()=>call(W.RW,"/admin/promo/approve",{json:p}),"Done"))rel()},
+async coupon(){await act(()=>call(W.RW,"/admin/coupon/grant",{json:{email:val("rE").trim().toLowerCase(),pct:Number(val("rP")),days:Number(val("rD"))||30}}),"Coupon given")},
+async tick(){await act(()=>call(W.RW,"/admin/tick",{json:{email:val("tE").trim().toLowerCase(),days:Number(val("tD"))||7}}),"Blue tick given")},
+async "wd-pay"(p){const r=prompt("Payment reference / UTR you paid with");if(r===null)return;if(await act(()=>call(W.EARN,"/admin/earn/pay",{json:{id:p.id,ref:r}}),"Marked paid, user notified"))rel()},
+async "wd-no"(p){const r=prompt("Reason for rejection");if(r===null)return;if(await act(()=>call(W.EARN,"/admin/earn/reject",{json:{id:p.id,reason:r}}),"Rejected, amount returned to wallet"))rel()},
+async "earn-save"(){const tiers=val("sTiers").split(",").map(x=>x.trim().split(":").map(Number)).filter(t=>t.length===2&&t.every(n=>isFinite(n)));await act(()=>call(W.EARN,"/admin/earn/settings",{json:{min:Number(val("sMin")),max:Number(val("sMax")),feePct:Number(val("sFee")),gstPct:Number(val("sGst")),tiers}}),"Saved")},
+async "earn-adj"(){await act(()=>call(W.EARN,"/admin/earn/adjust",{json:{email:val("aE").trim().toLowerCase(),amount:Number(val("aA")),note:val("aN")}}),"Wallet updated")},
+async "mail-pause"(p){if(await act(()=>call(W.MAIL,"/admin/pause",{json:p}),"Updated"))rel()},
+async "mail-clear"(){if(confirm("Delete all queued campaign e-mails?")&&await act(()=>call(W.MAIL,"/admin/queue/clear",{json:{}}),"Queue cleared"))rel()},
+async "prov-add"(){if(await act(()=>call(W.MAIL,"/admin/providers/add",{json:{label:val("bL"),key:val("bK")}}),"Account added"))rel()},
+async "prov-tog"(p){if(await act(()=>call(W.MAIL,"/admin/providers/toggle",{json:p}),"Updated"))rel()},
+async "prov-del"(p){if(!confirm("Delete this account?"))return;if(await act(()=>call(W.MAIL,"/admin/providers/delete",{json:p}),"Deleted"))rel()},
+async "mail-prev"(){try{const r=await fetch(W.MAIL+"/admin/preview?type="+encodeURIComponent(val("tT")),{headers:{"X-Owner-Password":OWNER}});if(!r.ok)throw new Error("Preview failed");const h=await r.text();modal(`<iframe sandbox="" style="width:100%;height:70vh;border:0;background:#fff;border-radius:10px" srcdoc="${esc(h)}"></iframe><button class="btn" style="margin-top:10px" data-a="close">Close</button>`)}catch(e){toast(e.message,"err")}},
+async "mail-test"(){await act(()=>call(W.MAIL,"/admin/test",{json:{type:val("tT"),to:val("tTo").trim()}}),"Test e-mail sent")},
+async sw(p){if(await act(()=>call(W.SITE,"/admin/switches",{json:{[p.k]:p.v}}),"Updated"))rel()},
+async "sw-pause"(p){const g=s=>Number(val("tm_"+p.k+s))||0;if(!g("d")&&!g("h")&&!g("m"))return toast("Enter days, hours or minutes","err");if(await act(()=>call(W.SITE,"/admin/switches",{json:{pause:{key:p.k,days:g("d"),hours:g("h"),minutes:g("m")}}}),"Paused. It will turn ON again by itself."))rel()},
+async "sw-msg"(){await act(()=>call(W.SITE,"/admin/switches",{json:{message:val("swMsg")}}),"Saved")},
+async "ann-save"(){if(await act(()=>call(W.SITE,"/admin/announcement",{json:{text:val("aT")}}),"Published"))rel()},
+async "ann-clear"(){if(await act(()=>call(W.SITE,"/admin/announcement/clear",{json:{}}),"Removed"))rel()},
+async "rep-save"(){await act(()=>call(W.OPS,"/admin/ops/settings",{json:{daily:$("#rD").checked,weekly:$("#rW").checked,monthly:$("#rM").checked,email:val("rEm")}}),"Saved")},
+async "rep-now"(p){const d=await act(()=>call(W.OPS,"/admin/ops/report",{json:p}));if(d)toast("Report sent to "+d.sentTo,"ok")}
+};
+renderLogin(1);
+</script></body></html>
