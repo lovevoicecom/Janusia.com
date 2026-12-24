@@ -1216,7 +1216,7 @@ async function logout(){
 }
 
 /* ========================= AUTH ========================= */
-const A={mode:"login",step:1,email:"",pass:"",name:"",otp:"",cap:"",wid:null,timer:null,left:600,sentAt:0};
+const A={mode:"login",step:1,email:"",pass:"",name:"",otp:"",cap:"",capId:"",cm:"",wid:null,timer:null,left:600,sentAt:0};
 const GMAIL=/^[a-z0-9._%+-]+@gmail\.com$/i;
 function openAuth(m){A.mode=m||"login";A.step=1;clearInterval(A.timer);closeMenu();$("#authMo").classList.add("on");renderAuth()}
 function closeAuth(){clearInterval(A.timer);$("#authMo").classList.remove("on")}
@@ -1228,14 +1228,32 @@ function loadTurnstile(){
   _tsLoad=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;sc.onload=()=>res();sc.onerror=()=>{_tsLoad=null;rej(new Error("load"))};document.head.appendChild(sc)});
   return _tsLoad;
 }
+/* Security check: Cloudflare Turnstile if a site key is set, otherwise the built-in picture check from the account server */
 async function loadCaptcha(){
-  const el=$("#cf");if(!el)return;A.cap="";
-  if(!CFG.TURNSTILE_KEY){el.innerHTML='<div class="err">Security check is not configured yet. Please contact support.</div>';return}
-  try{await loadTurnstile();el.innerHTML="";A.wid=turnstile.render(el,{sitekey:CFG.TURNSTILE_KEY,theme:document.documentElement.dataset.theme==="light"?"light":"dark",callback:t=>{A.cap=t},"expired-callback":()=>{A.cap=""},"error-callback":()=>{A.cap=""}})}
-  catch(e){el.innerHTML='<div class="err">Could not load the security check. Please check your connection and reload.</div>'}
+  const el=$("#cf");if(!el)return;A.cap="";A.capId="";A.cm="";
+  if(CFG.TURNSTILE_KEY){
+    A.cm="ts";
+    try{await loadTurnstile();el.innerHTML="";A.wid=turnstile.render(el,{sitekey:CFG.TURNSTILE_KEY,theme:document.documentElement.dataset.theme==="light"?"light":"dark",callback:t=>{A.cap=t},"expired-callback":()=>{A.cap=""},"error-callback":()=>{A.cap=""}})}
+    catch(e){el.innerHTML='<div class="err">Could not load the security check. Please check your connection and reload.</div>'}
+    return;
+  }
+  el.innerHTML='<div style="color:var(--mu);font-weight:600">Loading security check...</div>';
+  try{
+    const d=await api(CFG.AUTH_API,"/auth/captcha",{auth:false});
+    if(d.mode==="turnstile"){el.innerHTML='<div class="err">Security check is not available. Please try again later.</div>';return}
+    A.cm="img";A.capId=d.id;
+    el.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center"><img src="${d.svg}" alt="Security check" width="200" height="60" style="border-radius:10px;border:1px solid var(--line)"><button type="button" class="btn sm" data-act="cap-new" aria-label="New picture">↻</button></div><input class="i" id="capIn" autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="Type the letters you see" style="margin-top:8px;text-align:center;letter-spacing:3px;font-weight:800">`;
+  }catch(e){el.innerHTML='<div class="err">Could not load the security check. Please check your connection and <a href="#" data-act="cap-new" class="lnk">try again</a>.</div>'}
 }
-function capPass(){if(!A.cap)throw{message:"Please complete the security check"};return A.cap}
-function capReset(){A.cap="";try{if(window.turnstile&&A.wid!=null)turnstile.reset(A.wid)}catch(_){}}
+function capPass(){
+  if(A.cm==="img"){const v=(($("#capIn")||{}).value||"").trim();if(v.length<4)throw{message:"Type the letters shown in the picture"};return "jv:"+A.capId+":"+v}
+  if(!A.cap)throw{message:"Please complete the security check"};return A.cap;
+}
+function capReset(){
+  A.cap="";
+  if(A.cm==="ts"){try{if(window.turnstile&&A.wid!=null)turnstile.reset(A.wid)}catch(_){}}
+  else loadCaptcha();
+}
 const otpHTML=()=>`<div class="otp" id="otpRow">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" autocomplete="${i?"off":"one-time-code"}" aria-label="OTP digit ${i+1}">`).join("")}</div>`;
 function wireOtp(){
   const ins=$$("#otpRow input");
