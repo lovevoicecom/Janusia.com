@@ -640,8 +640,8 @@ const CFG={
   SITE_API:"https://site.siteconfigure.workers.dev",
   EARN_API:"https://earner.earnigsw.workers.dev",
   OPS_API:"https://ops.opsworkerj.workers.dev",
-  /* Cloudflare Turnstile SITE key (public). Create it in Cloudflare > Turnstile for janusia.in and paste it here. */
-  TURNSTILE_KEY:(window.JV_TURNSTILE||""),
+  /* Cloudflare Turnstile SITE key (public). */
+  TURNSTILE_KEY:(window.JV_TURNSTILE||"0x4AAAAAAG-TEOMHwJmSMjC9"),
   /* optional intro video (put the file next to this page). Leave as is if you have no video yet. */
   INTRO_VIDEO:"assets/intro.mp4",INTRO_POSTER:"",
   TG:"https://t.me/Janusia10",SITE:"https://janusia.in",
@@ -723,7 +723,6 @@ async function api(base,path,o={}){
   return d||{};
 }
 const eng=()=>isPaid()?CFG.PAID_API:CFG.FREE_API;
-/* paid and free accounts use different voice servers; if we picked the wrong one the server tells us and we retry once */
 async function engApi(path,o){
   try{return await api(eng(),path,o)}
   catch(e){
@@ -1228,19 +1227,27 @@ function loadTurnstile(){
   _tsLoad=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;sc.onload=()=>res();sc.onerror=()=>{_tsLoad=null;rej(new Error("load"))};document.head.appendChild(sc)});
   return _tsLoad;
 }
-/* Security check: Cloudflare Turnstile if a site key is set, otherwise the built-in picture check from the account server */
 async function loadCaptcha(){
-  const el=$("#cf");if(!el)return;A.cap="";A.capId="";A.cm="";
+  const el=$("#cf");if(!el)return;A.cap="";A.capId="";A.cm="";A.wid=null;
   if(CFG.TURNSTILE_KEY){
     A.cm="ts";
-    try{await loadTurnstile();el.innerHTML="";A.wid=turnstile.render(el,{sitekey:CFG.TURNSTILE_KEY,theme:document.documentElement.dataset.theme==="light"?"light":"dark",callback:t=>{A.cap=t},"expired-callback":()=>{A.cap=""},"error-callback":()=>{A.cap=""}})}
-    catch(e){el.innerHTML='<div class="err">Could not load the security check. Please check your connection and reload.</div>'}
+    try{
+      await loadTurnstile();
+      el.innerHTML="";
+      A.wid=turnstile.render(el,{
+        sitekey:CFG.TURNSTILE_KEY,
+        theme:document.documentElement.dataset.theme==="light"?"light":"dark",
+        callback:t=>{A.cap=t},
+        "expired-callback":()=>{A.cap=""},
+        "error-callback":()=>{A.cap="";el.innerHTML='<div class="err">Turnstile check failed. Disable Shields/adblock or <a href="#" data-act="cap-new" class="lnk">retry</a>.</div>'}
+      });
+    }catch(e){el.innerHTML='<div class="err">Could not load the security check. Disable Shields/adblock and <a href="#" data-act="cap-new" class="lnk">retry</a>.</div>'}
     return;
   }
   el.innerHTML='<div style="color:var(--mu);font-weight:600">Loading security check...</div>';
   try{
     const d=await api(CFG.AUTH_API,"/auth/captcha",{auth:false});
-    if(d.mode==="turnstile"){el.innerHTML='<div class="err">Security check is not available. Please try again later.</div>';return}
+    if(d.mode==="turnstile"){el.innerHTML='<div class="err">Security check is not configured yet. Please contact support.</div>';return}
     A.cm="img";A.capId=d.id;
     el.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center"><img src="${d.svg}" alt="Security check" width="200" height="60" style="border-radius:10px;border:1px solid var(--line)"><button type="button" class="btn sm" data-act="cap-new" aria-label="New picture">↻</button></div><input class="i" id="capIn" autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="Type the letters you see" style="margin-top:8px;text-align:center;letter-spacing:3px;font-weight:800">`;
   }catch(e){el.innerHTML='<div class="err">Could not load the security check. Please check your connection and <a href="#" data-act="cap-new" class="lnk">try again</a>.</div>'}
@@ -1251,8 +1258,8 @@ function capPass(){
 }
 function capReset(){
   A.cap="";
-  if(A.cm==="ts"){try{if(window.turnstile&&A.wid!=null)turnstile.reset(A.wid)}catch(_){}}
-  else loadCaptcha();
+  if(A.cm==="ts"){try{if(window.turnstile&&A.wid!=null){turnstile.reset(A.wid);return}}catch(_){}}
+  loadCaptcha();
 }
 const otpHTML=()=>`<div class="otp" id="otpRow">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" autocomplete="${i?"off":"one-time-code"}" aria-label="OTP digit ${i+1}">`).join("")}</div>`;
 function wireOtp(){
@@ -1387,7 +1394,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();closeMe
 function onSearch(v){S.filter=v;$("#q1").value=v;$("#q2").value=v;renderLibrary()}
 $("#q1").addEventListener("input",e=>{onSearch(e.target.value);if(S.view!=="library"&&e.target.value)go("library")});
 $("#q2").addEventListener("input",e=>onSearch(e.target.value));
-
 
 /* ========================= SITE BAR / ONLINE / TERMS ========================= */
 async function loadSite(){
