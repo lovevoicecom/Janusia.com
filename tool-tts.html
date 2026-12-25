@@ -751,14 +751,15 @@ function dialog({title,html,input,value,ok,danger,cancel}){
 let _db=null;
 function idb(){return _db||(_db=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error("no idb"));const r=indexedDB.open("janusia",1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("history"))d.createObjectStore("history",{keyPath:"id"}).createIndex("createdAt","createdAt")};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
 async function tx(mode,fn){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("history",mode);let out;const rq=fn(t.objectStore("history"));if(rq)rq.onsuccess=()=>{out=rq.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+const MEMH=[];
 const H={
-  all:()=>tx("readonly",s=>s.getAll()).catch(()=>null),
-  put:r=>tx("readwrite",s=>s.put(r)).catch(()=>null),
-  del:id=>tx("readwrite",s=>s.delete(id)).catch(()=>null),
-  clear:()=>tx("readwrite",s=>s.clear()).catch(()=>null),
+  async all(){const a=await tx("readonly",s=>s.getAll()).catch(()=>null);return(a||[]).concat(MEMH.filter(m=>!(a||[]).some(x=>x.id===m.id)))},
+  async put(r){const ok=await tx("readwrite",s=>s.put(r)).then(()=>true).catch(()=>false);if(!ok)MEMH.push(r);return ok},
+  async del(id){const i=MEMH.findIndex(x=>x.id===id);if(i>=0)MEMH.splice(i,1);return tx("readwrite",s=>s.delete(id)).catch(()=>null)},
+  async clear(){MEMH.length=0;return tx("readwrite",s=>s.clear()).catch(()=>null)},
   async purge(){const a=await H.all();if(!a)return;const lim=Date.now()-7*864e5;for(const r of a)if(r.createdAt<lim)await H.del(r.id)}
 };
-const owner=()=>String((S.user&&(S.user.id||S.user.uid||S.user.refCode))||"");
+const owner=()=>String((S.user&&(S.user.email||S.user.id||S.user.uid||S.user.refCode))||"").toLowerCase();
 
 /* ========================= PLAYER ========================= */
 let playing=null;
@@ -918,7 +919,7 @@ async function renderTrio(){
   $("#ovCard").innerHTML=`<div class="ch"><span class="ic">${ic('<path d="M4 20V10M9 20V4M14 20v-8M19 20V7"/>')}</span><h3>Account Overview</h3><button class="va" data-act="go" data-v="profile">View All →</button></div>
   <div class="row" style="gap:20px;flex-wrap:nowrap"><div class="donut"><svg viewBox="0 0 120 120"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(150,150,200,.22)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="url(#dg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><b>${u?pct+"%":"—"}</b></div>
   <div style="min-width:0"><div style="font-weight:700">${u?esc(planName()):"Not signed in"}</div><div style="color:var(--mu);font-weight:600;margin:4px 0 12px;font-size:13.5px">${u&&exp?(isPaid()?"Valid till: ":"Resets: ")+esc(fmtDay(exp)):"Characters remaining"}</div><button class="btn p sm" data-act="go" data-v="plans">Manage Plan →</button></div></div>`;
-  const hist=(await H.all())||[];const mine=hist.filter(r=>!r.owner||r.owner===owner()).sort((a,b)=>b.createdAt-a.createdAt).slice(0,3);
+  const hist=(await H.all())||[];const mine=hist.filter(r=>!r.owner||r.owner===owner()||!S.user).sort((a,b)=>b.createdAt-a.createdAt).slice(0,3);
   const items=mine.map(r=>({t:"Voice Generated - "+fmt(r.chars)+" chars",time:r.createdAt,c:"#22c55e",p:'<path d="M5 12l5 5 9-10"/>'}));
   S.notifs.slice(0,3).forEach(x=>items.push({t:x.title,time:new Date(x.createdAt).getTime()||Date.now(),c:"#8b5cf6",p:'<path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/>'}));
   items.sort((a,b)=>b.time-a.time);
@@ -1103,7 +1104,7 @@ async function showResult(blob,m){
   const pl=makePlayer(url);$("#resPlayer").appendChild(pl);R.classList.add("on");R.scrollIntoView({behavior:"smooth",block:"nearest"});
   pl._audio.play().then(()=>{playing=pl._audio;$(".pp",pl).innerHTML=ICON.pause}).catch(()=>{});
   const dur=await audioDuration(blob);
-  await H.put({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),owner:owner(),createdAt:Date.now(),text:m.text,voice:m.vName,language:m.lang,format:ext,chars:m.text.length,duration:dur,blob});
+  try{await H.put({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),owner:owner(),createdAt:Date.now(),text:m.text,voice:m.vName,language:m.lang,format:ext,chars:m.text.length,duration:dur,blob})}catch(_){}
   renderHistory();renderTrio();
 }
 
@@ -1113,7 +1114,7 @@ async function renderHistory(){
   const box=$("#histList");histUrls.forEach(u=>URL.revokeObjectURL(u));histUrls=[];
   const all=await H.all();
   if(all===null){box.innerHTML='<div class="empty">History is not available in this browser mode.</div>';return}
-  const mine=all.filter(r=>!r.owner||r.owner===owner()).sort((a,b)=>b.createdAt-a.createdAt);
+  const mine=all.filter(r=>!r.owner||r.owner===owner()||!S.user).sort((a,b)=>b.createdAt-a.createdAt);
   if(!mine.length){box.innerHTML='<div class="empty">No generations yet. Your voices appear here for 7 days.</div>';return}
   box.innerHTML="";
   mine.forEach(r=>{

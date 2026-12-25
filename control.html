@@ -136,9 +136,12 @@ async prices(){
 },
 async keys(){
   const set=KS.set||"",qs="?"+(set?"set="+set+"&":"")+"shard="+KS.shard+(KS.q?"&q="+encodeURIComponent(KS.q):"");
-  const d=await call(W.FREE,"/admin/keys"+qs);KS.set=d.set;const c=d.counts||{free:0,paid:0,both:0},nsh=(d.shards||{})[d.set]||1;
+  const d=await call(W.FREE,"/admin/keys"+qs);KS.set=d.set;
+  const pd=await call(W.PAID,"/admin/keys?set=free").catch(()=>null);const nF=d.total,nP=pd?pd.total:null;
+  const same=nP!==null&&nP===nF;
+  const srv=`<div class="card"><h3>Voice servers</h3><div class="row"><span class="chip ${nF?"g":"r"}">Free server: ${fmt(nF)} keys</span><span class="chip ${nP===null?"r":nP?"g":"r"}">Paid server: ${nP===null?"not reachable":fmt(nP)+" keys"}</span><button class="btn sm" data-a="key-sync">Copy all keys to the paid server</button></div>${nF&&nP!==null&&!same?'<p style="color:#fca5a5;font-weight:700;margin:10px 0 0">The two servers show different key counts. Bind the SAME ENGINE_KV namespace to both voice workers, or press the button above to copy the keys.</p>':nF===0?'<p style="color:#fca5a5;font-weight:700;margin:10px 0 0">No keys yet. Voice generation cannot work until you add at least one key below.</p>':'<p style="color:#86efac;font-weight:700;margin:10px 0 0">Keys are shared correctly. Press Test on any key to run a real voice test on all three models.</p>'}</div>`;const c=d.counts||{free:0,paid:0,both:0},nsh=(d.shards||{})[d.set]||1;
   const tab=x=>`<button class="btn sm ${d.set===x?"p":""}" data-a="key-set" data-p='${J({set:x})}'>${x==="free"?"Free users":x==="paid"?"Paid users":"Both"} (${fmt(c[x])})</button>`;
-  return `<div class="card"><h3>Add API keys (unlimited)</h3>
+  return srv+`<div class="card"><h3>Add API keys (unlimited)</h3>
   <div class="row"><select class="i" id="kP" style="max-width:200px"><option value="free">Free users pool</option><option value="paid">Paid users pool</option><option value="both">Both pools</option></select><input class="i" id="kL" placeholder="Label (optional)" style="max-width:220px"></div>
   <label class="l">Paste one API key per line. You can paste hundreds or lakhs at once; they are saved in batches of 100.</label>
   <textarea class="i" id="kK" rows="6" autocomplete="off" placeholder="key 1&#10;key 2&#10;key 3"></textarea>
@@ -234,7 +237,13 @@ async "key-add"(){
     const r=await act(()=>call(W.FREE,"/admin/keys/add",{json:{keys:chunk,pool:val("kP"),label:val("kL")||"Key"}}));if(!r){toast("Stopped. "+added+" keys were added before the error.","err");break}
     added+=r.added||0;dup+=r.dup||0;
   }
-  toast(added+" keys added"+(dup?", "+dup+" duplicates skipped":""),added?"ok":"err");rel()},
+  let pw="";
+  try{for(let i=0;i<lines.length;i+=100)await call(W.PAID,"/admin/keys/add",{json:{keys:lines.slice(i,i+100),pool:val("kP"),label:val("kL")||"Key"}})}catch(e){pw=" (paid server: "+e.message+")"}
+  toast(added+" keys added"+(dup?", "+dup+" already existed":"")+pw,added||dup?"ok":"err");rel()},
+async "key-sync"(){
+  let n=0,from=0;const all=[];
+  for(const set of ["free","paid","both"]){for(let sh=0;sh<2000;sh++){const d=await act(()=>call(W.FREE,"/admin/keys/export?set="+set+"&shard="+sh));if(!d||!d.keys||!d.keys.length)break;for(let i=0;i<d.keys.length;i+=100){const r=await act(()=>call(W.PAID,"/admin/keys/add",{json:{keys:d.keys.slice(i,i+100).map(k=>({key:k.key,label:k.label})),pool:set}}));if(r)n+=r.added||0}if(sh>=(d.shards||1)-1)break}}
+  toast("Copied "+n+" keys to the paid server","ok");rel()},
 "key-set"(p){KS.set=p.set;KS.shard=0;KS.q="";rel()},
 "key-pg"(p){KS.shard=Math.max(0,KS.shard+p.d);rel()},
 "key-q"(){KS.q=(val("kQ")||"").trim();KS.shard=0;rel()},
@@ -245,7 +254,8 @@ async "key-bulk"(p){
 async "key-tog"(p){if(await act(()=>call(W.FREE,"/admin/keys/toggle",{json:p}),"Updated"))rel()},
 async "key-pool"(p){await act(()=>call(W.FREE,"/admin/keys/pool",{json:p}),"Pool changed")},
 async "key-del"(p){if(!confirm("Delete this key?"))return;if(await act(()=>call(W.FREE,"/admin/keys/delete",{json:p}),"Deleted"))rel()},
-async "key-test"(p){const d=await act(()=>call(W.FREE,"/admin/keys/test",{json:p}));if(d)toast(d.ok?"Key works"+(d.balance?" · "+JSON.stringify(d.balance).slice(0,80):""):"Key failed ("+d.status+")",d.ok?"ok":"err")},
+async "key-test"(p){toast("Testing... please wait","ok");const d=await act(()=>call(W.FREE,"/admin/keys/test",{json:p}));if(!d)return;
+  modal(`<h3>Voice test result</h3>`+(d.results||[]).map(x=>`<div class="row" style="justify-content:space-between;margin:8px 0"><b>${esc(x.model)}</b><span class="chip ${x.ok?"g":"r"}">${x.ok?"Working":"Failed ("+x.status+")"}</span></div><small style="color:var(--mu)">${esc(x.message||"")}</small>`).join("")+`<div class="row" style="margin-top:14px"><button class="btn" data-a="close">Close</button></div>`)},
 async "voice-save"(){if(await act(()=>call(W.LIB,"/admin/voices/save",{json:{name:val("vN"),referenceId:val("vR"),language:val("vL"),style:val("vS"),tier:val("vT"),imageUrl:val("vI")}}),"Voice saved"))rel()},
 async "voice-vis"(p){if(await act(()=>call(W.LIB,"/admin/voices/save",{json:{...p.v,enabled:p.v.enabled===false}}),"Updated"))rel()},
 async "voice-del"(p){if(!confirm("Delete this voice?"))return;if(await act(()=>call(W.LIB,"/admin/voices/delete",{json:p}),"Deleted"))rel()},
