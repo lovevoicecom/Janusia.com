@@ -508,7 +508,7 @@ details.fq p{margin-top:10px;color:var(--mu);font-weight:600}
 
       <!-- HISTORY -->
       <section class="view" id="v-history">
-        <div class="row" style="justify-content:space-between;margin-bottom:16px"><div><div class="vt">Generation History</div><div class="vs" style="margin:0">Saved on this device for 7 days.</div></div><button class="btn d sm" data-act="hist-clear">Clear All</button></div>
+        <div class="row" style="justify-content:space-between;margin-bottom:16px"><div><div class="vt">Generation History</div><div class="vs" style="margin:0">Your voices are saved on our server for 30 days. Play or download them any time.</div></div><button class="btn d sm" data-act="hist-clear">Clear All</button></div>
         <div class="card" id="histList"></div>
       </section>
 
@@ -610,7 +610,7 @@ details.fq p{margin-top:10px;color:var(--mu);font-weight:600}
             <details class="fq"><summary>What is the script length limit?</summary><p>Free accounts can generate up to 5,000 characters per script. Active paid passes allow up to 100,000 characters per script.</p></details>
             <details class="fq"><summary>How many voice clones can I save?</summary><p>Free accounts can save up to 3 voice clones. Paid plans have unlimited clones.</p></details>
             <details class="fq"><summary>How do I activate a plan?</summary><p>Pay by UPI from the Plans page, submit your 12-digit UTR number, and your pass is activated once payment is verified. You can then press Activate under My Payments.</p></details>
-            <details class="fq"><summary>How long are my generations saved?</summary><p>Generated audio is saved on your device for 7 days and can be downloaded again from Generation History.</p></details>
+            <details class="fq"><summary>How long are my generations saved?</summary><p>Every voice you generate is saved on our server for 30 days. You can play and download it again from Generation History on any device.</p></details>
           </div>
           <div class="card" style="grid-column:1/-1"><div class="ch"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><h3>Connection Check</h3><button class="btn p sm" id="diagBtn" data-act="diag">Run Check</button><button class="btn sm hide" id="diagCopy" data-act="diag-copy">Copy Report</button></div><p style="color:var(--mu);font-weight:600;margin-bottom:12px">Tests every server route this page uses. A red row means that route is missing or misnamed on the server.</p><div id="diagOut"></div></div>
           <div class="card help" style="flex-direction:column;align-items:flex-start;gap:14px"><h3>Contact Support</h3><p style="margin:0">Need help with payment, activation or your account? Reach our team any time.</p><div class="row"><a class="btn p" href="https://t.me/Janusia10" target="_blank" rel="noopener">Telegram: @Janusia10 →</a><a class="btn g" id="supMail" href="#">E-mail Support →</a></div><small id="supMailTxt" style="color:var(--mu);font-weight:600"></small></div>
@@ -646,7 +646,7 @@ const CFG={
   TURNSTILE_KEY:(window.JV_TURNSTILE||"0x4AAAAAAG-TEOMHwJmSMjC9"),
   /* optional intro video (put the file next to this page). Leave as is if you have no video yet. */
   INTRO_VIDEO:"assets/intro.mp4",INTRO_POSTER:"",
-  TG:"https://t.me/Janusia10",SUPPORT_EMAIL:"ashishkr88as@gmail.com",SITE:"https://janusia.in",
+  TG:"https://t.me/Janusia10",SUPPORT_EMAIL:"ashishkr88as@gmail.com",HISTORY_API:"",SITE:"https://janusia.in",
   UPI_ID:"Q442191271@ybl",UPI_NAME:"Mrs Sangita Devi",
   FREE_MONTHLY:20000,FREE_SCRIPT:5000,PAID_SCRIPT:100000,FREE_CLONES:3,
   LOGO_FILE:"assets/logo-j.png",LOGO_DATA:"data:image/png;base64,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"
@@ -727,10 +727,14 @@ async function api(base,path,o={}){
 const eng=()=>isPaid()?CFG.PAID_API:CFG.FREE_API;
 /* paid and free accounts use different voice servers; if we picked the wrong one the server tells us and we retry once */
 async function engApi(path,o){
+  const fb=p=>p+(p.includes("?")?"&":"?")+"fb=1";
+  const other=()=>isPaid()?CFG.FREE_API:CFG.PAID_API;
   try{return await api(eng(),path,o)}
   catch(e){
     if(e&&e.code==="use_paid"){S.forcePaid=true;return await api(CFG.PAID_API,path,o)}
     if(e&&e.code==="use_free"){S.forcePaid=false;S.usage&&(S.usage.paid=false);return await api(CFG.FREE_API,path,o)}
+    /* the Pro server could not serve (no keys, 401/404/5xx, network): a paying user is served by the other server instead of an error */
+    if(isPaid()&&e&&(e.code==="nokeys"||e.status===0||e.status===401||e.status===404||e.status>=500)&&e.code!=="auth")return await api(CFG.FREE_API,fb(path),o);
     throw e}
 }
 const unavailable=e=>e&&(e.status===404||e.status===501||e.status===0);
@@ -752,12 +756,21 @@ let _db=null;
 function idb(){return _db||(_db=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error("no idb"));const r=indexedDB.open("janusia",1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("history"))d.createObjectStore("history",{keyPath:"id"}).createIndex("createdAt","createdAt")};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
 async function tx(mode,fn){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("history",mode);let out;const rq=fn(t.objectStore("history"));if(rq)rq.onsuccess=()=>{out=rq.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
 const MEMH=[];
+const srvHist=()=>!!(CFG.HISTORY_API&&S.token&&S.user);
 const H={
-  async all(){const a=await tx("readonly",s=>s.getAll()).catch(()=>null);return(a||[]).concat(MEMH.filter(m=>!(a||[]).some(x=>x.id===m.id)))},
-  async put(r){const ok=await tx("readwrite",s=>s.put(r)).then(()=>true).catch(()=>false);if(!ok)MEMH.push(r);return ok},
-  async del(id){const i=MEMH.findIndex(x=>x.id===id);if(i>=0)MEMH.splice(i,1);return tx("readwrite",s=>s.delete(id)).catch(()=>null)},
-  async clear(){MEMH.length=0;return tx("readwrite",s=>s.clear()).catch(()=>null)},
-  async purge(){const a=await H.all();if(!a)return;const lim=Date.now()-7*864e5;for(const r of a)if(r.createdAt<lim)await H.del(r.id)}
+  async all(){
+    if(srvHist()){try{const d=await api(CFG.HISTORY_API,"/history/list");return(d.items||[]).map(i=>({id:i.id,createdAt:i.createdAt,text:i.text,voice:i.voice,language:i.language,format:i.format,chars:i.chars,duration:i.duration,model:i.model,fileName:i.fileName,playUrl:i.playUrl,downloadUrl:i.downloadUrl,daysLeft:i.expiresInDays,owner:""}))}catch(e){return[]}}
+    const a=await tx("readonly",s=>s.getAll()).catch(()=>null);return(a||[]).concat(MEMH.filter(m=>!(a||[]).some(x=>x.id===m.id)))},
+  async put(r){
+    if(srvHist()){try{const fd=new FormData();fd.append("audio",r.blob,r.fileName||"voice."+r.format);["text","voice","language","format","chars","duration","model","fileName"].forEach(k=>fd.append(k,r[k]==null?"":r[k]));await api(CFG.HISTORY_API,"/history/save",{form:fd,timeout:120000});return true}catch(e){toast("Could not save this voice to your history: "+(e.message||"error"),"err");return false}}
+    const ok=await tx("readwrite",s=>s.put(r)).then(()=>true).catch(()=>false);if(!ok)MEMH.push(r);return ok},
+  async del(id){
+    if(srvHist()){try{await api(CFG.HISTORY_API,"/history/"+encodeURIComponent(id),{method:"DELETE"})}catch(e){}return}
+    const i=MEMH.findIndex(x=>x.id===id);if(i>=0)MEMH.splice(i,1);return tx("readwrite",s=>s.delete(id)).catch(()=>null)},
+  async clear(){
+    if(srvHist()){try{await api(CFG.HISTORY_API,"/history/clear",{json:{}})}catch(e){}return}
+    MEMH.length=0;return tx("readwrite",s=>s.clear()).catch(()=>null)},
+  async purge(){if(srvHist())return;const a=await H.all();if(!a)return;const lim=Date.now()-30*864e5;for(const r of a)if(r.createdAt<lim)await H.del(r.id)}
 };
 const owner=()=>String((S.user&&(S.user.email||S.user.id||S.user.uid||S.user.refCode))||"").toLowerCase();
 
@@ -1104,7 +1117,7 @@ async function showResult(blob,m){
   const pl=makePlayer(url);$("#resPlayer").appendChild(pl);R.classList.add("on");R.scrollIntoView({behavior:"smooth",block:"nearest"});
   pl._audio.play().then(()=>{playing=pl._audio;$(".pp",pl).innerHTML=ICON.pause}).catch(()=>{});
   const dur=await audioDuration(blob);
-  try{await H.put({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),owner:owner(),createdAt:Date.now(),text:m.text,voice:m.vName,language:m.lang,format:ext,chars:m.text.length,duration:dur,blob})}catch(_){}
+  try{await H.put({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),owner:owner(),createdAt:Date.now(),text:m.text,voice:m.vName,language:m.lang,format:ext,chars:m.text.length,duration:dur,blob,model:m.model||"",fileName:fileName(m.vName,ext)})}catch(_){}
   renderHistory();renderTrio();
 }
 
@@ -1115,11 +1128,11 @@ async function renderHistory(){
   const all=await H.all();
   if(all===null){box.innerHTML='<div class="empty">History is not available in this browser mode.</div>';return}
   const mine=all.filter(r=>!r.owner||r.owner===owner()||!S.user).sort((a,b)=>b.createdAt-a.createdAt);
-  if(!mine.length){box.innerHTML='<div class="empty">No generations yet. Your voices appear here for 7 days.</div>';return}
+  if(!mine.length){box.innerHTML='<div class="empty">No generations yet. Your voices are kept here for 30 days.</div>';return}
   box.innerHTML="";
   mine.forEach(r=>{
-    const url=URL.createObjectURL(r.blob);histUrls.push(url);const el=document.createElement("div");el.className="hi";
-    el.innerHTML=`<div class="t"><div><b>${esc(r.voice)}</b> <span class="chip">${esc(r.language)}</span> <span class="chip c">${esc(String(r.format).toUpperCase())}</span></div><small style="color:var(--mu);font-weight:600">${esc(fmtDate(r.createdAt))} · ${fmt(r.chars)} chars${r.duration?" · "+mmss(r.duration):""}</small></div><p>${esc(r.text)}</p><div class="pl"></div><div class="row"><a class="btn cy sm" href="${url}" download="${esc(fileName(r.voice,r.format))}">Download</a><button class="btn sm" data-act="hist-text" data-id="${esc(r.id)}">Reuse Text</button><button class="btn d sm" data-act="hist-del" data-id="${esc(r.id)}">Delete</button></div>`;
+    const url=r.playUrl||URL.createObjectURL(r.blob);if(!r.playUrl)histUrls.push(url);const el=document.createElement("div");el.className="hi";
+    el.innerHTML=`<div class="t"><div><b>${esc(r.voice)}</b> <span class="chip">${esc(r.language)}</span> <span class="chip c">${esc(String(r.format).toUpperCase())}</span></div><small style="color:var(--mu);font-weight:600">${esc(fmtDate(r.createdAt))} · ${fmt(r.chars)} chars${r.duration?" · "+mmss(r.duration):""}</small></div><p>${esc(r.text)}</p><div class="pl"></div><div class="row"><a class="btn cy sm" href="${esc(r.downloadUrl||url)}" download="${esc(r.fileName||fileName(r.voice,r.format))}">Download</a><button class="btn sm" data-act="hist-text" data-id="${esc(r.id)}">Reuse Text</button><button class="btn d sm" data-act="hist-del" data-id="${esc(r.id)}">Delete</button></div>`;
     $(".pl",el).appendChild(makePlayer(url));box.appendChild(el);
   });
 }
@@ -1238,18 +1251,27 @@ function loadTurnstile(){
   return _tsLoad;
 }
 /* Security check: Cloudflare Turnstile if a site key is set, otherwise the built-in picture check from the account server */
-async function loadCaptcha(){
+async function loadCaptcha(force){
   const el=$("#cf");if(!el)return;A.cap="";A.capId="";A.cm="";
   el.innerHTML='<div style="color:var(--mu);font-weight:600">Loading security check...</div>';
-  try{
-    const d=await api(CFG.AUTH_API,"/auth/captcha",{auth:false});
-    if(d.mode==="turnstile"){
-      const key=CFG.TURNSTILE_KEY||d.siteKey||"";
-      if(!key){el.innerHTML='<div class="err">Security check is not available. Please try again later.</div>';return}
-      A.cm="ts";await loadTurnstile();el.innerHTML="";
-      A.wid=turnstile.render(el,{sitekey:key,theme:document.documentElement.dataset.theme==="light"?"light":"dark",callback:t=>{A.cap=t},"expired-callback":()=>{A.cap=""},"error-callback":c=>{A.cap="";el.innerHTML='<div class="err">Security check could not load (code '+esc(String(c||"unknown"))+'). Check that janusia.in is added to this widget in Cloudflare, then reload.</div>'}});return}
+  const useImage=async()=>{
+    const d=await api(CFG.AUTH_API,"/auth/captcha?mode=image",{auth:false});
     A.cm="img";A.capId=d.id;
-    el.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center"><img src="${d.svg}" alt="Security check" width="200" height="60" style="border-radius:10px;border:1px solid var(--line)"><button type="button" class="btn sm" data-act="cap-new" aria-label="New picture">↻</button></div><input class="i" id="capIn" autocomplete="off" autocapitalize="characters" maxlength="8" placeholder="Type the letters you see" style="margin-top:8px;text-align:center;letter-spacing:3px;font-weight:800">`;
+    el.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center"><img src="${d.svg}" alt="Security check" width="200" height="60" style="border-radius:10px;border:1px solid var(--line)"><button type="button" class="btn g sm" data-act="cap-new" aria-label="New picture">↻</button></div><input class="i" id="capIn" placeholder="Type the letters shown" autocomplete="off" autocapitalize="characters" maxlength="8" style="margin-top:10px;text-align:center;letter-spacing:4px;font-weight:800">`;
+  };
+  try{
+    if(force==="image"){await useImage();return}
+    const d=await api(CFG.AUTH_API,"/auth/captcha",{auth:false});
+    if(d.mode!=="turnstile"){A.cm="img";A.capId=d.id;
+      el.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center"><img src="${d.svg}" alt="Security check" width="200" height="60" style="border-radius:10px;border:1px solid var(--line)"><button type="button" class="btn g sm" data-act="cap-new" aria-label="New picture">↻</button></div><input class="i" id="capIn" placeholder="Type the letters shown" autocomplete="off" autocapitalize="characters" maxlength="8" style="margin-top:10px;text-align:center;letter-spacing:4px;font-weight:800">`;return}
+    const key=CFG.TURNSTILE_KEY||d.siteKey||"";
+    if(!key){await useImage();return}
+    try{
+      A.cm="ts";await loadTurnstile();el.innerHTML="";
+      let failed=false;const fallback=()=>{if(failed)return;failed=true;A.cm="";loadCaptcha("image").catch(()=>{})};
+      const t=setTimeout(()=>{if(!A.cap&&!el.querySelector("iframe"))fallback()},8000);
+      A.wid=turnstile.render(el,{sitekey:key,theme:document.documentElement.dataset.theme==="light"?"light":"dark",callback:x=>{clearTimeout(t);A.cap=x},"expired-callback":()=>{A.cap=""},"error-callback":()=>{clearTimeout(t);fallback();return true},"unsupported-callback":()=>{clearTimeout(t);fallback()}});
+    }catch(_){await useImage()}
   }catch(e){el.innerHTML='<div class="err">Could not load the security check. Please check your connection and <a href="#" data-act="cap-new" class="lnk">try again</a>.</div>'}
 }
 function capPass(){
@@ -1259,7 +1281,7 @@ function capPass(){
 function capReset(){
   A.cap="";
   if(A.cm==="ts"){try{if(window.turnstile&&A.wid!=null)turnstile.reset(A.wid)}catch(_){}}
-  else loadCaptcha();
+  else loadCaptcha(A.cm==="img"?"image":undefined);
 }
 const otpHTML=()=>`<div class="otp" id="otpRow">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" autocomplete="${i?"off":"one-time-code"}" aria-label="OTP digit ${i+1}">`).join("")}</div>`;
 function wireOtp(){
@@ -1382,7 +1404,7 @@ const ACT={
   "ann-close":el=>{try{sessionStorage.setItem("jv_ann",el.dataset.id)}catch(_){}$("#annbar").classList.add("hide")},"promo-send":sendPromo,"wd-go":doWithdraw,"po-save":savePayout,"po-tab":el=>{$$("[data-act=po-tab]").forEach(b=>b.classList.toggle("on",b===el));$("#poUpi").classList.toggle("hide",el.dataset.t!=="upi");$("#poBank").classList.toggle("hide",el.dataset.t!=="bank")},"asr-go":doAsr,"asr-copy":()=>copyText($("#asrOut").value),"asr-use":()=>{$("#txt").value=$("#asrOut").value.slice(0,maxChars());updCount();go("generator")},"board-refresh":loadBoard,"profile-save":saveProfile,"notif-read":readNotifs,
   star:el=>{S.rating=Number(el.dataset.n);renderReviews()},"rev-submit":submitReview,
   "hist-del":async el=>{await H.del(el.dataset.id);renderHistory();renderTrio()},
-  "hist-clear":async()=>{if(await dialog({title:"Clear all history?",html:"All saved audio on this device will be removed.",ok:"Clear All",danger:true})){await H.clear();renderHistory();renderTrio()}},
+  "hist-clear":async()=>{if(await dialog({title:"Clear all history?",html:"All your saved voices will be permanently deleted.",ok:"Clear All",danger:true})){await H.clear();renderHistory();renderTrio()}},
   "hist-text":async el=>{const a=await H.all();const r=a&&a.find(x=>x.id===el.dataset.id);if(r){$("#txt").value=r.text;updCount();go("generator")}}
 };
 document.addEventListener("click",e=>{
