@@ -1459,12 +1459,11 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
     <div class="cols"><div class="grid">
       <div class="glass grid dvhero">
         <div class="row sb"><h2 style="margin:0">Janusia Developer API</h2><span class="chip" id="dvChip">…</span></div>
-        <p class="small muted">Apni app, bot ya website mein Janusia ki awaaz (text-to-speech) jodo. API key banao, uska characters-limit tay karo, aur code se <code>POST /v1/tts</code> chalao. Characters seedhe <b>aapke Janusia account ke credits</b> se kat-te hain — isliye key ki limit aapke credits se zyada ho hi nahi sakti.</p>
+        <p class="small muted">Apni app mein Janusia ki awaaz jodo. Key ki limit aapke account credits se zyada nahi ho sakti.</p>
       </div>
 
       <div class="glass grid" id="dvLogin" hidden>
         <h3 style="margin:0">🔐 Pehle login karo</h3>
-        <p class="small muted">API key sirf login kiye hue account par banti hai (jis par plan / credits ho).</p>
         <div><button class="btn primary" id="dvLoginBtn" type="button">Login / Signup</button></div>
       </div>
 
@@ -1497,7 +1496,6 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
 
       <div class="glass grid">
         <h3 style="margin:0">⚡ Quick start</h3>
-        <p class="small muted">Neeche <code>YOUR_API_KEY</code> ki jagah apni <code>jn_live_…</code> key lagao. Key kabhi frontend / public GitHub mein mat daalo — apne server par rakho.</p>
         <div class="dvtabs" id="dvLang"><button class="on" data-l="curl">cURL</button><button data-l="js">JavaScript</button><button data-l="py">Python</button><button data-l="php">PHP</button></div>
         <pre class="dvcode" id="dvCode"></pre>
         <div><button class="btn sm" id="dvCopyCode" type="button">📋 Code copy karo</button></div>
@@ -1522,17 +1520,6 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
           <tr><td>429</td><td><code>rate_limited</code> · <code>engine_busy</code></td><td>Bahut tez — <code>retry-after</code> seconds ruko</td></tr>
           <tr><td>503</td><td><code>engine_unavailable</code></td><td>Engine abhi available nahi — characters automatic wapas ho jaate hain</td></tr>
         </table></div>
-        <p class="small muted">✅ Agar voice nahi ban paati (engine error), to kate hue characters apne-aap wapas aa jaate hain.</p>
-      </div>
-
-      <div class="glass grid">
-        <h3 style="margin:0">🛡️ Security tips</h3>
-        <ul class="small muted" style="margin:0;padding-left:18px;display:grid;gap:5px">
-          <li>Key sirf apne <b>server / backend</b> mein rakho — browser JavaScript ya public GitHub mein nahi.</li>
-          <li>Har project ke liye alag key banao, chhoti limit ke saath. Leak ho jaye to <b>Delete</b> ya <b>Rotate</b> dabao — purani key usi pal band.</li>
-          <li>Key ka full text Janusia kabhi store nahi karta (sirf encrypted fingerprint) — isliye kho jaye to dobara nahi dikhegi, Rotate se nayi lo.</li>
-          <li>Owner kisi bhi key ko band kar sakta hai agar misuse dikhe.</li>
-        </ul>
       </div>
     </div></div>
   </section>
@@ -5177,7 +5164,6 @@ const DevApi = (() => {
   async function call(path, body) {
     let r; try { r = await fetch(BASE + path, { method: "POST", headers: { "content-type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ ...(body || {}), token: S.token }) }); } catch (_) { return { ok: false, message: "Developer API server se connect nahi ho paaya. Internet check karo ya thodi der baad try karo." }; }
     let d; try { d = await r.json(); } catch (_) { d = { ok: false, message: "Server ka jawab samajh nahi aaya." }; }
-    if (d.code === "LOGIN") { Auth.clear(); paint(); }
     return d;
   }
   const SNIP = () => {
@@ -5191,11 +5177,11 @@ const DevApi = (() => {
   };
   function paintCode() { el("dvCode").textContent = SNIP(); $$("#dvLang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang)); }
   function paint() {
-    const logged = !!(S.token && S.acct);
+    const logged = !!S.token && !(D && D.loginNeeded);
     el("dvLogin").hidden = logged; el("dvMain").hidden = !logged;
     const chip = el("dvChip"); chip.className = "chip " + (!logged ? "warn" : D && D.cfg && !D.cfg.enabled ? "bad" : "ok");
     chip.textContent = !logged ? "Login chahiye" : D && D.cfg && !D.cfg.enabled ? "Owner ne API pause ki hai" : "API live";
-    if (!logged || !D) return;
+    if (!logged || !D || !D.account) return;
     const a = D.account, c = D.cfg, days = a.expiresAt > Date.now() ? Math.ceil((a.expiresAt - Date.now()) / 864e5) : 0;
     el("dvStats").innerHTML = `<div><small>Account credits</small><b>${fmt(a.credits)}</b></div><div><small>Plan bacha</small><b>${a.active ? days + " din" : "Nahi hai"}</b></div><div><small>Keys</small><b>${D.keys.length} / ${c.maxKeys}</b></div><div><small>API se use</small><b>${fmt(D.totals.chars)}</b></div>`;
     el("dvHint").textContent = `Min ${fmt(Math.min(c.minLimit, a.credits || c.minLimit))} · Max ${fmt(Math.min(a.credits, c.maxLimit))} (aapke credits tak)`;
@@ -5240,6 +5226,7 @@ const DevApi = (() => {
     if (!S.token) { D = null; paint(); return; }
     if (busy) return; busy = true;
     const d = await call("/dev/me"); busy = false;
+    if (d.code === "LOGIN") { D = { loginNeeded: true }; paint(); return; }
     if (d.ok) { D = d; loaded = true; try { Auth.setAcct({ ...(S.acct || {}), credits: d.account.credits, active: d.account.active, expiresAt: d.account.expiresAt }); } catch (_) {} }
     else if (!quiet) { toast("⚠️ " + (d.message || "Developer API load nahi hui")); if (!D) msg(d.message || "Load nahi hui", "bad"); }
     paint();
@@ -5251,6 +5238,7 @@ const DevApi = (() => {
     el("dvSecret").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   async function create() {
+    if (!D || !D.account) { await load(); if (!D || !D.account) return; }
     const name = el("dvName").value.trim() || "My key", limit = Math.floor(+el("dvLimit").value), days = +el("dvDays").value || 0;
     if (!(limit > 0)) { msg("Limit (characters) likho.", "bad"); return; }
     if (limit > D.account.credits) { msg(`Aapke account mein sirf ${fmt(D.account.credits)} credits hain — isse zyada ki key nahi ban sakti.`, "bad"); return; }
