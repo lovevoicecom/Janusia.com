@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://janusia-6.th6tfjh.workers.dev https://janusia6.rani65t.workers.dev https://janusia-dev.th6tfjh.workers.dev https://api.cartesia.ai; base-uri 'none'; form-action 'none'">
+
 <meta name="theme-color" content="#09090c">
 <title>Janusia Admin</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -111,6 +113,10 @@ code.k{background:#0b0b10;border:1px solid var(--line);border-radius:7px;padding
 .hl{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.hl:last-child{border:0}.hl .n{flex:1;min-width:0}.hl .n b{display:block;font-size:13.5px}.hl .n span{font-size:12px;color:var(--mut)}
 .pvw{background:#fff;color:#111;border-radius:12px;padding:22px;font-size:14px}.pvw h4{margin:0 0 10px;font-size:18px}.pvw a{display:inline-block;margin-top:12px;background:#111;color:#fff;border-radius:8px;padding:9px 16px;text-decoration:none;font-weight:600}
 /* responsive */
+.elkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.elkv>div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}.elkv small{display:block;color:var(--mut);font-size:11px;margin-bottom:2px}.elkv b{font-size:13.5px;word-break:break-word}
+.elc{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);min-width:0}.elc.late{border-color:rgba(248,113,113,.45)}
+.sub{background:#0d0d13;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.sub>b{display:block;font-size:12.5px;margin-bottom:8px}
+.mpv{border-radius:18px;padding:22px 18px;text-align:center;color:#fff;background:linear-gradient(180deg,#0b1040,#060818 55%,#0c0733)}.mpv .ci{width:70px;height:70px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:32px}.mpv h4{margin:0 0 4px;font-size:21px}.mpv .sb{color:#c9d2ff;font-size:13px;margin-bottom:10px}.mpv p{margin:0 0 8px;font-size:13.5px;color:#cbd5ff}.mpv .pn{border-radius:12px;margin:12px 0;padding:4px 0;color:#0b1030;text-align:left}.mpv .pn div{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;font-size:13px}.mpv .pn div+div{border-top:1px solid rgba(0,0,0,.09)}.mpv .bt{display:inline-block;margin-top:6px;border-radius:99px;padding:10px 24px;font-weight:800;font-size:13.5px}
 @media(max-width:1280px){.g21{grid-template-columns:1fr}}
 @media(max-width:1024px){
  .side{transform:translateX(-100%);box-shadow:20px 0 60px rgba(0,0,0,.6)}.side.open{transform:none}.scrim.show{display:block}
@@ -210,6 +216,8 @@ const IC={
  key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
  zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+ code:'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14 4-4 16"/>',
+ mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4"/><path d="M12 17h.01"/>'
 };
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${s?` style="width:${s}px;height:${s}px"`:""}>${IC[n]||""}</svg>`;
@@ -254,7 +262,7 @@ $("#lf").addEventListener("submit",async e=>{e.preventDefault();const b=$("#lgo"
 function start(d){tid="";TOK=d.token;try{sessionStorage.setItem("jn_adm",TOK)}catch(_){}$("#lpass").value="";$("#lotp").value="";$("#login").style.display="none";$("#app").style.display="block";idle=Date.now();if(d.warn)setTimeout(()=>alert(d.warn),200);initShell();show("dash");badgeTick();api("/api/admin/health").then(h=>{if(h&&h.ownerEmail)$("#ownMail").textContent=h.ownerEmail})}
 
 /* ================= SHELL / NAV ================= */
-const NAV=[["dash","Overview","layout"],["users","Users","users"],["pay","Payments","card"],["otp","OTP Inbox","inbox"],["mail","Email Campaigns","mail"],["rev","Reviews","star"],["voice","Voice Engine","audio"],["ctl","API Controls","sliders"],["sec","Security Centre","shield"],["credit","API Credit Checker","gauge"],["vault","Key Vault","lock"],["health","System Health","pulse"],["set","Settings","gear"]];
+const NAV=[["dash","Overview","layout"],["users","Users","users"],["pay","Payments","card"],["otp","OTP Inbox","inbox"],["mail","Email Campaigns","mail"],["rev","Reviews","star"],["voice","Voice Engine","audio"],["el","ElevenLabs Orders","mic"],["dev","Developer API","code"],["ctl","API Controls","sliders"],["sec","Security Centre","shield"],["credit","API Credit Checker","gauge"],["vault","Key Vault","lock"],["health","System Health","pulse"],["set","Settings","gear"]];
 let shellDone=false,cur="dash";const loaders={};
 function initShell(){if(shellDone)return;shellDone=true;
   $("#nav").innerHTML=NAV.map(([k,t,i])=>`<a data-t="${k}" tabindex="0" role="button">${ic(i)}<span>${t}</span><em class="bd" id="bd-${k}" hidden></em></a>`).join("")+'<hr><a id="lo" tabindex="0" role="button">'+ic("out")+'<span>Logout</span></a>';
@@ -268,7 +276,7 @@ function initShell(){if(shellDone)return;shellDone=true;
 function closeSide(){$("#side").classList.remove("open");$("#scrim").classList.remove("show")}
 function show(t){cur=t;clearInterval(otpIv);clearInterval(secIv);$$("#nav a[data-t]").forEach(a=>a.classList.toggle("on",a.dataset.t===t));$$("main section").forEach(s=>s.hidden=s.id!=="t-"+t);$("#ttl").textContent=(NAV.find(n=>n[0]===t)||[])[1]||"";scrollTo(0,0);loaders[t]&&loaders[t]()}
 function setBadge(k,n){const b=$("#bd-"+k);if(b){b.hidden=!n;b.textContent=n}}
-async function badgeTick(){if(!TOK)return;try{const d=await api("/api/admin/utr-list");if(d&&d.ok)setBadge("pay",d.items.filter(x=>x.status==="pending").length)}catch(_){}setTimeout(badgeTick,60000)}
+async function badgeTick(){if(!TOK)return;try{const d=await api("/api/admin/utr-list");if(d&&d.ok)setBadge("pay",d.items.filter(x=>x.status==="pending").length);const e=await api("/api/admin/el/list");if(e&&e.ok)setBadge("el",e.orders.filter(o=>o.status==="new"||o.status==="working").length)}catch(_){}setTimeout(badgeTick,60000)}
 const modal=h=>{$("#mbox").innerHTML=h;$("#modal").classList.add("show")},closeM=()=>$("#modal").classList.remove("show");
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
 function closeD(){$("#dlg").classList.remove("show")}
@@ -379,7 +387,7 @@ async function openUser(email){
   const a=d.account,v=a.view;patchAll(a);
   modal(`<div class="mh"><div><h3>${esc(a.email)}</h3><div class="acts" style="margin-top:8px"><span class="chip ${v.active?"ok":""}">${v.active?"Active plan":"No active plan"}</span>${a.blocked?'<span class="chip bad">blocked</span>':'<span class="chip ok">account ok</span>'}${a.sus?'<span class="chip warn">flagged</span>':""}</div></div><button class="btn sm ic" id="xm" aria-label="Close">${ic("x",16)}</button></div>
   <div class="g g3 stk" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${[["Credits",fmt(v.credits)],["Spent",inr(v.spent)],["Generations",fmt(v.gens)],["Chars used",fmt(v.charsUsed)],["Joined",dt(v.created)],["Plan expires",v.expiresAt?dt(v.expiresAt):"—"]].map(x=>`<div class="card" style="padding:12px;box-shadow:none"><div class="tiny mut">${x[0]}</div><b style="font-size:14px">${x[1]}</b></div>`).join("")}</div>
-  <div class="g g2 mt"><div class="card" style="box-shadow:none"><h3>Grant credits</h3><label class="l">Characters</label><input id="mG" type="number" min="1" placeholder="e.g. 50000"><label class="l">Validity (days)</label><input id="mD" type="number" value="30"><button class="btn pri mt" id="bG">Add credits</button></div>
+  <div class="g g2 mt"><div class="card" style="box-shadow:none"><h3>Grant credits</h3><label class="l">Characters</label><input id="mG" type="number" min="1" placeholder="e.g. 50000"><label class="l">Validity (days)</label><input id="mD" type="number" value="30"><label class="chk"><input type="checkbox" id="mN" checked> User ko "Credits Added" email bhejo</label><button class="btn pri mt" id="bG">Add credits</button></div>
    <div class="card" style="box-shadow:none"><h3>Adjust credits</h3><label class="l">Refund / deduct (characters)</label><input id="mR" type="number" placeholder="characters"><button class="btn mt" id="bR" style="margin-top:8px">Refund</button><label class="l">Set exact credits</label><input id="mS" type="number" placeholder="characters"><button class="btn" id="bS" style="margin-top:8px">Set credits</button></div></div>
   <div class="card mt" style="box-shadow:none"><h3>Account expiry</h3><div class="row"><div><label class="l" style="margin-top:8px">Validity from today (days · 0 removes)</label><input id="mE" type="number" placeholder="e.g. 30"></div><button class="btn" id="bE">Set expiry</button></div></div>
   <div class="acts mt">${a.blocked?`<button class="btn ok" id="bU">${ic("check",15)} Unblock</button>`:`<button class="btn bad" id="bB">${ic("ban",15)} Block account</button>`}${a.sus?`<button class="btn" id="bF">${ic("flag",15)} Remove flag</button>`:""}<button class="btn" id="bM">${ic("mail",15)} Send email</button><button class="btn bad" id="bD">${ic("trash",15)} Delete account</button></div>
@@ -387,7 +395,7 @@ async function openUser(email){
   <h3 class="mt" style="font-size:14px">Payment history</h3>${tbl(["Plan","Amount","Status","UTR"],(d.pays||[]).map(p=>[esc(p.plan),inr(p.amount),stBadge(p.status),`<span class="mono">${esc(p.utr)}</span>`]),false,"No payments")}
   <h3 class="mt" style="font-size:14px">Credit history</h3><div class="log">${(a.log||[]).map(l=>`<div>${dt(l.t)} · <b style="color:${l.d>0?"var(--ok)":"var(--bad)"}">${l.d>0?"+":""}${fmt(l.d)}</b> · ${esc(l.why)} · balance ${fmt(l.bal)}</div>`).join("")||'<div class="mut">No credit activity</div>'}</div>`);
   $("#xm").onclick=closeM;const m=(t,k)=>msg("#mm",t,k),done=async(p,b,ok)=>{const r=await api(p,b);if(!r.ok)return m(r.error||"Fail","bad");m(ok||"Ho gaya ✓","ok");toast(ok||"Ho gaya ✓","ok");setTimeout(()=>openUser(email),400)};
-  $("#bG").onclick=()=>+$("#mG").value>0?done("/api/admin/grant",{email,characters:+$("#mG").value,days:+$("#mD").value||30}):m("Characters daalo","bad");
+  $("#bG").onclick=()=>+$("#mG").value>0?done("/api/admin/grant",{email,characters:+$("#mG").value,days:+$("#mD").value||30,notify:$("#mN").checked}):m("Characters daalo","bad");
   $("#bR").onclick=()=>+$("#mR").value>0?done("/api/admin/refund",{email,characters:+$("#mR").value}):m("Characters daalo","bad");
   $("#bS").onclick=()=>$("#mS").value!==""?done("/api/admin/user-act",{email,act:"setcredits",credits:+$("#mS").value}):m("Credits daalo","bad");
   $("#bE").onclick=()=>$("#mE").value!==""?done("/api/admin/user-act",{email,act:"setexp",days:+$("#mE").value}):m("Days daalo","bad");
@@ -401,7 +409,7 @@ async function openUser(email){
 
 /* ================= PAYMENTS ================= */
 let PF="all";
-loaders.pay=async()=>{const s=$("#t-pay");s.innerHTML=ph("Payments","UTR requests submitted by users — approve or reject after checking your bank.",rbtn("pR"))+`<div class="g g4 s1" id="pS">${sk(4,70).replace(/<div class="sk"/g,'<div class="card sk"')}</div><div class="card mt"><div class="hd"><div class="seg" id="pF">${[["all","All"],["pending","Pending"],["confirmed","Approved"],["rejected","Rejected"]].map(x=>`<button data-f="${x[0]}" class="${PF===x[0]?"on":""}">${x[1]}</button>`).join("")}</div></div><div id="pt">${sk(5,34)}</div></div>`;
+loaders.pay=async()=>{const s=$("#t-pay");s.innerHTML=ph("Payments","UTR requests — pehle bank/UPI app mein <b>amount + UTR</b> match karo, tabhi Approve karo.",rbtn("pR"))+`<div class="g g4 s1" id="pS">${sk(4,70).replace(/<div class="sk"/g,'<div class="card sk"')}</div><div class="card mt"><div class="hd"><div class="seg" id="pF">${[["all","All"],["pending","Pending"],["confirmed","Approved"],["rejected","Rejected"]].map(x=>`<button data-f="${x[0]}" class="${PF===x[0]?"on":""}">${x[1]}</button>`).join("")}</div></div><div id="pt">${sk(5,34)}</div></div>`;
   $("#pR").onclick=loaders.pay;const d=await api("/api/admin/utr-list");if(!d.ok)return $("#pt").innerHTML=`<div class="msg bad">${esc(d.error||"Load nahi hua")}</div>`;
   const it=d.items,sum=f=>it.filter(x=>x.status===f);setBadge("pay",sum("pending").length);
   $("#pS").innerHTML=stat("Pending",fmt(sum("pending").length),inr(sum("pending").reduce((a,x)=>a+x.amount,0)),"clock","w")+stat("Approved",fmt(sum("confirmed").length),inr(sum("confirmed").reduce((a,x)=>a+x.amount,0)),"check","g1")+stat("Rejected",fmt(sum("rejected").length),inr(sum("rejected").reduce((a,x)=>a+x.amount,0)),"x","r")+stat("Total requests",fmt(it.length),"latest 300","card");
@@ -420,29 +428,40 @@ loaders.otp=()=>{const s=$("#t-otp");clearInterval(otpIv);
   $("#oR").onclick=draw;draw();otpIv=setInterval(draw,5000);if(!scanDone&&!scanning)scanAll(()=>{}).catch(()=>{})};
 
 /* ================= EMAIL CAMPAIGNS ================= */
+const MTC={violet:["#7c3aed","#3b82f6","#fff","#c9d2ff","#e8ecff"],blue:["#2563eb","#22d3ee","#fff","#c6e2ff","#e6f1ff"],green:["#16a34a","#4ade80","#06210f","#c8f3d6","#e6f8ec"],gold:["#f59e0b","#fcd34d","#1a1203","#ffe9b0","#fbeed4"]};
 const TPL={
- feat:["New features on Janusia ✨","New on Janusia","We just shipped an update:\n**• Faster voice generation**\n**• New themes** — pick the look you like\n**• Better referral rewards**\nOpen Janusia and try it now."],
- offer:["Special offer on Janusia 🎁","Limited-time offer","For a short time, get **extra discount** on all plans.\nOpen Plans and the offer is applied automatically at checkout."],
- maint:["Scheduled maintenance","Short maintenance","We will be doing a short maintenance. The studio may be unavailable for a few minutes.\nThank you for your patience."],
- thanks:["Thank you for being with Janusia ❤️","Thank you!","Thank you for using Janusia. If you like it, please leave a review inside the app — it helps us a lot."]};
+ feat:{s:"New features on Janusia ✨",h:"New on Janusia",sub:"Fresh features are live",m:"We just shipped an update:\n**• Faster voice generation**\n**• New themes** — pick the look you like\n**• Better referral rewards**\nOpen Janusia and try it now.",th:"violet",ic:"✨",rows:"",cta:"Try it now"},
+ offer:{s:"Special offer on Janusia 🎁",h:"Special Offer",sub:"Limited time only",m:"For a short time, get **extra discount** on all plans. The offer is applied automatically at checkout.",th:"gold",ic:"🎁",rows:"Offer: 10% OFF\nValid till: 7 Jan 2027",cta:"Claim offer"},
+ maint:{s:"Scheduled maintenance",h:"Short maintenance",sub:"We'll be back shortly",m:"We will be doing a short maintenance. The studio may be unavailable for a few minutes.\nThank you for your patience.",th:"blue",ic:"🛠️",rows:"Expected time: 15 minutes",cta:"Open Janusia"},
+ thanks:{s:"Thank you for being with Janusia ❤️",h:"Thank you!",sub:"You make Janusia better",m:"Thank you for using Janusia. If you like it, please leave a review inside the app — it helps us a lot.",th:"green",ic:"💚",rows:"",cta:"Leave a review"},
+ welcome:{s:"Welcome to Janusia 🎙️",h:"Welcome to Janusia!",sub:"Your AI Voice Journey Begins Here",m:"Thank you for joining Janusia!\nTurn any text into natural Hindi, Hinglish & English AI voice, clone voices and invite friends to earn more.",th:"violet",ic:"🎙️",rows:"",cta:"Start Now"},
+ credits:{s:"Credits added to your account 🎁",h:"Credits Added!",sub:"Your Credits are Ready",m:"Start creating amazing voices with your new credits!",th:"gold",ic:"🎁",rows:"Added Credits: 5,000\nValid for: 30 days",cta:"Start Creating"},
+ referral:{s:"Earn rewards — refer Janusia 🤝",h:"Referral Reward!",sub:"Invite friends, earn characters",m:"Share your referral link. You earn characters when a friend signs up and more when they buy a plan.",th:"gold",ic:"🤝",rows:"Friend signs up: +1,000\nFriend buys a plan: +20,000",cta:"Get my link"},
+ voice:{s:"Your voice is ready 🎧",h:"Voice Generated!",sub:"Your Audio is Ready",m:"Your requested voice has been generated successfully. Open Janusia to listen and download it.",th:"blue",ic:"🎧",rows:"",cta:"Open Janusia"},
+ pay:{s:"Payment successful ✅",h:"Payment Successful!",sub:"Your transaction is completed",m:"Your premium plan is now active. Enjoy the best AI voice experience!",th:"green",ic:"✅",rows:"",cta:"Go to Dashboard"}};
 let stopC=false,CR=[];
-const mdHtml=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n/).map(x=>x.trim()?`<p style="margin:0 0 10px">${x}</p>`:"").join("");
+const mdHtml=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n/).map(x=>x.trim()?`<p>${x}</p>`:"").join("");
+const parseRows=t=>String(t||"").split(/\n/).map(l=>{const i=l.indexOf(":");return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:null}).filter(r=>r&&r[0]&&r[1]).slice(0,6);
 loaders.mail=()=>{const s=$("#t-mail");
   s.innerHTML=ph("Email Campaigns","Mail Resend (noreply@janusia.in) se jati hai — delivery Resend Dashboard › Logs mein dikhti hai.")+`<div class="g g2"><div class="card"><h3>Compose</h3><label class="l">Audience</label><select id="eA"><option value="all">All users</option><option value="paid">Paid users</option><option value="free">Free users (never paid)</option><option value="act">Active-plan users</option><option value="exp">Expired plan / no credits</option></select>
-   <label class="l">Template</label><select id="eT"><option value="">— Custom —</option><option value="feat">New Features</option><option value="offer">Special Offer</option><option value="maint">Maintenance</option><option value="thanks">Thank You</option></select>
-   <label class="l">Subject</label><input id="eS" maxlength="120"><label class="l">Heading</label><input id="eH" maxlength="100">
+   <label class="l">Template</label><select id="eT"><option value="">— Custom —</option><option value="feat">New Features</option><option value="offer">Special Offer</option><option value="maint">Maintenance</option><option value="thanks">Thank You</option><option value="welcome">Welcome</option><option value="credits">Credits Added</option><option value="referral">Referral Reward</option><option value="voice">Voice Ready</option><option value="pay">Payment Successful</option></select>
+   <div class="row"><div><label class="l">Colour theme</label><select id="eTh"><option value="violet">Violet / Blue</option><option value="blue">Blue / Cyan</option><option value="green">Green</option><option value="gold">Gold</option></select></div><div style="max-width:110px"><label class="l">Icon</label><input id="eIc" value="✨" maxlength="4" style="text-align:center;font-size:20px"></div></div>
+   <label class="l">Subject</label><input id="eS" maxlength="120"><label class="l">Heading</label><input id="eH" maxlength="100"><label class="l">Sub-heading (optional)</label><input id="eSb" maxlength="90">
    <div class="acts" style="justify-content:space-between;margin-top:12px"><label class="l" style="margin:0">Message (new line = new paragraph)</label><button class="btn sm" id="eBold" type="button"><b>B</b> Bold</button></div><textarea id="eM" style="margin-top:5px"></textarea>
+   <label class="l">Info box (optional) — one per line: <span class="mono">Label: Value</span></label><textarea id="eR" style="min-height:72px" placeholder="Offer: 10% OFF&#10;Valid till: 7 Jan"></textarea>
    <div class="row"><div><label class="l">Button text</label><input id="eB" value="Open Janusia"></div><div><label class="l">Button link (https)</label><input id="eU" value="https://janusia.in"></div></div></div>
-  <div class="g"><div class="card"><h3>Preview</h3><div class="pvw mt" id="eP"></div></div>
+  <div class="g"><div class="card"><h3>Preview</h3><div class="mt" id="eP"></div></div>
    <div class="card"><h3>Send</h3><div class="row mt"><div><input id="eTo" placeholder="Test email (apna)"></div><button class="btn" id="eTb">Send test</button></div><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div id="eC" class="mut">Audience count: —</div><div class="bar" style="margin:12px 0"><i id="ePr"></i></div><div class="acts"><button class="btn pri" id="eSend">${ic("send",15)} Send to audience</button><button class="btn bad" id="eStop" disabled>Stop</button></div><div class="msg" id="eMsg"></div></div></div></div>
   <div class="card mt"><div class="hd"><h3>Delivery results</h3><button class="btn sm" id="eCsv">${ic("down",14)} CSV</button></div><div id="eL"><div class="empty">Results campaign send hone ke baad yahan dikhenge</div></div></div>`;
   const aud=()=>{const v=$("#eA").value;return ALL.filter(a=>!a.blocked&&(v==="all"||(v==="paid"&&isPaid(a))||(v==="free"&&!isPaid(a))||(v==="act"&&isAct(a))||(v==="exp"&&!isAct(a))))};
   const cnt=()=>{if($("#eC"))$("#eC").textContent=scanDone?"Audience: "+fmt(aud().length)+" users (blocked excluded)":"Users load ho rahe hain… ("+fmt(ALL.length)+")"};
-  const prev=()=>{$("#eP").innerHTML=`<h4>${esc($("#eH").value||"Heading")}</h4>${mdHtml($("#eM").value||"Your message appears here…")}${$("#eB").value?`<a href="#" onclick="return false">${esc($("#eB").value)}</a>`:""}`};
+  const prev=()=>{const c=MTC[$("#eTh").value]||MTC.violet,g=`linear-gradient(135deg,${c[0]},${c[1]})`,rows=parseRows($("#eR").value);
+    $("#eP").innerHTML=`<div class="mpv" style="border:1px solid ${c[0]}"><div class="ci" style="background:${g}">${esc($("#eIc").value||"✨")}</div><h4>${esc($("#eH").value||"Heading")}</h4>${$("#eSb").value?`<div class="sb" style="color:${c[3]}">${esc($("#eSb").value)}</div>`:""}${mdHtml($("#eM").value||"Your message appears here…")}${rows.length?`<div class="pn" style="background:${c[4]}">${rows.map(r=>`<div><span style="color:#4a4e73">${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`:""}${$("#eB").value?`<span class="bt" style="background:${g};color:${c[2]}">${esc($("#eB").value)} →</span>`:""}<div style="margin-top:14px;font-size:12px;color:#8f9bd9">Team Janusia · Your Voice. Your Creation.</div></div>`};
   $("#eA").onchange=cnt;if(!scanDone&&!scanning)scanAll(cnt).catch(()=>{});else cnt();const iv=setInterval(()=>{if(cur!=="mail"||!$("#eC"))return clearInterval(iv);cnt()},1000);
-  $("#eT").onchange=e=>{const t=TPL[e.target.value];if(t){$("#eS").value=t[0];$("#eH").value=t[1];$("#eM").value=t[2];prev()}};["eH","eM","eB"].forEach(i=>$("#"+i).addEventListener("input",prev));prev();
+  $("#eT").onchange=e=>{const t=TPL[e.target.value];if(t){$("#eS").value=t.s;$("#eH").value=t.h;$("#eSb").value=t.sub;$("#eM").value=t.m;$("#eTh").value=t.th;$("#eIc").value=t.ic;$("#eR").value=t.rows;$("#eB").value=t.cta;prev()}};
+  ["eH","eSb","eM","eR","eB","eIc","eTh"].forEach(i=>$("#"+i).addEventListener("input",prev));prev();
   $("#eBold").onclick=()=>{const t=$("#eM"),a=t.selectionStart,b=t.selectionEnd,sel=t.value.slice(a,b)||"bold text";t.setRangeText("**"+sel+"**",a,b,"select");t.focus();prev()};
-  const pl=()=>({subject:$("#eS").value.trim(),title:$("#eH").value.trim(),message:$("#eM").value.trim(),ctaText:$("#eB").value.trim(),ctaUrl:$("#eU").value.trim()});
+  const pl=()=>({subject:$("#eS").value.trim(),title:$("#eH").value.trim(),sub:$("#eSb").value.trim(),message:$("#eM").value.trim(),theme:$("#eTh").value,icon:$("#eIc").value.trim(),rows:parseRows($("#eR").value),ctaText:$("#eB").value.trim(),ctaUrl:$("#eU").value.trim()});
   const okUrl=u=>!u||/^https:\/\//i.test(u);
   $("#eTb").onclick=async()=>{const p=pl();if(!p.subject||!p.message)return msg("#eMsg","Subject aur message likho","bad");if(!okUrl(p.ctaUrl))return msg("#eMsg","Button link https:// se shuru hona chahiye","bad");const r=await api("/api/admin/bc-send",{...p,emails:[$("#eTo").value.trim()]}),ok=r.ok&&r.results&&r.results[0]&&r.results[0].ok;msg("#eMsg",ok?"Test mail gayi ✓":(r.error||(r.results&&r.results[0]&&r.results[0].error)||"Fail"),ok?"ok":"bad")};
   const showRes=()=>{const ok=CR.filter(x=>x.ok).length;$("#eL").innerHTML=`<div class="acts" style="margin-bottom:10px"><span class="chip ok">Delivered to Resend: ${fmt(ok)}</span><span class="chip ${CR.length-ok?"bad":""}">Failed: ${fmt(CR.length-ok)}</span></div>`+tbl(["Email","Result"],CR.slice(-200).reverse().map(x=>[esc(x.email),x.ok?'<span class="chip ok">sent</span>':`<span class="chip bad">failed</span> <span class="mut tiny">${esc(x.error||"")}</span>`]),false,"—")};
@@ -472,14 +491,12 @@ const keysCard=(e,id)=>`<div class="card"><div class="hd"><div><h3>API keys</h3>
  <label class="l">Add engine key</label><div class="row"><div><input id="${id}N" type="password" autocomplete="off" placeholder="sk_car_…"></div><button class="btn pri" id="${id}A">${ic("plus",15)} Add key</button></div><div class="msg" id="${id}M"></div><p class="tiny dim" style="margin:0">Keys are validated with the provider before saving. Full keys are never shown again.</p></div>`;
 function bindKeys(id,reload){$$(`[data-kid]`).forEach(b=>b.onclick=async()=>{if(!await confirmBox("Key remove karein?","Ye key engine pool se hat jayegi.",{ok:"Remove",danger:true}))return;await api("/api/admin/engine",{action:"remove",id:b.dataset.kid});toast("Key removed","ok");reload()});
   $("#"+id+"A").onclick=async()=>{const k=$("#"+id+"N").value.trim();if(!k)return msg("#"+id+"M","Key daalo","bad");$("#"+id+"A").disabled=true;msg("#"+id+"M","Provider se check ho raha hai…");const r=await api("/api/admin/engine",{action:"add",key:k});$("#"+id+"A").disabled=false;if(r.ok){toast("Key added ✓","ok");reload()}else msg("#"+id+"M",clean(r.error||"Fail"),"bad")}}
-loaders.voice=async()=>{const s=$("#t-voice");s.innerHTML=ph("Voice Engine","Connected voice engine keys and ElevenLabs orders.",rbtn("vR"))+`<div id="vS" class="g g4 s1">${sk(4,70).replace(/<div class="sk"/g,'<div class="card sk"')}</div><div class="mt" id="vK">${sk(4,34)}</div><div class="card mt"><div class="hd"><h3>ElevenLabs orders</h3></div><div id="lt">${sk(4,34)}</div></div>`;$("#vR").onclick=loaders.voice;
+loaders.voice=async()=>{const s=$("#t-voice");s.innerHTML=ph("Voice Engine","Connected voice engine keys and ElevenLabs orders.",rbtn("vR"))+`<div id="vS" class="g g4 s1">${sk(4,70).replace(/<div class="sk"/g,'<div class="card sk"')}</div><div class="mt" id="vK">${sk(4,34)}</div><div class="card mt"><div class="hd"><div><h3>ElevenLabs orders</h3><p class="hint" style="margin:4px 0 0">Voice name, ID, script, deadline, model, audio/link delivery aur user message — sab alag page par.</p></div><button class="btn pri" data-go="el">Open ElevenLabs Orders</button></div></div>`;$("#vR").onclick=loaders.voice;
   const [e,h]=await Promise.all([api("/api/admin/engine",{action:"list"}),api("/api/admin/health")]),ks=e.keys||[];
   if(!e.ok){$("#vK").innerHTML=`<div class="msg bad">${esc(e.error||"Engine load nahi hua")}</div>`}else{
     $("#vS").innerHTML=stat("Provider status",ks.some(k=>!k.dead)?"Connected":ks.length?"All keys dead":"Not connected","","audio",ks.some(k=>!k.dead)?"g1":"r")+stat("Active keys",fmt(ks.filter(k=>!k.dead).length),"","check","g1")+stat("Dead keys",fmt(ks.filter(k=>k.dead).length),"temporarily failing","alert",ks.some(k=>k.dead)?"w":"")+stat("Total usage",fmt(ks.reduce((a,k)=>a+(k.used||0),0)),"characters","type","b");
     $("#vK").innerHTML=keysCard(e,"vk");bindKeys("vk",loaders.voice)}
-  const d=await api("/api/admin/el/list");if(!d.ok)return $("#lt").innerHTML=`<div class="msg bad">${esc(d.error||"Orders load nahi hue")}</div>`;
-  $("#lt").innerHTML=tbl(["ID","Email","Status","Payment","Chars","Created","Actions"],(d.orders||[]).map(o=>[`<span class="mono">${esc(String(o.id).slice(0,8))}</span>`,esc(o.email||o.em||""),`<span class="chip vio">${esc(o.status)}</span>`,o.paid?'<span class="chip ok">paid</span>':'<span class="chip warn">unpaid</span>',fmt(o.chars||o.len||0),dt(o.created||o.t),`<div class="acts" style="flex-wrap:nowrap"><button class="btn sm" data-a="working" data-id="${esc(o.id)}">Working</button><button class="btn sm" data-a="paid" data-id="${esc(o.id)}">Mark paid</button><button class="btn sm bad" data-a="cancelled" data-id="${esc(o.id)}">Cancel</button><button class="btn sm bad" data-a="del" data-id="${esc(o.id)}">Delete</button></div>`]),false,"No orders yet");
-  $$("#lt button[data-id]").forEach(b=>b.onclick=async()=>{const a=b.dataset.a,id=b.dataset.id;if(a==="del"){if(!await confirmBox("Order delete?","Ye permanent hai.",{ok:"Delete",danger:true}))return;await api("/api/admin/el/delete",{id})}else if(a==="paid")await api("/api/admin/el/update",{id,paid:true});else await api("/api/admin/el/update",{id,status:a});toast("Updated","ok");loaders.voice()})};
+  $$("#t-voice [data-go]").forEach(x=>x.onclick=()=>show(x.dataset.go))};
 
 /* ================= API CONTROLS ================= */
 loaders.ctl=async()=>{const s=$("#t-ctl");s.innerHTML=ph("API Controls","Limits, maintenance pause and access blocking for the studio API.",rbtn("cR"))+`<div id="cc">${sk(6,50)}</div>`;$("#cR").onclick=loaders.ctl;
@@ -610,17 +627,176 @@ loaders.health=async()=>{const s=$("#t-health");s.innerHTML=ph("System Health","
    <div class="card mt"><div class="hd"><h3>Mail test</h3></div><p class="hint">OTP mail yahin se test karo — dono workers se ek-ek mail jayegi.</p><div class="row"><div><input id="hT" placeholder="your@gmail.com"></div><button class="btn pri" id="hB">${ic("send",15)} Send test mail</button></div><div class="msg" id="hm"></div></div>`;
   $("#hB").onclick=async()=>{const to=$("#hT").value.trim();if(!to)return msg("#hm","Email daalo","bad");$("#hB").disabled=true;msg("#hm","Bhej raha hai…");const [r1,r2]=await Promise.all([api("/api/admin/mail-test",{to}),authApi("/api/gw/mail-test",{to})]);$("#hB").disabled=false;msg("#hm","Main worker: "+(r1.ok?"✓ "+(r1.message||"ok"):"✗ "+(r1.error||"fail"))+"  |  Auth worker: "+(r2.ok?"✓ "+(r2.message||"ok"):"✗ "+(r2.error||"fail")),r1.ok&&r2.ok?"ok":"bad")}};
 
+/* ================= PAYMENT QR ACCOUNTS ================= */
+async function payAccts(){const box=$("#pqb");if(!box)return;const d=await api("/api/admin/pay-accts",{action:"get"});if(!box.isConnected)return;if(!d.ok)return box.innerHTML=`<div class="msg bad">${esc(d.error||"Load nahi hua")}</div>`;
+  let L=d.list.map(x=>({...x}));
+  const draw=()=>{box.innerHTML=L.map((x,i)=>`<div class="g g3 stk" data-i="${i}" style="margin-bottom:10px;align-items:end"><div><label class="l" style="margin-top:0">Payee name</label><input data-k="name" value="${esc(x.name)}" maxlength="60"></div><div><label class="l" style="margin-top:0">Label</label><input data-k="tag" value="${esc(x.tag)}" maxlength="40"></div><div class="row" style="flex-wrap:nowrap"><div><label class="l" style="margin-top:0">UPI ID</label><input data-k="pa" value="${esc(x.pa)}" maxlength="70" autocomplete="off"></div><button class="btn bad sm ic" data-rm="${i}" aria-label="Remove" ${L.length<2?"disabled":""}>${ic("trash",14)}</button></div></div>`).join("")+`<div class="acts"><button class="btn" id="pqA" ${L.length>=4?"disabled":""}>${ic("plus",15)} Add account</button><button class="btn pri" id="pqS">Save payment accounts</button></div><div class="msg" id="pqM"></div><p class="tiny dim" style="margin:6px 0 0">${d.isDefault?"Abhi default accounts chal rahe hain (kabhi badle nahi gaye).":"Last change: "+dt(d.at)}</p>`+((d.hist||[]).length?`<h3 class="mt" style="font-size:13px">Change history</h3><div class="log">${d.hist.map(h=>`<div>${dt(h.t)} · ${esc((h.from||[]).join(", "))} → <b>${esc((h.to||[]).join(", "))}</b></div>`).join("")}</div>`:"");
+    $$("#pqb [data-i]").forEach(r=>r.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{L[+r.dataset.i][inp.dataset.k]=inp.value}));
+    $$("#pqb [data-rm]").forEach(b=>b.onclick=()=>{L.splice(+b.dataset.rm,1);draw()});$("#pqA").onclick=()=>{L.push({name:L[0]?L[0].name:"",tag:"QR Scanner",pa:""});draw()};
+    $("#pqS").onclick=async()=>{if(!await confirmBox("Payment account badlein?","Users ko ab ye UPI accounts dikhenge. Aapko ek alert email bhi jayegi.",{word:"CHANGE QR",ok:"Save",danger:true}))return;const r=await api("/api/admin/pay-accts",{action:"set",list:L});if(r.ok){toast("Payment accounts saved ✓","ok");payAccts()}else msg("#pqM",r.error||"Fail","bad")}};
+  draw()}
+
 /* ================= SETTINGS ================= */
 loaders.set=async()=>{const s=$("#t-set");s.innerHTML=ph("Settings","Session, endpoints and panel preferences.")+`<div class="g g2"><div class="card"><h3>Session</h3><div class="list mt"><div><span class="mut">Auto logout</span><b>15 min inactivity</b></div><div><span class="mut">Admin token</span><b>4 hours (password + email OTP)</b></div><div><span class="mut">Token storage</span><b>This tab only</b></div></div><button class="btn bad mt" id="sLo">${ic("out",15)} Sign out now</button></div>
   <div class="card"><h3>Account</h3><div class="list mt" id="sAcc">${sk(2)}</div></div></div>
   <div class="g g2 mt"><div class="card"><h3>Endpoints</h3><div class="list mt"><div><span class="mut">Main API</span><span class="mono tiny">${esc(API)}</span></div><div><span class="mut">Auth worker</span><span class="mono tiny">${esc(AUTHW)}</span></div></div></div>
   <div class="card"><h3>Preferences</h3><label class="l">Default analytics range</label><select id="sRg"><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option></select><div class="acts mt"><button class="btn" id="sClr">Clear saved preferences</button></div><p class="tiny dim" style="margin:10px 0 0">Stored in this browser only (range, auto-refresh, credit-checker plan). Never secrets.</p></div></div>
-  <p class="tiny dim mt">Janusia Admin · v2.0 · 20 Dec 2026</p>`;
+  <div class="card mt" id="pq"><div class="hd"><div><h3>Payment QR accounts</h3><p class="hint" style="margin:4px 0 0">Checkout par jo UPI QR dikhta hai wo yahin se control hota hai. Badalne par aapko alert email jaati hai.</p></div></div><div id="pqb">${sk(3)}</div></div><p class="tiny dim mt">Janusia Admin · v2.2 · 26 Dec 2026</p>`;
   $("#sRg").value=String(RANGE);$("#sRg").onchange=e=>{RANGE=+e.target.value;sset("jn_range",RANGE);toast("Saved","ok")};
   $("#sLo").onclick=async()=>{if(await confirmBox("Sign out?","Is device par admin session band ho jayega.",{ok:"Sign out"}))logout("")};
   $("#sClr").onclick=()=>{["jn_range","jn_secauto","jn_cr_plan","jn_cr_reset"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});RANGE=7;$("#sRg").value="7";toast("Preferences cleared","ok")};
-  const h=await api("/api/admin/health");if($("#sAcc"))$("#sAcc").innerHTML=`<div><span class="mut">Owner email</span><b>${esc(h.ownerEmail||"—")}</b></div><div><span class="mut">Admin 2FA</span><b>${esc(h.twofa||"—")}</b></div><div><span class="mut">Backend version</span><b>${esc(h.version||"—")}</b></div>`};
+  payAccts();const h=await api("/api/admin/health");if($("#sAcc"))$("#sAcc").innerHTML=`<div><span class="mut">Owner email</span><b>${esc(h.ownerEmail||"—")}</b></div><div><span class="mut">Admin 2FA</span><b>${esc(h.twofa||"—")}</b></div><div><span class="mut">Backend version</span><b>${esc(h.version||"—")}</b></div>`};
 
+
+/* ================= ELEVENLABS ORDERS ================= */
+let EL=[],ELCFG={},ELF=sget("jn_elf")||"open",ELQ="",ELB={},elIv=0,ELNOW=Date.now();
+const elPend=o=>o.status==="new"||o.status==="working",ELST={new:["New","warn"],working:["In progress","vio"],ready:["Ready","ok"],cancelled:["Cancelled","bad"]};
+const elLeft=ms=>{const d=ms-Date.now(),a=Math.abs(d),h=Math.floor(a/36e5),m=Math.floor(a%36e5/6e4),t=h>=24?Math.floor(h/24)+"d "+h%24+"h":h+"h "+m+"m";return d<0?"overdue by "+t:t+" left"};
+const fB=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const copyTxt=(t,m)=>{try{navigator.clipboard.writeText(String(t)).then(()=>toast(m||"Copied","ok"),()=>toast("Copy nahi hua","bad"))}catch(_){toast("Copy nahi hua","bad")}};
+function elCard(o){const st=ELST[o.status]||ELST.new,late=elPend(o)&&o.deadline<Date.now(),
+  pay=o.paid?'<span class="chip ok">💰 Paid</span>':o.claimedAt?'<span class="chip warn">⏳ User ne pay kiya — verify karo</span>':'<span class="chip bad">Unpaid</span>';
+  return `<div class="elc${late?" late":""}" data-id="${esc(o.id)}">
+  <div class="acts" style="justify-content:space-between"><div><b>#${esc(o.id)}</b> · ${esc(o.email)}<div class="tiny mut">${dt(o.created)}</div></div><div class="acts"><span class="chip ${st[1]}">${st[0]}</span>${pay}</div></div>
+  <div class="elkv">
+   <div><small>Voice name</small><b>${esc(o.voiceName)}</b></div>
+   <div><small>Voice ID</small><b class="mono">${esc(o.voiceId)}</b> <button class="btn sm ic" data-a="cp" data-v="${esc(o.voiceId)}" title="Copy" aria-label="Copy voice id">${ic("check",13)}</button></div>
+   <div><small>Model</small><b>${esc(o.model)}</b> <button class="btn sm ic" data-a="cp" data-v="${esc(o.model)}" title="Copy" aria-label="Copy model">${ic("check",13)}</button></div>
+   <div><small>Characters</small><b>${fmt(o.chars)}</b></div>
+   <div><small>Needed by (deadline)</small><b>${dt(o.deadline)}</b>${elPend(o)?`<div class="tiny" style="color:${late?"var(--bad)":"var(--mut)"};font-weight:${late?700:400}">${elLeft(o.deadline)}</div>`:""}</div>
+   <div><small>Price (user pays)</small><b>${inr(o.payable)}</b><div class="tiny mut">auto: ${inr(o.price.total)}${o.price.pct?" (rush +"+o.price.pct+"%)":""}</div></div></div>
+  ${o.note?`<div class="log" style="max-height:none;margin-bottom:8px">📝 <b>User note:</b> ${esc(o.note)}</div>`:""}
+  ${o.utr?`<div class="tiny mb" style="margin-bottom:8px">🧾 UTR: <b class="mono">${esc(o.utr)}</b> · ${dt(o.claimedAt)}</div>`:""}
+  <div class="acts"><button class="btn sm pri" data-a="view">${ic("eye",14)} View script</button><button class="btn sm" data-a="dl">${ic("down",14)} Script .txt</button><button class="btn sm" data-a="cs">Copy script</button>${!o.paid?`<button class="btn sm ok" data-a="paid">${ic("check",14)} Mark paid</button>`:""}</div>
+  <div class="sub"><b>Order settings</b><div class="row"><div style="max-width:170px"><label class="l" style="margin-top:0">Final price ₹ (blank = auto)</label><input type="number" min="0" data-f="price" value="${o.override?o.payable:""}"></div><div style="max-width:190px"><label class="l" style="margin-top:0">Status</label><select data-f="status">${Object.entries(ELST).map(([k,v])=>`<option value="${k}"${o.status===k?" selected":""}>${v[0]}</option>`).join("")}</select></div><label class="chk" style="margin:0 0 10px"><input type="checkbox" data-f="paid"${o.paid?" checked":""}> Paid</label></div>
+   <label class="l">💬 Custom message — sirf is user ko dikhega (uske ElevenLabs tab aur “Voice ready” email mein)</label><textarea data-f="note" maxlength="400" style="min-height:70px" placeholder="Jaise: Audio ready hai, 2 jagah pause laga diya hai.">${esc(o.ownerNote||"")}</textarea><div class="acts" style="margin-top:8px"><button class="btn pri sm" data-a="save">Save</button><span class="tiny dim">Ready karte hi user ko email jati hai.</span></div></div>
+  <div class="sub"><b>📤 Taiyaar audio user ko bhejo</b>
+   <div class="row"><div style="flex:3"><input type="url" data-f="link" placeholder="Audio link (Drive / Telegram / koi bhi https link)" value="${esc(o.link||"")}"></div><button class="btn pri sm" data-a="link">🔗 Send link</button></div>
+   <div class="acts" style="margin-top:10px"><label class="btn sm" style="cursor:pointer">🎵 Upload audio file<input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.zip" data-f="file" hidden></label><span class="tiny mut" data-up>${o.file?"✅ Uploaded: "+esc(o.file.name)+" ("+fB(o.file.size)+")":"Max ~128 MB. Bada ho to link bhejo."}</span>${o.file?'<button class="btn sm bad" data-a="rmfile">Remove file</button>':""}</div>
+   <div class="bar" style="margin-top:8px" data-bw hidden><i data-bi></i></div></div>
+  <div class="acts" style="justify-content:flex-end;margin-top:12px"><button class="btn sm bad" data-a="del">${ic("trash",14)} Delete order</button></div></div>`}
+function elPaint(){const box=$("#elL");if(!box)return;const q=ELQ.toLowerCase();
+  const pend=EL.filter(elPend);$("#elS").innerHTML=stat("Open orders",fmt(pend.length),"new + in progress","mic","w")+stat("Overdue",fmt(pend.filter(o=>o.deadline<Date.now()).length),"deadline nikal gayi","clock","r")+stat("Payment to verify",fmt(EL.filter(o=>!o.paid&&o.claimedAt&&o.status!=="cancelled").length),"user ne pay kiya","card","b")+stat("Ready / delivered",fmt(EL.filter(o=>o.status==="ready").length),"","check","g1");
+  setBadge("el",pend.length);
+  let rows=EL.filter(o=>(ELF==="all"||(ELF==="open"?elPend(o):o.status===ELF))&&(!q||(o.email+" "+o.id+" "+o.voiceName+" "+o.voiceId).toLowerCase().includes(q)));
+  rows.sort((a,b)=>elPend(a)&&elPend(b)?a.deadline-b.deadline:elPend(a)?-1:elPend(b)?1:b.updated-a.updated);
+  box.innerHTML=rows.map(elCard).join("")||'<div class="card empty" style="grid-column:1/-1">Is filter mein koi order nahi</div>'}
+async function elLoad(force){const box=$("#elL");if(!box)return;if(!force&&box.contains(document.activeElement)&&document.activeElement.tagName!=="BODY")return;
+  const d=await api("/api/admin/el/list");if(!$("#elL"))return;if(!d.ok){box.innerHTML=`<div class="card"><div class="msg bad">${esc(d.error||"Orders load nahi hue")}</div></div>`;return}
+  EL=d.orders||[];ELCFG=d.cfg||{};elPaint();elCfgFill()}
+function elCfgFill(){const f=$("#elCf");if(!f||f.contains(document.activeElement))return;const c=ELCFG,set=(k,v)=>{const x=$("#cf_"+k);if(x)x.value=v};["perK","min","rush1H","rush1P","rush2H","rush2P","minHours","maxChars"].forEach(k=>set(k,c[k]));set("note",c.note||"");$("#cf_open").checked=c.open!==false;elCfgPrev()}
+function elCfgPrev(){const k=+$("#cf_perK").value||0,m=+$("#cf_min").value||0,p=n=>Math.max(m,Math.ceil(n/1000*k));$("#cf_prev").textContent="5,000 chars = "+inr(p(5000))+" · 20,000 = "+inr(p(20000))+" · 100,000 = "+inr(p(100000))}
+loaders.el=()=>{clearInterval(elIv);const s=$("#t-el");
+  s.innerHTML=ph("ElevenLabs Orders","User ka script, voice name + ID, model, deadline — audio file ya link bhejo aur sirf us user ko custom message do.",`<button class="btn" id="elCB">${ic("sliders",15)} Pricing &amp; settings</button><span class="chip ok"><span class="dot" style="margin:0 2px 0 0"></span>auto-refresh 30s</span>${rbtn("elR")}`)
+   +`<div class="g g4 s1" id="elS"></div>
+   <div class="card mt" id="elCf" hidden><div class="hd"><h3>Pricing &amp; order settings</h3><label class="chk" style="margin:0"><input type="checkbox" id="cf_open"> Orders open</label></div>
+    <div class="g g4 stk"><div><label class="l" style="margin-top:0">₹ per 1,000 chars</label><input id="cf_perK" type="number" min="0"></div><div><label class="l" style="margin-top:0">Minimum order ₹</label><input id="cf_min" type="number" min="0"></div><div><label class="l" style="margin-top:0">Min hours to deadline</label><input id="cf_minHours" type="number" min="0"></div><div><label class="l" style="margin-top:0">Max characters</label><input id="cf_maxChars" type="number" min="100"></div>
+    <div><label class="l">Rush 1: within (hours)</label><input id="cf_rush1H" type="number" min="0"></div><div><label class="l">Rush 1: extra %</label><input id="cf_rush1P" type="number" min="0"></div><div><label class="l">Rush 2: within (hours)</label><input id="cf_rush2H" type="number" min="0"></div><div><label class="l">Rush 2: extra %</label><input id="cf_rush2P" type="number" min="0"></div></div>
+    <label class="l">Note shown to users (optional)</label><input id="cf_note" maxlength="300"><div class="tiny mut mt" id="cf_prev"></div><div class="acts mt"><button class="btn pri" id="cf_save">Save settings</button></div><div class="msg" id="cf_m"></div></div>
+   <div class="card mt"><div class="row"><div><input id="elQ" placeholder="Search email / order ID / voice name" value="${esc(ELQ)}"></div><div class="seg" id="elF" style="flex:0 0 auto">${[["open","Open"],["all","All"],["ready","Ready"],["cancelled","Cancelled"]].map(x=>`<button data-f="${x[0]}" class="${ELF===x[0]?"on":""}">${x[1]}</button>`).join("")}</div></div></div>
+   <div class="g g2 mt" id="elL">${sk(3,160)}</div>`;
+  $("#elR").onclick=()=>elLoad(true);$("#elCB").onclick=()=>{const b=$("#elCf");b.hidden=!b.hidden;if(!b.hidden)elCfgFill()};
+  $("#elQ").oninput=e=>{ELQ=e.target.value.trim();elPaint()};$$("#elF button").forEach(b=>b.onclick=()=>{ELF=b.dataset.f;sset("jn_elf",ELF);$$("#elF button").forEach(x=>x.classList.toggle("on",x===b));elPaint()});
+  ["cf_perK","cf_min"].forEach(i=>$("#"+i).addEventListener("input",elCfgPrev));
+  $("#cf_save").onclick=async()=>{const n=k=>+$("#cf_"+k).value,r=await api("/api/admin/el/cfg",{open:$("#cf_open").checked,perK:n("perK"),min:n("min"),rush1H:n("rush1H"),rush1P:n("rush1P"),rush2H:n("rush2H"),rush2P:n("rush2P"),minHours:n("minHours"),maxChars:n("maxChars"),note:$("#cf_note").value.trim()});
+    msg("#cf_m",r.ok?"Saved ✓ — naye orders ab is price par honge":(r.error||"Fail"),r.ok?"ok":"bad");if(r.ok){ELCFG=r.cfg;toast("Settings saved","ok")}};
+  $("#elL").addEventListener("click",elClick);$("#elL").addEventListener("change",elUpload);
+  elLoad(true);elIv=setInterval(()=>{if(cur!=="el")return clearInterval(elIv);elLoad(false)},30000)};
+async function elClick(e){const b=e.target.closest("[data-a]");if(!b)return;const card=b.closest("[data-id]"),id=card&&card.dataset.id,o=EL.find(x=>x.id===id),a=b.dataset.a;if(a==="cp"){return copyTxt(b.dataset.v)}if(!o)return;
+  const fv=n=>{const x=card.querySelector('[data-f="'+n+'"]');return x?(x.type==="checkbox"?x.checked:x.value.trim()):""};
+  try{
+    if(a==="view"||a==="dl"||a==="cs"){b.disabled=true;const d=await api("/api/admin/el/script",{id});b.disabled=false;if(!d.ok)return toast(d.error||"Script nahi mili","bad");
+      if(a==="cs")return copyTxt(d.text,"Script copy ho gayi");
+      if(a==="dl"){saveBlob(new Blob(["\ufeff"+d.text],{type:"text/plain;charset=utf-8"}),"script-"+String(o.voiceName||"voice").replace(/[^\w-]+/g,"_")+"-"+id+".txt");return toast("Script download ho gayi","ok")}
+      modal(`<div class="mh"><div><h3>Script · #${esc(id)}</h3><div class="tiny mut">${esc(o.email)} · ${esc(o.voiceName)} · ${fmt(d.text.length)} chars</div></div><button class="btn sm ic" id="xm">${ic("x",16)}</button></div><textarea readonly style="min-height:320px;font-size:13px">${esc(d.text)}</textarea><div class="acts mt"><button class="btn pri" id="sCp">Copy</button><button class="btn" id="sDl">${ic("down",15)} Download .txt</button></div>`);
+      $("#xm").onclick=closeM;$("#sCp").onclick=()=>copyTxt(d.text,"Script copy ho gayi");$("#sDl").onclick=()=>saveBlob(new Blob(["\ufeff"+d.text],{type:"text/plain;charset=utf-8"}),"script-"+id+".txt");return}
+    let r;
+    if(a==="paid")r=await api("/api/admin/el/update",{id,paid:true});
+    else if(a==="save"){const pr=fv("price");r=await api("/api/admin/el/update",{id,price:pr===""?null:+pr,status:fv("status"),paid:fv("paid"),ownerNote:fv("note")})}
+    else if(a==="link"){const l=fv("link");if(!l)return toast("Pehle link daalo","bad");if(!/^https:\/\//i.test(l))return toast("Link https:// se shuru hona chahiye","bad");r=await api("/api/admin/el/update",{id,link:l})}
+    else if(a==="rmfile"){if(!await confirmBox("Uploaded audio hata dein?","User ko file nahi dikhegi.",{ok:"Remove",danger:true}))return;r=await api("/api/admin/el/update",{id,clearFile:true})}
+    else if(a==="del"){if(!await confirmBox("Order delete karein?","Script aur audio dono hamesha ke liye hat jayenge.",{word:"DELETE",ok:"Delete",danger:true}))return;r=await api("/api/admin/el/delete",{id})}
+    else return;
+    if(r&&r.ok){toast(a==="link"?"Link bhej diya — user ko Ready + email":a==="del"?"Order deleted":"Saved ✓","ok");elLoad(true)}else toast((r&&r.error)||"Nahi hua","bad")
+  }catch(x){if(b)b.disabled=false}}
+async function elUpload(e){const inp=e.target.closest('input[data-f="file"]');if(!inp||!inp.files||!inp.files[0])return;
+  const f=inp.files[0],card=inp.closest("[data-id]"),id=card.dataset.id,st=card.querySelector("[data-up]"),bw=card.querySelector("[data-bw]"),bi=card.querySelector("[data-bi]"),CH=8*1048576,total=Math.ceil(f.size/CH);inp.value="";
+  if(ELB[id])return toast("Upload chal raha hai","bad");if(total>16)return toast("File bahut badi (max ~128 MB) — link se bhejo","bad");if(!f.size)return toast("File khaali hai","bad");
+  ELB[id]=true;bw.hidden=false;
+  try{for(let n=0;n<total;n++){st.textContent="⏳ Upload ho raha hai… "+Math.round(n/total*100)+"% ("+fB(f.size)+")";bi.style.width=Math.round(n/total*100)+"%";
+      const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),180000),h={"content-type":"application/octet-stream","x-admin-token":TOK};if(SRVPASS)h["x-admin-pass"]=SRVPASS;let r;
+      try{r=await fetch(API+"/api/admin/el/upload?id="+encodeURIComponent(id)+"&n="+n,{method:"POST",headers:h,body:f.slice(n*CH,(n+1)*CH),signal:ctrl.signal})}finally{clearTimeout(tm)}
+      const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw new Error(j.error||("HTTP "+r.status))}
+    const ext=(f.name.split(".").pop()||"").toLowerCase(),guess={mp3:"audio/mpeg",wav:"audio/wav",m4a:"audio/mp4",ogg:"audio/ogg",zip:"application/zip"}[ext],fin=await api("/api/admin/el/finish",{id,name:f.name,type:f.type||guess||"audio/mpeg",size:f.size,chunks:total});
+    if(!fin.ok)throw new Error(fin.error||"Finish fail");bi.style.width="100%";toast("Audio upload ho gayi — user ko Ready + email gayi","ok")
+  }catch(err){st.textContent="❌ "+(err.name==="AbortError"?"Upload timeout":err.message||"Upload fail");toast("Upload fail: "+(err.message||""),"bad")}
+  ELB[id]=false;elLoad(true)}
+
+
+/* ================= DEVELOPER API (alag worker: dev-api-worker.js) ================= */
+const DEVW="https://janusia-dev.th6tfjh.workers.dev";
+let DV={cfg:null,ov:null,rows:[],off:0,total:0,q:""};
+async function dapi(path,body){
+  let r,d;try{r=await fetch(DEVW+path,{method:"POST",headers:{"content-type":"application/json","x-admin-token":TOK||""},body:JSON.stringify(body||{})})}catch(e){return{ok:false,error:"Developer API worker se connect nahi hua. Check karo ki dev-api-worker.js deploy hai aur URL sahi hai."}}
+  try{d=await r.json()}catch(_){d={ok:false,error:"Worker ka jawab samajh nahi aaya ("+r.status+")"}}
+  if(r.status===401&&TOK){logout("Session khatam ho gaya — dobara login karo");throw new Error("session")}
+  return d}
+const dvSt=k=>k.expired?["bad","Expired"]:k.status==="on"?["ok","Active"]:k.status==="admin_off"?["bad","Owner ne band ki"]:["warn","User ne pause ki"];
+loaders.dev=()=>{const s=$("#t-dev");
+  s.innerHTML=ph("Developer API","Users ki API keys, limits aur usage ka poora control. Ye alag worker (janusia-dev) par chalta hai — main worker ko chhua nahi gaya.",`<button class="btn" id="dvR">${ic("refresh",15)} Refresh</button><span class="chip" id="dvW">checking…</span>`)
+   +`<div class="g g4 s1" id="dvS">${sk(1,80)}</div>
+   <div class="card mt"><div class="hd"><h3>Global controls</h3><span class="tiny mut">Turant lagu hote hain</span></div>
+    <div class="g g3 stk"><label class="chk"><input type="checkbox" id="dc_enabled"> Developer API chalu (band = saari keys ruk jayengi)</label><label class="chk"><input type="checkbox" id="dc_create"> Nayi keys banane do</label><label class="chk"><input type="checkbox" id="dc_paidOnly"> Sirf paid users key bana sakein</label></div>
+    <div class="g g4 stk mt"><div><label class="l" style="margin-top:0">Max keys / user</label><input id="dc_maxKeys" type="number" min="1" max="20"></div><div><label class="l" style="margin-top:0">Min key limit (chars)</label><input id="dc_minLimit" type="number" min="1"></div><div><label class="l" style="margin-top:0">Max key limit (chars)</label><input id="dc_maxLimit" type="number" min="100"></div><div><label class="l" style="margin-top:0">Max chars / request</label><input id="dc_maxPerReq" type="number" min="50" max="4000"></div></div>
+    <div class="g g4 stk"><div><label class="l">Rate limit (requests/min/key)</label><input id="dc_rpm" type="number" min="1" max="600"></div><div><label class="l">&nbsp;</label><label class="chk" style="margin:0"><input type="checkbox" id="dc_ipLog"> IP (masked) log karo</label></div></div>
+    <div class="acts mt"><button class="btn pri" id="dcSave">Save controls</button></div><div class="msg" id="dcM"></div></div>
+   <div class="card mt"><div class="hd"><h3>Pichhle 14 din ka usage</h3><span class="tiny mut" id="dvDaysT"></span></div><div id="dvDays" class="tiny mut">…</div></div>
+   <div class="card mt"><div class="hd"><h3>Users &amp; keys</h3></div><div class="row"><div><input id="dvQ" placeholder="Poora Gmail daalo aur Enter dabao (exact search)"></div><button class="btn" id="dvQb">Search</button><button class="btn" id="dvQc">Sab dikhao</button></div><div id="dvL" class="mt">${sk(3,90)}</div><div class="acts mt"><button class="btn" id="dvMore" hidden>Aur dikhao</button></div></div>
+   <div class="card mt"><div class="hd"><h3>Recent API calls</h3></div><div class="wrap"><table><thead><tr><th>Time</th><th>User</th><th>Key</th><th>Chars</th><th>Voice</th><th>Fmt</th><th>IP</th></tr></thead><tbody id="dvRc"><tr><td colspan="7" class="mut">…</td></tr></tbody></table></div></div>`;
+  $("#dvR").onclick=()=>dvLoad();$("#dcSave").onclick=dvSaveCfg;
+  $("#dvQ").onkeydown=e=>{if(e.key==="Enter")$("#dvQb").click()};
+  $("#dvQb").onclick=()=>{DV.q=$("#dvQ").value.trim();DV.rows=[];DV.off=0;dvList()};$("#dvQc").onclick=()=>{$("#dvQ").value="";DV.q="";DV.rows=[];DV.off=0;dvList()};
+  $("#dvMore").onclick=()=>dvList(true);$("#dvL").addEventListener("click",dvClick);
+  dvLoad()};
+async function dvLoad(){
+  const o=await dapi("/dev/admin/overview");
+  if(!o.ok){$("#dvW").className="chip bad";$("#dvW").textContent="Worker offline";$("#dvS").innerHTML=`<div class="card" style="grid-column:1/-1"><div class="msg bad">${esc(o.error||"Load nahi hua")}</div><p class="tiny mut" style="margin:8px 0 0">Steps: Cloudflare (Account-1) → naya Worker "janusia-dev" → dev-api-worker.js paste → KV binding <b>JANUSIA</b> (wahi namespace) → Deploy.</p></div>`;return}
+  DV.ov=o;DV.cfg=o.cfg;$("#dvW").className="chip ok";$("#dvW").textContent="Worker live · v"+o.version;
+  $("#dvS").innerHTML=stat("API calls (total)",fmt(o.stat.calls),"success wali calls","audio","b")+stat("Characters served",fmt(o.stat.chars),"users ke credits se","check","g1")+stat("Keys",fmt(o.keys),fmt(o.active)+" active"+(o.owners>o.sampled?" · pehle "+o.sampled+" users":""),"lock","w")+stat("Developers",fmt(o.owners),"jinke paas keys hain"+(o.blocked?" · "+o.blocked+" blocked":""),"users","r");
+  const c=o.cfg;[["enabled"],["create"],["paidOnly"],["ipLog"]].forEach(([k])=>{$("#dc_"+k).checked=!!c[k]});["maxKeys","minLimit","maxLimit","maxPerReq","rpm"].forEach(k=>{$("#dc_"+k).value=c[k]});
+  const days=Object.keys(o.stat.days||{}).sort().slice(-14),mx=Math.max(1,...days.map(d=>o.stat.days[d].ch));
+  $("#dvDays").innerHTML=days.length?`<div style="display:flex;align-items:flex-end;gap:6px;height:110px">${days.map(d=>{const v=o.stat.days[d];return `<div style="flex:1;min-width:14px;max-width:60px;text-align:center" title="${d}: ${fmt(v.c)} calls, ${fmt(v.ch)} chars"><div style="height:${Math.max(3,Math.round(v.ch/mx*90))}px;background:linear-gradient(180deg,var(--vio,#8b5cf6),#4c1d95);border-radius:5px 5px 0 0"></div><div style="font-size:10px;margin-top:3px">${d.slice(8)}</div></div>`}).join("")}</div>`:"Abhi tak koi API call nahi hui.";
+  $("#dvDaysT").textContent=days.length?"hover karo: calls / chars":"";
+  $("#dvRc").innerHTML=o.recent.length?o.recent.map(l=>`<tr><td>${dt(l.t)}</td><td>${esc(l.email||"")}</td><td>${esc(l.n||"")}</td><td>${fmt(l.c)}</td><td class="mono tiny">${esc(l.v||"")}…</td><td>${esc(l.f||"")}</td><td class="mono tiny">${esc(l.ip||"")}</td></tr>`).join(""):`<tr><td colspan="7" class="mut">Abhi koi call nahi.</td></tr>`;
+  if(!DV.rows.length)dvList()}
+async function dvSaveCfg(){const n=k=>+$("#dc_"+k).value,b=k=>$("#dc_"+k).checked;
+  const r=await dapi("/dev/admin/cfg",{enabled:b("enabled"),create:b("create"),paidOnly:b("paidOnly"),ipLog:b("ipLog"),maxKeys:n("maxKeys"),minLimit:n("minLimit"),maxLimit:n("maxLimit"),maxPerReq:n("maxPerReq"),rpm:n("rpm")});
+  msg("#dcM",r.ok?"Saved ✓ — turant lagu":(r.error||"Fail"),r.ok?"ok":"bad");if(r.ok){DV.cfg=r.cfg;toast("Controls saved","ok")}}
+async function dvList(more){
+  const r=await dapi("/dev/admin/list",DV.q?{q:DV.q}:{offset:DV.off});
+  if(!r.ok){$("#dvL").innerHTML=`<div class="msg bad">${esc(r.error||"Load nahi hua")}</div>`;return}
+  DV.total=r.total;DV.rows=more?DV.rows.concat(r.rows):r.rows;DV.off=DV.rows.length;dvPaint();$("#dvMore").hidden=!!DV.q||DV.rows.length>=r.total}
+function dvPaint(){const L=$("#dvL");if(!L)return;
+  if(!DV.rows.length){L.innerHTML=`<p class="tiny mut" style="margin:0">${DV.q?"Is email ka koi developer nahi mila.":"Abhi kisi user ne key nahi banayi."}</p>`;return}
+  L.innerHTML=DV.rows.map(u=>`<div class="elc" data-o="${esc(u.owner)}" style="margin-bottom:12px"><div class="acts" style="justify-content:space-between"><div><b>${esc(u.email)}</b><div class="tiny mut">Credits: <b>${fmt(u.credits)}</b> · Calls: ${fmt(u.calls)} · Chars: ${fmt(u.chars)}</div></div><div class="acts">${u.blocked?'<span class="chip bad">API blocked</span>':""}<button class="btn sm ${u.blocked?"":"danger"}" data-a="${u.blocked?"unblock":"block"}">${u.blocked?"Unblock":"Block API"}</button>${u.keys.length?'<button class="btn sm danger" data-a="revoke-all">Saari keys revoke</button>':""}</div></div>
+   ${u.keys.map(k=>{const st=dvSt(k),pct=k.limit?Math.min(100,Math.round(k.used*100/k.limit)):100;return `<div class="stk" data-k="${esc(k.id)}" style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px">
+    <div class="acts" style="justify-content:space-between"><div><b>${esc(k.name)}</b> <span class="mono tiny mut">${esc(k.prefix)}••••${esc(k.last4)}</span></div><span class="chip ${st[0]}">${st[1]}</span></div>
+    <div class="bar" style="height:7px;border-radius:9px;background:#1a1a22;overflow:hidden;margin:7px 0"><i style="display:block;height:100%;width:${pct}%;background:${pct>85?"var(--bad,#f87171)":"var(--ok,#34d399)"}"></i></div>
+    <div class="tiny mut">Use ${fmt(k.used)} / ${fmt(k.limit)} · bache ${fmt(k.left)} · calls ${fmt(k.calls)} · last ${dt(k.last)} · rpm ${k.rpm||"default"} · expiry ${k.exp?dt(k.exp):"kabhi nahi"}${k.ip?" · IP "+esc(k.ip):""}</div>
+    <div class="acts mt">${k.status==="admin_off"?`<button class="btn sm pri" data-a="enable">Enable</button>`:`<button class="btn sm" data-a="disable">Disable</button>`}<button class="btn sm" data-a="limit">Limit</button><button class="btn sm" data-a="rpm">Rate</button><button class="btn sm" data-a="expire">Expiry</button><button class="btn sm" data-a="reset-used">Used reset</button><button class="btn sm danger" data-a="revoke">Revoke</button></div></div>`}).join("")||'<div class="tiny mut mt">Koi key nahi.</div>'}
+   </div>`).join("")}
+async function dvClick(e){const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,card=b.closest("[data-o]"),owner=card.dataset.o,kc=b.closest("[data-k]"),id=kc&&kc.dataset.k;
+  const ask=(t,d)=>{const v=prompt(t,d);return v===null?null:v.trim()};let value;
+  if(a==="block"||a==="unblock"||a==="revoke-all"){
+    if(a!=="unblock"&&!await confirmBox(a==="block"?"Is user ki API access band karein?":"Saari keys revoke karein?","Is user ki saari keys turant kaam karna band kar dengi.",{ok:"Haan",danger:true}))return;
+    const r=await dapi("/dev/admin/user-act",{owner,action:a});if(!r.ok)return toast(r.error||"Fail","bad");toast("Done ✓","ok");return dvRefresh()}
+  if(a==="limit"){value=ask("Nayi key limit (characters):","");if(value===null)return;if(!/^\d+$/.test(value))return toast("Sirf number likho","bad")}
+  if(a==="rpm"){value=ask("Is key ka rate limit (requests/min). 0 = default:","0");if(value===null)return;if(!/^\d+$/.test(value))return toast("Sirf number","bad")}
+  if(a==="expire"){value=ask("Kitne din baad expire ho? (0 = kabhi nahi, din aaj se ginenge):","30");if(value===null)return;if(!/^\d+$/.test(value))return toast("Sirf number","bad")}
+  if(a==="revoke"&&!await confirmBox("Ye key revoke karein?","Key hamesha ke liye delete ho jayegi — jo app use kar rahi hai wo band ho jayegi.",{ok:"Revoke",danger:true}))return;
+  if(a==="reset-used"&&!await confirmBox("Used counter 0 karein?","Sirf counter reset hoga, user ke credits wapas nahi aayenge.",{ok:"Reset"}))return;
+  const r=await dapi("/dev/admin/key-act",{owner,id,action:a,value});if(!r.ok)return toast(r.error||"Fail","bad");toast("Done ✓","ok");dvRefresh()}
+async function dvRefresh(){const n=Math.max(25,DV.rows.length);const r=await dapi("/dev/admin/list",DV.q?{q:DV.q}:{offset:0});if(r.ok&&!DV.q){let rows=r.rows;if(n>25){const more=await dapi("/dev/admin/list",{offset:25});if(more.ok)rows=rows.concat(more.rows.slice(0,n-25))}DV.rows=rows}else if(r.ok)DV.rows=r.rows;dvPaint();dvLoad()}
 /* ================= BOOT ================= */
 if(TOK){api("/api/admin/health").then(d=>{if(d&&d.ok){TOK=TOK;start({token:TOK})}else logout("")}).catch(()=>logout(""))}
 })();
