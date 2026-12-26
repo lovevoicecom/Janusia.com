@@ -5182,7 +5182,7 @@ const DevApi = (() => {
     const chip = el("dvChip"); chip.className = "chip " + (!logged ? "warn" : D && D.cfg && !D.cfg.enabled ? "bad" : "ok");
     chip.textContent = !logged ? "Login chahiye" : D && D.cfg && !D.cfg.enabled ? "Owner ne API pause ki hai" : "API live";
     el("dvCreate").disabled = false;
-    if (!logged) { el("dvStats").innerHTML = ""; el("dvKeys").innerHTML = `<p class="small muted" style="margin:0">Keys dekhne ke liye login karo.</p>`; msg("Key banane ke liye pehle login karo.", ""); return; }
+    if (!logged) { el("dvStats").innerHTML = ""; el("dvKeys").innerHTML = `<p class="small muted" style="margin:0">Keys dekhne ke liye login karo.</p>`; msg(S.token ? "Aapka login developer server ko nahi mila. Logout karke dobara login karo. Phir bhi aaye to janusia-dev worker ka KV namespace janusia-6 wale se alag hai — wahi namespace jodo." : "Key banane ke liye pehle login karo.", S.token ? "bad" : ""); return; }
     if (!D || !D.account) return;
     const a = D.account, c = D.cfg, days = a.expiresAt > Date.now() ? Math.ceil((a.expiresAt - Date.now()) / 864e5) : 0;
     el("dvStats").innerHTML = `<div><small>Account credits</small><b>${fmt(a.credits)}</b></div><div><small>Plan bacha</small><b>${a.active ? days + " din" : "Nahi hai"}</b></div><div><small>Keys</small><b>${D.keys.length} / ${c.maxKeys}</b></div><div><small>API se use</small><b>${fmt(D.totals.chars)}</b></div>`;
