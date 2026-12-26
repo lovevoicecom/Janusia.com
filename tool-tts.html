@@ -528,7 +528,7 @@ details.fq p{margin-top:10px;color:var(--mu);font-weight:600}
 
       <!-- LEADERBOARD -->
       <section class="view" id="v-board">
-        <div class="row" style="justify-content:space-between;margin-bottom:16px"><div><div class="vt">Weekly Leaderboard</div><div class="vs" style="margin:0">Top creators by characters generated this week.</div></div><button class="btn sm" data-act="board-refresh">Refresh</button></div>
+        <div class="row" style="justify-content:space-between;margin-bottom:16px"><div><div class="vt">Weekly Leaderboard</div><div class="vs" style="margin:0">Rankings by characters generated this week, for Pro and Free users. Blue tick: every Pro member, plus last week's top 10 free creators.</div></div><button class="btn sm" data-act="board-refresh">Refresh</button></div>
         <div class="card" id="lbFull"></div>
       </section>
 
@@ -910,18 +910,23 @@ function renderAcc(){
   <button class="btn p sm" style="width:100%;margin-top:14px" data-act="go" data-v="profile">View Profile →</button>`;
   wireImgs(c);
 }
-function lbRow(r){const nm=r.displayName||"Creator";return`<div class="lbrow"><span class="rk">${esc(r.rank)}</span>${avatar(r.avatarUrl,nm)}<span class="nm">${esc(nm)}${r.verified?VERIFIED:""}</span><span class="cc">${fmt(r.chars)} chars${r.gens?` · ${fmt(r.gens)} voices`:""}${r.rewardChars?`<span class="rw">+${fmt(r.rewardChars)} reward</span>`:""}</span></div>`}
+function lbRow(r){const nm=r.displayName||"Creator";return`<div class="lbrow"><span class="rk">${esc(r.rank)}</span>${avatar(r.avatarUrl,nm)}<span class="nm">${esc(nm)}${r.verified?VERIFIED:""}${r.plan==="Pro"?' <span class="chip g" style="font-size:10px;padding:1px 7px">PRO</span>':""}</span><span class="cc">${fmt(r.chars)} chars${r.gens?` · ${fmt(r.gens)} voices`:""}${r.rewardChars?`<span class="rw">+${fmt(r.rewardChars)} reward</span>`:""}</span></div>`}
 function renderBoard(){
   const empty=m=>`<div class="empty">${m}</div>`;let mini,full;
   if(S.boardState==="loading")mini=full=empty("Loading leaderboard...");
   else if(S.boardState==="error")mini=full=empty('Leaderboard is unavailable right now.<br><button class="btn sm" style="margin-top:10px" data-act="board-refresh">Retry</button>');
   else if(!S.board.length)mini=full=empty("No rankings yet this week. Be the first!");
   else{mini=S.board.slice(0,5).map(lbRow).join("");full=S.board.map(lbRow).join("")}
-  const nt=S.lbNext?"Updated every 30 minutes · next update "+new Date(S.lbNext).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"Updated every 30 minutes";$("#lbMini").innerHTML=mini;$("#lbFull").innerHTML=full+(S.boardState==="ok"?`<div style="margin-top:12px;color:var(--mu);font-size:12.5px;font-weight:700">${nt}</div>`:"");wireImgs($("#lbMini"));wireImgs($("#lbFull"));
+  const wk=S.lbWeek?"Week ends "+new Date(S.lbWeek.endsAt).toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"})+" · ":"";
+  const tabs=["all","paid","free"].map(t=>`<button class="btn sm ${(S.lbTab||"all")===t?"p":""}" data-act="lb-tab" data-t="${t}">${t==="all"?"Everyone":t==="paid"?"Pro users":"Free users"}</button>`).join(" ");
+  $("#lbMini").innerHTML=mini;$("#lbFull").innerHTML=`<div class="row" style="margin-bottom:12px">${tabs}</div>`+full+(S.boardState==="ok"?`<div style="margin-top:12px;color:var(--mu);font-size:12.5px;font-weight:700">${wk}${fmt(S.lbN||0)} creators this week · press Refresh to see the latest ranking</div>`:"");
 }
 async function loadBoard(){
   S.boardState="loading";renderBoard();
-  try{const d=await api(CFG.LEADERBOARD_API,"/leaderboard/weekly",{auth:false});S.lbAt=d.updatedAt||"";S.lbNext=d.nextUpdateAt||"";S.board=(d.leaderboard||[]).map((r,i)=>({rank:r.rank||i+1,displayName:r.displayName,avatarUrl:r.avatarUrl,chars:r.chars||0,gens:r.gens||0,verified:!!r.verified,rewardChars:r.rewardChars||0}));S.boardState="ok"}
+  try{
+    const d=await api(CFG.FREE_API,"/leaderboard/weekly?board="+(S.lbTab||"all"),{auth:false});
+    S.lbAt=d.updatedAt||"";S.lbWeek=d.week||null;S.lbN=d.participants||0;
+    S.board=(d.leaderboard||[]).map((r,i)=>({rank:r.rank||i+1,displayName:r.displayName,avatarUrl:r.avatarUrl,chars:r.chars||0,gens:r.gens||0,verified:!!r.verified,plan:r.plan||""}));S.boardState="ok"}
   catch(e){S.board=[];S.boardState="error"}
   renderBoard();
 }
@@ -1401,6 +1406,7 @@ const ACT={
   "clone-use":el=>{const c=S.clones.find(x=>x.id===el.dataset.id);useVoice("c:"+el.dataset.id,c&&c.name)},
   "clone-rename":el=>cloneOp("rename",el.dataset.id),"clone-vis":el=>cloneOp("vis",el.dataset.id),"clone-del":el=>cloneOp("del",el.dataset.id),
   redeem:redeem,"plan-pick":el=>pickPlan(el.dataset.id),"utr-submit":submitUTR,activate:el=>activate(el.dataset.utr),
+  "lb-tab":el=>{S.lbTab=el.dataset.t;loadBoard()},
   "ann-close":el=>{try{sessionStorage.setItem("jv_ann",el.dataset.id)}catch(_){}$("#annbar").classList.add("hide")},"promo-send":sendPromo,"wd-go":doWithdraw,"po-save":savePayout,"po-tab":el=>{$$("[data-act=po-tab]").forEach(b=>b.classList.toggle("on",b===el));$("#poUpi").classList.toggle("hide",el.dataset.t!=="upi");$("#poBank").classList.toggle("hide",el.dataset.t!=="bank")},"asr-go":doAsr,"asr-copy":()=>copyText($("#asrOut").value),"asr-use":()=>{$("#txt").value=$("#asrOut").value.slice(0,maxChars());updCount();go("generator")},"board-refresh":loadBoard,"profile-save":saveProfile,"notif-read":readNotifs,
   star:el=>{S.rating=Number(el.dataset.n);renderReviews()},"rev-submit":submitReview,
   "hist-del":async el=>{await H.del(el.dataset.id);renderHistory();renderTrio()},
