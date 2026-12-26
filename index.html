@@ -5177,11 +5177,13 @@ const DevApi = (() => {
   };
   function paintCode() { el("dvCode").textContent = SNIP(); $$("#dvLang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang)); }
   function paint() {
-    const logged = !!S.token && !(D && D.loginNeeded);
-    el("dvLogin").hidden = logged; el("dvMain").hidden = !logged;
+    const logged = !!(S.token || S.acct) && !(D && D.loginNeeded);
+    el("dvLogin").hidden = true; el("dvMain").hidden = false;
     const chip = el("dvChip"); chip.className = "chip " + (!logged ? "warn" : D && D.cfg && !D.cfg.enabled ? "bad" : "ok");
     chip.textContent = !logged ? "Login chahiye" : D && D.cfg && !D.cfg.enabled ? "Owner ne API pause ki hai" : "API live";
-    if (!logged || !D || !D.account) return;
+    el("dvCreate").disabled = false;
+    if (!logged) { el("dvStats").innerHTML = ""; el("dvKeys").innerHTML = `<p class="small muted" style="margin:0">Keys dekhne ke liye login karo.</p>`; msg("Key banane ke liye pehle login karo.", ""); return; }
+    if (!D || !D.account) return;
     const a = D.account, c = D.cfg, days = a.expiresAt > Date.now() ? Math.ceil((a.expiresAt - Date.now()) / 864e5) : 0;
     el("dvStats").innerHTML = `<div><small>Account credits</small><b>${fmt(a.credits)}</b></div><div><small>Plan bacha</small><b>${a.active ? days + " din" : "Nahi hai"}</b></div><div><small>Keys</small><b>${D.keys.length} / ${c.maxKeys}</b></div><div><small>API se use</small><b>${fmt(D.totals.chars)}</b></div>`;
     el("dvHint").textContent = `Min ${fmt(Math.min(c.minLimit, a.credits || c.minLimit))} · Max ${fmt(Math.min(a.credits, c.maxLimit))} (aapke credits tak)`;
@@ -5238,7 +5240,8 @@ const DevApi = (() => {
     el("dvSecret").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   async function create() {
-    if (!D || !D.account) { await load(); if (!D || !D.account) return; }
+    if (!(S.token || S.acct)) { toast("🔐 Pehle login karo"); Auth.open("login"); return; }
+    if (!D || !D.account) { msg("Load ho raha hai…"); await load(); if (!D || !D.account) { msg("Developer API server se data nahi aaya. Thodi der baad dobara try karo.", "bad"); return; } }
     const name = el("dvName").value.trim() || "My key", limit = Math.floor(+el("dvLimit").value), days = +el("dvDays").value || 0;
     if (!(limit > 0)) { msg("Limit (characters) likho.", "bad"); return; }
     if (limit > D.account.credits) { msg(`Aapke account mein sirf ${fmt(D.account.credits)} credits hain — isse zyada ki key nahi ban sakti.`, "bad"); return; }
