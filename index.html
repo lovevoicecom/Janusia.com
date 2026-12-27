@@ -649,6 +649,35 @@ html.walled #wall{display:flex}
 .vid.lk .vid-id{color:var(--muted);filter:blur(3.5px);user-select:none}
 .vid.lk::after{content:"🔒";position:absolute;right:14px;top:12px;font-size:20px;animation:wob 3s ease-in-out infinite}
 .vlock{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:rgba(251,191,36,.08);border:1px dashed var(--line2)}
+
+/* ===== Voice Pro cards ===== */
+.vp-bar{display:grid;gap:10px}.vpfs{display:flex;gap:8px;flex-wrap:wrap}
+.vpf{font:inherit;font-weight:700;font-size:13px;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;transition:.18s}
+.vpf.on{background:var(--btnbg);border-color:transparent;color:var(--btnink)}
+#vidGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.vp{position:relative;display:grid;gap:12px;padding:16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,hsla(var(--hue),80%,60%,.16),transparent 60%),var(--glass);opacity:0;animation:packIn .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n,0)*40ms);transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.vp:hover{transform:translateY(-3px);border-color:hsla(var(--hue),80%,65%,.7);box-shadow:0 14px 30px var(--shadow)}
+.vp.sel{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.vp.on{border-color:hsla(var(--hue),85%,65%,.9)}
+.vp-top{display:flex;align-items:center;gap:12px;min-width:0}
+.vp-av{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font:800 20px "Space Grotesk",var(--font);color:#fff;background:linear-gradient(135deg,hsl(var(--hue),80%,58%),hsl(calc(var(--hue) + 50),80%,48%));box-shadow:0 6px 16px hsla(var(--hue),80%,50%,.45)}
+.vp-nm{display:grid;min-width:0;flex:1}.vp-nm b{font:700 18px "Space Grotesk",var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vp-nm span{font-size:12px;color:var(--muted);font-weight:600}
+.vp-fav{flex:none;border:0;background:transparent;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;padding:4px}.vp-fav.f{color:#fbbf24}
+.vp-mid{display:flex;align-items:center;gap:12px}
+.vp-play{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font-size:17px;color:var(--btnink);background:var(--btnbg);box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .15s}
+.vp-play:active{transform:scale(.92)}.vp-play.off{background:var(--field);color:var(--muted);box-shadow:none;border:1px solid var(--line);cursor:default}
+.vp-wv{position:relative;flex:1;min-width:0;display:grid;gap:6px}
+.vp-wave{display:flex;align-items:center;gap:3px;height:34px}
+.vp-wave i{flex:1;height:var(--h);min-height:5px;border-radius:3px;background:hsla(var(--hue),70%,65%,.45);transition:background .2s}
+.vp.on .vp-wave i{background:hsl(var(--hue),85%,65%);animation:vpEq .9s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes vpEq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.vp-prog{height:4px;border-radius:9px;background:var(--field);overflow:hidden}.vp-prog i{display:block;height:100%;width:0;background:var(--btnbg)}
+.vp-foot{display:flex;justify-content:flex-end;font-size:12px;color:var(--muted);font-weight:600;margin-top:-6px}
+.vp-use{font:inherit;font-weight:800;font-size:15px;min-height:46px;border-radius:14px;border:0;cursor:pointer;color:var(--btnink);background:var(--btnbg);box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .15s,filter .15s}
+.vp-use:hover{filter:brightness(1.08)}.vp-use:active{transform:scale(.98)}.vp.sel .vp-use{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff}
+html.lite .vp{animation:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.vp{animation:none;opacity:1}.vp.on .vp-wave i{animation:none}}
+@media(max-width:600px){#vidGrid{grid-template-columns:1fr}}
 /* speed + fx */
 #stSpdIt{cursor:pointer}
 #stSpd.good{color:var(--ok)}#stSpd.mid{color:var(--warn)}#stSpd.low{color:var(--bad)}
@@ -1090,7 +1119,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
     <nav class="nav" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" data-tab="studio" aria-selected="true">Text to Speech</button>
       <button class="tab" role="tab" data-tab="voices" aria-selected="false">Voices Library</button>
-      <button class="tab" role="tab" data-tab="vids" aria-selected="false">Voice IDs</button>
+      <button class="tab" role="tab" data-tab="vids" aria-selected="false">Voice Pro</button>
       <button class="tab" role="tab" data-tab="history" aria-selected="false">History</button>
       <button class="tab" role="tab" data-tab="clone" aria-selected="false">Instant Clone</button>
       <button class="tab" role="tab" data-tab="stt" aria-selected="false">Awaaz se Text</button>
@@ -1108,7 +1137,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
       <button class="btn sm bgOpen" type="button" style="width:100%;margin-top:6px">🖼️ Background badlo</button>
       <button class="btn sm liteBtn" type="button" style="width:100%;margin-top:6px"></button>
       <select style="width:100%;margin-top:6px" class="langSel" aria-label="Language"><option value="hing">🌐 Hinglish</option><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option><option value="bn">🌐 বাংলা</option></select>
-      <span class="verTag">⚡ v8.1 · Updated 27 Dec 2026</span>
+      <span class="verTag">⚡ v8.2 · Updated 27 Dec 2026</span>
     </div>
   </aside>
 
@@ -1283,12 +1312,12 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <section id="p-vids" role="tabpanel" hidden>
     <div class="glass grid">
       <div class="row sb">
-        <div><h2 style="margin:0">🆔 VL Pro Voices</h2><p class="small muted" style="margin:4px 0 0">Janusia ki khaas VL Pro awaazein. Preview sunkar chuno aur Use karo.</p></div>
+        <div><h2 style="margin:0">🎙️ Voice Pro</h2><p class="small muted" style="margin:4px 0 0">Janusia ki khaas Pro awaazein. Preview sunkar apni pasand ki awaaz chuno aur Use karo.</p></div>
         <span class="chip" id="vidState">🔒 Locked</span>
       </div>
       <div class="vlock" id="vidTime" role="status" style="padding:12px 14px"></div>
       <div class="vlock" id="vidLock" hidden><span style="font-size:26px">🔑</span><span class="small" style="flex:1;min-width:200px">Ye section tab khulta hai jab aap <b>Connect &amp; Key</b> tab mein apni <b>key file upload</b> karte ho. Tab tak ID dhundhli (locked) dikhengi.</span><button class="btn sm primary" id="vidGo" type="button">🔑 Key Upload Karo</button></div>
-      <input id="vidSearch" type="text" placeholder="🔎 Voice ka naam dhundho…" aria-label="Voice search">
+      <div class="vp-bar"><input id="vidSearch" type="text" placeholder="🔎 Voice ka naam dhundho…" aria-label="Voice search"><div class="vpfs" id="vpTools"></div></div>
       <div class="vidgrid" id="vidGrid"></div>
     </div>
   </section>
@@ -2093,7 +2122,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <footer class="lvfoot">
     <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
-    <span class="lvver">⚡ v8.1 · Updated 27 Dec 2026</span>
+    <span class="lvver">⚡ v8.2 · Updated 27 Dec 2026</span>
     <span class="lvby" id="lvBy" hidden>Crafted by <b class="nm">J Ashish Gupta</b></span>
     <span class="lvlinks"><a href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><path d="M20 18l12 6-12 6z" fill="#fff"/></svg></span>YouTube</a> <a href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><radialGradient id="gIg" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#gIg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></span>Instagram</a> <a href="https://t.me/Janusia10" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#gTg)"/><g transform="translate(9 9) scale(1.250)"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></g></svg></span>Telegram</a></span>
   </footer>
@@ -2134,7 +2163,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
       <h4>3. AI-generated disclosure</h4><p>Janusia se bani awaaz AI-generated hai. Jahan kanoon ya platform (YouTube, Instagram) ki shart ho, wahan &quot;AI voice&quot; ka label lagana aapki zimmedari hai.</p>
       <h4>4. Aapki zimmedari</h4><p>Jo text aap dalte hain aur jo audio aap banate/publish karte hain, uski poori zimmedari aapki hai. Galat use par account band ya block kiya ja sakta hai aur credits wapas nahi honge.</p>
       <h4>5. Shikayat</h4><p>Agar kisi ne aapki awaaz bina ijazat clone ki hai to ashishkr88as@gmail.com ya t.me/Janusia10 par batayein; hum jaanch karke content/account hata sakte hain.</p>
-      <h4>6. Instant Clone availability</h4><p>Instant Clone aur Voice ID Vault kuch tarikhon tak locked ho sakte hain; unlock ki tarikh us section mein dikhai jaati hai.</p>
+      <h4>6. Instant Clone availability</h4><p>Instant Clone aur Voice Pro kuch tarikhon tak locked ho sakte hain; unlock ki tarikh us section mein dikhai jaati hai.</p>
     </div>
     <div id="lg-apk" hidden>
       <h2>APK &amp; Security Policy</h2><p>Last updated: 30 Nov 2026</p>
@@ -2290,7 +2319,7 @@ const JanusiaConfig = {
   DEFAULT_API_KEY: "sk_car_x5S6WdwjShAgGXh45hDrRm",
   REMOTE_KEY_FILES: ["./api-key.txt", "./janusia-key.jnkey", "./key.json"],
   VERSION: "7.7",
-  VERSION_LABEL: "v8.1 · Updated 27 Dec 2026",
+  VERSION_LABEL: "v8.2 · Updated 27 Dec 2026",
   // Dono Worker chalte hain: pehla URL pehle try hota hai, wo na chale to agla apne-aap use hota hai. Koi bhi hata/badal sakte ho.
   BACKEND_URLS: ["https://janusia-6.th6tfjh.workers.dev", "https://janusia-v6.th6tfjh.workers.dev", "https://janusia-v5.polished-haze-db97.workers.dev", "https://janusia-shield.th6tfjh.workers.dev"],
   BACKEND_URL: "https://janusia-6.th6tfjh.workers.dev",
@@ -3561,7 +3590,7 @@ function renderVoices() {
     <div class="row sb" style="flex-wrap:nowrap"><span class="vn">${esc(window.VLP && VLP.has(v.id) ? VLP.name(v.id) : v.name)}</span><button class="star" data-act="fav" data-id="${esc(v.id)}" aria-label="Favourite">${S.favs.has(v.id) ? "★" : "☆"}</button></div>
     <p class="vd">${esc(v.description) || "&nbsp;"}</p>
     <div class="row" style="gap:6px">${v.language ? `<span class="chip">${esc(LN(v.language))}</span>` : ""}${v.country ? `<span class="chip">${esc(v.country)}</span>` : ""}${v.gender ? `<span class="chip">${GL_[v.gender] || esc(v.gender)}</span>` : ""}${v.is_owner ? '<span class="chip pro">⭐ Pro</span>' : ""}</div>
-    <div class="row" style="gap:8px"><button class="btn sm primary" data-act="use" data-id="${esc(v.id)}">Use karo</button><button class="btn sm" data-act="prev" data-id="${esc(v.id)}">Sunao</button>${window.VLP && VLP.has(v.id) ? "" : `<button class="btn sm" data-act="copy" data-id="${esc(v.id)}">ID copy</button>`}</div>
+    <div class="row" style="gap:8px"><button class="btn sm primary" data-act="use" data-id="${esc(v.id)}">Use karo</button><button class="btn sm" data-act="prev" data-id="${esc(v.id)}">Sunao</button>${(S.acct && S.acct.spent > 0) && !(window.VLP && VLP.has(v.id)) ? `<button class="btn sm" data-act="copy" data-id="${esc(v.id)}">ID copy</button>` : ""}</div>
   </article>`).join("");
   el("vmore").hidden = list.length <= S.vShow;
 }
@@ -3585,7 +3614,7 @@ el("vlist").addEventListener("click", async e => {
   const a = b.dataset.act;
   if (a === "use") { selectVoice(v); showTab("studio"); toast(v.name + " chuni gayi"); }
   else if (a === "prev") previewVoice(v);
-  else if (a === "copy") copy(v.id, "Voice ID copy ho gayi");
+  else if (a === "copy") { if (S.acct && S.acct.spent > 0 && !(window.VLP && VLP.has(v.id))) copy(v.id, "Voice ID copy ho gayi"); else toast("🔒 ID copy sirf Pro plan mein"); }
   else if (a === "fav") { S.favs.has(v.id) ? S.favs.delete(v.id) : S.favs.add(v.id); renderVoices(); }
 });
 ["vq", "vlang", "vgender", "vown", "vfav"].forEach(id => el(id).addEventListener(id === "vq" ? "input" : "change", () => { S.vShow = 48; renderVoices(); }));
@@ -4156,36 +4185,60 @@ const JTime = (() => {
 JTime.sync(); setInterval(() => JTime.sync(), 600000);
 
 const Vids = (() => {
-  const RAW = [["VL Pro Harsh", "Zjg3Y2M4OGMtOTA3YS00MjMwLWE4ZmEtYmYxMTIwNTc5MzE3", ""], ["VL Pro Harsh Plus", "ZWQ1OTI4MmEtMTY5Yi00ZDgwLTg4ZGEtYmQ1ZWNhNGIwOTFl", ""], ["VL Pro Aryan", "Mzc0MDE4ZTgtYzBjZi00MjIwLTgxMTItYmJkODE1MjQzMjdl", "vlpro-aryan.mp3"], ["VL Pro Rudra", "YTNlZTBmZWYtMWYyMy00NDI0LTgzYTQtY2QyZTc1N2M5Njlh", "vlpro-rudra.mp3"], ["VL Pro Rudra 1018", "NmQ5N2Y0YWMtNWM2Ny00MTQ1LWJlN2ItMGY5NGFjNzA1ZmY5", ""], ["VL Pro Aadi", "NTk4N2E0MGMtYjQ0OS00NWViLTk5OGYtNDA5YWQwMGE5Y2Qw", ""], ["VL Pro Aadi Firm", "ODkwYjkyZDgtNTQzNC00OTE3LWJkYWUtYTliYzY2OTVlOWEw", ""], ["VL Pro Jiya", "MzIyZmQ3ZDEtNDM3Yy00MmFmLTk2N2EtMzU2ZWIzZGE5MmY3", ""], ["VL Pro Viraj", "OTU5ZWFiMzMtNTE3Yi00M2IxLTlhOWUtYWU3YzQyZWQwY2Q2", ""], ["VL Pro Ojas", "ZDA0MjFlMTMtY2UzZC00MWY2LWE3N2ItNjIwNmMxOGNhM2Vk", ""], ["VL Pro Ojas HD", "MThmYjAzYjQtZTZhZC00NGQxLTkxODktZWI4NzMyYjgyMjU1", ""]];
-  const list = RAW.map(([n, b, pv]) => ({ name: n, id: atob(b), pv }));
-  const IDS = new Map(list.map(v => [v.id, v.name]));
-  window.VLP = { has: id => IDS.has(id), name: id => IDS.get(id) };   // Voice ID kahin dikhani nahi — sirf naam
+  const RAW = [["Hank", "LFYAQhJicg0aGEFtK0MDE0JqZw8PRxB3KAgGEENqf1kOEkBt", ""], ["Hank Janusia", "LwoCGENieA8aEEdjKEMDRUlqZ1YPRRB3KAoCRBI7fgwHGEA/", ""], ["Antoni", "eVkDEUBiL1YaQkE5LEMDE0NqZ1YGEEN3KAxTGUBveFoEE0Y/", "vp-antoni.mp3"], ["Rudra", "K11SREE8LwgaEBdoeUMDFUNuZ1YEQEV3KQoFREZvfQ0OF0g7", "vp-rudra.mp3"], ["Rudra 1018", "fAoOFhduKw0aFBJsfUMDEEVvZwxSFhN3eggOFRA5fV4CRxdj", ""], ["Adam", "f1cPFhBueg0aQ0Vuc0MDFBQ4Z1cOGRd3fl4OQBVqeg8OQhVq", ""], ["Adam frim", "clcHQ0hoLlYaFEVpfkMDGEBtZwxTQBR3K1dVQkdsc1tSGBBq", ""], ["Jess", "eVwFRxVtLl8aFUJtKUMDExA8Z1cBFhB3eVsBRBNpLg8OExdt", ""], ["Viraj", "c1sORBA4eV0aFEBtKEMDEhNrZ1dWGBR3KwsAQkVoLwoHQhVs", ""], ["Osho", "Ll4DE0A/e10aQhRpLkMDEBdsZw8AFhN3fFwHFxJrcg1WEhQ+", ""], ["Osho hd", "e1ZRQ0FpKFoaREc7LkMDFRVrZ1cGGUh3LwwPFkJoKFYFE0Rv", ""]];
+  const KX = "Jn7!qZ";
+  const dec = b => { const t = atob(b); let o = ""; for (let i = 0; i < t.length; i++) o += String.fromCharCode(t.charCodeAt(i) ^ KX.charCodeAt(i % KX.length)); return o; };
+  const list = RAW.map(([n, b, pv]) => ({ name: n, b, pv }));          // ID sirf use ke waqt khulti hai, screen/DOM mein kabhi nahi
+  const IDS = new Map(list.map(v => [dec(v.b), v.name]));
+  window.VLP = { has: id => IDS.has(id), name: id => IDS.get(id) };
   const unlocked = () => true;
-  let pa = null, pbtn = null;
-  function stopPrev() { try { if (pa) pa.pause(); } catch (_) {} if (pbtn) { pbtn.textContent = "▶ Preview suno"; pbtn.classList.remove("on"); } pa = null; pbtn = null; }
-  function playPrev(btn, src) {
-    if (pbtn === btn) { stopPrev(); return; }
-    stopPrev(); pa = new Audio(src); pbtn = btn; btn.textContent = "⏸ Rokein"; btn.classList.add("on");
-    pa.onended = stopPrev; pa.onerror = () => { stopPrev(); toast("Preview abhi nahi chala"); };
-    pa.play().catch(() => { stopPrev(); toast("Preview abhi nahi chala"); });
+  const FK = "jn_vpfav"; let favs = new Set(); try { favs = new Set(JSON.parse(localStorage.getItem(FK) || "[]")); } catch (_) {}
+  const saveFav = () => { try { localStorage.setItem(FK, JSON.stringify([...favs])); } catch (_) {} };
+  let filt = "all";
+  const cache = new Map();          // preview audio pehle se load — click par turant bajti hai
+  function warm() { list.forEach((v, i) => { if (v.pv && !cache.has(i)) { const a = new Audio(); a.preload = "auto"; a.src = v.pv; try { a.load(); } catch (_) {} cache.set(i, a); } }); }
+  let cur = -1;
+  const fm = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  function ui(i, playing) { const c = document.querySelector('.vp[data-i="' + i + '"]'); if (!c) return; c.classList.toggle("on", !!playing); const b = c.querySelector("[data-vp]"); if (b) { b.innerHTML = playing ? "⏸" : "▶"; b.setAttribute("aria-label", playing ? "Rokein" : "Preview sunein"); } if (!playing) { const f = c.querySelector(".vp-prog i"); if (f) f.style.width = "0"; const t = c.querySelector(".vp-t"); if (t) t.textContent = "Preview"; } }
+  function stopPrev() { if (cur >= 0) { const a = cache.get(cur); try { a && a.pause(); if (a) a.currentTime = 0; } catch (_) {} ui(cur, false); cur = -1; } }
+  function playPrev(i) {
+    const v = list[i]; if (!v || !v.pv) return;
+    if (cur === i) { stopPrev(); return; }
+    stopPrev(); let a = cache.get(i); if (!a) { a = new Audio(v.pv); cache.set(i, a); }
+    a.onended = () => { if (cur === i) stopPrev(); };
+    a.ontimeupdate = () => { const c = document.querySelector('.vp[data-i="' + i + '"]'); if (!c) return; const f = c.querySelector(".vp-prog i"), t = c.querySelector(".vp-t"); if (a.duration) { f.style.width = Math.min(100, a.currentTime / a.duration * 100) + "%"; t.textContent = fm(a.currentTime) + " / " + fm(a.duration); } };
+    a.onerror = () => { stopPrev(); toast("Preview abhi nahi chala"); };
+    cur = i; ui(i, true); try { a.currentTime = 0; } catch (_) {}
+    const pr = a.play(); if (pr && pr.catch) pr.catch(() => { stopPrev(); toast("Preview abhi nahi chala"); });
   }
+  const bars = '<span class="vp-wave">' + Array.from({ length: 22 }, (_, k) => '<i style="--d:' + ((k * 37) % 11) / 10 + 's;--h:' + (28 + (k * 53) % 62) + '%"></i>').join("") + "</span>";
   function paint() {
     const g = el("vidGrid"); if (!g) return;
     const q = (el("vidSearch").value || "").trim().toLowerCase();
-    el("vidState").className = "chip ok"; el("vidState").textContent = "🔓 Unlocked";
+    el("vidState").className = "chip ok"; el("vidState").textContent = list.length + " awaazein";
     el("vidLock").hidden = true; const tm = el("vidTime"); if (tm) tm.hidden = true;
-    g.innerHTML = list.map((v, i) => ({ v, i })).filter(x => !q || x.v.name.toLowerCase().includes(q)).map(({ v, i }) => `<div class="vid" style="--i:${i}">
-      <div class="vid-n"><i>🎙️</i>${esc(v.name)}</div>
-      <div class="row">${v.pv ? `<button class="btn sm" type="button" data-vp="${i}">▶ Preview suno</button>` : `<span class="small muted">Preview jald aayega</span>`}<button class="btn sm primary" type="button" data-vu="${i}">🎙️ Use karo</button></div>
-    </div>`).join("") || '<p class="small muted">Koi voice nahi mili.</p>';
+    const tools = el("vpTools"); if (tools) tools.innerHTML = [["all", "Sab"], ["fav", "★ Favourite"], ["pv", "▶ Preview wali"]].map(([k, t]) => `<button type="button" class="vpf${filt === k ? " on" : ""}" data-vf="${k}">${t}</button>`).join("");
+    const rows = list.map((v, i) => ({ v, i })).filter(x => (!q || x.v.name.toLowerCase().includes(q)) && (filt === "all" || (filt === "fav" && favs.has(x.v.name)) || (filt === "pv" && x.v.pv)));
+    g.innerHTML = rows.map(({ v, i }, n) => {
+      const sel = S.voiceName === v.name && window.VLP && VLP.has(S.voiceId);
+      return `<article class="vp${sel ? " sel" : ""}${cur === i ? " on" : ""}" data-i="${i}" style="--n:${n};--hue:${(i * 47 + 255) % 360}">
+      <div class="vp-top"><span class="vp-av">${esc(v.name.trim().charAt(0).toUpperCase())}</span><div class="vp-nm"><b>${esc(v.name)}</b><span>Voice Pro${sel ? " · ✓ Chuni hui" : ""}</span></div><button type="button" class="vp-fav${favs.has(v.name) ? " f" : ""}" data-vs="${i}" aria-label="Favourite">${favs.has(v.name) ? "★" : "☆"}</button></div>
+      <div class="vp-mid">${v.pv ? `<button type="button" class="vp-play" data-vp="${i}" aria-label="Preview sunein">▶</button>` : `<span class="vp-play off" aria-hidden="true">♪</span>`}<div class="vp-wv">${bars}<div class="vp-prog"><i></i></div></div></div>
+      <div class="vp-foot"><span class="vp-t">${v.pv ? "Preview" : "Preview jald"}</span></div>
+      <button type="button" class="vp-use" data-vu="${i}">${sel ? "✓ Chuni hui — Studio kholo" : "🎙️ Use karo"}</button>
+    </article>`; }).join("") || '<p class="small muted">Koi voice nahi mili.</p>';
   }
   function tick() {}
   document.addEventListener("click", e => {
-    const pv = e.target.closest && e.target.closest("[data-vp]"), u = e.target.closest && e.target.closest("[data-vu]");
-    if (pv) { const v = list[+pv.dataset.vp]; if (v && v.pv) playPrev(pv, v.pv); return; }
-    if (u) { const v = list[+u.dataset.vu]; if (v) { stopPrev(); selectVoice({ id: v.id, name: v.name, language: "" }); toast("🎙️ " + v.name + " chuni gayi"); showTab("studio"); } }
+    const t = e.target.closest && e.target.closest("[data-vp],[data-vu],[data-vs],[data-vf]"); if (!t) return;
+    if (t.dataset.vp != null) { playPrev(+t.dataset.vp); return; }
+    if (t.dataset.vs != null) { const v = list[+t.dataset.vs]; if (v) { favs.has(v.name) ? favs.delete(v.name) : favs.add(v.name); saveFav(); paint(); } return; }
+    if (t.dataset.vf != null) { filt = t.dataset.vf; paint(); return; }
+    if (t.dataset.vu != null) { const v = list[+t.dataset.vu]; if (v) { stopPrev(); selectVoice({ id: dec(v.b), name: v.name, language: "" }); toast("🎙️ " + v.name + " chuni gayi"); showTab("studio"); } }
   });
+  setTimeout(warm, 1500);
   el("vidSearch").addEventListener("input", paint);
+  window.addEventListener("pagehide", stopPrev);
   el("vidGo").addEventListener("click", () => showTab("connect"));
   return { paint };
 })();
