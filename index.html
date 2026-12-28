@@ -678,6 +678,33 @@ html.walled #wall{display:flex}
 html.lite .vp{animation:none;opacity:1}
 @media(prefers-reduced-motion:reduce){.vp{animation:none;opacity:1}.vp.on .vp-wave i{animation:none}}
 @media(max-width:600px){#vidGrid{grid-template-columns:1fr}}
+
+/* ===== v8.3 Studio — ElevenLabs / Cartesia style, clean black & white ===== */
+.offerBar{background:var(--btnbg)!important;color:var(--btnink)!important;border:0!important;border-radius:14px!important;padding:12px 16px!important;font-weight:600}
+.offerBar:hover{background:var(--btnbg)!important;filter:brightness(1.08)}
+.offerBar .obTag{background:var(--btnink)!important;color:var(--btnbg)!important}
+.offerBar .obTime,.offerBar .obCta{color:inherit!important;opacity:.85}
+.offerBar.bday .obTag{background:#fbbf24!important;color:#111!important}
+.stOffer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:11px 14px;border-radius:14px;background:linear-gradient(90deg,var(--glass2),var(--glass));border:1px solid var(--line2);cursor:pointer;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.stOffer[hidden]{display:none!important}
+.stOffer .soDot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:soP 1.6s infinite;flex:none}
+@keyframes soP{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.stOffer .soTx{flex:1;min-width:170px}.stOffer .soTime{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.stOffer .soCta{font-weight:700;white-space:nowrap}
+.stOffer:hover{border-color:var(--ink)}
+#p-studio .studioCard{max-width:880px;margin-inline:auto;padding:26px;border-radius:24px}
+#p-studio .studioCard>.row.sb h2{font:700 26px "Space Grotesk",var(--font);letter-spacing:-.02em}
+#p-studio .voicebar{border-radius:16px;padding:12px 14px;background:var(--glass2);border:1px solid var(--line)}
+#p-studio .modebar{margin:10px 0 14px}
+#p-studio .txt-wrap{border:1px solid var(--line2);border-bottom:0;border-radius:18px 18px 0 0;background:var(--field);overflow:hidden}
+#p-studio .txt-wrap textarea{border:0!important;box-shadow:none!important;background:transparent!important;min-height:230px!important;font-size:17px;line-height:1.65;padding:18px 18px 8px;resize:vertical}
+#p-studio .txtfoot{margin:0!important;padding:10px 14px 12px;border:1px solid var(--line2);border-top:1px solid var(--line);border-radius:0 0 18px 18px;background:var(--field)}
+#p-studio .txtfoot .bar{height:3px;margin-bottom:8px}
+#p-studio .qopts{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#p-studio .qopts label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+#p-studio .qopts select{margin-top:5px;border-radius:12px;background:var(--glass2)}
+#p-studio #gen{border-radius:999px!important;min-height:58px!important;font-size:17px!important;font-weight:700;letter-spacing:.01em}
+#p-studio .outBox{border-radius:18px;background:var(--glass2)}
+@media(max-width:600px){#p-studio .studioCard{padding:16px;border-radius:18px}#p-studio .studioCard>.row.sb h2{font-size:22px}#p-studio .txt-wrap textarea{min-height:190px!important}#p-studio .qopts{grid-template-columns:1fr 1fr}}
 /* speed + fx */
 #stSpdIt{cursor:pointer}
 #stSpd.good{color:var(--ok)}#stSpd.mid{color:var(--warn)}#stSpd.low{color:var(--bad)}
@@ -1137,7 +1164,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
       <button class="btn sm bgOpen" type="button" style="width:100%;margin-top:6px">🖼️ Background badlo</button>
       <button class="btn sm liteBtn" type="button" style="width:100%;margin-top:6px"></button>
       <select style="width:100%;margin-top:6px" class="langSel" aria-label="Language"><option value="hing">🌐 Hinglish</option><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option><option value="bn">🌐 বাংলা</option></select>
-      <span class="verTag">⚡ v8.2 · Updated 27 Dec 2026</span>
+      <span class="verTag">⚡ v8.3 · Updated 28 Dec 2026</span>
     </div>
   </aside>
 
@@ -1190,6 +1217,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <section id="p-studio" role="tabpanel">
     <div class="studio">
       <div class="glass studioCard">
+          <a class="stOffer" id="stOffer" role="button" tabindex="0" hidden><span class="soDot"></span><span class="soTx" id="soTx"></span><span class="soTime" id="soTime"></span><span class="soCta">Plans dekho →</span></a>
           <div class="row sb" style="margin-bottom:8px">
             <h2 style="margin:0">Text to Speech</h2>
             <div class="row" style="gap:8px">
@@ -1225,7 +1253,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
           </div>
 
           <!-- Character Limit Progress Bar -->
-          <div style="margin-top:10px">
+          <div class="txtfoot">
             <div class="bar"><i id="charBar"></i></div>
             <div class="row sb small muted" style="margin-top:6px">
               <span id="txtInfo">0 / 250 characters</span>
@@ -2122,7 +2150,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <footer class="lvfoot">
     <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
-    <span class="lvver">⚡ v8.2 · Updated 27 Dec 2026</span>
+    <span class="lvver">⚡ v8.3 · Updated 28 Dec 2026</span>
     <span class="lvby" id="lvBy" hidden>Crafted by <b class="nm">J Ashish Gupta</b></span>
     <span class="lvlinks"><a href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><path d="M20 18l12 6-12 6z" fill="#fff"/></svg></span>YouTube</a> <a href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><radialGradient id="gIg" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#gIg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></span>Instagram</a> <a href="https://t.me/Janusia10" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#gTg)"/><g transform="translate(9 9) scale(1.250)"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></g></svg></span>Telegram</a></span>
   </footer>
@@ -2319,7 +2347,7 @@ const JanusiaConfig = {
   DEFAULT_API_KEY: "sk_car_x5S6WdwjShAgGXh45hDrRm",
   REMOTE_KEY_FILES: ["./api-key.txt", "./janusia-key.jnkey", "./key.json"],
   VERSION: "7.7",
-  VERSION_LABEL: "v8.2 · Updated 27 Dec 2026",
+  VERSION_LABEL: "v8.3 · Updated 28 Dec 2026",
   // Dono Worker chalte hain: pehla URL pehle try hota hai, wo na chale to agla apne-aap use hota hai. Koi bhi hata/badal sakte ho.
   BACKEND_URLS: ["https://janusia-6.th6tfjh.workers.dev", "https://janusia-v6.th6tfjh.workers.dev", "https://janusia-v5.polished-haze-db97.workers.dev", "https://janusia-shield.th6tfjh.workers.dev"],
   BACKEND_URL: "https://janusia-6.th6tfjh.workers.dev",
@@ -3625,7 +3653,7 @@ function selectVoice(v) { try { if (UI67.byUser()) UI67.voiceBanner(v.name); } c
 function renderVsum() {
   const v = S.voices.find(x => x.id === S.voiceId);
   el("vsum").innerHTML = `<div class="vn">${esc(S.voiceName)}</div>
-    <div class="vmeta">${S.voiceLang ? `<span class="chip">${esc(LN(S.voiceLang))}</span>` : ""}${v && v.gender ? `<span class="chip">${GL_[v.gender] || ""}</span>` : ""}${v && v.is_owner ? '<span class="chip pro">Pro</span>' : ""}${window.VLP && VLP.has(S.voiceId) ? "" : `<span class="idbox">${esc(S.voiceId)}</span>`}</div>`;
+    <div class="vmeta">${S.voiceLang ? `<span class="chip">${esc(LN(S.voiceLang))}</span>` : ""}${v && v.gender ? `<span class="chip">${GL_[v.gender] || ""}</span>` : ""}${v && v.is_owner ? '<span class="chip pro">Pro</span>' : ""}${(window.VLP && VLP.has(S.voiceId)) || !(S.acct && S.acct.spent > 0) ? "" : `<span class="idbox">${esc(S.voiceId)}</span>`}</div>`;
 }
 el("vidSet").addEventListener("click", () => {
   const id = el("vidInp").value.trim(); if (id.length < 8) { toast("Sahi Voice ID daalo"); return; }
@@ -3939,7 +3967,7 @@ el("useModeSeg").addEventListener("click", e => {
   const b = e.target.closest("[data-um]"); if (!b) return; const v = b.dataset.um === "1";
   if (v && !S.acct) { toast("🔐 Credits use karne ke liye pehle login karo"); Auth.open("login"); return; }
   if (v && !(S.acct.active && S.acct.credits > 0)) { toast("💎 Account me credits nahi hain — Plans se lo"); }
-  S.useCr = v; Store.set("jn_usecr", v ? "1" : "0"); if (el("avUse")) el("avUse").checked = v;
+  S.useCr = v; Store.set("jn_usecr2", v ? "1" : "0"); if (el("avUse")) el("avUse").checked = v;
   updateCharLimitUI(); upTxt(); toast(v ? "💎 Account Credits se voice banegi" : "🔑 Janusia Key se voice banegi");
 });
 
@@ -4185,7 +4213,7 @@ const JTime = (() => {
 JTime.sync(); setInterval(() => JTime.sync(), 600000);
 
 const Vids = (() => {
-  const RAW = [["Hank", "LFYAQhJicg0aGEFtK0MDE0JqZw8PRxB3KAgGEENqf1kOEkBt", ""], ["Hank Janusia", "LwoCGENieA8aEEdjKEMDRUlqZ1YPRRB3KAoCRBI7fgwHGEA/", ""], ["Antoni", "eVkDEUBiL1YaQkE5LEMDE0NqZ1YGEEN3KAxTGUBveFoEE0Y/", "vp-antoni.mp3"], ["Rudra", "K11SREE8LwgaEBdoeUMDFUNuZ1YEQEV3KQoFREZvfQ0OF0g7", "vp-rudra.mp3"], ["Rudra 1018", "fAoOFhduKw0aFBJsfUMDEEVvZwxSFhN3eggOFRA5fV4CRxdj", ""], ["Adam", "f1cPFhBueg0aQ0Vuc0MDFBQ4Z1cOGRd3fl4OQBVqeg8OQhVq", ""], ["Adam frim", "clcHQ0hoLlYaFEVpfkMDGEBtZwxTQBR3K1dVQkdsc1tSGBBq", ""], ["Jess", "eVwFRxVtLl8aFUJtKUMDExA8Z1cBFhB3eVsBRBNpLg8OExdt", ""], ["Viraj", "c1sORBA4eV0aFEBtKEMDEhNrZ1dWGBR3KwsAQkVoLwoHQhVs", ""], ["Osho", "Ll4DE0A/e10aQhRpLkMDEBdsZw8AFhN3fFwHFxJrcg1WEhQ+", ""], ["Osho hd", "e1ZRQ0FpKFoaREc7LkMDFRVrZ1cGGUh3LwwPFkJoKFYFE0Rv", ""]];
+  const RAW = [["Hank", "LFYAQhJicg0aGEFtK0MDE0JqZw8PRxB3KAgGEENqf1kOEkBt", ""], ["Hank Janusia", "LwoCGENieA8aEEdjKEMDRUlqZ1YPRRB3KAoCRBI7fgwHGEA/", ""], ["Antoni", "eVkDEUBiL1YaQkE5LEMDE0NqZ1YGEEN3KAxTGUBveFoEE0Y/", "vp-antoni.mp3"], ["Rudra", "K11SREE8LwgaEBdoeUMDFUNuZ1YEQEV3KQoFREZvfQ0OF0g7", "vp-rudra.mp3"], ["Rudra 1018", "fwpUFEJiLAoaFUZuckMDFUM/ZwwPRxN3Lw1REEg7eltRExRp", "vp-rudra1018.mp3"], ["Adam", "f1cPFhBueg0aQ0Vuc0MDFBQ4Z1cOGRd3fl4OQBVqeg8OQhVq", ""], ["Adam frim", "clcHQ0hoLlYaFEVpfkMDGEBtZwxTQBR3K1dVQkdsc1tSGBBq", ""], ["Jess", "eVwFRxVtLl8aFUJtKUMDExA8Z1cBFhB3eVsBRBNpLg8OExdt", ""], ["Viraj", "c1sORBA4eV0aFEBtKEMDEhNrZ1dWGBR3KwsAQkVoLwoHQhVs", ""], ["Osho", "Ll4DE0A/e10aQhRpLkMDEBdsZw8AFhN3fFwHFxJrcg1WEhQ+", ""], ["Osho hd", "e1ZRQ0FpKFoaREc7LkMDFRVrZ1cGGUh3LwwPFkJoKFYFE0Rv", ""]];
   const KX = "Jn7!qZ";
   const dec = b => { const t = atob(b); let o = ""; for (let i = 0; i < t.length; i++) o += String.fromCharCode(t.charCodeAt(i) ^ KX.charCodeAt(i % KX.length)); return o; };
   const list = RAW.map(([n, b, pv]) => ({ name: n, b, pv }));          // ID sirf use ke waqt khulti hai, screen/DOM mein kabhi nahi
@@ -4246,7 +4274,7 @@ const Vids = (() => {
 /* ============================ v5.0: ACCOUNT / LOGIN / SIGNUP ============================ */
 const Auth = (() => {
   const TK = "jn_tok";
-  S.token = Store.get(TK, ""); S.acct = null; S.useCr = Store.get("jn_usecr", "1") !== "0";
+  S.token = Store.get(TK, ""); S.acct = null; S.useCr = Store.get("jn_usecr2", "1") !== "0";
   let mode = "login", pend = null, busy = false, cdT = 0;
   const GM = /^[A-Za-z0-9._]{6,30}@gmail\.com$/i;
   const canon = e => { e = String(e || "").trim().toLowerCase(); const p = e.split("@"); return p[0].replace(/\./g, "") + "@" + p[1]; };
@@ -4417,7 +4445,7 @@ const Auth = (() => {
     } catch (_) { box.innerHTML = '<div class="small muted">Network dikkat</div>'; }
   });
   el("avBuy").addEventListener("click", () => { close(); showTab("plans"); });
-  el("avUse").addEventListener("change", e => { S.useCr = e.target.checked; Store.set("jn_usecr", S.useCr ? "1" : "0"); updateCharLimitUI(); });
+  el("avUse").addEventListener("change", e => { S.useCr = e.target.checked; Store.set("jn_usecr2", S.useCr ? "1" : "0"); updateCharLimitUI(); });
   paint();
   // token se account turant wapas laao
   if (S.token) setTimeout(async () => { try { const { data } = await JanusiaShield.acall("/api/auth/me", { token: S.token }); if (data.ok) { setAcct(data.account); setTimeout(() => { try { Onb.maybe(); } catch (_) {} }, 2500); } else if (data.code === "LOGIN") clear(); } catch (_) {} }, 600);
@@ -4582,6 +4610,8 @@ const Plans = (() => {
         el("obTime").textContent = (st.live ? "ends in " : "starts in ") + fmtT(left);
       }
     }
+    const so = el("stOffer");
+    if (so) { so.hidden = !!st.none; so.classList.toggle("bday", !!st.bday); if (!st.none) { el("soTx").innerHTML = st.bday ? "<b>🎂 BIRTHDAY SPECIAL · 50% OFF</b> sabhi plans par — sirf aaj" : st.live ? "<b>🎉 NEW YEAR " + st.ny + " · 10% OFF</b> sabhi plans par · 5 Jan: <b>50% OFF</b>" : "<b>New Year " + st.ny + " offer</b> — 10% off, jald shuru"; el("soTime").textContent = (st.live ? "ends in " : "starts in ") + fmtT(left); } }
     if (box) {
       box.hidden = !!st.none; box.classList.toggle("live", !!st.live);
       const parts = { d: Math.floor(left / 864e5), h: Math.floor(left % 864e5 / 36e5), m: Math.floor(left % 36e5 / 6e4), s: Math.floor(left % 6e4 / 1e3) };
@@ -4594,6 +4624,7 @@ const Plans = (() => {
     if (key !== lastLive) { lastLive = key; refresh(); if (cur) { cur = quote(cur.sel, true); renderCheckout(); } }
   }
   const goPlans = () => document.querySelector("[data-tab=plans]").click();
+  if (el("stOffer")) { el("stOffer").addEventListener("click", goPlans); el("stOffer").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goPlans(); } }); }
   if (el("offerBar")) { el("offerBar").addEventListener("click", goPlans); el("offerBar").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goPlans(); } }); }
   bfTick(); setInterval(bfTick, 1000);
 
@@ -5380,7 +5411,7 @@ function setTheme(k, quiet) {
 }
 function toggleTheme() { const p = el("bgpop"); if (p) { p.hidden = false; } }
 $$("#thGrid button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.th)));
-(function () { let k = "dark"; try { k = localStorage.getItem("jn_theme") || (localStorage.getItem("jn_light") === "1" ? "light" : "dark"); } catch (_) {} setTheme(k, true); })();
+(function () { let k = "dark"; try { k = localStorage.getItem("jn_theme") || (localStorage.getItem("jn_light") === "0" ? "dark" : "light"); } catch (_) {} setTheme(k, true); })();
 el("themeBtn").addEventListener("click", toggleTheme);
 el("themeBtn2").addEventListener("click", toggleTheme);
 
