@@ -1112,6 +1112,147 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
 .wcBox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px}
 .wcCode{font:700 16px ui-monospace,Menlo,monospace;letter-spacing:.14em;padding:6px 12px;border:1px dashed var(--line2);border-radius:8px}
 </style>
+<style id="v84">
+/* ===== v8.4 — one-screen studio, header menu, clean palette ===== */
+#cosmos,#bgImg,#gl,.jbg,.aurora,#bgpop{display:none!important}
+.offerBar,.stBtnRow,#stOffer,.stuHide,.lvfoot,section[aria-label="About Janusia"],.hint,#bfBox,.revMount[data-rev=strip],.sidefoot,.side .acctchip,.side .brand+.acctchip{display:none!important}
+.tab[data-tab=connect],.tab[data-tab=contact],.tab[data-tab=owner]{display:none!important}
+body.dark,body:not(.light){--bg:#0a0a0a;--bg2:#0a0a0a;--glass:#141414;--glass2:#1c1c1c;--glass3:#262626;--line:#262626;--line2:#333;--muted:#8a8a8a;--ink:#f5f5f5;--field:#0f0f0f;--btnbg:#f5f5f5;--btnink:#0a0a0a;--pink:#f5f5f5;--violet:#a3a3a3;--cyan:#a3a3a3}
+body.light{--bg:#fff;--bg2:#fff;--glass:#fff;--glass2:#f6f6f5;--glass3:#eeeeec;--line:#e8e8e6;--line2:#d9d9d6;--muted:#737373;--ink:#0a0a0a;--field:#fafaf9;--btnbg:#0a0a0a;--btnink:#fff}
+html,body{background:var(--bg)!important}
+body{padding-bottom:0!important}
+.ibtn{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:10px;border:0;background:transparent;color:var(--ink);cursor:pointer;flex:none;padding:0}
+.ibtn:hover:not(:disabled){background:var(--glass2)}
+.ibtn:disabled{opacity:.35;cursor:default}
+.ibtn svg{width:20px;height:20px}
+/* topbar */
+.mtop.topbar{display:flex!important;align-items:center;gap:4px;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0;min-height:56px;flex-wrap:nowrap;overflow:visible!important;border-bottom:1px solid var(--line);margin:0 0 4px}
+.topbar h1{display:block!important;font-size:18px;font-weight:600;margin:0 0 0 4px;white-space:nowrap;letter-spacing:-.01em}
+.topbar .grow{flex:1}
+.topbar .acctchip{width:auto;max-width:46vw;min-height:40px;padding:4px 10px 4px 5px;border-radius:999px;border:1px solid var(--line2);background:transparent;margin-right:4px}
+#drawerBtn{display:none}
+.menuWrap{position:relative}
+.dmenu[hidden]{display:none!important}
+.dmenu{position:absolute;right:0;top:calc(100% + 8px);width:264px;max-height:min(80dvh,680px);overflow:auto;background:var(--glass);border:1px solid var(--line2);border-radius:14px;padding:6px;box-shadow:0 14px 44px var(--shadow);z-index:90}
+.mi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;background:transparent;color:var(--ink);font:500 14.5px var(--font);border-radius:9px;cursor:pointer;text-decoration:none;text-align:left;min-height:42px}
+.mi:hover{background:var(--glass2)}
+.mi-i{width:18px;height:18px;flex:none;color:var(--muted)}
+.mi-sep{height:1px;background:var(--line);margin:6px 4px}
+.mi-ver{padding:8px 12px 6px;font-size:11.5px;color:var(--muted)}
+.mi-sel select{flex:1;border:0!important;background:transparent!important;padding:0!important;min-height:0;font:500 14.5px var(--font);color:var(--ink)}
+.mi-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;margin-left:auto}
+.mi.sfxBtn::after{content:"Click sound";margin-left:2px}
+/* layout */
+.shell{max-width:1240px;gap:24px;padding:0 20px;align-items:start}
+@media(min-width:901px){
+  .side{position:sticky!important;top:0;height:100dvh;border:0;border-right:1px solid var(--line);border-radius:0;background:var(--bg);padding:18px 10px;box-shadow:none}
+  .shell{grid-template-columns:232px minmax(0,1fr)}
+}
+.brand{margin-bottom:10px}
+.tab{border-radius:9px;font-weight:500;padding:9px 12px}
+.tab[aria-selected=true]{background:var(--glass2);color:var(--ink)}
+.tab[aria-selected=true]::after{display:none!important}
+section[role=tabpanel]{padding-top:10px}
+/* studio = one screen */
+body[data-tab=studio] .shell{height:100dvh;overflow:hidden}
+body[data-tab=studio] .main{height:100dvh;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+body[data-tab=studio] #p-studio:not([hidden]){flex:1;min-height:0;display:flex;padding:0;animation:none}
+.stu{flex:1;min-height:0;display:flex;width:100%;max-width:860px;margin:0 auto;padding:10px 0 14px}
+.stuCard{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stuCard .txt-wrap{flex:1;min-height:0;display:flex;position:relative}
+#txt{flex:1;min-height:0!important;height:auto;resize:none;border:0!important;background:transparent!important;box-shadow:none!important;font-size:17px;line-height:1.65;padding:6px 4px!important;outline:0}
+#txt::placeholder{color:var(--muted)}
+.outBox{display:none;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);margin:0}
+.outBox.show{display:flex}
+.outBox #vizCanvas{width:100%;height:28px;display:block}
+.outBox audio{width:100%;height:40px}
+.outBox .outRow{display:none}
+.outBox #prog{margin:0}
+.composer{display:flex;align-items:center;gap:4px}
+.vpill{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:var(--glass);color:var(--ink);cursor:pointer;font:inherit;text-align:left}
+.vpill:hover{background:var(--glass2)}
+.vpill .vdot{width:18px;height:18px;border-radius:50%;flex:none;background:conic-gradient(from 200deg,#a1a1aa,#e4e4e7,#71717a,#a1a1aa)}
+.vpill .vsum{flex:1;min-width:0}
+.vpill .vn{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vpill .vmeta,.vpill .idbox{display:none!important}
+.vpill>svg{flex:none;color:var(--muted)}
+.cnt{margin-left:auto;padding:0 6px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.genRow{display:flex;gap:8px}
+#gen{flex:1;min-height:52px;border-radius:12px;font-size:16px;font-weight:600}
+#stop{min-height:52px;border-radius:12px}
+.credLine{text-align:center;font-size:12.5px;color:var(--muted);min-height:16px;margin-top:-2px}
+/* settings sheet */
+.vsheetBg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;display:none}
+body.setOpen .vsheetBg{display:block}
+#vset{display:none;margin:0;padding:0}
+body.setOpen #vset{display:block;position:fixed;z-index:70;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 24px));max-height:86dvh;overflow:auto;background:var(--glass);border:1px solid var(--line2);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.vsetHead{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 18px;border-bottom:1px solid var(--line);list-style:none;position:sticky;top:0;background:var(--glass);z-index:1}
+.vsetHead::-webkit-details-marker{display:none}
+.vsetHead b{font-size:16px;font-weight:600}
+.vsetBody{padding:16px 18px 20px;display:grid;gap:16px}
+.vsetBody label.f{display:grid;gap:8px;margin:0;font-size:13.5px}
+.vsetBody label.f b{display:flex;justify-content:space-between;font-weight:550}
+.vsetBody .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vsetBody summary{cursor:pointer;font-weight:550;font-size:14px;list-style:none}
+.vsetBody summary::-webkit-details-marker{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.prebtn{border-radius:999px;padding:6px 12px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 13px var(--font);cursor:pointer;min-height:32px}
+.prebtn.on{background:var(--btnbg);color:var(--btnink);border-color:var(--btnbg)}
+.vidin{border:0;padding:0;margin:0;background:none}
+/* status popover */
+#statusBar:not([hidden]){position:fixed;z-index:80;top:64px;right:12px;width:min(340px,calc(100vw - 24px));max-height:80dvh;overflow:auto;background:var(--glass);border:1px solid var(--line2);border-radius:14px;box-shadow:0 14px 44px var(--shadow);padding:14px;display:grid;gap:8px}
+#statusBar .sbX{position:absolute;right:6px;top:6px;width:30px;height:30px;font-size:14px}
+/* drawer (mobile) */
+.drawerBg{display:none}
+@media(max-width:900px){
+  .shell{display:block;padding:0 12px 28px!important}
+  #drawerBtn{display:inline-grid}
+  .side{position:fixed!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;width:276px;height:100dvh!important;flex-direction:column!important;border-radius:0!important;border:0;border-right:1px solid var(--line);background:var(--bg)!important;transform:translateX(-104%);transition:transform .22s ease;z-index:60;padding:16px 10px!important;box-shadow:none}
+  body.drawerOpen .side{transform:none;box-shadow:0 0 60px rgba(0,0,0,.45)}
+  body.drawerOpen .drawerBg{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
+  .nav{display:grid!important;overflow-y:auto}
+  .tab{flex-direction:row!important;gap:11px!important;font-size:14.5px!important;padding:11px 12px!important}
+  .tab[data-tab]::before{width:18px!important;height:18px!important}
+  .topbar .acctchip>span:last-child{display:none}
+  .topbar h1{font-size:17px}
+  .stu{padding:6px 0 10px}
+  .stuCard{padding:12px;border-radius:16px}
+  #txt{font-size:16px}
+  #txtPaste{display:none}
+  body.setOpen #vset{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:82dvh;border-radius:18px 18px 0 0;border-bottom:0}
+  .dmenu{position:fixed;right:10px;top:58px;width:min(300px,calc(100vw - 20px))}
+}
+@media(min-width:901px){.dmenu{width:270px}}
+/* plans — clean */
+.plhero::before{display:none!important}
+.plhero{padding:8px 0 4px}
+.packs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:14px!important}
+.pack{border-radius:16px!important;background:var(--glass)!important;border:1px solid var(--line)!important;box-shadow:none!important;opacity:1!important;animation:none!important;transition:border-color .15s,background .15s}
+.pack::before{height:0!important;display:none!important}
+.pack:hover,.pack:focus-visible{transform:none!important;border-color:var(--ink)!important;box-shadow:none!important}
+.pack.hot{border-color:var(--ink)!important;box-shadow:0 0 0 1px var(--ink) inset!important}
+.pack .pic{position:static!important;font-size:22px!important;filter:none;animation:none!important;display:block;padding:16px 18px 0}
+.pack .ptag{background:var(--btnbg)!important;color:var(--btnink)!important;border-radius:6px;font-size:10px!important;letter-spacing:.05em}
+.pack .pbody{padding:6px 18px 18px}
+.pack .pn{color:var(--muted)!important;font-weight:600;font-size:13px!important;text-transform:none}
+.pack .pp{font-size:30px!important;font-weight:650;color:var(--ink)}
+.pack .pc{color:var(--ink)!important;font-size:18px!important;font-weight:600}
+.pack .pb{background:var(--glass2)!important;color:var(--ink)!important;border:1px solid var(--line2);font-weight:600;border-radius:6px}
+.pack .bfn{color:var(--muted)}
+.pack .pcta{background:var(--btnbg)!important;color:var(--btnink)!important;border-radius:10px;font-weight:600}
+.cust{background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:16px!important}
+.chip.gold,.chip.warn,.chip.ok,.chip.bad{background:var(--glass2);border:1px solid var(--line2)}
+.chip.gold,.chip.warn{color:var(--ink)}
+.btn.gold{background:var(--btnbg)!important;color:var(--btnink)!important}
+.glass{border-radius:16px}
+h2{font-size:19px}
+.stuCard .txt-wrap{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+#txt{resize:none!important}
+.txtfoot{display:none!important}
+.side .brand{display:flex!important;margin:0 4px 12px}
+#p-plans .cust>p,#p-plans .plhero p,#p-plans .small.muted:not([id]){display:none}
+.hist-item,.hitem{max-width:none}
+</style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1145,40 +1286,64 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
     <button class="acctchip acctBtn" type="button" style="margin:2px 0 10px" aria-label="Account"></button>
     <nav class="nav" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" data-tab="studio" aria-selected="true">Text to Speech</button>
-      <button class="tab" role="tab" data-tab="voices" aria-selected="false">Voices Library</button>
+      <button class="tab" role="tab" data-tab="voices" aria-selected="false">Voices</button>
       <button class="tab" role="tab" data-tab="vids" aria-selected="false">Voice Pro</button>
       <button class="tab" role="tab" data-tab="history" aria-selected="false">History</button>
       <button class="tab" role="tab" data-tab="clone" aria-selected="false">Instant Clone</button>
-      <button class="tab" role="tab" data-tab="stt" aria-selected="false">Awaaz se Text</button>
+      <button class="tab" role="tab" data-tab="stt" aria-selected="false">Speech to Text</button>
       <button class="tab" role="tab" data-tab="mixer" aria-selected="false">Audio Merge</button>
-      <button class="tab" role="tab" data-tab="eleven" aria-selected="false">ElevenLabs</button>
+      <button class="tab" role="tab" data-tab="eleven" aria-selected="false">Custom Voice</button>
       <button class="tab" role="tab" data-tab="tool" aria-selected="false">Janusia Tool</button>
       <button class="tab" role="tab" data-tab="connect" aria-selected="false">Janusia Key</button>
       <button class="tab" role="tab" data-tab="dev" aria-selected="false">Developer API</button>
-      <button class="tab" role="tab" data-tab="plans" aria-selected="false">Plans &amp; Upgrade</button>
+      <button class="tab" role="tab" data-tab="plans" aria-selected="false">Plans</button>
       <button class="tab" role="tab" data-tab="contact" aria-selected="false">Contact</button>
       <button class="tab" role="tab" data-tab="owner" aria-selected="false">Owner</button>
     </nav>
     <div class="sidefoot">
       <div class="row" style="flex-wrap:nowrap;gap:8px"><button class="btn sm" id="themeBtn" type="button" style="flex:1">🌓 Theme Badlo</button><button class="btn sm sfxBtn" type="button" aria-label="Click sound">🔔</button></div>
-      <button class="btn sm bgOpen" type="button" style="width:100%;margin-top:6px">🖼️ Background badlo</button>
+      
       <button class="btn sm liteBtn" type="button" style="width:100%;margin-top:6px"></button>
       <select style="width:100%;margin-top:6px" class="langSel" aria-label="Language"><option value="hing">🌐 Hinglish</option><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option><option value="bn">🌐 বাংলা</option></select>
-      <span class="verTag">⚡ v8.3 · Updated 28 Dec 2026</span>
+      <span class="verTag">⚡ v8.4 · Updated 29 Dec 2026</span>
     </div>
   </aside>
 
   <main class="main">
-   <div class="mtop">
-     <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY3YTFhIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlYzQ4OTkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YzNhZWQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0zNyAxM3YyM2E5IDkgMCAwIDEtOSA5aC0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGcgc3Ryb2tlPSIjZmZlMDhhIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTMgMjl2OE0yMCAyM3YyME00NyAyNXYxNk01NCAzMHY2Ii8+PC9nPjwvc3ZnPgo=" alt="Janusia logo" width="32" height="32" style="width:32px;height:32px;border-radius:10px">
-     <h1 class="brand-name" style="flex:1;font-size:23px">Janusia</h1>
-     
-     <button class="btn sm sfxBtn" type="button" aria-label="Click sound">🔔</button>
-     <button class="acctchip acctBtn" type="button" style="width:auto;max-width:48vw;padding:5px 9px" aria-label="Account"></button>
-     <select class="langSel mlang" aria-label="Language"><option value="hing">🌐 Hing</option><option value="en">🌐 EN</option><option value="hi">🌐 हि</option><option value="bn">🌐 বা</option></select>
-     <button class="btn sm bgOpen" type="button" aria-label="Background badlo" title="Background">🖼️</button>
-     <button class="btn sm" id="themeBtn2" type="button">🌓 Theme</button>
+   <div class="mtop topbar">
+     <button class="ibtn" id="drawerBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+     <h1 id="topTitle">Text to Speech</h1>
+     <span class="grow"></span>
+     <button class="acctchip acctBtn" type="button" aria-label="Account"></button>
+     <button class="ibtn" id="topDl" type="button" aria-label="Download" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
+     <button class="ibtn" id="topHist" type="button" aria-label="History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></button>
+     <div class="menuWrap"><button class="ibtn" id="dotsBtn" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+     <div class="dmenu" id="dmenu" hidden role="menu" aria-label="Menu">
+      <button class="mi" type="button" role="menuitem" data-go="connect"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>Janusia Key</button>
+      <button class="mi" type="button" role="menuitem" data-go="dev"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Developer API</button>
+      <button class="mi" type="button" role="menuitem" data-go="plans"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>Plans &amp; Offers<span class="mi-dot" id="miOfferDot" hidden></span></button>
+      <button class="mi" type="button" role="menuitem" data-go="reviews"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Reviews &amp; Feedback</button>
+      <button class="mi" type="button" role="menuitem" data-go="status"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Status</button>
+      <button class="mi" type="button" role="menuitem" data-go="contact"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg>Contact</button>
+      <div class="mi-sep"></div>
+      <button class="mi" type="button" role="menuitem" id="themeBtn2"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="themeLbl">Dark mode</span></button>
+      <button class="mi sfxBtn" type="button" role="menuitem" aria-label="Click sound"></button>
+      <label class="mi mi-sel"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select class="langSel" aria-label="Language"><option value="hing">Hinglish</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select></label>
+      <div class="mi-sep"></div>
+      <a class="mi" role="menuitem" href="https://github.com/lovevoicecom/Janusia.com/releases/latest/download/Janusia.apk" target="_blank" rel="noopener"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download App</a>
+      <a class="mi" role="menuitem" href="https://t.me/Janusia10" target="_blank" rel="noopener"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Telegram</a>
+      <a class="mi" role="menuitem" href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>YouTube</a>
+      <a class="mi" role="menuitem" href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Instagram</a>
+      <div class="mi-sep"></div>
+      <a class="mi" role="menuitem" href="#terms" data-legal="terms"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>Terms</a>
+      <a class="mi" role="menuitem" href="#privacy" data-legal="privacy"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>Privacy Policy</a>
+      <a class="mi" role="menuitem" href="#refund" data-legal="refund"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>Refund &amp; Cancellation</a>
+      <a class="mi" role="menuitem" href="#ai" data-legal="ai"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>AI Usage Policy</a>
+      <a class="mi" role="menuitem" href="#apk" data-legal="apk"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>APK &amp; Security</a>
+      <div class="mi-ver">v8.4 · Updated 29 Dec 2026</div>
+    </div></div>
    </div>
+   <div class="drawerBg" id="drawerBg"></div>
 
    <!-- Top Live Status & Janusia Shield Bar -->
    <a class="offerBar" id="offerBar" role="button" tabindex="0" hidden><span class="obTag" id="obTag"></span><span class="obTx" id="obTx"></span><span class="obTime" id="obTime"></span><span class="obCta">View plans →</span></a>
@@ -1215,132 +1380,94 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
 
   <!-- ================= STUDIO ================= -->
   <section id="p-studio" role="tabpanel">
-    <div class="studio">
-      <div class="glass studioCard">
-          <a class="stOffer" id="stOffer" role="button" tabindex="0" hidden><span class="soDot"></span><span class="soTx" id="soTx"></span><span class="soTime" id="soTime"></span><span class="soCta">Plans dekho →</span></a>
-          <div class="row sb" style="margin-bottom:8px">
-            <h2 style="margin:0">Text to Speech</h2>
-            <div class="row" style="gap:8px">
-              <span class="chip gold" id="modeBadge">Free Mode: 250 chars</span>
-              <select id="sample" style="width:auto;min-width:140px" aria-label="Sample text">
-                <option value="">Sample text</option>
-                <option value="hi1">Hindi sample</option>
-                <option value="hi2">Hindi motivation</option>
-                <option value="en1">English sample</option>
-              </select>
-            </div>
-          </div>
-
-
-        <div class="voicebar">
-          <div id="vsum" class="vsum"></div>
-          <button class="btn sm" id="goVoices" type="button">Voice badlo</button>
-        </div>
-        <details class="vidin"><summary>Voice ID se connect karo</summary>
-          <label class="f" style="margin-top:12px"><b>Voice ID se connect karo</b>
-            <div class="row" style="flex-wrap:nowrap"><input id="vidInp" type="text" placeholder="Voice ID yahan paste karo" autocapitalize="off" spellcheck="false"><button class="btn sm" id="vidSet" type="button">Set</button></div></label>
-        </details>
-          <!-- Honeypot anti-bot field -->
+    <div class="stu">
+      <div class="stuCard">
+        <div class="stuHide" aria-hidden="true">
+          <a class="stOffer" id="stOffer" role="button" tabindex="-1" hidden><span class="soDot"></span><span class="soTx" id="soTx"></span><span class="soTime" id="soTime"></span><span class="soCta"></span></a>
+          <span class="chip gold" id="modeBadge"></span>
+          <select id="sample" aria-label="Sample text"><option value=""></option></select>
+          
           <input type="text" id="hpTrap" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true">
-
-          <div class="modebar" id="modeBar">
-            <div class="seg" id="useModeSeg" role="group" aria-label="Voice kis se banani hai"><button type="button" data-um="1">💎 Use Account Credits</button><button type="button" data-um="0">🔑 Use Janusia Key</button></div>
-            <label class="limsel" id="limWrap"><span class="small muted">Limit / voice</span>
-              <select id="limSel" aria-label="Character limit"><option value="20000">20,000 (20k · ≈20 min)</option><option value="30000">30,000 (30k · ≈30 min)</option><option value="60000">60,000 (60k · ≈60 min)</option><option value="unl">♾️ Unlimited (120,000+)</option></select></label>
-          </div>
-          <div class="txt-wrap" id="txtWrap">
-            <textarea id="txt" maxlength="250" style="min-height:130px" placeholder="Yahan apna text likho…"></textarea>
-          </div>
-
-          <!-- Character Limit Progress Bar -->
-          <div class="txtfoot">
-            <div class="bar"><i id="charBar"></i></div>
-            <div class="row sb small muted" style="margin-top:6px">
-              <span id="txtInfo">0 / 250 characters</span>
-              <span class="row" style="gap:6px">
-                <button class="btn sm" id="unlock20kBtn" type="button">🔓 60,000 Limit Unlock</button>
-                <button class="btn sm" id="txtPaste" type="button">Paste</button>
-                <button class="btn sm danger" id="txtClear" type="button">✨ Saaf karo</button>
-              </span>
-            </div>
-          </div>
-
-        <div class="qopts" id="qopts">
-          <label>Speed<select id="spdQ" aria-label="Speed"></select></label>
-          <label>Emotion<select id="emoQ" aria-label="Emotion"></select></label>
-          <label>Volume<select id="volQ" aria-label="Volume"></select></label>
+          <div class="modebar" id="modeBar"><div class="seg" id="useModeSeg"><button type="button" data-um="1" class="on">Credits</button><button type="button" data-um="0">Key</button></div><label class="limsel" id="limWrap"><select id="limSel"><option value="20000">20,000</option></select></label></div>
+          <button class="btn sm" id="unlock20kBtn" type="button">Unlock</button>
+          <div class="qopts" id="qopts"><select id="spdQ" aria-label="Speed"></select><select id="emoQ" aria-label="Emotion"></select><select id="volQ" aria-label="Volume"></select></div>
+          <div class="bar"><i id="charBar"></i></div>
+          <span id="outInfo"></span>
         </div>
-        <div class="row">
-          <button class="btn primary" id="gen" type="button" style="flex:1;min-height:56px;font-size:17px">Generate voice</button>
-          <button class="btn danger" id="stop" type="button" hidden>Roko</button>
+        <div class="txt-wrap" id="txtWrap">
+          <textarea id="txt" maxlength="5000" placeholder="Start typing here or paste any text…" spellcheck="false"></textarea>
         </div>
         <div class="outBox" id="outBox">
-          
-          <canvas id="vizCanvas" width="420" height="56" aria-hidden="true"></canvas>
-          <div id="prog" hidden style="margin-bottom:12px">
+          <canvas id="vizCanvas" width="420" height="40" aria-hidden="true"></canvas>
+          <div id="prog" hidden>
             <div class="bar"><i id="progBar"></i></div>
-            <div class="small muted" id="progTxt" style="margin-top:6px"></div>
+            <div class="small muted" id="progTxt"></div>
           </div>
           <audio id="player" controls preload="metadata"></audio>
-          <div class="row" style="margin-top:12px">
-            <button class="btn primary" id="dl" type="button" disabled>⬇️ Download</button>
-            <button class="btn" id="goHist" type="button">History dekho</button>
-            <span class="small muted" id="outInfo">Abhi koi audio nahi.</span>
-          </div>
+          <div class="outRow"><button class="btn primary sm" id="dl" type="button" disabled>Download</button><button class="btn sm" id="goHist" type="button">History</button></div>
         </div>
-
-        <details class="vsetBox" id="vset">
-          <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">⚙️ Awaaz ki setting</h2><span class="small muted" id="vsetSum">Tap karke kholo</span></summary>
-          <div style="height:12px"></div>
-          <!-- Quick Mood Presets -->
-          <div class="presets" id="moodPresets" aria-label="Quick voice mood">
-            <button type="button" class="prebtn on" data-emo="" data-spd="1">✨ Natural</button>
-            <button type="button" class="prebtn" data-emo="affectionate" data-spd="0.95">💖 Romantic</button>
-            <button type="button" class="prebtn" data-emo="contemplative" data-spd="0.95">📖 Storytelling</button>
-            <button type="button" class="prebtn" data-emo="determined" data-spd="1.05">🔥 Motivational</button>
-            <button type="button" class="prebtn" data-emo="calm" data-spd="0.9">🌿 Calm</button>
-            <button type="button" class="prebtn" data-emo="excited" data-spd="1.1">⚡ Energetic</button>
-          </div>
-
-
-          <div class="g2">
-            <label class="f"><b>Bhasha</b><select id="lang"></select></label>
-            <label class="f"><b>Emotion</b><select id="emo"></select></label>
-            <label class="f"><b>Output format</b>
-              <select id="fmt">
-                <option value="wav44">WAV 44.1 kHz (Studio HD)</option>
-                <option value="wav24">WAV 24 kHz (Fast)</option>
-                <option value="wav48">WAV 48 kHz (Master)</option>
-                <option value="mp3128">MP3 128 kbps</option>
-                <option value="mp3192">MP3 192 kbps</option>
-              </select></label>
-          </div>
-          <div class="g2" style="margin-top:12px">
-            <label class="f"><b>Speed: <span id="spdOut">1.0x</span></b><input id="spd" type="range" min="0.6" max="1.5" step="0.05" value="1"></label>
-            <label class="f"><b>Volume: <span id="volOut">1.0x</span></b><input id="vol" type="range" min="0.5" max="2" step="0.1" value="1"></label>
-          </div>
-          <details style="margin-top:14px">
-            <summary style="cursor:pointer;font-weight:700">Advance setting</summary>
-            <div class="g3" style="margin-top:12px">
-              <label class="f"><b>Ek hissa (characters)</b><input id="chunk" type="number" min="200" max="3000" step="100" value="1000" inputmode="numeric"></label>
-              <label class="f"><b>Hisson ke beech pause</b>
-                <select id="gap"><option value="0">Koi nahi</option><option value="0.15" selected>0.15 sec</option><option value="0.4">0.4 sec</option><option value="0.8">0.8 sec</option></select></label>
-              <p class="small muted" style="align-self:end">🔇 Awaaz banne ke baad apne-aap nahi chalegi — jab chaho ▶ dabakar suno. Banate waqt gaana/music pura ruk jata hai.</p><input id="live" type="checkbox" hidden>
-            </div>
-          </details>
-        </details>
-
-
+        <div class="composer">
+          <button class="vpill" id="goVoices" type="button" aria-label="Voice"><span class="vdot" aria-hidden="true"></span><span id="vsum" class="vsum"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="ibtn" id="setBtn" type="button" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+          <button class="ibtn" id="txtPaste" type="button" aria-label="Paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1M9 11h6M9 15h6"/></svg></button>
+          <button class="ibtn" id="txtClear" type="button" aria-label="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+          <span class="cnt" id="txtInfo">0 / 5,000</span>
+        </div>
+        <div class="genRow">
+          <button class="btn primary" id="gen" type="button">Generate speech</button>
+          <button class="btn danger" id="stop" type="button" hidden>Stop</button>
+        </div>
+        <div class="credLine" id="credLine"></div>
       </div>
     </div>
-    <div class="glass revMount" data-rev="strip" style="margin-top:16px"></div>
+    <div class="vsheetBg" id="vsetBg"></div>
+    <details class="vsetBox" id="vset" open>
+      <summary class="vsetHead"><b>Settings</b><button class="ibtn" id="vsetX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="vsetSum" hidden></span></summary>
+      <div class="vsetBody">
+<div class="presets" id="moodPresets" aria-label="Mood">
+          <button type="button" class="prebtn on" data-emo="" data-spd="1">Natural</button>
+          <button type="button" class="prebtn" data-emo="affectionate" data-spd="0.95">Romantic</button>
+          <button type="button" class="prebtn" data-emo="contemplative" data-spd="0.95">Story</button>
+          <button type="button" class="prebtn" data-emo="determined" data-spd="1.05">Motivational</button>
+          <button type="button" class="prebtn" data-emo="calm" data-spd="0.9">Calm</button>
+          <button type="button" class="prebtn" data-emo="excited" data-spd="1.1">Energetic</button>
+        </div>
+        <label class="f"><b>Speed <span id="spdOut">1.0x</span></b><input id="spd" type="range" min="0.6" max="1.5" step="0.05" value="1"></label>
+        <label class="f"><b>Volume <span id="volOut">1.0x</span></b><input id="vol" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+        <div class="g2">
+          <label class="f"><b>Language</b><select id="lang"></select></label>
+          <label class="f"><b>Emotion</b><select id="emo"></select></label>
+        </div>
+        <label class="f"><b>Format</b>
+          <select id="fmt">
+            <option value="wav44">WAV 44.1 kHz</option>
+            <option value="wav24">WAV 24 kHz</option>
+            <option value="wav48">WAV 48 kHz</option>
+            <option value="mp3128">MP3 128 kbps</option>
+            <option value="mp3192">MP3 192 kbps</option>
+          </select></label>
+        <details class="vidin"><summary>Voice ID</summary>
+          <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="vidInp" type="text" placeholder="Voice ID" autocapitalize="off" spellcheck="false"><button class="btn sm" id="vidSet" type="button">Set</button></div>
+        </details>
+        <details class="vadv">
+          <summary>Advanced</summary>
+          <div class="g2" style="margin-top:12px">
+            <label class="f"><b>Chunk</b><input id="chunk" type="number" min="200" max="3000" step="100" value="1000" inputmode="numeric"></label>
+            <label class="f"><b>Pause</b>
+              <select id="gap"><option value="0">0</option><option value="0.15" selected>0.15 s</option><option value="0.4">0.4 s</option><option value="0.8">0.8 s</option></select></label>
+          </div>
+          <input id="live" type="checkbox" hidden>
+        </details>
+      </div>
+    </details>
+    <div class="revMount" data-rev="strip" hidden></div>
   </section>
 
   <!-- ================= VOICE IDs ================= -->
   <section id="p-vids" role="tabpanel" hidden>
     <div class="glass grid">
       <div class="row sb">
-        <div><h2 style="margin:0">🎙️ Voice Pro</h2><p class="small muted" style="margin:4px 0 0">Janusia ki khaas Pro awaazein. Preview sunkar apni pasand ki awaaz chuno aur Use karo.</p></div>
+        <div><h2 style="margin:0">🎙️ Voice Pro</h2><p class="small muted hint" style="margin:4px 0 0">Janusia ki khaas Pro awaazein. Preview sunkar apni pasand ki awaaz chuno aur Use karo.</p></div>
         <span class="chip" id="vidState">🔒 Locked</span>
       </div>
       <div class="vlock" id="vidTime" role="status" style="padding:12px 14px"></div>
@@ -1358,7 +1485,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
         <div class="row"><span class="chip" id="hCount">0 awaazein</span><button class="btn sm" id="hAll" type="button">Sab download</button><button class="btn sm danger" id="hClear" type="button">Sab hatao</button></div>
       </div>
       <input id="hq" type="text" placeholder="History mein dhundho (text ya awaaz ka naam)" aria-label="History search">
-      <p class="small muted" style="margin:10px 0 14px">💾 History aapke browser mein save rehti hai — page refresh karne par bhi nahi jayegi (aakhri 40 awaazein). Sirf tab jayegi jab aap <b>Hatao</b> dabao ya browser ka site-data clear karo.</p>
+      <p class="small muted hint" style="margin:10px 0 14px">💾 History aapke browser mein save rehti hai — page refresh karne par bhi nahi jayegi (aakhri 40 awaazein). Sirf tab jayegi jab aap <b>Hatao</b> dabao ya browser ka site-data clear karo.</p>
       <div class="hgrid" id="hlist"></div>
     </div>
   </section>
@@ -1394,7 +1521,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
           <h2 style="margin:0">🧬 Instant Voice Clone</h2>
           <span class="chip ok">Real-Time Neural Clone</span>
         </div>
-        <p class="small muted">3 se 15 second ki saaf awaaz upload ya record karein: bina background music, bina shor, ek hi insaan bol raha ho. Instant clone turant Studio mein ready ho jayega.</p>
+        <p class="small muted hint">3 se 15 second ki saaf awaaz upload ya record karein: bina background music, bina shor, ek hi insaan bol raha ho. Instant clone turant Studio mein ready ho jayega.</p>
         <div class="g2">
           <div class="grid" style="gap:8px">
             <label class="btn" style="cursor:pointer">📁 Audio File Chuno<input id="cFile" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.webm,.m4a" hidden></label>
@@ -1468,7 +1595,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <section id="p-mixer" role="tabpanel" hidden>
     <div class="glass grid" id="fmCard" style="border:1px solid var(--line2)">
       <div class="row sb"><h2 style="margin:0">🔗 Audio Merge</h2><span class="chip ok">MP3 + WAV · 5 ghante tak</span></div>
-      <p class="small muted">Kai voice / audio files ko ek me jodo (MP3 ya WAV). Browser me decode nahi hota, isliye 5 ghante ki audio bhi turant aur bina error ke merge hoti hai. Files ko ↑ ↓ se order me lagao.</p>
+      <p class="small muted hint">Kai voice / audio files ko ek me jodo (MP3 ya WAV). Browser me decode nahi hota, isliye 5 ghante ki audio bhi turant aur bina error ke merge hoti hai. Files ko ↑ ↓ se order me lagao.</p>
       <div class="row"><label class="btn primary sm" style="cursor:pointer">📁 Audio files chuno<input id="fmFiles" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" multiple hidden></label><button class="btn sm" id="fmClear" type="button">🧹 Saaf</button><label class="small muted" style="display:flex;gap:6px;align-items:center">WAV gap (sec) <input id="fmGap" type="number" min="0" max="10" step="0.5" value="0" style="width:70px"></label></div>
       <div id="fmList" class="grid" style="gap:6px"></div>
       <div class="small" id="fmSum" style="color:var(--gold)">Koi file nahi chuni.</div>
@@ -1516,7 +1643,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
     <div class="cols"><div class="grid">
       <div class="glass grid dvhero">
         <div class="row sb"><h2 style="margin:0">Janusia Developer API</h2><span class="chip" id="dvChip">…</span></div>
-        <p class="small muted">Apni app mein Janusia ki awaaz jodo. Key ki limit aapke account credits se zyada nahi ho sakti.</p>
+        <p class="small muted hint">Apni app mein Janusia ki awaaz jodo. Key ki limit aapke account credits se zyada nahi ho sakti.</p>
       </div>
 
       <div class="glass grid" id="dvLogin" hidden>
@@ -1589,11 +1716,11 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
             <h2 style="margin:0">Janusia Key Connect (60,000 Chars Unlock)</h2>
             <span class="chip gold" id="connModeChip">Default: 250 Chars</span>
           </div>
-          <p class="small muted">Default key automatic connected hai (250 characters limit). <b>60,000 characters</b> unlock karne ke liye neeche encrypted key file upload karein (bina password) ya password ke saath API key daalein.</p>
+          <p class="small muted hint">Default key automatic connected hai (250 characters limit). <b>60,000 characters</b> unlock karne ke liye neeche encrypted key file upload karein (bina password) ya password ke saath API key daalein.</p>
 
           <div class="grid" style="gap:10px;padding:15px;border-radius:16px;background:var(--glass2);border:1px solid var(--line2)">
             <div class="row sb"><b>🗝️ Meri Keys (Key Manager)</b><span class="chip ok">Default hamesha rahegi</span></div>
-            <p class="small muted">Website ki apni key hamesha yahan jodi rehti hai. Aap apni key bhi jod sakte ho — jo key <b>Active</b> hai usi se voice banegi aur usi key ki <b>saari voices</b> Voices Library mein dikhengi. Keys sirf aapke browser mein encrypted save hoti hain.</p>
+            <p class="small muted hint">Website ki apni key hamesha yahan jodi rehti hai. Aap apni key bhi jod sakte ho — jo key <b>Active</b> hai usi se voice banegi aur usi key ki <b>saari voices</b> Voices Library mein dikhengi. Keys sirf aapke browser mein encrypted save hoti hain.</p>
             <div id="keyList" class="grid" style="gap:8px"></div>
           </div>
 
@@ -1640,7 +1767,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
 
         <div class="glass grid">
           <h2 style="margin:0">Speed test</h2>
-          <p class="small muted">5 baar server ko ping karke latency naapta hai.</p>
+          <p class="small muted hint">5 baar server ko ping karke latency naapta hai.</p>
           <button class="btn" id="spdTest" type="button">Test chalao</button>
           <div id="spdRes" class="small"></div>
           <svg class="spark" id="spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-label="Ping history"></svg>
@@ -1667,7 +1794,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
     <div class="glass plhero">
       <span class="chip gold" style="margin-bottom:8px">✨ Characters &amp; Premium</span>
       <h2 class="shim" style="font-size:30px;margin:4px 0">💎 Janusia Premium Characters</h2>
-      <p class="small muted" style="margin:6px auto 12px;max-width:640px">Apna pack chuno, validity chuno (7 / 21 / 28 / 30 din) aur UPI QR se pay karo. Characters seedha aapke account mein jud jaate hain. 1 character = 1 credit.</p>
+      <p class="small muted hint" style="margin:6px auto 12px;max-width:640px">Apna pack chuno, validity chuno (7 / 21 / 28 / 30 din) aur UPI QR se pay karo. Characters seedha aapke account mein jud jaate hain. 1 character = 1 credit.</p>
       <div class="plstrip" id="plAcct"></div>
       <div style="text-align:center"><div class="curtog" id="curTog" role="group" aria-label="Currency"><button type="button" data-cu="INR" class="on">₹ INR</button><button type="button" data-cu="USD">$ USD</button></div></div>
 
@@ -1684,7 +1811,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
     </div>
 
     <div class="glass grid" style="margin-top:16px">
-      <div style="text-align:center"><h3 style="margin:0">👑 Premium Plans (Classic)</h3><p class="small muted" style="margin:4px 0 0">Roz 1 ghanta voice wale plans — ab characters ke roop mein. <b>1 ghanta voice = 60,000 characters.</b></p></div>
+      <div style="text-align:center"><h3 style="margin:0">👑 Premium Plans (Classic)</h3><p class="small muted hint" style="margin:4px 0 0">Roz 1 ghanta voice wale plans — ab characters ke roop mein. <b>1 ghanta voice = 60,000 characters.</b></p></div>
       <div class="dpills" id="boostPills"></div>
       <div class="packs" id="classicGrid"></div>
     </div>
@@ -1712,7 +1839,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
       <div class="glass" id="refBox" style="margin-top:14px;padding:16px"></div>
       <div class="glass revMount" id="revBox" data-rev="full" style="margin-top:14px;padding:16px"></div>
       <div class="glass" id="myPayBox" style="margin-top:14px;padding:16px"><div class="row sb"><b>🧾 My Payments</b><button class="btn sm" id="myPayRef" type="button">🔄 Refresh</button></div><div id="myPayList" class="small muted" style="margin-top:10px">Login karke apni payments dekho.</div></div>
-      <p class="small muted">ℹ️ Characters sirf plan ki validity tak chalte hain. Voice banate hi utne characters kat'te hain jitna text likha ho; agar voice na bane to characters wapas aa jaate hain. Account mein 📜 History se har katauti dikhti hai.</p>
+      <p class="small muted hint">ℹ️ Characters sirf plan ki validity tak chalte hain. Voice banate hi utne characters kat'te hain jitna text likha ho; agar voice na bane to characters wapas aa jaate hain. Account mein 📜 History se har katauti dikhti hai.</p>
     </div>
   </section>
 
@@ -1744,18 +1871,18 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
 
     <div class="glass grid" style="max-width:900px;margin:0 auto">
       <div class="row sb">
-        <div><span class="chip gold">🎙️ Manual ElevenLabs Voice</span><h2 class="shim" style="font-size:28px;margin:6px 0 0">ElevenLabs</h2></div>
+        <div><span class="chip gold">🎙️ Custom Voice</span><h2 class="shim" style="font-size:28px;margin:6px 0 0">ElevenLabs</h2></div>
         <span class="chip" id="elWho">Login nahi hai</span>
       </div>
-      <p class="small muted" style="margin:0">Apni script bhejo, <b>voice ka naam + Voice ID + model</b> batao aur chuno <b>kab tak chahiye</b>. Owner aapki script ElevenLabs se voice mein badal kar <b>isi tab mein</b> ready audio de dega (sunno + download). Payment rupaye mein, UPI se.</p>
+      <p class="small muted" style="margin:0">Apni script bhejo, <b>voice ka naam + Voice ID + model</b> batao aur chuno <b>kab tak chahiye</b>. Owner aapki script Janusia se voice mein badal kar <b>isi tab mein</b> ready audio de dega (sunno + download). Payment rupaye mein, UPI se.</p>
       <div class="chip warn" id="elNote" hidden></div>
-      <div class="err" id="elClosed" hidden>⏸️ ElevenLabs orders abhi band hain. Thodi der baad aao.</div>
+      <div class="err" id="elClosed" hidden>⏸️ Custom Voice orders abhi band hain. Thodi der baad aao.</div>
       <div class="row sb" id="elLoginBox" hidden style="background:var(--field);padding:12px;border-radius:14px;border:1px solid var(--line)"><span class="small">🔐 Order dene ke liye pehle login / signup karo.</span><button class="btn primary sm" id="elLoginBtn" type="button">Login / Signup</button></div>
 
       <div class="grid" id="elForm">
         <div class="elrow2">
           <label class="f"><b>🎭 Voice ka naam</b><input id="elVName" type="text" maxlength="60" placeholder="Jaise: Krishna Deep Voice" autocomplete="off"></label>
-          <label class="f"><b>🆔 Voice ID</b><input id="elVId" type="text" maxlength="64" placeholder="ElevenLabs se Voice ID copy karke daalo" autocomplete="off" spellcheck="false"></label>
+          <label class="f"><b>🆔 Voice ID</b><input id="elVId" type="text" maxlength="64" placeholder="Voice ID" autocomplete="off" spellcheck="false"></label>
         </div>
         <div class="elrow2">
           <label class="f"><b>🧠 Model</b><select id="elModel"></select></label>
@@ -1781,13 +1908,13 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
         <div class="elcalc" id="elCalc"></div>
         <div class="err" id="elMsg" role="alert"></div>
         <button class="btn primary" id="elSend" type="button" style="min-height:52px">📨 Order bhejo</button>
-        <p class="small muted" style="margin:0">ℹ️ Script file ki tarah seedha owner ke paas pahunchti hai. Order ke baad UPI QR se pay karo, phir ready audio isi tab mein dikhegi.</p>
+        <p class="small muted hint" style="margin:0">ℹ️ Script file ki tarah seedha owner ke paas pahunchti hai. Order ke baad UPI QR se pay karo, phir ready audio isi tab mein dikhegi.</p>
       </div>
     </div>
 
     <div class="glass grid" id="elCfgBox" hidden style="max-width:900px;margin:16px auto 0">
-      <div class="row sb"><h3 style="margin:0">👑 Owner — Custom Plan Price (ElevenLabs)</h3><span class="chip gold">Sirf owner ko dikhta hai</span></div>
-      <p class="small muted" style="margin:0">ElevenLabs ka price yahin se badlo — Plans &amp; Upgrade ke prices alag rehte hain, unhe ye nahi chhedta. <b>Price = (characters ÷ 1000) × rate</b>, kam se kam minimum amount. Jaldi deadline par extra % bhi laga sakte ho (0 = band).</p>
+      <div class="row sb"><h3 style="margin:0">👑 Owner — Custom Plan Price</h3><span class="chip gold">Sirf owner ko dikhta hai</span></div>
+      <p class="small muted hint" style="margin:0">Custom Voice ka price yahin se badlo — Plans &amp; Upgrade ke prices alag rehte hain, unhe ye nahi chhedta. <b>Price = (characters ÷ 1000) × rate</b>, kam se kam minimum amount. Jaldi deadline par extra % bhi laga sakte ho (0 = band).</p>
       <div class="elrow2">
         <label class="f"><b>₹ per 1,000 characters</b><input id="cfPerK" type="number" min="0" step="0.5"></label>
         <label class="f"><b>Minimum order ₹</b><input id="cfMin" type="number" min="0" step="1"></label>
@@ -1805,7 +1932,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
     </div>
 
     <div class="glass grid" id="elMineBox" style="max-width:900px;margin:16px auto 0">
-      <div class="row sb"><h3 style="margin:0">📦 Mere ElevenLabs Orders</h3><button class="btn sm" id="elRef" type="button">🔄 Refresh</button></div>
+      <div class="row sb"><h3 style="margin:0">📦 Mere Custom Voice Orders</h3><button class="btn sm" id="elRef" type="button">🔄 Refresh</button></div>
       <div class="grid" id="elMine" style="gap:12px"><span class="small muted">Login karke apne orders dekho.</span></div>
     </div>
   </section>
@@ -1813,7 +1940,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <!-- ================= CONTACT ================= -->
   <section id="p-tool" role="tabpanel" hidden>
     <div class="glass grid" id="toolHome">
-      <div><h2 style="margin:0">🧰 Janusia Tool</h2><p class="small muted" style="margin:4px 0 0">Janusia ke extra tools — ek hi jagah. Card par click karke kholo.</p></div>
+      <div><h2 style="margin:0">🧰 Janusia Tool</h2><p class="small muted hint" style="margin:4px 0 0">Janusia ke extra tools — ek hi jagah. Card par click karke kholo.</p></div>
       <div class="toolGrid">
         <div class="toolCard" id="toolTtsCard" role="button" tabindex="0" aria-label="Janu Free TTS kholo">
           <div class="toolIc">🎙️</div>
@@ -1846,7 +1973,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
 
   <section id="p-contact" role="tabpanel" hidden>
     <div class="glass grid" id="apkCard" style="max-width:720px;margin:0 auto 14px">
-      <div class="row sb"><div><h2 style="margin:0">📱 Janusia Android App</h2><p class="small muted" style="margin:4px 0 0">Janusia ko app ki tarah chalao — tez, full-screen aur home screen par icon ke saath.</p></div><span class="chip ok">Android</span></div>
+      <div class="row sb"><div><h2 style="margin:0">📱 Janusia Android App</h2><p class="small muted hint" style="margin:4px 0 0">Janusia ko app ki tarah chalao — tez, full-screen aur home screen par icon ke saath.</p></div><span class="chip ok">Android</span></div>
       <div class="row">
         <button class="btn primary" id="apkBtn" type="button" style="min-height:48px">⬇️ Download for Android (APK)</button>
         <span class="small muted" id="apkNote">Ek account se APK sirf ek baar download hoti hai.</span>
@@ -2135,7 +2262,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
     </div>
     <div class="glass grid" style="margin-top:16px" id="elOwner">
       <div class="row sb">
-        <div><h3 style="margin:0">🎙️ ElevenLabs Orders <span class="chip warn" id="elOwnCnt">0</span></h3><p class="small muted" style="margin:3px 0 0">User ki script, voice naam / ID, model, deadline aur payment yahin aati hai. Script ko <b>.txt file</b> ki tarah download karo, ElevenLabs se voice banao, phir yahin <b>link ya audio file</b> bhejo — user ke ElevenLabs tab mein turant dikh jaayegi.</p></div>
+        <div><h3 style="margin:0">🎙️ Custom Voice Orders <span class="chip warn" id="elOwnCnt">0</span></h3><p class="small muted" style="margin:3px 0 0">User ki script, voice naam / ID, model, deadline aur payment yahin aati hai. Script ko <b>.txt file</b> ki tarah download karo, voice banao, phir yahin <b>link ya audio file</b> bhejo — user ke Custom Voice tab mein turant dikh jaayegi.</p></div>
         <div class="row">
           <select id="elOwnFilter" style="width:auto"><option value="open">⏳ Pending</option><option value="all">Sab</option><option value="new">🆕 Naye</option><option value="working">⚙️ Ho raha hai</option><option value="ready">✅ Ready</option><option value="cancelled">❌ Cancel</option></select>
           <button class="btn sm" id="elOwnRef" type="button">🔄 Refresh</button>
@@ -2150,7 +2277,7 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
   <footer class="lvfoot">
     <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
-    <span class="lvver">⚡ v8.3 · Updated 28 Dec 2026</span>
+    <span class="lvver">⚡ v8.4 · Updated 29 Dec 2026</span>
     <span class="lvby" id="lvBy" hidden>Crafted by <b class="nm">J Ashish Gupta</b></span>
     <span class="lvlinks"><a href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><path d="M20 18l12 6-12 6z" fill="#fff"/></svg></span>YouTube</a> <a href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><radialGradient id="gIg" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#gIg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></span>Instagram</a> <a href="https://t.me/Janusia10" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#gTg)"/><g transform="translate(9 9) scale(1.250)"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></g></svg></span>Telegram</a></span>
   </footer>
@@ -2171,13 +2298,13 @@ body.th-sand{--bg:#faf6ee;--bg2:#faf6ee;--ink:#2b2118;--muted:#7a6a58;--glass:#f
       <h4>3. Sahi use</h4><p>Aap kisi ki awaaz uski ijazat ke bina clone nahi karenge, dhokha-dhadi, jhoothi khabar, harassment, ya kisi kanoon ke khilaf content nahi banayenge. Bot/VPN se limit bypass karne ki koshish par account block ho sakta hai.</p>
       <h4>4. Content ki zimmedari</h4><p>Jo text aap likhte ya upload karte hain aur jo audio banta hai, uski zimmedari aapki hai. Public use se pehle rights check karna aapka kaam hai.</p>
       <h4>5. Payment</h4><p>Payment UPI/QR se hota hai. Payment ke baad UTR bhejna zaroori hai; verify hone ke baad credits ya plan activate hota hai. Galat UTR ya fake claim par account band ho sakta hai.</p>
-      <h4>6. ElevenLabs custom orders</h4><p>Is section mein aap script, voice name, Voice ID, model aur deadline bhejte hain. Owner price batata hai; payment ke baad kaam shuru hota hai aur audio aapko isi tab mein milta hai. Time deadline ke aas-paas rakha jata hai, par guarantee voice provider ki availability par bhi nirbhar hai.</p>
+      <h4>6. Custom Voice orders</h4><p>Is section mein aap script, voice name, Voice ID, model aur deadline bhejte hain. Owner price batata hai; payment ke baad kaam shuru hota hai aur audio aapko isi tab mein milta hai. Time deadline ke aas-paas rakha jata hai, par guarantee voice provider ki availability par bhi nirbhar hai.</p>
       <h4>7. Availability</h4><p>Service &ldquo;jaisi hai waisi&rdquo; di jati hai. Maintenance, provider limit ya network ki wajah se kabhi-kabhi rukawat ho sakti hai.</p>
       <h4>8. Badlav</h4><p>Terms badle ja sakte hain; naya version isi page par date ke saath dikhega. Sawal ke liye Contact tab ya ashishkr88as@gmail.com par likhein.</p>
     </div>
     <div id="lg-privacy" hidden>
       <h2>Privacy Policy</h2><p>Last updated: 26 Nov 2026</p>
-      <h4>Hum kya jama karte hain</h4><ul><li>Account: naam, email, aur login ka record.</li><li>Use: kitne characters/credits use hue, kab, aur kaun si voice.</li><li>Security: IP address aur basic device info, taaki abuse aur VPN/bot misuse roka ja sake.</li><li>Orders/payments: ElevenLabs order ka text, deadline aur UTR number.</li></ul>
+      <h4>Hum kya jama karte hain</h4><ul><li>Account: naam, email, aur login ka record.</li><li>Use: kitne characters/credits use hue, kab, aur kaun si voice.</li><li>Security: IP address aur basic device info, taaki abuse aur VPN/bot misuse roka ja sake.</li><li>Orders/payments: Custom Voice order ka text, deadline aur UTR number.</li></ul>
       <h4>Kaise use karte hain</h4><p>Sirf service chalane, credits ginne, payment verify karne, support dene aur abuse rokne ke liye. Hum aapka data bechte nahi.</p>
       <h4>Third-party services</h4><p>Awaaz banane ke liye text hamare voice engine provider ke paas process hota hai. Hosting Cloudflare/GitHub Pages par hai. Email OTP bhejne ke liye email service use hoti hai.</p>
       <h4>Aapki API key</h4><p>Agar aap apni key connect karte hain to wo aapke browser mein encrypted hokar rehti hai aur seedhe provider ko jati hai.</p>
@@ -2347,14 +2474,14 @@ const JanusiaConfig = {
   DEFAULT_API_KEY: "sk_car_x5S6WdwjShAgGXh45hDrRm",
   REMOTE_KEY_FILES: ["./api-key.txt", "./janusia-key.jnkey", "./key.json"],
   VERSION: "7.7",
-  VERSION_LABEL: "v8.3 · Updated 28 Dec 2026",
+  VERSION_LABEL: "v8.4 · Updated 29 Dec 2026",
   // Dono Worker chalte hain: pehla URL pehle try hota hai, wo na chale to agla apne-aap use hota hai. Koi bhi hata/badal sakte ho.
   BACKEND_URLS: ["https://janusia-6.th6tfjh.workers.dev", "https://janusia-v6.th6tfjh.workers.dev", "https://janusia-v5.polished-haze-db97.workers.dev", "https://janusia-shield.th6tfjh.workers.dev"],
   BACKEND_URL: "https://janusia-6.th6tfjh.workers.dev",
   DEV_API_URL: "https://janusia-dev.th6tfjh.workers.dev",   // Developer API worker (dev-api-worker.js)
   // Signup / Login / Forgot-password / bot-verification naye alag auth-worker se chalte hain. Wo na chale to purana worker apne-aap use hota hai.
   AUTH_URL: "https://janusia6.rani65t.workers.dev",
-  CHAR_LIMIT_FREE: 250,
+  CHAR_LIMIT_FREE: 5000,
   CHAR_LIMIT_PRO: 60000,
   VAULT_SECRET: "Janusia::VaultV2::SITARAM1018::jashishJAH",
   LEGACY_SECRET: "LoveVoice::keyfile::v1::ashish"
@@ -3100,7 +3227,7 @@ const S = {
   lastBlob: null, lastExt: "wav", owner: false
 };
 
-const selLimit = () => { const v = Store.get("jn_lim", "60000"); return v === "unl" ? 500000 : Math.max(20000, +v || 60000); };
+const selLimit = () => 20000;
 const currentCharLimit = () => {
   if (Auth.canUseCredits()) return Math.min(selLimit(), S.acct.credits);
   if (S.isCustomKey) return selLimit();
@@ -3126,7 +3253,8 @@ function updateCharLimitUI() {
     el("connModeChip").className = S.isCustomKey ? "chip ok" : "chip gold";
     el("connModeChip").textContent = S.isCustomKey ? "Unlocked: 60,000 Chars" : `Default: ${fi.left} / ${fi.limit} chars left`;
   }
-  if (el("unlock20kBtn")) el("unlock20kBtn").hidden = S.isCustomKey;
+  if (el("unlock20kBtn")) el("unlock20kBtn").hidden = true;
+  try { const cl = el("credLine"); if (cl) cl.textContent = Auth.canUseCredits() ? S.acct.credits.toLocaleString("en-IN") + " credits remaining" : (S.acct ? "0 credits remaining" : fi.left.toLocaleString("en-IN") + " free characters"); } catch (_) {}
   try { Vids.paint(); } catch (_) {}
   upTxt();
 }
@@ -3860,7 +3988,7 @@ async function generate() {
     addHistory(blob, ext, dur, text);
     el("progTxt").textContent = "Poora hua! " + fmtB(blob.size) + " (" + ((performance.now() - t0) / 1000).toFixed(1) + " sec)";
     log("ok", "Generate poora: " + fmtB(blob.size));
-    madeWith(); successFx(); Fx.celebrate("Awaaz taiyaar hai! 🎉", fmtB(blob.size) + " · " + ((performance.now() - t0) / 1000).toFixed(1) + " sec");
+    try { el("outBox").scrollIntoView({ block: "nearest" }); } catch (_) {}
   } catch (e) {
     liveStop();
     JanusiaShield.finish(parts.length > 0, text.length, S.voiceName);   // kuch bana hi nahi to chars wapas
@@ -3958,7 +4086,7 @@ function upTxt(ev) {
     el("charBar").style.width = pct.toFixed(1) + "%";
     el("charBar").style.background = pct > 90 ? "var(--bad)" : pct > 70 ? "var(--warn)" : "linear-gradient(90deg,var(--pink),var(--violet),var(--cyan))";
   }
-  el("txtInfo").textContent = `${len.toLocaleString("en-IN")} / ${lim.toLocaleString("en-IN")} characters`;
+  el("txtInfo").textContent = `${len.toLocaleString("en-IN")} / ${lim.toLocaleString("en-IN")}`;
 }
 el("txt").addEventListener("input", upTxt);
 el("chunk").addEventListener("input", upTxt);
@@ -4187,7 +4315,7 @@ const Fx = (() => {
     document.body.appendChild(d); setTimeout(() => d.remove(), 3200);
     try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch (_) {}
   }
-  return { celebrate, confetti };
+  return { celebrate: (t, sub) => { try { toast(t + (sub ? " — " + sub : "")); } catch (_) {} }, confetti: () => {} };
 })();
 
 /* ---- JTime: server-based IST time (device clock badalne se unlock/offer nahi khulte) ---- */
@@ -4274,7 +4402,7 @@ const Vids = (() => {
 /* ============================ v5.0: ACCOUNT / LOGIN / SIGNUP ============================ */
 const Auth = (() => {
   const TK = "jn_tok";
-  S.token = Store.get(TK, ""); S.acct = null; S.useCr = Store.get("jn_usecr2", "1") !== "0";
+  S.token = Store.get(TK, ""); S.acct = null; S.useCr = true;
   let mode = "login", pend = null, busy = false, cdT = 0;
   const GM = /^[A-Za-z0-9._]{6,30}@gmail\.com$/i;
   const canon = e => { e = String(e || "").trim().toLowerCase(); const p = e.split("@"); return p[0].replace(/\./g, "") + "@" + p[1]; };
@@ -4445,7 +4573,7 @@ const Auth = (() => {
     } catch (_) { box.innerHTML = '<div class="small muted">Network dikkat</div>'; }
   });
   el("avBuy").addEventListener("click", () => { close(); showTab("plans"); });
-  el("avUse").addEventListener("change", e => { S.useCr = e.target.checked; Store.set("jn_usecr2", S.useCr ? "1" : "0"); updateCharLimitUI(); });
+  el("avUse").addEventListener("change", e => { S.useCr = true; e.target.checked = true; Store.set("jn_usecr2", S.useCr ? "1" : "0"); updateCharLimitUI(); });
   paint();
   // token se account turant wapas laao
   if (S.token) setTimeout(async () => { try { const { data } = await JanusiaShield.acall("/api/auth/me", { token: S.token }); if (data.ok) { setAcct(data.account); setTimeout(() => { try { Onb.maybe(); } catch (_) {} }, 2500); } else if (data.code === "LOGIN") clear(); } catch (_) {} }, 600);
@@ -4954,7 +5082,7 @@ const ElevenUI = (() => {
     let model = el("elModel").value; if (model === "__other") model = el("elModelOther").value.trim();
     const script = scriptText(), dl = curDl();
     if (!voiceName) return { err: "Voice ka naam likho" };
-    if (!/^[A-Za-z0-9_\-]{6,64}$/.test(voiceId)) return { err: "Voice ID galat hai — ElevenLabs se copy karke daalo (sirf letters / numbers)" };
+    if (!/^[A-Za-z0-9_\-]{6,64}$/.test(voiceId)) return { err: "Voice ID galat hai — sahi ID daalo (sirf letters / numbers)" };
     if (!model) return { err: "Model chuno ya likho" };
     if (script.length < 20) return { err: "Script likho ya .txt file chuno (kam se kam 20 characters)" };
     if (script.length > cfg.maxChars) return { err: "Script bahut badi hai — ek order mein max " + num(cfg.maxChars) + " characters. Do orders mein bhejo" };
@@ -5090,7 +5218,7 @@ const ElevenUI = (() => {
     return (blobs[o.id] = URL.createObjectURL(b));
   }
 
-  /* ---------------- owner: price settings (ElevenLabs tab ke andar) ---------------- */
+  /* ---------------- owner: price settings (Custom Voice tab ke andar) ---------------- */
   const cf = id => el(id);
   function fillCfg() {
     if (!S.owner || el("elCfgBox").hidden || el("elCfgBox").contains(document.activeElement)) return;
@@ -5106,7 +5234,7 @@ const ElevenUI = (() => {
     const b = cf("cfSave"); b.disabled = true;
     try {
       const d = await adm("/api/admin/el/cfg", { open: cf("cfOpen").checked, perK: +cf("cfPerK").value, min: +cf("cfMin").value, rush1H: +cf("cfR1H").value, rush1P: +cf("cfR1P").value, rush2H: +cf("cfR2H").value, rush2P: +cf("cfR2P").value, minHours: +cf("cfMinH").value, maxChars: +cf("cfMax").value, note: cf("cfNote").value.trim() });
-      cfg = { ...cfg, ...d.cfg }; fillModels(); paintChips(); paintTop(); paintCalc(); cf("cfMsg").textContent = "✅ Save ho gaya — ab naye orders is price par honge"; toast("✅ ElevenLabs price save ho gaya");
+      cfg = { ...cfg, ...d.cfg }; fillModels(); paintChips(); paintTop(); paintCalc(); cf("cfMsg").textContent = "✅ Save ho gaya — ab naye orders is price par honge"; toast("✅ Custom Voice price save ho gaya");
     } catch (e) { toast("❌ " + (e.message || "Save nahi hua")); cf("cfMsg").textContent = "❌ " + (e.message || ""); }
     b.disabled = false;
   }
@@ -5376,6 +5504,7 @@ const DevApi = (() => {
 
 const TABS = ["studio", "voices", "vids", "history", "clone", "stt", "mixer", "eleven", "tool", "connect", "dev", "plans", "contact", "owner"];
 function showTab(n) {
+  try { const tb = document.querySelector('.tab[data-tab="' + n + '"]'); el("topTitle").textContent = tb ? tb.textContent.trim() : (n === "connect" ? "Janusia Key" : n === "contact" ? "Contact" : n === "owner" ? "Owner" : "Janusia"); document.body.dataset.tab = n; document.body.classList.remove("drawerOpen"); } catch (_) {}
   TABS.forEach(t => { el("p-" + t).hidden = t !== n; });
   $$(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === n));
   if (n === "voices") renderVoices();
@@ -5399,19 +5528,19 @@ el("keyShow").addEventListener("click", () => { const i = el("keyInp"); i.type =
 el("spdTest").addEventListener("click", speedTest);
 el("logClear").addEventListener("click", () => { logs.length = 0; el("log").textContent = "Abhi kuch nahi."; });
 
-const THEMES = ["dark","graphite","midnight","ocean","forest","violet","sunset","rose","light","sand"], THL = { light: 1, sand: 1 };
+const THEMES = ["dark","light"], THL = { light: 1 };
 function setTheme(k, quiet) {
-  if (!THEMES.includes(k)) k = "dark";
+  if (k === "sand") k = "light"; if (!THEMES.includes(k)) k = "dark";
   THEMES.forEach(t => document.body.classList.remove("th-" + t)); document.body.classList.add("th-" + k);
   document.body.classList.toggle("light", !!THL[k]);
   try { localStorage.setItem("jn_theme", k); } catch (_) {}
   $$("#thGrid button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.th === k)));
   try { if (window.BG && BG.apply) BG.apply(); } catch (_) {}
-  if (!quiet) toast("Theme: " + k);
+  try { const l = el("themeLbl"); if (l) l.textContent = k === "light" ? "Dark mode" : "Light mode"; } catch (_) {}
 }
-function toggleTheme() { const p = el("bgpop"); if (p) { p.hidden = false; } }
+function toggleTheme() { setTheme(document.body.classList.contains("light") ? "dark" : "light", true); }
 $$("#thGrid button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.th)));
-(function () { let k = "dark"; try { k = localStorage.getItem("jn_theme") || (localStorage.getItem("jn_light") === "0" ? "dark" : "light"); } catch (_) {} setTheme(k, true); })();
+(function () { let k = "light"; try { k = localStorage.getItem("jn_theme") || (localStorage.getItem("jn_light") === "0" ? "dark" : "light"); } catch (_) {} setTheme(k, true); })();
 el("themeBtn").addEventListener("click", toggleTheme);
 el("themeBtn2").addEventListener("click", toggleTheme);
 
@@ -6167,8 +6296,8 @@ const Cosmos = (() => {   // galaxy + solar system + har 10 sec Big Bang (apna 2
 const BG = (() => {   // background chunne ka settings box (Galaxy / Saada / Meri image)
   const K = "jn_bgset", KI = "jn_bgimg", pop = el("bgpop"), bi = el("bgImg"); if (!pop) return {};
   let cfg = { mode: "plain", dim: 45, bang: false }, img = "";
-  try { const r = JSON.parse(localStorage.getItem(K) || "null"); if (r && typeof r === "object") cfg = { mode: ["plain", "image"].includes(r.mode) ? r.mode : "plain", dim: Math.max(0, Math.min(85, +r.dim || 0)), bang: r.bang !== false }; } catch (_) {}
-  try { img = localStorage.getItem(KI) || ""; } catch (_) {}
+  
+  
   const save = () => { try { localStorage.setItem(K, JSON.stringify(cfg)); } catch (_) {} };
   const msg = (t, bad) => { const m = el("bgMsg"); m.textContent = t; m.style.color = bad ? "var(--bad)" : ""; };
   function apply() {
@@ -6468,6 +6597,51 @@ document.title = "Janusia";
   const show = location.hash === "#owner";
   $$('[data-tab="owner"]').forEach(b => { if (!show) b.style.display = "none"; });
   if (!show) { const sec = document.querySelector('[data-panel="owner"], #owner'); if (sec) sec.setAttribute("hidden", ""); }
+})();
+
+/* ===== v8.4 — header menu, settings sheet, drawer, download sync ===== */
+(function () {
+  const body = document.body, menu = el("dmenu"), dots = el("dotsBtn");
+  const closeMenu = () => { menu.hidden = true; dots.setAttribute("aria-expanded", "false"); };
+  const openSet = () => { body.classList.add("setOpen"); el("setBtn").setAttribute("aria-expanded", "true"); };
+  const closeSet = () => { body.classList.remove("setOpen"); el("setBtn").setAttribute("aria-expanded", "false"); };
+  dots.addEventListener("click", e => { e.stopPropagation(); menu.hidden = !menu.hidden; dots.setAttribute("aria-expanded", String(!menu.hidden)); });
+  document.addEventListener("click", e => { if (!menu.hidden && !e.target.closest("#dmenu") && !e.target.closest("#dotsBtn")) closeMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeMenu(); closeSet(); body.classList.remove("drawerOpen"); } });
+  menu.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]");
+    if (b) {
+      const g = b.dataset.go; closeMenu();
+      if (g === "reviews") { showTab("plans"); setTimeout(() => { const t = el("revBox"); t && t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350); }
+      else if (g === "status") { setTimeout(() => { if (el("statusBar").hidden) el("stToggle").click(); }, 0); }
+      else showTab(g);
+      return;
+    }
+    if (e.target.closest("a") || e.target.closest("#themeBtn2") || e.target.closest(".sfxBtn")) closeMenu();
+  });
+  el("statusBar").addEventListener("click", e => { if (e.target === el("statusBar")) { el("statusBar").hidden = true; body.classList.remove("statusOpen"); } });
+  const sbx = document.createElement("button"); sbx.type = "button"; sbx.className = "ibtn sbX"; sbx.setAttribute("aria-label", "Close"); sbx.textContent = "✕";
+  sbx.addEventListener("click", () => { el("statusBar").hidden = true; body.classList.remove("statusOpen"); el("stToggle").setAttribute("aria-expanded", "false"); });
+  el("statusBar").prepend(sbx);
+  el("setBtn").addEventListener("click", () => body.classList.contains("setOpen") ? closeSet() : openSet());
+  el("vsetX").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); closeSet(); });
+  el("vset").querySelector("summary").addEventListener("click", e => e.preventDefault());
+  el("vsetBg").addEventListener("click", closeSet);
+  el("drawerBtn").addEventListener("click", () => body.classList.toggle("drawerOpen"));
+  el("drawerBg").addEventListener("click", () => body.classList.remove("drawerOpen"));
+  el("topHist").addEventListener("click", () => showTab("history"));
+  el("topDl").addEventListener("click", () => { if (!el("dl").disabled) el("dl").click(); });
+  const dl = el("dl"), prog = el("prog"), ob = el("outBox");
+  const sync = () => { el("topDl").disabled = dl.disabled; ob.classList.toggle("show", !dl.disabled || !prog.hidden); };
+  new MutationObserver(sync).observe(dl, { attributes: true, attributeFilter: ["disabled"] });
+  new MutationObserver(sync).observe(prog, { attributes: true, attributeFilter: ["hidden"] });
+  sync();
+  /* Enter + Ctrl = generate */
+  el("txt").addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") el("gen").click(); });
+  /* offers: menu me sirf chhota dot */
+  const dot = el("miOfferDot"); const ofb = el("offerBar");
+  if (dot && ofb) { const chk = () => { dot.hidden = ofb.hidden; }; chk(); new MutationObserver(chk).observe(ofb, { attributes: true, attributeFilter: ["hidden"] }); }
+  document.documentElement.removeAttribute("data-bg"); document.body.dataset.tab = "studio";
 })();
 initDefaultConnection();
 })();
