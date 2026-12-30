@@ -1321,6 +1321,113 @@ body{--gold:var(--ink)}
 .packs{padding-bottom:8px}
 @media(max-width:900px){.pack .pfeat{padding:12px 20px 14px;gap:8px}.pack .pcta{margin:12px 20px}.pack .pp{font-size:30px!important}}
 #p-plans .plstrip b,#surpop .sumbox b{color:var(--ink)!important}
+
+/* ===== v8.6 ===== */
+#topDl{display:none!important}
+.it:has(#stIp),#ipDiag{display:none!important}
+#signupTop{display:none;min-height:38px;padding:0 16px;border-radius:999px;font-weight:600}
+body.guest #signupTop{display:inline-flex;align-items:center}
+body.guest .topbar .acctchip{border:0;padding:0 8px;min-height:38px;font-weight:600;font-size:14px;width:auto}
+body.guest .topbar .acctchip .gtxt{color:var(--ink)}
+/* result card */
+.outBox{padding:0!important;border:0!important;background:none!important;gap:8px}
+.rcard{display:flex;align-items:center;gap:12px;border:1px solid var(--line2);border-radius:16px;padding:10px 10px 10px 12px;background:var(--bg)}
+.rplay{width:44px;height:44px;border-radius:50%;border:0;background:var(--btnbg);color:var(--btnink);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.rplay svg{width:20px;height:20px}
+.rwave{flex:1;min-width:0;height:40px;display:flex;align-items:center;gap:2px;cursor:pointer}
+.rwave i{flex:1;min-width:1px;border-radius:2px;background:var(--line2);transition:background .1s}
+.rwave i.on{background:var(--ink)}
+.rtime{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rdl{border:1px solid var(--line2);border-radius:50%}
+@media(max-width:420px){.rtime{display:none}}
+/* voice picker */
+.vpickBg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:95;display:flex;align-items:flex-end;justify-content:center}
+.vpickBg[hidden]{display:none}
+.vpickBox{width:min(460px,100%);max-height:84dvh;background:var(--bg);border:1px solid var(--line2);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:700px){.vpickBg{align-items:center}.vpickBox{border-radius:18px}}
+.vpickHead{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 4px 18px}
+.vpickHead b{font-size:17px;font-weight:600}
+.vpickTabs{display:flex;gap:6px;padding:6px 14px 10px;border-bottom:1px solid var(--line)}
+.vpickTabs button{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;font:500 14px var(--font);cursor:pointer}
+.vpickTabs button.on{background:var(--btnbg);color:var(--btnink);border-color:var(--btnbg)}
+.vpickList{overflow:auto;padding:6px 8px 14px;scrollbar-width:none}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px}
+.vrow:hover{background:var(--glass2)}
+.vrow.sel{background:var(--glass2)}
+.vav{width:36px;height:36px;border-radius:50%;background:var(--glass3);display:grid;place-items:center;font-weight:600;flex:none}
+.vnm{flex:1;min-width:0;display:grid}
+.vnm b{font-size:15px;font-weight:600}.vnm small{color:var(--muted);font-size:12.5px}
+.vpb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;font-size:12px;flex:none}
+.vuse{border:0;background:var(--btnbg);color:var(--btnink);border-radius:999px;padding:8px 16px;font:600 13.5px var(--font);cursor:pointer;flex:none}
+.vrow.sel .vuse{background:transparent;color:var(--muted);border:1px solid var(--line2)}
+.vsoon{font-size:12.5px;color:var(--muted);flex:none}
+.vrow.soon{opacity:.7}
+.vp-use.soon{opacity:.55;cursor:default}
+/* plans slim */
+.pack{flex:0 0 min(262px,78%)!important;border-radius:18px!important;transition:transform .15s}
+.pack .phd{padding:16px 16px 0}.pack .pnm{font-size:15.5px}
+.pack .pp{padding:8px 16px 0;font-size:28px!important}
+.pack .pp s{font-size:13px}
+.pack .psub{padding:0 16px;font-size:12.5px}
+.pack .pcta{margin:14px 16px;padding:11px;font-size:14px;border-radius:999px}
+.pack .pfeat{padding:12px 16px 16px;gap:8px}.pack .pr{font-size:13px}
+.pack.hot{background:var(--btnbg)!important;color:var(--btnink)!important;border-color:var(--btnbg)!important}
+.pack.hot .psub,.pack.hot .pp s{color:inherit;opacity:.7}
+.pack.hot .ptag{background:var(--btnink)!important;color:var(--btnbg)!important}
+.pack.hot .pcta{background:var(--btnink)!important;color:var(--btnbg)!important}
+.pack.hot .pfeat{background:rgba(127,127,127,.18)}
+.pack.hot .pr i{color:inherit}
+.pack:hover{transform:translateY(-3px)}
+/* checkout compact: sab ek screen par */
+#surpop .sbox{padding:14px;max-height:97dvh}
+#surpop .pay-head{padding-bottom:0}
+#surpop .pay-head .small{display:block;font-size:11.5px}
+#surT{font-size:15px!important}
+.pay-total{font-size:20px!important}
+#surpop .sumbox{padding:8px 12px;margin:8px 0;font-size:13px}
+#surpop .sumbox div{display:flex;justify-content:space-between;padding:2px 0}
+#surpop .sumbox .tot{border-top:1px dashed var(--line2);margin-top:4px;padding-top:6px;font-weight:700}
+#surpop .accs{margin:6px 0}
+#surpop .chipbtn{padding:6px 10px}#surpop .chipbtn b{font-size:12.5px}
+#surpop .qrbox{padding:8px;margin:0 auto 8px;max-width:190px}
+#surpop #qrImg img,#surpop #qrImg canvas{width:132px!important;height:132px!important}
+#surpop .qrbox p{margin:2px 0 0;font-size:12px}
+#surpop .app-grid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}
+#surpop .app-grid .app{min-height:38px;padding:4px 6px;font-size:11.5px;gap:6px;border-radius:10px}
+#surpop .app-grid .plogo{width:22px;height:22px}
+#surpop .app-grid .plogo svg{width:100%;height:100%}
+#surpop .row2{margin-top:6px}
+#planUtrInp{min-height:42px}
+#planPaidBtn{min-height:44px!important}
+@media(max-height:760px){#surpop .qrbox{display:none}}
+
+#prog .bar{display:none}
+#qrImg{min-height:0!important}
+#surpop .qrbox.noqr{display:none}
+#paySubTag,#qrAmt{display:none!important}
+#surpop .sumbox{display:grid!important;grid-template-columns:1fr 1fr;gap:2px 14px;padding:8px 12px!important}
+#surpop .sumbox .tot{grid-column:1/-1}
+#surpop .sumbox div{font-size:12.5px}
+#promoIn{min-height:38px!important}
+#surpop .qrbox{padding:6px!important;max-width:160px!important}
+#surpop .app-grid .app{min-height:34px!important}
+#surpop .row{margin-top:6px!important}
+
+#surpop .sbox{display:grid!important;grid-template-columns:1fr 150px;gap:8px;align-content:start}
+#surpop .sbox>*{grid-column:1/-1;margin:0!important}
+#surpop .sbox>.accs{grid-column:1;grid-row:auto;display:grid;grid-template-columns:1fr;align-content:center;margin:0!important}
+#surpop .sbox>.qrbox{grid-column:2;grid-row:span 1;max-width:none!important;width:150px}
+#surpop .sbox>.qrbox.noqr{display:none}
+#surpop .sbox>.accs:has(+.qrbox.noqr){grid-column:1/-1;grid-template-columns:1fr 1fr}
+#surpop .app-grid{grid-template-columns:repeat(3,1fr)!important}
+#surpop .app-grid .app{font-size:11px!important;padding:3px 5px!important}
+#utrBox.sumbox{display:grid!important;grid-template-columns:1fr auto!important;gap:6px 8px!important;background:none!important;border:0!important;padding:0!important}
+#utrBox>*:not(#planUtrInp):not(#planPaidBtn){grid-column:1/-1}
+#utrBox b{font-size:13px!important;line-height:1.3}
+#planUtrInp{grid-column:1!important;min-width:0}
+#planPaidBtn{grid-column:2!important;width:auto!important;white-space:nowrap;padding:0 14px!important;font-size:13px!important}
+#surpop .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#surpop #enqTg,#surpop #enqMail{font-size:12px!important}
 </style>
 </head>
 <body>
@@ -1374,7 +1481,7 @@ body{--gold:var(--ink)}
       
       <button class="btn sm liteBtn" type="button" style="width:100%;margin-top:6px"></button>
       <select style="width:100%;margin-top:6px" class="langSel" aria-label="Language"><option value="hing">🌐 Hinglish</option><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option><option value="bn">🌐 বাংলা</option></select>
-      <span class="verTag">⚡ v8.5 · Updated 30 Dec 2026</span>
+      <span class="verTag">⚡ v8.6 · Updated 30 Dec 2026</span>
     </div>
   </aside>
 
@@ -1383,6 +1490,7 @@ body{--gold:var(--ink)}
      <button class="ibtn" id="drawerBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
      <h1 id="topTitle">Text to Speech</h1>
      <span class="grow"></span>
+     <button class="btn primary sm" id="signupTop" type="button">Sign up</button>
      <button class="acctchip acctBtn" type="button" aria-label="Account"></button>
      <button class="ibtn" id="topDl" type="button" aria-label="Download" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
      <button class="ibtn" id="topHist" type="button" aria-label="History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></button>
@@ -1409,7 +1517,7 @@ body{--gold:var(--ink)}
       <a class="mi" role="menuitem" href="#refund" data-legal="refund"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>Refund &amp; Cancellation</a>
       <a class="mi" role="menuitem" href="#ai" data-legal="ai"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>AI Usage Policy</a>
       <a class="mi" role="menuitem" href="#apk" data-legal="apk"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>APK &amp; Security</a>
-      <div class="mi-ver">v8.5 · Updated 30 Dec 2026</div>
+      <div class="mi-ver">v8.6 · Updated 30 Dec 2026</div>
     </div></div>
    </div>
    <div class="drawerBg" id="drawerBg"></div>
@@ -1467,12 +1575,15 @@ body{--gold:var(--ink)}
           <textarea id="txt" maxlength="5000" placeholder="Start typing here or paste any text…" spellcheck="false"></textarea>
         </div>
         <div class="outBox" id="outBox">
-          <canvas id="vizCanvas" width="420" height="40" aria-hidden="true"></canvas>
-          <div id="prog" hidden>
-            <div class="bar"><i id="progBar"></i></div>
-            <div class="small muted" id="progTxt"></div>
+          <div id="prog" hidden><div class="bar"><i id="progBar"></i></div><div class="small muted" id="progTxt"></div></div>
+          <div class="rcard">
+            <button class="rplay" id="rPlay" type="button" aria-label="Play"></button>
+            <div class="rwave" id="rWave" role="slider" aria-label="Seek"></div>
+            <span class="rtime" id="rTime">0:00</span>
+            <button class="ibtn rdl" id="rDl" type="button" aria-label="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
           </div>
-          <audio id="player" controls preload="metadata"></audio>
+          <canvas id="vizCanvas" width="420" height="40" aria-hidden="true" hidden></canvas>
+          <audio id="player" preload="metadata"></audio>
           <div class="outRow"><button class="btn primary sm" id="dl" type="button" disabled>Download</button><button class="btn sm" id="goHist" type="button">History</button></div>
         </div>
         <div class="composer">
@@ -2347,7 +2458,7 @@ body{--gold:var(--ink)}
   <footer class="lvfoot">
     <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
-    <span class="lvver">⚡ v8.5 · Updated 30 Dec 2026</span>
+    <span class="lvver">⚡ v8.6 · Updated 30 Dec 2026</span>
     <span class="lvby" id="lvBy" hidden>Crafted by <b class="nm">J Ashish Gupta</b></span>
     <span class="lvlinks"><a href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><path d="M20 18l12 6-12 6z" fill="#fff"/></svg></span>YouTube</a> <a href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><radialGradient id="gIg" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#gIg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></span>Instagram</a> <a href="https://t.me/Janusia10" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#gTg)"/><g transform="translate(9 9) scale(1.250)"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></g></svg></span>Telegram</a></span>
   </footer>
@@ -2413,6 +2524,11 @@ body{--gold:var(--ink)}
 <div id="madeBy" hidden aria-hidden="true"></div>
 
 <!-- Scanner-Only Payment & Checkout Modal (Zero UPI ID Text Shown) -->
+<div id="vpick" class="vpickBg" hidden><div class="vpickBox" role="dialog" aria-modal="true" aria-label="Voices">
+  <div class="vpickHead"><b>Voices</b><button class="ibtn" id="vpickX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="vpickTabs" id="vpickTabs"><button type="button" data-vt="j" class="on">Janusia</button><button type="button" data-vt="p">Voice Pro</button></div>
+  <div class="vpickList" id="vpickList"></div>
+</div></div>
 <div id="surpop" role="dialog" aria-modal="true"><div class="sbox">
   <div class="pay-head">
     <div>
@@ -2545,14 +2661,14 @@ const JanusiaConfig = {
   DEFAULT_API_KEY: "sk_car_x5S6WdwjShAgGXh45hDrRm",
   REMOTE_KEY_FILES: ["./api-key.txt", "./janusia-key.jnkey", "./key.json"],
   VERSION: "7.7",
-  VERSION_LABEL: "v8.5 · Updated 30 Dec 2026",
+  VERSION_LABEL: "v8.6 · Updated 30 Dec 2026",
   // Dono Worker chalte hain: pehla URL pehle try hota hai, wo na chale to agla apne-aap use hota hai. Koi bhi hata/badal sakte ho.
   BACKEND_URLS: ["https://janusia-6.th6tfjh.workers.dev", "https://janusia-v6.th6tfjh.workers.dev", "https://janusia-v5.polished-haze-db97.workers.dev", "https://janusia-shield.th6tfjh.workers.dev"],
   BACKEND_URL: "https://janusia-6.th6tfjh.workers.dev",
   DEV_API_URL: "https://janusia-dev.th6tfjh.workers.dev",   // Developer API worker (dev-api-worker.js)
   // Signup / Login / Forgot-password / bot-verification naye alag auth-worker se chalte hain. Wo na chale to purana worker apne-aap use hota hai.
   AUTH_URL: "https://janusia6.rani65t.workers.dev",
-  CHAR_LIMIT_FREE: 5000,
+  CHAR_LIMIT_FREE: 500,
   CHAR_LIMIT_PRO: 60000,
   VAULT_SECRET: "Janusia::VaultV2::SITARAM1018::jashishJAH",
   LEGACY_SECRET: "LoveVoice::keyfile::v1::ashish"
@@ -3787,7 +3903,8 @@ async function loadVoices() {
 
     let sv = null; try { sv = JSON.parse(localStorage.getItem("jn_kv_" + (S.keyId || "default")) || "null"); } catch (_) {}
     if (sv && sv.id && sv.id !== S.voiceId && all.some(v => v.id === sv.id)) selectVoice(all.find(v => v.id === sv.id));
-    if (all.length && !all.some(v => v.id === S.voiceId)) {
+    else if (sv && sv.id && sv.id !== S.voiceId && window.VLP && VLP.has(sv.id)) selectVoice({ id: sv.id, name: VLP.name(sv.id), language: "" });
+    if (all.length && !all.some(v => v.id === S.voiceId) && !(window.VLP && VLP.has(S.voiceId))) {
       const preferred = all.find(v => v.language === "hi") || all.find(v => v.language === "en") || all[0];
       selectVoice(preferred);
     }
@@ -3860,7 +3977,7 @@ el("vidSet").addEventListener("click", () => {
   if (v) selectVoice(v); else { S.voiceId = id; S.voiceName = "Custom voice"; S.voiceLang = ""; renderVsum(); }
   el("vidInp").value = ""; toast("Voice ID set ho gayi");
 });
-el("goVoices").addEventListener("click", () => showTab("voices"));
+el("goVoices").addEventListener("click", () => { try { VPick.open(); } catch (_) { showTab("voices"); } });
 el("goHist").addEventListener("click", () => showTab("history"));
 el("unlock20kBtn").addEventListener("click", () => showTab("connect"));
 
@@ -4412,7 +4529,7 @@ const JTime = (() => {
 JTime.sync(); setInterval(() => JTime.sync(), 600000);
 
 const Vids = (() => {
-  const RAW = [["Hank", "LFYAQhJicg0aGEFtK0MDE0JqZw8PRxB3KAgGEENqf1kOEkBt", ""], ["Hank Janusia", "LwoCGENieA8aEEdjKEMDRUlqZ1YPRRB3KAoCRBI7fgwHGEA/", ""], ["Antoni", "eVkDEUBiL1YaQkE5LEMDE0NqZ1YGEEN3KAxTGUBveFoEE0Y/", "vp-antoni.mp3"], ["Rudra", "K11SREE8LwgaEBdoeUMDFUNuZ1YEQEV3KQoFREZvfQ0OF0g7", "vp-rudra.mp3"], ["Rudra 1018", "fwpUFEJiLAoaFUZuckMDFUM/ZwwPRxN3Lw1REEg7eltRExRp", "vp-rudra1018.mp3"], ["Adam", "f1cPFhBueg0aQ0Vuc0MDFBQ4Z1cOGRd3fl4OQBVqeg8OQhVq", ""], ["Adam frim", "clcHQ0hoLlYaFEVpfkMDGEBtZwxTQBR3K1dVQkdsc1tSGBBq", ""], ["Jess", "eVwFRxVtLl8aFUJtKUMDExA8Z1cBFhB3eVsBRBNpLg8OExdt", ""], ["Viraj", "c1sORBA4eV0aFEBtKEMDEhNrZ1dWGBR3KwsAQkVoLwoHQhVs", ""], ["Osho", "Ll4DE0A/e10aQhRpLkMDEBdsZw8AFhN3fFwHFxJrcg1WEhQ+", ""], ["Osho hd", "e1ZRQ0FpKFoaREc7LkMDFRVrZ1cGGUh3LwwPFkJoKFYFE0Rv", ""]];
+  const RAW = [["Hank", "LFYAQhJicg0aGEFtK0MDE0JqZw8PRxB3KAgGEENqf1kOEkBt", ""], ["Hank Janusia", "LwoCGENieA8aEEdjKEMDRUlqZ1YPRRB3KAoCRBI7fgwHGEA/", ""], ["Antoni", "eVkDEUBiL1YaQkE5LEMDE0NqZ1YGEEN3KAxTGUBveFoEE0Y/", "vp-antoni.mp3"], ["Harsh", "KVpVQ0lieloaEklufkMDQ0RoZwwDEUV3eFgCREJpcgoHGRA/", "vp-harsh.mp3"], ["Rudra", "K11SREE8LwgaEBdoeUMDFUNuZ1YEQEV3KQoFREZvfQ0OF0g7", "vp-rudra.mp3"], ["Rudra 1018", "fwpUFEJiLAoaFUZuckMDFUM/ZwwPRxN3Lw1REEg7eltRExRp", "vp-rudra1018.mp3"], ["Adam", "f1cPFhBueg0aQ0Vuc0MDFBQ4Z1cOGRd3fl4OQBVqeg8OQhVq", ""], ["Adam frim", "clcHQ0hoLlYaFEVpfkMDGEBtZwxTQBR3K1dVQkdsc1tSGBBq", ""], ["Jess", "eVwFRxVtLl8aFUJtKUMDExA8Z1cBFhB3eVsBRBNpLg8OExdt", ""], ["Viraj", "c1sORBA4eV0aFEBtKEMDEhNrZ1dWGBR3KwsAQkVoLwoHQhVs", ""], ["Osho", "Ll4DE0A/e10aQhRpLkMDEBdsZw8AFhN3fFwHFxJrcg1WEhQ+", ""], ["Osho hd", "e1ZRQ0FpKFoaREc7LkMDFRVrZ1cGGUh3LwwPFkJoKFYFE0Rv", ""]];
   const KX = "Jn7!qZ";
   const dec = b => { const t = atob(b); let o = ""; for (let i = 0; i < t.length; i++) o += String.fromCharCode(t.charCodeAt(i) ^ KX.charCodeAt(i % KX.length)); return o; };
   const list = RAW.map(([n, b, pv]) => ({ name: n, b, pv }));          // ID sirf use ke waqt khulti hai, screen/DOM mein kabhi nahi
@@ -4449,10 +4566,10 @@ const Vids = (() => {
     g.innerHTML = rows.map(({ v, i }, n) => {
       const sel = S.voiceName === v.name && window.VLP && VLP.has(S.voiceId);
       return `<article class="vp${sel ? " sel" : ""}${cur === i ? " on" : ""}" data-i="${i}" style="--n:${n};--hue:${(i * 47 + 255) % 360}">
-      <div class="vp-top"><span class="vp-av">${esc(v.name.trim().charAt(0).toUpperCase())}</span><div class="vp-nm"><b>${esc(v.name)}</b><span>Voice Pro${sel ? " · ✓ Chuni hui" : ""}</span></div><button type="button" class="vp-fav${favs.has(v.name) ? " f" : ""}" data-vs="${i}" aria-label="Favourite">${favs.has(v.name) ? "★" : "☆"}</button></div>
+      <div class="vp-top"><span class="vp-av">${esc(v.name.trim().charAt(0).toUpperCase())}</span><div class="vp-nm"><b>${esc(v.name)}</b><span>${v.pv ? "Voice Pro" : "Coming soon"}</span></div><button type="button" class="vp-fav${favs.has(v.name) ? " f" : ""}" data-vs="${i}" aria-label="Favourite">${favs.has(v.name) ? "★" : "☆"}</button></div>
       <div class="vp-mid">${v.pv ? `<button type="button" class="vp-play" data-vp="${i}" aria-label="Preview sunein">▶</button>` : `<span class="vp-play off" aria-hidden="true">♪</span>`}<div class="vp-wv">${bars}<div class="vp-prog"><i></i></div></div></div>
-      <div class="vp-foot"><span class="vp-t">${v.pv ? "Preview" : "Preview jald"}</span></div>
-      <button type="button" class="vp-use" data-vu="${i}">${sel ? "✓ Chuni hui — Studio kholo" : "🎙️ Use karo"}</button>
+      <div class="vp-foot"><span class="vp-t">${v.pv ? "Preview" : "Coming soon"}</span></div>
+      ${v.pv ? `<button type="button" class="vp-use" data-vu="${i}">${sel ? "Selected" : "Use"}</button>` : `<button type="button" class="vp-use soon" disabled>Coming soon</button>`}
     </article>`; }).join("") || '<p class="small muted">Koi voice nahi mili.</p>';
   }
   function tick() {}
@@ -4461,13 +4578,13 @@ const Vids = (() => {
     if (t.dataset.vp != null) { playPrev(+t.dataset.vp); return; }
     if (t.dataset.vs != null) { const v = list[+t.dataset.vs]; if (v) { favs.has(v.name) ? favs.delete(v.name) : favs.add(v.name); saveFav(); paint(); } return; }
     if (t.dataset.vf != null) { filt = t.dataset.vf; paint(); return; }
-    if (t.dataset.vu != null) { const v = list[+t.dataset.vu]; if (v) { stopPrev(); selectVoice({ id: dec(v.b), name: v.name, language: "" }); toast("🎙️ " + v.name + " chuni gayi"); showTab("studio"); } }
+    if (t.dataset.vu != null) { const v = list[+t.dataset.vu]; if (v && v.pv) { stopPrev(); selectVoice({ id: dec(v.b), name: v.name, language: "" }); showTab("studio"); } }
   });
   setTimeout(warm, 1500);
   el("vidSearch").addEventListener("input", paint);
   window.addEventListener("pagehide", stopPrev);
   el("vidGo").addEventListener("click", () => showTab("connect"));
-  return { paint };
+  return { paint, items: () => list.map((v, i) => ({ i, name: v.name, pv: v.pv })), stop: stopPrev, use: i => { const v = list[i]; if (!v || !v.pv) return false; stopPrev(); selectVoice({ id: dec(v.b), name: v.name, language: "" }); return true; } };
 })();
 
 /* ============================ v5.0: ACCOUNT / LOGIN / SIGNUP ============================ */
@@ -4510,8 +4627,9 @@ const Auth = (() => {
   function paint() {
     const a = S.acct, ini = a ? a.email[0].toUpperCase() : "👤";
     $$(".acctBtn").forEach(b => {
-      b.innerHTML = a ? `<span class="av">${esc(ini)}</span><span><b>${esc(a.email.split("@")[0])}</b><small>${a.active ? "💎 " + a.credits.toLocaleString("en-IN") + " credits · " + daysLeft(a) + " din" : "Plan nahi hai — Plans dekho"}</small></span>` : `<span class="av">👤</span><span><b>Login / Signup</b><small>Gmail se free account</small></span>`;
+      b.innerHTML = a ? `<span class="av">${esc(ini)}</span><span><b>${esc(a.email.split("@")[0])}</b><small>${a.active ? a.credits.toLocaleString("en-IN") + " credits · " + daysLeft(a) + " din" : "No plan"}</small></span>` : `<span class="gtxt">Log in</span>`;
     });
+    document.body.classList.toggle("guest", !a);
     if (el("stCred")) el("stCred").textContent = a ? (a.active ? a.credits.toLocaleString("en-IN") : "0") : "Login";
     if (!el("authpop").classList.contains("show")) { try { Plans.paintAcct(); } catch (_) {} return; }
     if (mode === "account" && a) fillAcct();
@@ -4778,11 +4896,11 @@ const Plans = (() => {
     const q = cur; el("surT").textContent = q.name + " · " + q.days + " din";
     el("payTotal").textContent = inr(q.payable) + (cu === "USD" ? " (≈ " + money(q.payable) + ")" : ""); el("paySubTag").textContent = q.off ? (q.promo ? "Promo " + q.pct + "% OFF laga" : (bfState().bday ? "Birthday 50% OFF" : bfState().live ? "New Year 10% OFF" : "") + (q.wc ? (bfState().live ? " + " : "") + "Welcome 5% OFF" : "")) : "Total Payable";
     el("surB").textContent = "";
-    el("sumBox").innerHTML = `<div><span>Account</span><b>${esc(S.acct.email)}</b></div><div><span>Base characters</span><b>${num(q.base)}</b></div>${q.bonus ? `<div><span>🎁 Bonus</span><b style="color:var(--ok)">+${num(q.bonus)}</b></div>` : ""}<div><span>Kul characters</span><b style="color:var(--gold)">${num(q.credits)}</b></div><div><span>Validity</span><b>${q.days} din</b></div><div><span>Plan price</span><b>${inr(q.price)}</b></div>${q.off ? `<div><span>${q.promo ? "Promo discount" : "New Year offer"}</span><b style="color:var(--ok)">−${inr(q.off)}</b></div>` : ""}${q.fee ? `<div><span>Platform charge</span><b>+${inr(q.fee)}</b></div>` : ""}<div class="tot"><span>Total pay</span><b>${inr(q.payable)}</b></div>`;
+    el("sumBox").innerHTML = `<div><span>${num(q.credits)} characters${q.bonus ? " (+" + num(q.bonus) + " bonus)" : ""}</span><b>${q.days} din</b></div><div><span>Plan price</span><b>${inr(q.price)}</b></div>${q.off ? `<div><span>${q.promo ? "Promo discount" : "Offer"}</span><b style="color:var(--ok)">−${inr(q.off)}</b></div>` : ""}${q.fee ? `<div><span>Platform charge</span><b>+${inr(q.fee)}</b></div>` : ""}<div class="tot"><span>Total</span><b>${inr(q.payable)}</b></div>`;
     el("accs").innerHTML = PAY_ACCOUNTS.map((a, k) => `<button class="chipbtn${k === accIdx ? " on" : ""}" data-acc="${k}" type="button"><b>${esc(a.name)}</b><span>${esc(a.tag)}</span></button>`).join("");
     el("qrAmt").textContent = q.name + " · " + inr(q.payable);
     const box = el("qrImg"); box.innerHTML = "";
-    loadLib(LIB.qr).then(() => { if (cur === q) { box.innerHTML = ""; new QRCode(box, { text: payUri(q), width: 196, height: 196, correctLevel: QRCode.CorrectLevel.M }); } }).catch(() => { box.innerHTML = '<p class="small" style="color:#333">QR load nahi hua. App se pay karein.</p>'; box.parentElement.classList.add("noqr"); });
+    loadLib(LIB.qr).then(() => { if (cur === q) { box.innerHTML = ""; new QRCode(box, { text: payUri(q), width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M }); } }).catch(() => { box.innerHTML = '<p class="small" style="color:#333">QR load nahi hua. App se pay karein.</p>'; box.parentElement.classList.add("noqr"); });
   }
   function openCheckout(sel) {
     if (!S.acct) { toast("🔐 Pehle login / signup karo — characters aapke account mein jodte hain"); Auth.open("signup"); return; }
@@ -6725,6 +6843,63 @@ document.title = "Janusia";
   }));
   el("surX2").addEventListener("click", () => el("surX").click());
   document.addEventListener("keydown", e => { if (e.key === "Escape" && el("surpop").classList.contains("show")) el("surX").click(); });
+})();
+
+/* ===== v8.6 voice picker, result card, guest signup nudge ===== */
+const VPick = (() => {
+  const FEAT = [["Sagar", "Male", "Energetic"], ["Shreeraj", "Male", "Professional"], ["Dev", "Male", "Conversational"], ["Aarav", "Male", "Storyteller"], ["Rahul", "Male", "Calm"], ["Kriti", "Female", "Explainer"], ["Sneha", "Female", "Natural"], ["Meera", "Female", "Friendly"], ["Siya", "Female", "Expressive"], ["Kavita", "Female", "Confident"]];
+  let tab = "j", pa = null, pi = "";
+  const stop = () => { try { pa && pa.pause(); } catch (_) {} pa = null; pi = ""; };
+  const findV = n => { const k = n.toLowerCase(), c = S.voices.filter(v => String(v.name).trim().toLowerCase().split(/[\s\-–—,(]/)[0] === k); return c.find(v => v.language === "hi") || c[0] || null; };
+  function rows() {
+    const out = [];
+    if (tab === "j") FEAT.forEach(([n, g, st]) => { const v = findV(n); out.push({ key: "j:" + n, name: n, meta: g + " · " + st, pv: v && v.preview, ok: !!v, sel: !!v && S.voiceId === v.id, use: () => { selectVoice(v); } }); });
+    else Vids.items().forEach(x => out.push({ key: "p:" + x.i, name: x.name, meta: x.pv ? "Voice Pro" : "", pv: x.pv, ok: !!x.pv, sel: !!x.pv && S.voiceName === x.name && window.VLP && VLP.has(S.voiceId), use: () => Vids.use(x.i) }));
+    return out;
+  }
+  let cache = [];
+  function paint() {
+    cache = rows();
+    el("vpickList").innerHTML = cache.map((r, i) => `<div class="vrow${r.sel ? " sel" : ""}${r.ok ? "" : " soon"}"><span class="vav">${esc(r.name.charAt(0))}</span><div class="vnm"><b>${esc(r.name)}</b><small>${esc(r.ok ? r.meta : "Coming soon")}</small></div>${r.pv ? `<button class="vpb" type="button" data-pp="${i}" aria-label="Preview">${pi === r.key ? "❚❚" : "▶"}</button>` : ""}${r.ok ? `<button class="vuse" type="button" data-pu="${i}">${r.sel ? "Selected" : "Use"}</button>` : `<span class="vsoon">Coming soon</span>`}</div>`).join("");
+    $$("#vpickTabs [data-vt]").forEach(b => b.classList.toggle("on", b.dataset.vt === tab));
+  }
+  function open() { el("vpick").hidden = false; document.body.classList.add("vpOpen"); paint(); }
+  function close() { stop(); el("vpick").hidden = true; document.body.classList.remove("vpOpen"); }
+  el("vpickX").addEventListener("click", close);
+  el("vpick").addEventListener("click", e => { if (e.target === el("vpick")) close(); });
+  el("vpickTabs").addEventListener("click", e => { const b = e.target.closest("[data-vt]"); if (b) { stop(); tab = b.dataset.vt; paint(); } });
+  el("vpickList").addEventListener("click", e => {
+    const p = e.target.closest("[data-pp]"), u = e.target.closest("[data-pu]");
+    if (p) { const r = cache[+p.dataset.pp]; if (!r) return; if (pi === r.key) { stop(); paint(); return; } stop(); try { Vids.stop(); } catch (_) {} pa = new Audio(r.pv); pi = r.key; pa.onended = () => { stop(); paint(); }; pa.onerror = () => { stop(); paint(); toast("Preview nahi chala"); }; pa.play().catch(() => { stop(); paint(); }); paint(); Nudge.hit(); }
+    if (u) { const r = cache[+u.dataset.pu]; if (r && r.ok) { stop(); r.use(); close(); } }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !el("vpick").hidden) close(); });
+  return { open, close };
+})();
+const Nudge = (() => {
+  const K = "jn_gc";
+  const hit = () => { if (S.token) return; let n = 0; try { n = (+localStorage.getItem(K) || 0) + 1; localStorage.setItem(K, String(n)); } catch (_) { n = 1; } if (n >= 3 && n % 3 === 0) setTimeout(() => { try { Auth.open("signup"); } catch (_) {} }, 600); };
+  return { hit };
+})();
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-vp]")) Nudge.hit(); });
+el("gen").addEventListener("click", () => Nudge.hit(), true);
+(function () {
+  const a = el("player"), pl = el("rPlay"), wave = el("rWave"), tm = el("rTime"), N = 44;
+  const H = Array.from({ length: N }, (_, k) => 22 + ((k * 37 + (k % 5) * 19) % 70));
+  wave.innerHTML = H.map(h => `<i style="height:${h}%"></i>`).join("");
+  const bars = [...wave.children];
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  const fm = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  const upd = () => { const p = a.duration ? a.currentTime / a.duration : 0, k = Math.round(p * N); bars.forEach((b, i) => b.classList.toggle("on", i < k)); tm.textContent = a.duration ? fm(a.currentTime) + " / " + fm(a.duration) : "0:00"; pl.innerHTML = a.paused ? PLAY : PAUSE; };
+  ["timeupdate", "play", "pause", "ended", "loadedmetadata", "emptied", "durationchange"].forEach(ev => a.addEventListener(ev, upd));
+  pl.addEventListener("click", () => { a.paused ? a.play().catch(() => {}) : a.pause(); });
+  wave.addEventListener("click", e => { const r = wave.getBoundingClientRect(); if (a.duration) a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * a.duration; });
+  el("rDl").addEventListener("click", () => { if (!el("dl").disabled) el("dl").click(); });
+  upd();
+  el("signupTop").addEventListener("click", () => Auth.open("signup"));
+  try { const ip = el("stIp"); if (ip) ip.closest(".it").hidden = true; const d = el("ipDiag"); if (d) d.hidden = true; } catch (_) {}
+  /* default voice: Antoni (ek baar) */
+  try { if (localStorage.getItem("jn_def86") !== "1") { const it = Vids.items().find(x => x.name === "Antoni"); if (it) { Vids.use(it.i); localStorage.setItem("jn_def86", "1"); } } else { const sv = JSON.parse(localStorage.getItem("jn_kv_default") || "null"); if (!sv) { const it = Vids.items().find(x => x.name === "Antoni"); it && Vids.use(it.i); } } } catch (_) {}
 })();
 initDefaultConnection();
 })();
