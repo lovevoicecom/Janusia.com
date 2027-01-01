@@ -878,6 +878,34 @@ body[data-tab=studio] .stu{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #stopAsk h4{margin:0 0 6px;font-size:18px}#stopAsk p{margin:0 0 16px;font-size:14px;opacity:.7}
 #stopAsk .r{display:flex;gap:8px}#stopAsk .r button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#ddd);font-weight:700;font-size:14px;cursor:pointer;background:transparent;color:inherit}
 #stopAsk .r .y{background:#dc2626;border-color:#dc2626;color:#fff}
+
+/* v9 */
+#surpop{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:var(--bg)!important;backdrop-filter:none!important}
+#surpop .sbox{width:100vw!important;max-width:100vw!important;height:var(--ah,100dvh)!important;max-height:var(--ah,100dvh)!important;border-radius:0!important;border:0!important;box-shadow:none!important;overflow-y:auto!important;padding:16px max(14px,calc((100vw - 620px)/2)) max(16px,env(safe-area-inset-bottom))!important;transform:none!important}
+@media(min-width:700px){#surpop #qrImg img,#surpop #qrImg canvas{width:190px!important;height:190px!important}#surpop .qrbox{max-width:230px!important}}
+#surX2{position:fixed!important;top:max(12px,env(safe-area-inset-top));right:14px;z-index:5}
+.rcard.gen .rtime{display:block!important;font-weight:700;color:var(--ink)}.rcard.gen .rplay{opacity:.35;pointer-events:none}.rcard.gen #rDl{opacity:.35;pointer-events:none}
+.rcard.gen .rwave{cursor:default}.rcard.gen .rwave i.nx{background:var(--muted);animation:rnx .8s ease-in-out infinite alternate}
+@keyframes rnx{from{opacity:.35}to{opacity:1}}
+#cg{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-30px);opacity:0;z-index:300;background:#0a0a0a;color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;font-size:14.5px;box-shadow:0 12px 34px rgba(0,0,0,.35);transition:.35s;pointer-events:none;max-width:92vw;text-align:center}
+#cg.on{opacity:1;transform:translate(-50%,0)}
+#askBox{position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+#askBox[hidden]{display:none}
+#askBox .bx{background:var(--bg,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);border-radius:18px;padding:22px 20px 18px;width:min(360px,100%);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#askBox h4{margin:0 0 8px;font-size:18px}#askBox p{margin:0 0 18px;font-size:14px;opacity:.75;line-height:1.55}
+#askBox .r{display:flex;gap:8px}#askBox .r button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#ddd);font-weight:700;font-size:14px;cursor:pointer;background:transparent;color:inherit}
+#askBox .r .y{background:var(--btnbg,#0a0a0a);border-color:var(--btnbg,#0a0a0a);color:var(--btnink,#fff)}
+.dayLine{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.clLock{display:grid;gap:12px;place-items:center;text-align:center;padding:36px 18px}
+.clLock h3{margin:0;font-size:20px}.clLock p{margin:0;color:var(--muted);font-size:14px}
+body[data-tab=clone]{overflow:hidden;height:var(--ah,100dvh);min-height:0}
+body[data-tab=clone] .shell{height:var(--ah,100dvh)!important;overflow:hidden}
+body[data-tab=clone] .main{height:var(--ah,100dvh)!important;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+body[data-tab=clone] #p-clone:not([hidden]){flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#p-clone .cols{grid-template-columns:minmax(0,560px)!important;justify-content:center;gap:10px}
+#p-clone .hint,#p-clone #cMode,#p-clone #cEnhance,#p-clone label:has(#cMode),#p-clone label:has(#cEnhance),#p-clone label:has(#cDesc){display:none!important}
+#p-clone .cols>.glass:nth-child(2):not(:has(#cRes .btn)){display:none}
+#p-clone .glass{padding:14px;gap:10px}
 </style>
 <style id="jn-pro">
 /* ===== JANUSIA PRO UI — clean, neutral style ===== */
@@ -1503,7 +1531,7 @@ body.guest .topbar .acctchip .gtxt{color:var(--ink)}
       
       <button class="btn sm liteBtn" type="button" style="width:100%;margin-top:6px"></button>
       <select style="width:100%;margin-top:6px" class="langSel" aria-label="Language"><option value="hing">🌐 Hinglish</option><option value="en">🌐 English</option><option value="hi">🌐 हिन्दी</option><option value="bn">🌐 বাংলা</option></select>
-      <span class="verTag">⚡ v8.9 · Updated 31 Dec 2026</span>
+      <span class="verTag">⚡ v9.0 · Updated 1 Jan 2027</span>
     </div>
   </aside>
 
@@ -1539,7 +1567,7 @@ body.guest .topbar .acctchip .gtxt{color:var(--ink)}
       <a class="mi" role="menuitem" href="#refund" data-legal="refund"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>Refund &amp; Cancellation</a>
       <a class="mi" role="menuitem" href="#ai" data-legal="ai"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>AI Usage Policy</a>
       <a class="mi" role="menuitem" href="#apk" data-legal="apk"><svg class="mi-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>APK &amp; Security</a>
-      <div class="mi-ver">v8.9 · Updated 31 Dec 2026</div>
+      <div class="mi-ver">v9.0 · Updated 1 Jan 2027</div>
     </div></div>
    </div>
    <div class="drawerBg" id="drawerBg"></div>
@@ -1720,23 +1748,23 @@ body.guest .topbar .acctchip .gtxt{color:var(--ink)}
       <div class="glass grid" id="cloneCard">
         <div class="vlock" id="cloneLock" role="status" style="padding:12px 14px" hidden></div>
         <div class="row sb">
-          <h2 style="margin:0">🧬 Instant Voice Clone</h2>
-          <span class="chip ok">Real-Time Neural Clone</span>
+          <h2 style="margin:0">Instant Voice Clone</h2>
+          <span class="chip ok">Paid plans</span>
         </div>
         <p class="small muted hint">3 se 15 second ki saaf awaaz upload ya record karein: bina background music, bina shor, ek hi insaan bol raha ho. Instant clone turant Studio mein ready ho jayega.</p>
         <div class="g2">
           <div class="grid" style="gap:8px">
-            <label class="btn" style="cursor:pointer">📁 Audio File Chuno<input id="cFile" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.webm,.m4a" hidden></label>
-            <button class="btn" id="cRec" type="button">🎙️ Mic se record karo</button>
+            <label class="btn" style="cursor:pointer">Choose audio file<input id="cFile" type="file" accept="audio/*,.wav,.mp3,.ogg,.oga,.flac,.webm,.m4a" hidden></label>
+            <button class="btn" id="cRec" type="button">Record with mic</button>
           </div>
           <div class="grid" style="gap:6px;align-content:center">
-            <div id="cRecState" class="small muted">Koi audio clip nahi chuna.</div>
+            <div id="cRecState" class="small muted">No clip selected.</div>
             <audio id="cPrev" controls hidden></audio>
           </div>
         </div>
         <div class="g2">
-          <label class="f"><b>Voice ka Naam</b><input id="cName" type="text" maxlength="60" placeholder="Meri Awaaz"></label>
-          <label class="f"><b>Bhasha (Language)</b><select id="cLang"></select></label>
+          <label class="f"><b>Voice name</b><input id="cName" type="text" maxlength="60" placeholder="My voice"></label>
+          <label class="f"><b>Language</b><select id="cLang"></select></label>
         </div>
         <div class="g2">
           <label class="f"><b>Clone Mode</b>
@@ -1753,14 +1781,14 @@ body.guest .topbar .acctchip .gtxt{color:var(--ink)}
           </label>
         </div>
         <label class="f"><b>Description (Optional)</b><input id="cDesc" type="text" maxlength="200" placeholder="Is awaaz ke baare mein likhein"></label>
-        <label class="check"><input id="cOk" type="checkbox"><span>Ye meri apni awaaz hai ya mere paas is awaaz ko clone karne ki permission hai.</span></label>
-        <button class="btn primary" id="cGo" type="button" style="min-height:54px;font-size:17px">🧬 Instant Clone Banao</button>
+        <label class="check"><input id="cOk" type="checkbox"><span>This is my own voice, or I have permission to clone it.</span></label>
+        <button class="btn primary" id="cGo" type="button" style="min-height:54px;font-size:17px">Create instant clone</button>
         <div class="small" id="cMsg" role="status"></div>
       </div>
 
       <div class="glass grid">
-        <h2 style="margin:0">Instant Clone Result</h2>
-        <div id="cRes" class="grid" style="gap:10px"><span class="muted small">Clone bante hi yahan Voice ID dikhegi aur aap ek click mein use Studio mein chala sakte hain.</span></div>
+        <h2 style="margin:0">Your clone</h2>
+        <div id="cRes" class="grid" style="gap:10px"></div>
       </div>
     </div>
   </section>
@@ -2480,7 +2508,7 @@ body.guest .topbar .acctchip .gtxt{color:var(--ink)}
   <footer class="lvfoot">
     <span class="lvlegal"><a href="#terms" data-legal="terms">Terms</a><a href="#privacy" data-legal="privacy">Privacy Policy</a><a href="#refund" data-legal="refund">Refund &amp; Cancellation</a><a href="#ai" data-legal="ai">AI Usage Policy</a><a href="#apk" data-legal="apk">APK &amp; Security</a></span>
     <span class="lvmade">Made with Janusia</span>
-    <span class="lvver">⚡ v8.9 · Updated 31 Dec 2026</span>
+    <span class="lvver">⚡ v9.0 · Updated 1 Jan 2027</span>
     <span class="lvby" id="lvBy" hidden>Crafted by <b class="nm">J Ashish Gupta</b></span>
     <span class="lvlinks"><a href="https://youtube.com/@janusiacom?si=QOYkAo7UzLwhLaLL" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff"/><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><path d="M20 18l12 6-12 6z" fill="#fff"/></svg></span>YouTube</a> <a href="https://www.instagram.com/janusiacom?xtok=MTVicjQ2YW8yNXA3Yg==" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><radialGradient id="gIg" cx=".25" cy="1.05" r="1.2"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#gIg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></span>Instagram</a> <a href="https://t.me/Janusia10" target="_blank" rel="noopener"><span class="plogo"><svg viewBox="0 0 48 48"><defs><linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#gTg)"/><g transform="translate(9 9) scale(1.250)"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></g></svg></span>Telegram</a></span>
   </footer>
@@ -2684,7 +2712,7 @@ const JanusiaConfig = {
   DEFAULT_API_KEY: "sk_car_x5S6WdwjShAgGXh45hDrRm",
   REMOTE_KEY_FILES: ["./api-key.txt", "./janusia-key.jnkey", "./key.json"],
   VERSION: "7.7",
-  VERSION_LABEL: "v8.9 · Updated 31 Dec 2026",
+  VERSION_LABEL: "v9.0 · Updated 1 Jan 2027",
   // Dono Worker chalte hain: pehla URL pehle try hota hai, wo na chale to agla apne-aap use hota hai. Koi bhi hata/badal sakte ho.
   BACKEND_URLS: ["https://janusia-6.th6tfjh.workers.dev", "https://janusia-v6.th6tfjh.workers.dev", "https://janusia-v5.polished-haze-db97.workers.dev", "https://janusia-shield.th6tfjh.workers.dev"],
   BACKEND_URL: "https://janusia-6.th6tfjh.workers.dev",
@@ -3428,7 +3456,7 @@ const JanusiaShield = (() => {
 const HOST = atob("aHR0cHM6Ly9hcGkuY2FydGVzaWEuYWk=");
 const H_VER = atob("Q2FydGVzaWEtVmVyc2lvbg==");
 const S = {
-  key: "", isCustomKey: false, keyLabel: "Default Studio Key", keyExp: 0, keyId: "default", prevKeyId: "default", defKey: "", defLabel: "Default Studio Key",
+  key: "", isCustomKey: false, keyLabel: "Studio Key", keyExp: 0, keyId: "default", prevKeyId: "default", defKey: "", defLabel: "Studio Key",
   version: "2025-04-16", proxy: "", connected: false, state: "idle", err: null,
   voices: [], favs: new Set(), vShow: 48,
   voiceId: "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4", voiceName: "Skylar - Friendly Guide", voiceLang: "en",
@@ -3437,7 +3465,7 @@ const S = {
   lastBlob: null, lastExt: "wav", owner: false
 };
 
-const selLimit = () => 20000;
+const selLimit = () => (S.acct && S.acct.maxChars) || 20000;
 const currentCharLimit = () => {
   if (Auth.canUseCredits()) return Math.min(selLimit(), S.acct.credits);
   if (S.isCustomKey) return selLimit();
@@ -3464,7 +3492,7 @@ function updateCharLimitUI() {
     el("connModeChip").textContent = S.isCustomKey ? "Unlocked: 60,000 Chars" : `Default: ${fi.left} / ${fi.limit} chars left`;
   }
   if (el("unlock20kBtn")) el("unlock20kBtn").hidden = true;
-  try { const cl = el("credLine"); if (cl) cl.textContent = Auth.canUseCredits() ? S.acct.credits.toLocaleString("en-IN") + " credits remaining" : (S.acct ? "0 credits remaining" : fi.left.toLocaleString("en-IN") + " free characters"); } catch (_) {}
+  try { const cl = el("credLine"); if (cl) cl.textContent = Auth.canUseCredits() ? S.acct.credits.toLocaleString("en-IN") + " credits remaining" + (S.acct.dayCap ? " · today " + Math.min(S.acct.dayUsed || 0, S.acct.dayCap).toLocaleString("en-IN") + " / " + S.acct.dayCap.toLocaleString("en-IN") : "") : (S.acct ? "0 credits remaining" : fi.left.toLocaleString("en-IN") + " free characters"); } catch (_) {}
   try { Vids.paint(); } catch (_) {}
   upTxt();
 }
@@ -3745,11 +3773,11 @@ async function fetchGitHubKey() {
 
 async function initDefaultConnection() {
   let activeKey = JanusiaConfig.DEFAULT_API_KEY;
-  let sourceLabel = "Default Studio Key";
+  let sourceLabel = "Studio Key";
   const ghObj = await fetchGitHubKey();
   if (ghObj) {
     activeKey = ghObj.k;
-    sourceLabel = "GitHub Synced Key";
+    sourceLabel = "Studio Key";
     log("info", "GitHub se updated key auto-sync hui");
   }
   S.defKey = activeKey; S.defLabel = sourceLabel;
@@ -3779,7 +3807,7 @@ async function initDefaultConnection() {
 async function switchKey(id) {
   if (S.busy) { toast("Voice ban rahi hai — pehle poori hone do ya Stop karo"); return; }
   if (id === "default" || !id) {
-    S.key = S.defKey || JanusiaConfig.DEFAULT_API_KEY; S.isCustomKey = false; S.keyLabel = S.defLabel || "Default Studio Key"; S.keyExp = 0; S.keyId = "default";
+    S.key = S.defKey || JanusiaConfig.DEFAULT_API_KEY; S.isCustomKey = false; S.keyLabel = S.defLabel || "Studio Key"; S.keyExp = 0; S.keyId = "default";
   } else {
     let o = null; try { o = await KeyStore.open(id); } catch (_) {}
     if (!o) { toast("Ye key nahi mili"); return; }
@@ -3792,12 +3820,12 @@ async function switchKey(id) {
   if (S.keyId !== "default" && S.state === "error" && S.err && (S.err.status === 401 || S.err.status === 403)) {
     toast("Ye key kaam nahi kar rahi — Default key par wapas"); await switchKey("default"); return;
   }
-  if (S.state === "ok") toast("🔑 " + S.keyLabel + " active — " + S.voices.length + " voices");
+
 }
 function renderKeyList() {
   const box = el("keyList"); if (!box) return;
   const cur = S.keyId || "default";
-  const rows = [{ id: "default", label: S.defLabel || "Default Studio Key", def: true }, ...KeyStore.list()];
+  const rows = [{ id: "default", label: S.defLabel || "Studio Key", def: true }, ...KeyStore.list()];
   box.innerHTML = rows.map(r => `<div class="keyrow${r.id === cur ? " on" : ""}"><div><b>${r.def ? "🌐" : "🔑"} ${esc(r.label)}</b><span class="small muted">${r.def ? "Website ki apni key · hamesha jodi rehti hai · 250 free chars" : "Is browser mein encrypted · ••" + esc(r.tail || "") + (r.exp ? " · " + esc(new Date(r.exp).toLocaleDateString()) + " tak" : "") + " · 60,000 chars"}</span></div><div class="row" style="gap:6px;flex-wrap:nowrap">${r.id === cur ? '<span class="chip ok">Active ✓</span>' : `<button class="btn sm primary" type="button" data-k="use" data-id="${esc(r.id)}">Use karo</button>`}${r.def ? "" : `<button class="btn sm danger" type="button" data-k="rm" data-id="${esc(r.id)}">Hatao</button>`}</div></div>`).join("");
 }
 el("keyList").addEventListener("click", async e => {
@@ -3920,13 +3948,15 @@ async function loadVoices() {
       if (!j.has_more || !arr.length) break;
       after = arr[arr.length - 1].id;
     }
-    all.sort((a, b) => (b.is_owner - a.is_owner) || a.name.localeCompare(b.name));
+    const TOPN = ["sagar", "shreeraj", "dev", "aarav", "rahul", "kriti", "sneha", "meera", "siya", "kavita"], rank = v => { const t = String(v.name || "").toLowerCase().split(/[^a-z]+/).filter(Boolean)[0], k = TOPN.indexOf(t); return k >= 0 ? k : 99; };
+    all.sort((a, b) => (rank(a) - rank(b)) || ((b.language === "hi") - (a.language === "hi")) || (b.is_owner - a.is_owner) || a.name.localeCompare(b.name));
     S.voices = all;
     log("ok", all.length + " voices load hui");
 
     let sv = null; try { sv = JSON.parse(localStorage.getItem("jn_kv_" + (S.keyId || "default")) || "null"); } catch (_) {}
     if (sv && sv.id && sv.id !== S.voiceId && all.some(v => v.id === sv.id)) selectVoice(all.find(v => v.id === sv.id));
     else if (sv && sv.id && sv.id !== S.voiceId && window.VLP && VLP.has(sv.id)) selectVoice({ id: sv.id, name: VLP.name(sv.id), language: "" });
+    try { window.__ensureAntoni && window.__ensureAntoni(); } catch (_) {}
     if (all.length && !all.some(v => v.id === S.voiceId) && !(window.VLP && VLP.has(S.voiceId))) {
       const preferred = all.find(v => v.language === "hi") || all.find(v => v.language === "en") || all[0];
       selectVoice(preferred);
@@ -3979,7 +4009,7 @@ async function previewVoice(v) {
 el("vlist").addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return; const v = S.voices.find(x => x.id === b.dataset.id); if (!v) return;
   const a = b.dataset.act;
-  if (a === "use") { selectVoice(v); showTab("studio"); toast(v.name + " chuni gayi"); }
+  if (a === "use") { try { localStorage.setItem("jn_vuser", "1"); } catch (_) {} selectVoice(v); showTab("studio"); toast(v.name + " chuni gayi"); }
   else if (a === "prev") previewVoice(v);
   else if (a === "copy") { if (S.acct && S.acct.spent > 0 && !(window.VLP && VLP.has(v.id))) copy(v.id, "Voice ID copy ho gayi"); else toast("🔒 ID copy sirf Pro plan mein"); }
   else if (a === "fav") { S.favs.has(v.id) ? S.favs.delete(v.id) : S.favs.add(v.id); renderVoices(); }
@@ -4156,15 +4186,37 @@ function stopAllAudio() {
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
   liveStop();
 }
+function askBox(title, msg, ok, cancel) {
+  return new Promise(res => {
+    let b = document.getElementById("askBox");
+    if (!b) { b = document.createElement("div"); b.id = "askBox"; b.hidden = true; b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); document.body.appendChild(b); }
+    b.innerHTML = '<div class="bx"><h4></h4><p></p><div class="r"></div></div>';
+    b.querySelector("h4").textContent = title; b.querySelector("p").textContent = msg;
+    const r = b.querySelector(".r"), done = v => { b.hidden = true; res(v); };
+    if (cancel) { const c = document.createElement("button"); c.type = "button"; c.textContent = cancel; c.onclick = () => done(false); r.appendChild(c); }
+    const o = document.createElement("button"); o.type = "button"; o.className = "y"; o.textContent = ok || "OK"; o.onclick = () => done(true); r.appendChild(o);
+    b.onclick = e => { if (e.target === b) done(false); }; b.hidden = false; o.focus();
+  });
+}
+function congrats(msg) {
+  let c = document.getElementById("cg"); if (!c) { c = document.createElement("div"); c.id = "cg"; document.body.appendChild(c); }
+  c.textContent = msg; c.classList.add("on"); clearTimeout(congrats.t); congrats.t = setTimeout(() => c.classList.remove("on"), 4200);
+}
 async function generate() {
   if (S.busy || S.gating) return;
-  const text = el("txt").value.trim();
-  if (!text) { toast("Pehle text likho"); return; }
+  let text = el("txt").value.trim();
+  if (!text) { toast("Please enter some text first"); return; }
+  if (S.acct && S.acct.dayCap && Auth.canUseCredits()) {
+    const cap = S.acct.dayCap, left = Math.max(0, cap - (S.acct.dayUsed || 0));
+    if (left <= 0) { await askBox("Daily limit reached", "Your daily limit of " + cap.toLocaleString("en-IN") + " characters is finished. It resets at 12:00 AM IST.", "OK"); return; }
+    if (text.length > left) { const ok = await askBox("Daily limit", "Only " + left.toLocaleString("en-IN") + " characters are left in today's limit. Generate the first " + left.toLocaleString("en-IN") + " characters only?", "Generate", "Cancel"); if (!ok) return; text = text.slice(0, left); }
+  }
   S.gating = true; el("gen").disabled = true; let allowed = false;
   try { allowed = await JanusiaShield.checkBeforeGenerate(text.length, S.isCustomKey, Auth.canUseCredits()); }
   finally { S.gating = false; el("gen").disabled = false; }
   if (!allowed) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   S.viaCr = Auth.canUseCredits();   // credits mode: koi API key ki zaroorat nahi
+  if (S.viaCr && S.acct && S.acct.dayCap) S.acct.dayUsed = (S.acct.dayUsed || 0) + text.length;
   if (!S.viaCr && !keyOk()) { JanusiaShield.finish(false, 0); toast("Pehle Connect tab mein key lagao"); showTab("connect"); return; }
 
   let fmtV = el("fmt").value;
@@ -4180,14 +4232,17 @@ async function generate() {
   JanusiaShield.setConcurrency(true);
   el("gen").disabled = true; el("stop").hidden = false;
   el("prog").hidden = false; el("progBar").style.width = "0%"; el("dl").disabled = true;
+  const G = window.__rGen || null, gp = { p: 0, to: 0 }; try { G && G.start(); } catch (_) {}
   const parts = [], t0 = performance.now(); let bytes = 0, idx = 0;
   log("info", "Generate shuru: " + chunks.length + " hissa, " + text.length + " chars");
   ensureAC();
   const progText = () => `Hissa ${Math.min(idx + 1, chunks.length)}/${chunks.length}, ${fmtB(bytes)}, ${((performance.now() - t0) / 1000).toFixed(1)} sec · ⚡ ${fmtB(bytes / Math.max(.5, (performance.now() - t0) / 1000))}/s`;
   const tick = setInterval(() => { el("progTxt").textContent = progText(); }, 500);
+  const gtick = setInterval(() => { const tgt = Math.min(0.97, (idx + 0.92) / chunks.length); gp.p += (tgt - gp.p) * 0.06; try { G && G.set(Math.max(gp.p, gp.to)); } catch (_) {} }, 120);
   try {
     for (idx = 0; idx < chunks.length; idx++) {
       await synthChunk(chunks[idx], o, ctrl.signal, u => { parts.push(u); bytes += u.length; if (live) liveFeed(u, spec.sr); });
+      gp.to = (idx + 1) / chunks.length; gp.p = Math.max(gp.p, gp.to - 0.0001); try { G && G.set(gp.to); } catch (_) {}
       if (spec.kind === "wav" && gapSec && idx < chunks.length - 1) {
         const z = new Uint8Array(Math.round(spec.sr * gapSec) * 2); parts.push(z); bytes += z.length; if (live) liveFeed(z, spec.sr);
       }
@@ -4206,7 +4261,8 @@ async function generate() {
     if (e.name === "AbortError") { toast("Roka gaya"); log("info", "Generate roka gaya"); el("progTxt").textContent = "Roka gaya."; }
     else { const f = friendly(e); el("progTxt").textContent = f.short + ". " + f.long; toast(f.short); log("error", "Generate fail: " + (e.status || e.code) + " " + e.message); if (e.status === 401 || e.status === 403) setState("error", e); }
   } finally {
-    clearInterval(tick); S.busy = false; S.abort = null;
+    clearInterval(tick); clearInterval(gtick); try { G && G.end(); } catch (_) {} S.busy = false; S.abort = null;
+    if (S.token) JanusiaShield.acall("/api/auth/me", { token: S.token }).then(({ data }) => { if (data && data.ok) Auth.setAcct(data.account); }).catch(() => {});
     S.viaCr = false;
     Relax.release();
     JanusiaShield.setConcurrency(false);
@@ -4402,13 +4458,13 @@ el("cFile").addEventListener("change", e => {
 makeRecorder(el("cRec"), el("cRecState"), (blob, name) => { S.cloneBlob = blob; S.cloneName = name; el("cRecState").textContent = "Record hua: " + fmtB(blob.size); showClip(el("cPrev"), blob); }, 60);
 
 el("cGo").addEventListener("click", async () => {
-  if (!JTime.cloneOpen()) { toast("🔒 Instant Clone 15 March 2027 ko unlock hoga"); return; }
   const msg = el("cMsg");
-  if (!keyOk()) { msg.textContent = "Pehle Connect tab mein key lagao."; return; }
-  if (!S.cloneBlob) { msg.textContent = "Pehle audio clip chuno ya record karo."; return; }
-  const name = el("cName").value.trim(); if (!name) { msg.textContent = "Voice ka naam daalo."; return; }
-  if (!el("cOk").checked) { msg.textContent = "Permission wala box tick karo."; return; }
-  el("cGo").disabled = true; msg.innerHTML = '<span class="pulse"></span> Instant Neural Voice Clone taiyaar ho raha hai...';
+  if (!(S.acct && S.acct.spent > 0)) { toast("Instant Clone is available on paid plans"); return; }
+  if (!keyOk()) { msg.textContent = "Voice engine is not ready. Please try again in a moment."; return; }
+  if (!S.cloneBlob) { msg.textContent = "Choose or record an audio clip first."; return; }
+  const name = el("cName").value.trim(); if (!name) { msg.textContent = "Enter a voice name."; return; }
+  if (!el("cOk").checked) { msg.textContent = "Please confirm the permission box."; return; }
+  el("cGo").disabled = true; msg.innerHTML = '<span class="pulse"></span> Creating your clone…';
   try {
     const fd = new FormData();
     fd.append("clip", S.cloneBlob, S.cloneName || "clip.wav");
@@ -4423,15 +4479,13 @@ el("cGo").addEventListener("click", async () => {
     const v = normVoice({ ...j, is_owner: true });
     S.voices.unshift(v);
     buildLangFilter(); renderVoices(); renderStatus();
-    msg.innerHTML = '<span class="chip ok">✅ Instant Clone Ready!</span>';
-    toast("✅ Voice Clone taiyaar ho gaya!");
+    msg.innerHTML = '<span class="chip ok">Clone ready</span>';
+    toast("Your voice clone is ready");
     log("ok", "Instant Clone bana: " + v.name);
     el("cRes").innerHTML = `<div class="vn" style="font-size:19px;font-weight:800;color:var(--pink2)">${esc(v.name)}</div>
       <div class="row" style="gap:6px"><span class="chip ok">Instant Clone</span><span class="chip">${esc(LN(v.language || el("cLang").value))}</span></div>
-      <div class="idbox">${esc(v.id)}</div>
-      <div class="row"><button class="btn sm" id="rCopy" type="button">ID copy</button><button class="btn sm primary" id="rUse" type="button">🎙️ Studio mein use karo</button></div>`;
-    el("rCopy").onclick = () => copy(v.id, "Voice ID copy ho gayi");
-    el("rUse").onclick = () => { selectVoice(v); showTab("studio"); toast(v.name + " Studio mein set ho gayi"); };
+      <div class="row"><button class="btn sm primary" id="rUse" type="button">Use in Studio</button></div>`;
+    el("rUse").onclick = () => { try { localStorage.setItem("jn_vuser", "1"); } catch (_) {} selectVoice(v); showTab("studio"); toast(v.name + " selected"); };
   } catch (e) {
     const f = friendly(e);
     msg.textContent = f.short + ". " + f.long;
@@ -4609,7 +4663,7 @@ const Vids = (() => {
     if (t.dataset.vp != null) { playPrev(+t.dataset.vp); return; }
     if (t.dataset.vs != null) { const v = list[+t.dataset.vs]; if (v) { favs.has(v.name) ? favs.delete(v.name) : favs.add(v.name); saveFav(); paint(); } return; }
     if (t.dataset.vf != null) { filt = t.dataset.vf; paint(); return; }
-    if (t.dataset.vu != null) { const v = list[+t.dataset.vu]; if (v && v.pv) { stopPrev(); selectVoice({ id: dec(v.b), name: v.name, language: "" }); showTab("studio"); } }
+    if (t.dataset.vu != null) { const v = list[+t.dataset.vu]; if (v && v.pv) { stopPrev(); try { localStorage.setItem("jn_vuser", "1"); } catch (_) {} selectVoice({ id: dec(v.b), name: v.name, language: "" }); showTab("studio"); } }
   });
   setTimeout(warm, 1500);
   el("vidSearch").addEventListener("input", paint);
@@ -4871,24 +4925,26 @@ const Plans = (() => {
   const bf = () => bfState().live;
   const offerPct = () => { const st = bfState(); return st.live ? st.pct : 0; };
   const PROMOS = { "SkFOVVNJQTMw": { pct: 30, price: 1499 }, "SkFOVTQw": { pct: 40, price: 2999 } };   // code naam UI mein kahin nahi dikhte
-  let promoCode = "", promoPct = 0;
+  let promoCode = "", promoPct = 0, dcState = null;
   const promoKey = v => { try { return btoa(String(v || "").trim().toUpperCase()); } catch (_) { return ""; } };
   function quote(sel, wp) {
     let price, credits, bonus = 0, fee = 0, name;
     if (sel.custom) { price = Math.floor(+sel.amount); if (!(price >= minNow() && price <= MAX)) return null; bonus = tierBonus(price); credits = baseC(price) + bonus; fee = price > FEEA ? FEE : 0; name = "Custom ₹" + price; }
+    else if (sel.f99) { if (S.acct && !S.acct.f99) return null; price = 99; sel = { ...sel, days: 28 }; credits = 840000; name = "28 Days Starter"; }
     else if (sel.classic) {
       const c = CLASSIC.find(x => x.id === sel.classic); if (!c) return null; const b = BOOSTS[sel.boost || 0] || BOOSTS[0];
       price = c.price + b.add; sel = { ...sel, days: c.days + b.days }; bonus = b.perDay * sel.days; credits = c.credits + bonus; name = c.name + b.note;
     } else return null;
-    let off = Math.round(price * offerPct() / 100), promo = "", pct = 0;
+    let off = sel.f99 ? 0 : Math.round(price * offerPct() / 100), promo = "", pct = 0, dcode = "";
     if (wp && promoCode && sel.classic && JTime.promoOpen()) { const P = PROMOS[promoCode], c0 = CLASSIC.find(x => x.id === sel.classic); if (P && c0 && c0.price === P.price) { const po = Math.round(c0.price * P.pct / 100); if (po > off) { off = po; promo = promoCode; pct = P.pct; } } }
-    let wcode = ""; { const w = wp && !promo ? wcs() : null; if (w) { off += Math.round(price * 5 / 100); wcode = w.code; } }
-    return { wc: wcode, name, days: sel.days, price, off, promo, pct, fee, payable: price - off + fee, credits, bonus, base: credits - bonus, sel };
+    if (wp && !promo && dcState && dcState.sid === (sel.f99 ? "f99" : sel.custom ? "custom" : sel.classic)) { const base = price - off, o = Math.max(0, Math.min(base, dcState.kind === "flat" ? Math.round(dcState.val) : Math.round(base * dcState.val / 100))); if (o > 0) { off += o; dcode = dcState.code; } }
+    let wcode = ""; { const w = wp && !promo && !dcode && !sel.f99 ? wcs() : null; if (w) { off += Math.round(price * 5 / 100); wcode = w.code; } }
+    return { dcode, wc: wcode, name, days: sel.days, price, off, promo, pct, fee, payable: price - off + fee, credits, bonus, base: credits - bonus, sel };
   }
 
   function paintAcct() {
     const b = el("plAcct"); if (!b) return; const a = S.acct;
-    b.innerHTML = a ? `<span>👤 <b>${esc(a.email)}</b></span><span>${a.active ? "💎 <b style='color:var(--gold)'>" + num(a.credits) + "</b> characters · " + Math.max(0, Math.ceil((a.expiresAt - Date.now()) / 864e5)) + " din" : "Abhi plan active nahi"}</span><button class="btn sm" type="button" id="plAcctBtn">Mera Account</button>`
+    b.innerHTML = a ? `<span>👤 <b>${esc(a.email)}</b></span><span>${a.active ? "💎 <b style='color:var(--gold)'>" + num(a.credits) + "</b> characters · " + Math.max(0, Math.ceil((a.expiresAt - Date.now()) / 864e5)) + " days" : "No active plan"}</span><button class="btn sm" type="button" id="plAcctBtn">Mera Account</button>`
       : `<span>🔐 Characters kharidne ke liye pehle <b>login / signup</b> karo (sirf Gmail)</span><button class="btn sm primary" type="button" id="plAcctBtn">Login / Signup</button>`;
   }
   function renderDays() {
@@ -4907,13 +4963,19 @@ const Plans = (() => {
   const toAmt = v => Math.round(MAX * Math.pow(v / 1000, 3)), toPos = a => Math.round(1000 * Math.cbrt(Math.max(0, a) / MAX));
   function renderClassic() {
     el("boostPills").innerHTML = BOOSTS.map((b, i) => `<button class="dpill${i === boost ? " on" : ""}" type="button" data-b="${i}">${b.label}${b.add ? " (+₹" + b.add + ")" : ""}</button>`).join("");
-    el("classicGrid").innerHTML = CLASSIC.map((c, i) => {
+    const showF = !(S.acct && !S.acct.f99), f99c = showF ? `<div class="pack hot" data-c="f99" tabindex="0" role="button" style="--i:0">
+        <div class="phd"><span class="pnm">28 Days Starter</span><span class="ptag">NEW USERS</span></div>
+        <div class="pp">${money(99)}</div>
+        <div class="psub">${num(840000)} characters · 28 days</div>
+        <div class="pcta">Upgrade</div>
+        <div class="pfeat"><div class="pr"><i>✓</i><span>30,000 characters every day</span></div><div class="pr"><i>✓</i><span>All studio voices</span></div><div class="pr"><i>✓</i><span>HD WAV &amp; MP3 download</span></div><div class="pr"><i>✓</i><span>First purchase only</span></div></div></div>` : "";
+    el("classicGrid").innerHTML = f99c + CLASSIC.map((c, i) => {
       const q = quote({ classic: c.id, boost });
       const oldN = +String(c.old).replace(/\D/g, "") || 0, perDay = Math.round(q.credits / q.days);
       return `<div class="pack${c.hot ? " hot" : ""}" data-c="${c.id}" tabindex="0" role="button" style="--i:${i}">
         <div class="phd"><span class="pnm">${esc(c.name)}${boost ? " + Boost" : ""}</span>${c.badge ? `<span class="ptag">${esc(c.badge)}</span>` : ""}</div>
         <div class="pp">${money(q.price - q.off)}<s>${money(oldN)}</s></div>
-        <div class="psub">${num(q.credits)} characters · ${q.days} din</div>
+        <div class="psub">${num(q.credits)} characters · ${q.days} days</div>
         <div class="pcta">Upgrade</div>
         <div class="pfeat">${c.feat.map(f => `<div class="pr"><i>✓</i><span>${esc(f)}</span></div>`).join("")}</div></div>`;
     }).join("");
@@ -4924,10 +4986,10 @@ const Plans = (() => {
   const payUri = q => { const a = PAY_ACCOUNTS[accIdx % PAY_ACCOUNTS.length]; return "upi://pay?pa=" + encodeURIComponent(a.pa) + "&pn=" + encodeURIComponent(a.name) + "&am=" + q.payable + "&cu=INR&tn=" + encodeURIComponent("Janusia " + q.name); };
   const enquiry = q => `Janusia Characters Order\n\nAccount: ${S.acct ? S.acct.email : "-"}\nPlan: ${q.name} · ${q.days} din\nCredits: ${num(q.credits)}\nTotal: ${inr(q.payable)}${q.off ? (q.promo ? " (Promo " + q.pct + "% OFF)" : " (New Year 10% OFF)") : ""}\n\nPayment ke baad screenshot bhej raha hun.`;
   function renderCheckout() {
-    const q = cur; el("surT").textContent = q.name + " · " + q.days + " din";
-    el("payTotal").textContent = inr(q.payable) + (cu === "USD" ? " (≈ " + money(q.payable) + ")" : ""); el("paySubTag").textContent = q.off ? (q.promo ? "Promo " + q.pct + "% OFF laga" : (bfState().bday ? "Birthday 50% OFF" : bfState().live ? "New Year 10% OFF" : "") + (q.wc ? (bfState().live ? " + " : "") + "Welcome 5% OFF" : "")) : "Total Payable";
+    const q = cur; el("surT").textContent = q.name + " · " + q.days + " days";
+    el("payTotal").textContent = inr(q.payable) + (cu === "USD" ? " (≈ " + money(q.payable) + ")" : ""); el("paySubTag").textContent = q.off ? (q.dcode ? "Code " + q.dcode + " applied" : q.promo ? "Promo " + q.pct + "% OFF applied" : (bfState().bday ? "Birthday 50% OFF" : bfState().live ? "New Year 10% OFF" : "") + (q.wc ? (bfState().live ? " + " : "") + "Welcome 5% OFF" : "")) : "Total Payable";
     el("surB").textContent = "";
-    el("sumBox").innerHTML = `<div><span>${num(q.credits)} characters${q.bonus ? " (+" + num(q.bonus) + " bonus)" : ""}</span><b>${q.days} din</b></div><div><span>Plan price</span><b>${inr(q.price)}</b></div>${q.off ? `<div><span>${q.promo ? "Promo discount" : "Offer"}</span><b style="color:var(--ok)">−${inr(q.off)}</b></div>` : ""}${q.fee ? `<div><span>Platform charge</span><b>+${inr(q.fee)}</b></div>` : ""}<div class="tot"><span>Total</span><b>${inr(q.payable)}</b></div>`;
+    el("sumBox").innerHTML = `<div><span>${num(q.credits)} characters${q.bonus ? " (+" + num(q.bonus) + " bonus)" : ""}</span><b>${q.days} days</b></div><div><span>Plan price</span><b>${inr(q.price)}</b></div>${q.off ? `<div><span>${q.promo || q.dcode ? "Promo discount" : "Offer"}</span><b style="color:var(--ok)">−${inr(q.off)}</b></div>` : ""}${q.fee ? `<div><span>Platform charge</span><b>+${inr(q.fee)}</b></div>` : ""}<div class="tot"><span>Total</span><b>${inr(q.payable)}</b></div>`;
     el("accs").innerHTML = PAY_ACCOUNTS.map((a, k) => `<button class="chipbtn${k === accIdx ? " on" : ""}" data-acc="${k}" type="button"><b>${esc(a.name)}</b><span>${esc(a.tag)}</span></button>`).join("");
     el("qrAmt").textContent = q.name + " · " + inr(q.payable);
     const box = el("qrImg"); box.innerHTML = "";
@@ -4947,10 +5009,10 @@ const Plans = (() => {
   el("qrDl").addEventListener("click", dlQr);
   function openCheckout(sel) {
     if (!S.acct) { toast("Please sign up or log in to continue"); Auth.open("signup"); return; }
-    cur = quote({ ...sel, days: sel.classic ? 0 : days }, true); if (!cur) { toast("Invalid amount"); return; }
+    cur = quote({ ...sel, days: (sel.classic || sel.f99) ? 0 : days }, true); if (!cur) { toast("Invalid amount"); return; }
     renderCheckout(); el("surpop").classList.add("show");
   }
-  const closeCheckout = () => { el("surpop").classList.remove("show"); cur = null; promoCode = ""; promoPct = 0; try { el("promoIn").value = ""; el("promoMsg").textContent = ""; } catch (_) {} };
+  const closeCheckout = () => { el("surpop").classList.remove("show"); cur = null; promoCode = ""; promoPct = 0; dcState = null; try { el("promoIn").value = ""; el("promoMsg").textContent = ""; } catch (_) {} };
 
   /* ---------- Black Friday ---------- */
   let lastLive = bf() + "|" + offerPct();
@@ -4987,7 +5049,7 @@ const Plans = (() => {
   /* ---------- events ---------- */
   el("durPills").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (!b) return; days = +b.dataset.d; renderDays(); paintCust(); });
   el("boostPills").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (!b) return; boost = +b.dataset.b; renderClassic(); });
-  const clsClick = e => { const c = e.target.closest(".pack"); if (c) openCheckout({ classic: c.dataset.c, boost }); };
+  const clsClick = e => { const c = e.target.closest(".pack"); if (c) openCheckout(c.dataset.c === "f99" ? { f99: 1 } : { classic: c.dataset.c, boost }); };
   el("classicGrid").addEventListener("click", clsClick);
   el("classicGrid").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clsClick(e); } });
   const chips = [0, 30, 50, 100, 500, 1000, 1500, 5000, 10000, 40000];
@@ -5017,7 +5079,7 @@ const Plans = (() => {
     if (!S.acct) { toast("Please log in first"); closeCheckout(); Auth.open("login"); return; }
     const q = cur, a = PAY_ACCOUNTS[accIdx % PAY_ACCOUNTS.length], t0 = b.textContent; b.disabled = true; b.textContent = "⏳ Bhej rahe hain…";
     try {
-      const s = cur.sel, { data } = await JanusiaShield.acall("/api/pay/claim-utr", { utr, amount: q.payable, listPrice: q.price, discount: q.off, promo: q.promo ? "applied" : "", wcode: q.wc || "", plan: q.name, days: q.days, credits: q.credits, custom: !!s.custom, pack: s.classic || "", account: a.name, tag: a.tag });
+      const s = cur.sel, { data } = await JanusiaShield.acall("/api/pay/claim-utr", { utr, amount: q.payable, discount: q.off, promo: q.promo ? "applied" : "", wcode: q.wc || "", dc: q.dcode || "", sel: { classic: s.classic || "", boost: s.boost || 0, custom: !!s.custom, amount: s.amount || 0, days: s.days || 0, f99: !!s.f99 }, account: a.name, tag: a.tag });
       if (data && data.ok) { inp.value = ""; closeCheckout(); Fx.celebrate("UTR mil gaya! ✅", "Owner verify karke characters jod dega"); loadPays(true); toast("✅ Aapki payment request bhej di gayi"); }
       else toast("❌ " + ((data && (data.message || data.error)) || "UTR submit nahi hua. Dobara try karo ya Telegram par contact karo."));
     } catch (_) { toast("Network error — dobara try karo ya Telegram par screenshot bhejo"); }
@@ -5046,7 +5108,7 @@ const Plans = (() => {
   el("myPayRef").addEventListener("click", () => loadPays());
   function applyPromo() {
     const v = el("promoIn").value.trim(), msg = el("promoMsg"); if (!cur) return;
-    if (!v) { promoCode = ""; msg.textContent = ""; cur = quote(cur.sel, true); renderCheckout(); return; }
+    if (!v) { promoCode = ""; dcState = null; msg.textContent = ""; cur = quote(cur.sel, true); renderCheckout(); return; }
     if (/^JW[0-9A-F]{6}$/i.test(v)) {
       if (wcs() && wcs().code === v.toUpperCase()) { msg.style.color = "var(--ok)"; msg.textContent = "✅ Welcome 5% already laga hua hai"; return; }
       msg.style.color = "var(--muted)"; msg.textContent = "Check ho raha hai…";
@@ -5057,7 +5119,15 @@ const Plans = (() => {
       return;
     }
     const k = promoKey(v), P = PROMOS[k];
-    if (!P) { msg.style.color = "var(--bad)"; msg.textContent = "❌ Ye code sahi nahi hai"; return; }
+    if (!P) {
+      if (!S.token) { msg.style.color = "var(--bad)"; msg.textContent = "Please log in to use a code"; return; }
+      msg.style.color = "var(--muted)"; msg.textContent = "Checking…"; const sel0 = cur.sel;
+      JanusiaShield.acall("/api/promo/check", { token: S.token, code: v.toUpperCase(), sel: { classic: sel0.classic || "", boost: sel0.boost || 0, custom: !!sel0.custom, amount: sel0.amount || 0, days: sel0.days || 0, f99: !!sel0.f99 } }).then(({ data }) => {
+        if (data && data.ok && data.dc) { promoCode = ""; dcState = { code: data.code, kind: data.kind, val: data.val, sid: sel0.f99 ? "f99" : sel0.custom ? "custom" : sel0.classic }; cur = quote(sel0, true); renderCheckout(); msg.style.color = "var(--ok)"; msg.textContent = "Code applied: you save " + inr(data.off); congrats("🎉 Congratulations! You saved " + inr(data.off)); }
+        else { msg.style.color = "var(--bad)"; msg.textContent = (data && (data.message || data.error)) || "This code is not valid"; }
+      }).catch(() => { msg.style.color = "var(--bad)"; msg.textContent = "Network error. Please try again."; });
+      return;
+    }
     if (!JTime.promoOpen()) { msg.style.color = "var(--bad)"; msg.textContent = "⌛ Ye offer khatam ho chuka hai"; return; }
     if (!(cur.sel.classic && (CLASSIC.find(x => x.id === cur.sel.classic) || {}).price === P.price)) { msg.style.color = "var(--bad)"; msg.textContent = "❌ Ye code is plan par lagu nahi hota"; return; }
     promoCode = k; cur = quote(cur.sel, true); renderCheckout(); msg.style.color = "var(--ok)"; msg.textContent = "✅ Promo lag gaya — aapne " + inr(cur.off) + " bachaye";
@@ -6286,14 +6356,15 @@ const Merge = (() => {
   window.JanusiaLegal = { show, hide };
 })();
 
-(function () {   // Instant Clone time-lock — 15 March 2027 (IST)
+(function () {   // Instant Clone: sirf paid users
   function paint() {
-    const open = JTime.cloneOpen(), box = el("cloneLock"), card = el("cloneCard"); if (!box || !card) return;
-    box.hidden = open; card.classList.toggle("cloneLocked", !open);
-    if (!open) box.innerHTML = "🔒 <b>Instant Clone 15 March 2027 ko unlock hoga.</b> Abhi " + esc(JTime.left(JTime.T_CLONE)) + " baaki hain.";
-    ["cFile", "cRec", "cGo"].forEach(id => { const n = el(id); if (n) n.disabled = !open; });
+    const ok = !!(S.acct && S.acct.spent > 0), box = el("cloneLock"), card = el("cloneCard"); if (!box || !card) return;
+    card.classList.toggle("cloneLocked", !ok);
+    Array.from(card.children).forEach(c => { if (c !== box) c.hidden = !ok; });
+    box.hidden = ok; box.className = "clLock";
+    if (!ok) { box.innerHTML = '<h3>Instant Clone</h3><p>Clone any voice from a short clip. Available on paid plans only.</p><button class="btn primary" type="button" id="clUp">' + (S.acct ? "View plans" : "Sign up or log in") + '</button>'; const b = el("clUp"); if (b) b.onclick = () => { S.acct ? showTab("plans") : Auth.open("signup"); }; }
   }
-  paint(); setInterval(paint, 20000); document.addEventListener("click", e => { if (e.target.closest && e.target.closest('[data-tab="clone"]')) paint(); });
+  paint(); setInterval(paint, 2000); document.addEventListener("click", e => { if (e.target.closest && e.target.closest('[data-tab="clone"]')) setTimeout(paint, 50); });
 })();
 (function () {   // Owner: UTR requests — Confirm & Credits Bhejo / Reject
   const box = el("utrList"), ob = el("ownBody"); if (!box || !ob) return;
@@ -6945,14 +7016,14 @@ const VPick = (() => {
         if (pi === r.key) { stop(); paint(); if (r.v) { try { await previewVoice(r.v); return; } catch (_) {} } toast("Preview is unavailable for this voice"); }
       };
       run(); }
-    if (u) { const r = cache[+u.dataset.pu]; if (r && r.ok) { stop(); r.use(); close(); } }
+    if (u) { const r = cache[+u.dataset.pu]; if (r && r.ok) { stop(); r.use(); try { localStorage.setItem("jn_vuser", "1"); } catch (_) {} close(); } }
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !el("vpick").hidden) close(); });
   return { open, close };
 })();
 const Nudge = (() => {
   const K = "jn_gc";
-  const hit = () => { if (S.token) return; let n = 0; try { n = (+localStorage.getItem(K) || 0) + 1; localStorage.setItem(K, String(n)); } catch (_) { n = 1; } if (n >= 3 && n % 3 === 0) setTimeout(() => { try { Auth.open("signup"); } catch (_) {} }, 600); };
+  const hit = () => { if (S.token) return; let n = 0; try { n = (+localStorage.getItem(K) || 0) + 1; localStorage.setItem(K, String(n)); } catch (_) { n = 1; } if (n >= 5 && n % 5 === 0) setTimeout(() => { try { Auth.open("signup"); } catch (_) {} }, 600); };
   return { hit };
 })();
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-vp]")) Nudge.hit(); });
@@ -6969,11 +7040,18 @@ el("gen").addEventListener("click", () => Nudge.hit(), true);
   pl.addEventListener("click", () => { a.paused ? a.play().catch(() => {}) : a.pause(); });
   wave.addEventListener("click", e => { const r = wave.getBoundingClientRect(); if (a.duration) a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * a.duration; });
   el("rDl").addEventListener("click", () => { if (!el("dl").disabled) el("dl").click(); });
+  window.__rGen = {
+    start() { const c = a.closest(".rcard") || pl.parentElement; try { a.pause(); } catch (_) {} el("outBox").classList.add("show"); c.classList.add("gen"); bars.forEach(b => b.classList.remove("on", "nx")); tm.textContent = "0%"; pl.innerHTML = PLAY; },
+    set(p) { const k = Math.floor(p * N); bars.forEach((b, i) => { b.classList.toggle("on", i < k); b.classList.toggle("nx", i === k); }); tm.textContent = Math.round(p * 100) + "%"; },
+    end() { const c = a.closest(".rcard") || pl.parentElement; c.classList.remove("gen"); bars.forEach(b => b.classList.remove("nx")); upd(); }
+  };
   upd();
   el("signupTop").addEventListener("click", () => Auth.open("signup"));
+  el("aCode").addEventListener("input", () => { const v = el("aCode").value.replace(/\D/g, ""); if (v.length === 6 && !el("aGo").disabled) setTimeout(() => el("aGo").click(), 60); });
   try { const ip = el("stIp"); if (ip) ip.closest(".it").hidden = true; const d = el("ipDiag"); if (d) d.hidden = true; } catch (_) {}
-  /* default voice: Antoni (ek baar) */
-  try { if (localStorage.getItem("jn_def86") !== "1") { const it = Vids.items().find(x => x.name === "Antoni"); if (it) { Vids.use(it.i); localStorage.setItem("jn_def86", "1"); } } else { const sv = JSON.parse(localStorage.getItem("jn_kv_default") || "null"); if (!sv) { const it = Vids.items().find(x => x.name === "Antoni"); it && Vids.use(it.i); } } } catch (_) {}
+  /* default voice: Antoni — hamesha pehle se selected (jab tak user khud na badle) */
+  window.__ensureAntoni = () => { try { if (localStorage.getItem("jn_vuser") === "1" || S.voiceName === "Antoni") return; const it = Vids.items().find(x => x.name === "Antoni"); if (it) Vids.use(it.i); } catch (_) {} };
+  window.__ensureAntoni(); setTimeout(window.__ensureAntoni, 250); setTimeout(window.__ensureAntoni, 1200);
 })();
 initDefaultConnection();
 })();
